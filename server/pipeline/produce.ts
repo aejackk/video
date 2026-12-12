@@ -12,6 +12,9 @@ import { characterSheetPrompt, keyframePrompt, motionPrompt } from "./prompts.js
 import { END_CARD_SECONDS, renderProject, transitionFor } from "./render.js";
 import { checkCompliance, writeScript, projectAvoidList } from "./script.js";
 import { alignWords, joinNarration, sceneWindows } from "./timing.js";
+import { dialogueHash, recordDialogue } from "./dialogue.js";
+import { writeStudioScript } from "./story3d.js";
+import { blenderInfo, cancelBlender, renderScene, storyboardScene } from "./blender.js";
 
 export type Mode = "final" | "animatic";
 
@@ -84,7 +87,7 @@ export async function generateScript(projectId: string): Promise<void> {
   await log(projectId, "info", `Writing a ${p.duration}s ${p.category} script about "${p.topic}"`);
   try {
     const avoid = projectAvoidList(listProjects().filter((x) => x.id !== projectId));
-    const script = await writeScript({
+    const script = await (p.engine === "blender" ? writeStudioScript : writeScript)({
       topic: p.topic,
       category: p.category,
       duration: p.duration,
@@ -118,6 +121,7 @@ export function recheckCompliance(p: Project): void {
 // ---------------------------------------------------------------- voice
 
 export function voiceHash(p: Project): string {
+  if (p.engine === "blender") return dialogueHash(p);
   const s = getSettings();
   const text = joinNarration(p.script!.scenes.map((x) => x.narration)).text;
   return hashString(JSON.stringify([text, p.narrator, s.tts.elevenModel, s.tts.openaiModel]));
@@ -131,6 +135,7 @@ export async function generateVoice(projectId: string, force = false): Promise<v
     await applyTimings(projectId);
     return;
   }
+  if (p.engine === "blender") return generateDialogueVoice(projectId, hash);
   const narr = joinNarration(p.script.scenes.map((s) => s.narration));
   if (!narr.text.trim()) throw new Error("The script has no narration.");
   await updateProject(projectId, (x) => void (x.voice = { status: "running", startedAt: now(), message: "Recording narration" }));
@@ -157,6 +162,29 @@ export async function generateVoice(projectId: string, force = false): Promise<v
   } catch (e) {
     await updateProject(projectId, (x) => void (x.voice = { ...x.voice, status: "failed", error: errMsg(e) }));
     await log(projectId, "error", `Narration failed: ${errMsg(e)}`);
+    throw e;
+  }
+}
+
+/** 3D engine: every line in its speaker's voice, laid out and mixed into one track. */
+async function generateDialogueVoice(projectId: string, hash: string): Promise<void> {
+  const p = mustGetProject(projectId);
+  await updateProject(projectId, (x) => void (x.voice = { status: "running", startedAt: now(), message: "Recording dialogue" }));
+  const speakers = [...new Set(p.script!.scenes.flatMap((s) => (s.lines ?? []).map((l) => l.speaker)))];
+  await log(projectId, "info", `Recording dialogue for ${speakers.join(", ")} (each with their own voice)`);
+  try {
+    const res = await recordDialogue(p, (done, total) => {
+      void updateProject(projectId, (x) => void (x.voice = { ...x.voice, message: `Recording line ${done}/${total}` }));
+    });
+    await updateProject(projectId, (x) => {
+      x.script!.scenes.forEach((s, i) => (s.lines = res.lines[i]));
+      x.voice = { status: "done", path: res.path, words: res.words, duration: res.duration, hash, provider: "multi-voice", finishedAt: now() };
+    });
+    await applyTimings(projectId);
+    await log(projectId, "info", `Dialogue ready (${res.duration.toFixed(1)}s, ${res.lines.flat().length} lines)`);
+  } catch (e) {
+    await updateProject(projectId, (x) => void (x.voice = { ...x.voice, status: "failed", error: errMsg(e) }));
+    await log(projectId, "error", `Dialogue recording failed: ${errMsg(e)}`);
     throw e;
   }
 }
@@ -355,6 +383,7 @@ async function generateMusic(projectId: string): Promise<void> {
  * what is missing or failed.
  */
 export async function produce(projectId: string, mode: Mode, opts: { render?: boolean } = {}): Promise<void> {
+  if (mustGetProject(projectId).engine === "blender") return produce3d(projectId, opts);
   const problems = preflight(mode);
   if (problems.length) throw Object.assign(new Error(problems.join(" ")), { status: 400 });
   const p0 = mustGetProject(projectId);
@@ -437,7 +466,7 @@ export async function render(projectId: string): Promise<void> {
         x.render = { status: "done", path: res.video, thumbnail: res.thumb, duration: res.duration, containsDraft: res.draft, progress: 100, finishedAt: now() };
         x.status = "rendered";
       });
-      await log(projectId, "info", `Rendered ${res.duration.toFixed(1)}s video${res.draft ? " (contains draft animatic shots)" : ""}.`);
+      await log(projectId, "info", `Rendered ${res.duration.toFixed(1)}s video${res.draft ? " (contains draft-quality shots)" : ""}.`);
     } catch (e) {
       await updateProject(projectId, (x) => {
         x.render = { ...x.render, status: "failed", error: errMsg(e), message: undefined };
@@ -473,6 +502,133 @@ export function estimateCost(p: Project): { images: number; videoSeconds: number
     .filter((x) => x.clip.status !== "done" || x.clip.draft)
     .reduce((n, x) => n + Math.max(3, Math.ceil((x.timing ? x.timing.end - x.timing.start : x.estDuration) + 0.4)), 0);
   return { images, videoSeconds, usd: Math.round((images * s.pricing.imagePerFrame + videoSeconds * s.pricing.videoPerSecond) * 100) / 100 };
+}
+
+// ---------------------------------------------------------------- 3D engine (Blender)
+
+export function preflight3d(): string[] {
+  const problems: string[] = [];
+  const b = blenderInfo();
+  if (!b.path) problems.push(b.error ?? "Blender is not installed.");
+  const s = getSettings();
+  if (s.tts.provider === "openai" && !s.keys.openai) problems.push("Add an OpenAI key for voices, or switch voices to ElevenLabs.");
+  return problems;
+}
+
+function ensure3dReady(projectId: string, needApproval: boolean): Project {
+  const problems = preflight3d();
+  if (problems.length) throw Object.assign(new Error(problems.join(" ")), { status: 400 });
+  const p = mustGetProject(projectId);
+  if (p.engine !== "blender") throw Object.assign(new Error("This project uses the AI engine."), { status: 400 });
+  if (!p.script?.scenes.length) throw Object.assign(new Error("Generate a script first."), { status: 400 });
+  if (needApproval && !p.approved) throw Object.assign(new Error("Approve the script and storyboard before rendering."), { status: 400 });
+  return p;
+}
+
+/** Draft stills (and an editable .blend) of one scene, or every scene, for plan review. */
+export async function storyboard3d(projectId: string, sceneId?: string): Promise<void> {
+  const p0 = ensure3dReady(projectId, false);
+  const targets = p0.script!.scenes.filter((s) => !sceneId || s.id === sceneId);
+  const failures: string[] = [];
+  for (const s of targets) {
+    await updateProject(projectId, (x) => {
+      const sc = sceneOf(x, s.id);
+      sc.storyboard = { ...sc.storyboard, status: "running", message: "Staging scene in Blender", error: undefined };
+    });
+    try {
+      const p = mustGetProject(projectId);
+      const idx = p.script!.scenes.findIndex((x) => x.id === s.id);
+      const res = await storyboardScene(p, idx, (pr) => {
+        const msg = pr.stage === "render" ? `Drawing frame ${pr.done}/${pr.total}` : `Building ${pr.stage}`;
+        void updateProject(projectId, (x) => void (sceneOf(x, s.id).storyboard = { ...sceneOf(x, s.id).storyboard!, message: msg }));
+      });
+      await updateProject(projectId, (x) => {
+        const sc = sceneOf(x, s.id);
+        sc.storyboard = { status: "done", stills: res.stills.map(relData), path: relData(res.stills[0]), provider: "blender", finishedAt: now() };
+        sc.blend = relData(res.blend);
+        sc.keyframe = { status: "done", path: relData(res.stills[1] ?? res.stills[0]), provider: "blender-storyboard" };
+      });
+    } catch (e) {
+      failures.push(`Scene ${p0.script!.scenes.indexOf(s) + 1}: ${errMsg(e)}`);
+      await updateProject(projectId, (x) => void (sceneOf(x, s.id).storyboard = { ...sceneOf(x, s.id).storyboard!, status: "failed", error: errMsg(e), message: undefined }));
+    }
+  }
+  if (failures.length) {
+    await log(projectId, "error", `Storyboard failed for ${failures.length} scene(s): ${failures[0]}`);
+    throw new Error(failures[0]);
+  }
+  await log(projectId, "info", `Storyboard ready for ${targets.length} scene(s).`);
+}
+
+/** Render one scene for real (frames → MP4). Voice first, so lip sync matches the audio. */
+export async function renderScene3d(projectId: string, sceneId: string): Promise<void> {
+  ensure3dReady(projectId, true);
+  await generateVoice(projectId);
+  const p = mustGetProject(projectId);
+  const quality = p.renderQuality ?? getSettings().blender.quality;
+  const idx = p.script!.scenes.findIndex((x) => x.id === sceneId);
+  if (idx < 0) throw Object.assign(new Error("Scene not found"), { status: 404 });
+  await setSceneAsset(projectId, sceneId, "clip", { status: "running", startedAt: now(), message: "Building scene in Blender", error: undefined, provider: "blender", model: quality });
+  try {
+    const t0 = Date.now();
+    const res = await renderScene(p, idx, quality, (pr) => {
+      const msg =
+        pr.stage === "render"
+          ? `Rendering frame ${pr.done}/${pr.total}${pr.eta != null ? ` · ~${Math.ceil(pr.eta / 60)} min left` : ""}`
+          : pr.stage === "saved"
+            ? "Saved .blend, rendering"
+            : `Building ${pr.stage}`;
+      void setSceneAsset(projectId, sceneId, "clip", { message: msg });
+    });
+    await updateProject(projectId, (x) => {
+      const sc = sceneOf(x, sceneId);
+      sc.clip = { status: "done", path: relData(res.video), provider: "blender", model: quality, draft: quality === "draft", finishedAt: now() };
+      sc.blend = relData(res.blend);
+    });
+    await log(projectId, "info", `Scene ${idx + 1} rendered in Blender (${quality}, ${((Date.now() - t0) / 60000).toFixed(1)} min).`);
+  } catch (e) {
+    const cancelled = (e as { cancelled?: boolean }).cancelled;
+    await setSceneAsset(projectId, sceneId, "clip", { status: cancelled ? "idle" : "failed", error: cancelled ? undefined : errMsg(e), message: cancelled ? "Cancelled (finished frames are kept)" : undefined });
+    if (!cancelled) await log(projectId, "error", `Scene ${idx + 1} render failed: ${errMsg(e)}`);
+    throw e;
+  }
+}
+
+/** Full 3D production: dialogue → every scene rendered in Blender → SFX + music → final edit. */
+export async function produce3d(projectId: string, opts: { render?: boolean } = {}): Promise<void> {
+  ensure3dReady(projectId, true);
+  await withBusy(projectId, "Rendering 3D scenes in Blender", async () => {
+    await updateProject(projectId, (x) => void (x.status = "generating"));
+    try {
+      await generateVoice(projectId);
+      const musicJob = generateMusic(projectId);
+      const p = mustGetProject(projectId);
+      const quality = p.renderQuality ?? getSettings().blender.quality;
+      const failures: string[] = [];
+      for (const [i, s] of p.script!.scenes.entries()) {
+        const fresh = mustGetProject(projectId).script!.scenes[i];
+        const reusable = fresh.clip.status === "done" && fresh.clip.path && fresh.clip.model === quality && fs.existsSync(dataPath(fresh.clip.path));
+        try {
+          if (!reusable) await renderScene3d(projectId, s.id);
+          await generateSceneSfx(projectId, s.id);
+        } catch (e) {
+          if ((e as { cancelled?: boolean }).cancelled) throw e;
+          failures.push(`Scene ${i + 1}: ${errMsg(e)}`);
+        }
+      }
+      await musicJob;
+      if (failures.length) throw new Error(`${failures.length} scene(s) failed. ${failures[0]}`);
+      await updateProject(projectId, (x) => void (x.status = "ready_to_render"));
+    } catch (e) {
+      await updateProject(projectId, (x) => void (x.status = "failed"));
+      throw e;
+    }
+  });
+  if (opts.render !== false) await render(projectId);
+}
+
+export function cancel3d(projectId: string): number {
+  return cancelBlender(projectId);
 }
 
 export { getProject };

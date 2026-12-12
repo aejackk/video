@@ -1,23 +1,56 @@
 # Litbuy Toon Studio
 
-An AI animated-video production studio for Litbuy short-form marketing (TikTok, Instagram Reels, YouTube Shorts).
-Enter a topic and the studio writes the script and shot list, paints consistent cartoon keyframes, animates them with a
-real image-to-video model, records creator-style narration, and edits everything into a finished vertical video:
-word-by-word captions, transitions, camera moves, sound effects, music, the official Litbuy logo, and a publishing kit
-with your referral link.
+A 3D cartoon video production studio for Litbuy short-form marketing (TikTok, Instagram Reels, YouTube Shorts).
+Enter a topic and the studio writes an original story with dialogue, stages every scene for a real 3D engine, lets
+you edit the script and check a storyboard, then **builds, animates and renders every scene in Blender**: rigged
+characters walking, talking with lip sync in their own voices, using phones, opening packages and reacting, in 3D
+sets with real camera moves. The result is edited into a finished vertical video with captions, transitions, sound,
+music, the official Litbuy logo and a publishing kit that includes your referral link.
+
+![Cast](docs/style/characters-lineup.jpg)
 
 ```
-Topic ─▶ Claude: script + storyboard ─▶ you edit & approve
-      ─▶ ElevenLabs narration (word timestamps) ─▶ scene timing locked to the voice
-      ─▶ character reference sheets ─▶ keyframe per scene (Nano Banana Pro / Seedream, multi-reference)
-      ─▶ image-to-video per scene (Kling 3.0 / Seedance 2.0 / Veo 3.1)
-      ─▶ SFX + music ─▶ ffmpeg edit (xfade transitions, camera FX, karaoke captions, logo, end card)
-      ─▶ 1080×1920 MP4 + thumbnail + platform captions
+Topic ─▶ Claude: story (beginning/middle/end) + dialogue + staging (sets, marks, actions, props, cameras)
+      ─▶ you edit the script & staging ─▶ Blender storyboard (draft stills + editable .blend per scene) ─▶ approve
+      ─▶ ElevenLabs: every line in its speaker's own voice (char timestamps → lip sync, word timestamps → captions)
+      ─▶ Blender (bpy, headless): build set + rigged characters, bake animation, render frames → scene MP4
+      ─▶ SFX + music ─▶ ffmpeg edit (transitions, karaoke captions, logo, end card) ─▶ 1080×1920 MP4 (30 or 60 fps)
 ```
+
+## What runs where (honest version)
+
+| Part | Where | Cost |
+|---|---|---|
+| **3D animation**: modelling, rigging, acting, lip sync, cameras, lighting, rendering | **Blender, locally** (`engine/*.py`, driven via bpy) | Free. Uses your CPU/GPU and time. |
+| Story, dialogue and staging | Anthropic API (Claude Opus 5.5) | A few cents per script |
+| Voices (several male and female), SFX, music | ElevenLabs API | Covered by an ElevenLabs plan |
+| Editing, captions, branding | ffmpeg, locally | Free |
+| *Optional* AI engine: AI keyframes + image-to-video | fal.ai (Nano Banana Pro, Kling 3.0, Seedance 2.0, Veo 3.1) | ≈ $4–9 per 30s video |
+
+Nothing in the 3D engine is "image generation pretending to be animation". Every frame is rendered from an actual
+animated 3D scene, and the `.blend` file of every scene is saved so you can open it in Blender and tweak it.
+
+### Render times
+
+Measured on a 4-core cloud CPU with **no GPU** (software OpenGL):
+
+| Quality | Renderer | Per frame (1080×1920 output) | 30 s video (900 frames) |
+|---|---|---|---|
+| Draft | Workbench (flat studio light) | ~1–3 s | ~20–45 min |
+| Standard | EEVEE at 540×960, 8 samples, upscaled | ~8–20 s | ~2–5 h |
+| Final | EEVEE at 1080×1920 | ~30–60 s | many hours |
+| Cycles | path traced, denoised | ~10–40 s at 540×960 | hours |
+
+**Animate on twos** (Settings → 3D engine) holds every pose for two frames, the classic cartoon look, and halves
+these times. On a desktop with a modern NVIDIA, AMD or Apple Silicon GPU, EEVEE renders take well under a second per
+frame, so a final 30 s video takes minutes. For volume (batches of 10+ videos), run the studio on a GPU machine. You
+can also install Blender on a GPU box and point **Settings → 3D engine → Blender binary** at it. Renders are
+resumable: finished frames are kept, and a cancelled or crashed render continues where it stopped.
 
 ## Quick start
 
-Requirements: Node 20+, `ffmpeg`/`ffprobe` on the PATH.
+Requirements: Node 20+, `ffmpeg`/`ffprobe`, and **Blender 4.2 LTS or newer** (tested with 5.2 LTS) on the PATH,
+in `BLENDER_PATH`, or set in Settings.
 
 ```bash
 npm install
@@ -39,50 +72,56 @@ npm run dev
 
 Then:
 
-1. **Brand kit**: upload the official Litbuy logo (transparent PNG or SVG), set the official colours, paste your
-   referral link, and review the *verified facts* list. The writer may only claim what is on that list.
-2. **New video**: pick a category, a topic, a duration (15/30/45/60s), an animation direction, and the cast.
-3. **Script**: edit narration and shot direction, check the claim warnings, then approve.
-4. **Narrator**: choose a voice (male and female creator-style voices, with previews), speed and expressiveness, then record.
-5. **Animate scenes**: run a free **animatic** to check timing, or **Generate animated video** (a cost estimate is shown
-   on the button). Retry any scene individually, optionally with notes ("Kai should face the camera").
-6. **Preview & export**: watch, download the MP4 and thumbnail, and copy the TikTok, Reels and Shorts captions.
+1. **Brand kit**: upload the official logo (transparent PNG or SVG), set the brand colours, paste your referral link,
+   and review the *verified facts*. The writer may only claim what is on that list.
+2. **Characters**: the recurring cast (Kai, Nova, Dex, Zee, Mira, Bo the robot and Parcel the box) wear streetwear
+   (puffers, varsity, leather and denim jackets, cargos, baggy jeans, chunky sneakers, chains, sunglasses…). Edit their
+   wardrobe, colours and voice, add new characters, and render 3D previews. **Build Blender asset library** exports
+   every rigged character and prop to one `.blend` for Blender's Asset Browser.
+3. **New video**: category, topic, duration (15/30/45/60 s), cast, engine (3D Blender or AI), quality and fps.
+4. **Story, dialogue & staging**: edit the three acts, every line (speaker, emotion, text), and the staging of each
+   scene: set and time of day, who stands where, props, timed acting beats (walk, run, talk, use the phone, type, open a
+   box, reveal the item, celebrate, shocked…), and the camera (shot size, move, angle). Check the claim warnings.
+5. **Storyboard**: draft stills of every scene straight from Blender, plus a downloadable `.blend` per scene. Redraw
+   any scene after editing, then approve.
+6. **Voices**: each character speaks with their own voice. The narrator voice is used for narrator lines.
+7. **Render 3D scenes**: render everything, or re-render any single scene. Progress shows frames done and the time
+   left. Renders can be cancelled.
+8. **Preview & export**: watch, download the MP4 and thumbnail, and copy the TikTok, Reels and Shorts captions (with
+   the referral link).
 
-**Batch studio** plans N different videos at once (different hooks, storylines, lead characters, environments and
-CTAs, avoiding titles already in your library) and can stop at scripts for review, or run through to animatics or final videos.
+**Batch studio** plans N different videos (different hooks, storylines, lead characters, sets and CTAs, avoiding
+titles already in your library) and can stop at scripts, continue to storyboards, or render everything.
 
-## API keys and paid services
+## The 3D engine (`engine/`)
 
-| Service | Used for | Key | Typical cost |
-|---|---|---|---|
-| **Anthropic** (Claude Opus 5.5) | Script, storyboard and shot direction; batch planning | `ANTHROPIC_API_KEY` | A few cents per script |
-| **fal.ai** | Keyframes (Nano Banana Pro edit / Seedream 4 edit) **and** animation (Kling 3.0 Pro, Seedance 2.0, Veo 3.1) | `FAL_KEY` | Kling 3.0 Pro ≈ $0.11/s of video without audio; keyframes ≈ $0.15 each. **About $4–9 for a 30s video.** |
-| **ElevenLabs** | Narration with word-level timestamps, sound effects, music | `ELEVENLABS_API_KEY` | Covered by an ElevenLabs plan's credits |
-| OpenAI *(optional)* | Alternative writer, image model (gpt-image-1) and TTS | `OPENAI_API_KEY` | n/a |
+Modular bpy scripts, run headless as `blender -b --factory-startup -P engine/run.py -- job.json`:
 
-The prices are fal's list prices as of December 2026, and they change often. The app's estimate uses the per-second
-and per-frame prices set under Settings. Native audio is turned off on every video model: the studio adds its own SFX
-and music, which also makes generation cheaper.
+| Module | What it does |
+|---|---|
+| `character.py` | Parametric toon characters (big round heads with drawn-on faces, bean bodies, noodle limbs) with a full armature (hips, spine, chest, neck, head, arms, legs), face rig (eyes, blink lids, brows, mouth shape keys) and a streetwear wardrobe (10 tops, 7 bottoms, 5 shoes, 14 hairstyles, 14 accessories); also a robot and a living cardboard box. The same spec always builds the same character, so characters stay consistent across scenes and videos. |
+| `animate.py` | 39 procedural actions with crossfades, idle breathing, talk gestures, walk and run cycles along paths, 16 emotion presets, viseme lip sync from character timestamps, seeded blinks, and props attached to hands. |
+| `sets.py` | 10 sets with named marks, seats and surfaces: bedroom, living room, doorstep, street, warehouse, QC station, streetwear store, cafe, office and studio. Five times of day. |
+| `props.py` | About 50 props: packages with opening flaps, sneakers, hoodies, phones and laptops with brand screens, furniture, warehouse gear and more. Signs, shopping bags and screens use the official logo, never distorted. |
+| `camera.py` | 14 shot sizes and 17 moves (push in, orbit, crane, whip, zoom punch, handheld…), framed for 9:16, with depth of field and automatic reframing for floor-level action. |
+| `look.py` | Toon look (outline shells, stylised procedural materials), lighting and render presets. |
+| `run.py` | Job runner. Modes: scene, storyboard, character_preview, library, manifest. Prints `@@PROGRESS` and `@@ERROR` lines that the server parses. |
 
-## Why these technologies
+`engine/manifest.json` is generated by the engine (`{"mode": "manifest"}`) and is the single source of truth for
+what the script writer may use. Anything the writer or a user enters is validated against it before rendering.
 
-- **Real animation, not slideshows.** Each scene is a separate image-to-video generation starting from a designed
-  keyframe, so characters actually walk, react and handle props. Current leaderboards put **Seedance 2.0** first for
-  image-to-video and identity retention, **Kling 3.0** strongest on full-body motion and multi-shot work (the default,
-  and the best value), and **Veo 3.1** highest on fidelity (4/6/8s clips only). All three are behind one fal.ai key and
-  can be swapped in Settings. New fal models can be added in `server/catalog.ts` and `server/providers/video.ts`.
-- **Character consistency.** Every cast member has an *appearance bible* (exact text injected into every prompt) and a
-  *reference sheet* per art style. Keyframes are generated with a multi-reference image-editing model that receives the
-  reference sheets of the characters in the shot, plus **scene 1's keyframe as a style frame** so lighting and
-  rendering match across the whole video. The video model then animates from that frame.
-- **One locked art style per video.** Five directions (3D feature cartoon, 2D vector explainer, anime cel,
-  claymation, retro TV cartoon) each carry fixed image, motion and negative prompts, appended to every shot.
-- **Voice-driven timing.** ElevenLabs `with-timestamps` gives per-character timing. The narration is recorded as one
-  take (natural flow), split back into scenes, and every scene's clip is fitted to its exact window (trim, gentle
-  slow-motion, hold). Transitions start the moment the next line starts, and captions are word-accurate.
-- **The logo is never AI-generated.** The writer is told to keep text and logos out of the artwork. The official file
-  is only scaled proportionally and composited in the edit: animated "app popup" cards when a character looks at
-  Litbuy on a device, a corner watermark, the end card and the thumbnail.
+## Optional AI engine
+
+The original pipeline is still there for projects created with the **AI** engine. It paints keyframes with a
+multi-reference image model and animates them with Kling, Seedance or Veo via fal.ai (paid, about $4–9 per 30 s
+video), with a narrator voiceover. Its keys:
+
+| Service | Used for | Key |
+|---|---|---|
+| **Anthropic** | Scripts and batch planning (both engines) | `ANTHROPIC_API_KEY` |
+| **ElevenLabs** | Voices with timestamps, SFX, music (both engines) | `ELEVENLABS_API_KEY` |
+| **fal.ai** | AI keyframes and image-to-video (AI engine only) | `FAL_KEY` |
+| OpenAI *(optional)* | Alternative writer, image model and TTS | `OPENAI_API_KEY` |
 
 ## Guardrails (conversion without false claims)
 
@@ -93,11 +132,18 @@ and music, which also makes generation cheaper.
 - A deterministic **claim checker** flags percentages, prices, guarantees, promos, delivery times, superlatives,
   counterfeit terms, real brand names and banned phrases in the narration, stickers, CTA and caption, so you see them
   before approving.
+- **The logo is never redrawn or AI-generated.** The official file is only scaled proportionally: on phone, laptop
+  and TV screens and on shop signs in the 3D sets (fitted at its true aspect ratio), and in the edit as pop-up cards,
+  a corner watermark, the end card and the thumbnail. With no logo uploaded, screens stay neutral.
+- Character clothing uses abstract shapes only (no real brand logos), and no real people or existing IP are recreated.
 - Batch "auto-run" approves scripts without review, so the UI warns you to check them before posting.
 
 ## Reliability
 
-- Every scene has its own status, error message, attempt counter and retry buttons (frame, motion or both).
+- Blender jobs run with a configurable timeout and concurrency, report progress per frame, and can be cancelled.
+  Scene frames are cached per scene plan, so a re-render after a crash resumes, and only changed scenes are
+  re-rendered. Changing a scene's dialogue or staging marks just that scene as stale.
+- Every scene has its own status, error message and retry button.
 - Finished, non-draft assets are reused, so re-running production only pays for what is missing or failed.
   Re-rendering the edit is free.
 - fal request ids are persisted. After a restart, a retry first collects the remote result instead of paying again.
@@ -108,17 +154,21 @@ and music, which also makes generation cheaper.
 ## Project layout
 
 ```
+engine/                 Blender (bpy) engine: run.py, character.py, animate.py, sets.py, props.py, camera.py, look.py, common.py
 server/
   index.ts              REST API + static UI
+  engine3d.ts           engine vocabulary (manifest) + stage validation
   catalog.ts            styles, cast, topics, video/image model registry, recommended voices
   config.ts             settings, brand kit, characters (JSON in data/)
   store.ts              project store (atomic writes, per-project lock), batches, restart recovery
   providers/            llm.ts (Claude/OpenAI) · fal.ts · image.ts · video.ts · audio.ts (ElevenLabs/OpenAI)
-  pipeline/             script.ts · prompts.ts · timing.ts · produce.ts · render.ts · captions.ts · graphics.ts · batch.ts · publish.ts
+  pipeline/             story3d.ts (3D writer) · dialogue.ts (multi-voice) · blender.ts (runner, jobs, screens, previews)
+                        script.ts · prompts.ts · timing.ts · produce.ts · render.ts · captions.ts · graphics.ts · batch.ts · publish.ts
 shared/types.ts         types shared by server and UI
 web/src/                React dashboard (Vite)
 assets/fonts/           bundled OFL caption fonts
-tests/                  unit tests + offline fixture
+tests/                  unit tests, offline fixture, e2e3d.manual.ts (full 3D pipeline without a script-writer key)
+docs/style/             style reference renders
 data/                   your projects, renders, keys (git-ignored)
 ```
 

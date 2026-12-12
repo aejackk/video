@@ -7,7 +7,7 @@ import { probeDuration, run } from "../util.js";
 import { buildAss } from "./captions.js";
 import { cornerLogo, endCard, popupCard, thumbnail } from "./graphics.js";
 
-const FPS = 30;
+const DEFAULT_FPS = 30;
 export const END_CARD_SECONDS = 2.4;
 
 const XFADE: Record<TransitionType, { name: string; dur: number }> = {
@@ -26,7 +26,7 @@ export function transitionFor(t: TransitionType) {
   return XFADE[t] ?? XFADE.cut;
 }
 
-function cameraFilter(fx: CameraFx, frames: number): string {
+function cameraFilter(fx: CameraFx, frames: number, FPS: number): string {
   const N = Math.max(frames, 1);
   const center = "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'";
   const zp = (z: string, xy = center) => `zoompan=z='${z}':${xy}:d=1:s=1080x1920:fps=${FPS}`;
@@ -49,7 +49,7 @@ function cameraFilter(fx: CameraFx, frames: number): string {
 }
 
 /** Fit a generated clip to an exact length: trim, gentle slow-motion, then hold the last frame. */
-async function prepareScene(src: string, length: number, fx: CameraFx, dest: string): Promise<void> {
+async function prepareScene(src: string, length: number, fx: CameraFx, dest: string, FPS: number): Promise<void> {
   const srcLen = await probeDuration(src).catch(() => length);
   const filters: string[] = [];
   if (srcLen < length) {
@@ -59,7 +59,7 @@ async function prepareScene(src: string, length: number, fx: CameraFx, dest: str
     if (remaining > 0.01) filters.push(`tpad=stop_mode=clone:stop_duration=${(remaining + 0.1).toFixed(3)}`);
   }
   filters.push(`fps=${FPS}`, "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos", "crop=1080:1920", "setsar=1");
-  const cam = cameraFilter(fx, Math.round(length * FPS));
+  const cam = cameraFilter(fx, Math.round(length * FPS), FPS);
   if (cam) filters.push(cam);
   filters.push(`trim=duration=${length.toFixed(3)}`, "setpts=PTS-STARTPTS", "format=yuv420p");
   await run("ffmpeg", ["-y", "-i", src, "-an", "-vf", filters.join(","), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-r", String(FPS), dest]);
@@ -92,6 +92,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
   fs.mkdirSync(work, { recursive: true });
   const plan = planTimeline(p);
   const n = plan.scenes.length;
+  const FPS = p.fps ?? DEFAULT_FPS;
 
   // 1. Normalise every scene to its exact slot (+ overlap for the following transition).
   for (let i = 0; i < n; i++) {
@@ -99,7 +100,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
     const nextT = i < n - 1 ? transitionFor(plan.scenes[i + 1].scene.transitionIn).dur : 0;
     const len = s.end - s.start + nextT;
     await cb.progress(5 + (i / n) * 45, `Editing scene ${i + 1}/${n}`);
-    await prepareScene(s.clip, len, s.scene.cameraFx, path.join(work, `scene_${i}.mp4`));
+    await prepareScene(s.clip, len, s.scene.cameraFx, path.join(work, `scene_${i}.mp4`), FPS);
   }
 
   // 2. Chain the scenes with transitions that start exactly when the next line starts.
@@ -213,7 +214,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
   af.push(`${mixIns.join("")}amix=inputs=${mixIns.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]`);
 
   const draft = p.script!.scenes.some((s) => s.clip.draft || s.keyframe.draft);
-  const outName = `${slug(p.script!.title)}${draft ? "-animatic" : ""}.mp4`;
+  const outName = `${slug(p.script!.title)}${draft ? (p.engine === "blender" ? "-draft" : "-animatic") : ""}.mp4`;
   const out = path.join(dir, outName);
   args.push(
     "-filter_complex", [...vf, ...af].join(";"),

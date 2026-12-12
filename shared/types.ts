@@ -74,7 +74,89 @@ export interface Scene {
   clip: GeneratedAsset;
   sfxAudio: GeneratedAsset;
   timing?: { start: number; end: number };
+
+  // ---- 3D (Blender) engine only
+  /** Spoken lines in this scene: dialogue by cast members and/or narrator voiceover. */
+  lines?: DialogueLine[];
+  /** Stage directions the Blender engine executes: set, blocking, actions, props, camera. */
+  stage?: Stage;
+  /** Fast draft stills of the staged scene, for reviewing the plan before the real render. */
+  storyboard?: GeneratedAsset & { stills?: string[] };
+  /** Editable Blender file of the scene (path relative to the data dir). */
+  blend?: string;
 }
+
+/** "narrator" or a cast id. */
+export interface DialogueLine {
+  speaker: string;
+  text: string;
+  /** Emotion preset the speaker's face shows while saying it. */
+  emotion?: string;
+  /** Filled in by the voice step: absolute times on the video timeline. */
+  start?: number;
+  end?: number;
+  audio?: string;
+  /** Timeline time where the line's audio file starts (its own lead-in is trimmed). */
+  clipAt?: number;
+  /** Character timings (absolute seconds) used for lip sync. */
+  chars?: string[];
+  starts?: number[];
+  ends?: number[];
+}
+
+export interface StageActor {
+  id: string;
+  /** Named mark or seat of the set where the character starts. */
+  mark?: string;
+  emotion?: string;
+  /** Prop id the character holds from the start. */
+  holding?: string;
+}
+
+export interface StageProp {
+  id: string;
+  type: string;
+  /** Where it is: a surface, mark or actor id. */
+  at?: string;
+  /** Scene-relative fraction (0-1) when it pops in (e.g. a delivered package). */
+  appearAt?: number;
+}
+
+export interface StageBeat {
+  actor: string;
+  action: string;
+  /** Start and end as fractions (0-1) of the scene length, so they survive voice re-timing. */
+  t0: number;
+  t1: number;
+  /** Mark, seat, actor or prop the action is aimed at (walk_to target, give recipient...). */
+  target?: string;
+  prop?: string;
+  emotion?: string;
+}
+
+export interface StageCamera {
+  shot: string;
+  move: string;
+  subjects?: string[];
+  /** Prop/mark the shot is framed on (inserts). */
+  target?: string;
+  angle?: "front" | "left" | "right" | "behind";
+  dof?: boolean;
+}
+
+export interface Stage {
+  set: string;
+  timeOfDay: string;
+  actors: StageActor[];
+  props: StageProp[];
+  beats: StageBeat[];
+  camera: StageCamera;
+  /** What device screens show: the Litbuy logo/app card, or a neutral screen. */
+  screen?: "brand" | "neutral";
+}
+
+export type RenderEngine = "ai" | "blender";
+export type RenderQuality = "draft" | "standard" | "final" | "cycles";
 
 export interface Script {
   title: string;
@@ -89,6 +171,8 @@ export interface Script {
   caption: string;
   hashtags: string[];
   musicPrompt: string;
+  /** Story structure (3D engine): what happens in the beginning, middle and end. */
+  acts?: { beginning: string; middle: string; end: string };
   /** Compliance warnings found by the claim checker. */
   warnings?: string[];
 }
@@ -167,6 +251,10 @@ export interface Project {
   lastMode?: "final" | "animatic";
   busy?: string | null;
   log: LogEntry[];
+  /** "blender" = real 3D animation rendered locally; "ai" = AI keyframes + image-to-video. */
+  engine?: RenderEngine;
+  renderQuality?: RenderQuality;
+  fps?: 30 | 60;
 }
 
 export interface BatchBrief {
@@ -197,8 +285,9 @@ export interface BatchOptions {
   duration: DurationTarget;
   styleId: string;
   narratorVoiceIds?: string[];
-  /** "script" stops after scripts; "animatic" or "final" continue to render. */
-  autoRun: "script" | "animatic" | "final";
+  /** "script" stops after scripts; "animatic"/"final" (AI) or "storyboard"/"render" (Blender) continue. */
+  autoRun: "script" | "animatic" | "final" | "storyboard" | "render";
+  engine?: RenderEngine;
   extraDirection?: string;
 }
 
@@ -212,6 +301,12 @@ export interface Character {
   /** Reference sheet image per style id (path relative to data dir). */
   references: Record<string, string>;
   builtIn?: boolean;
+  /** 3D model spec for the Blender engine (wardrobe, colours, hair, accessories). */
+  spec?: Record<string, unknown>;
+  /** The character's own voice. Falls back to the project narrator. */
+  voice?: NarratorConfig;
+  /** Rendered 3D turnaround stills (paths relative to the data dir). */
+  preview?: { front?: string; threeQuarter?: string; blend?: string; hash?: string };
 }
 
 export interface AnimationStyle {
@@ -254,6 +349,17 @@ export interface Settings {
   captions: { font: string; uppercase: boolean; wordsPerChunk: number; position: number };
   concurrency: { images: number; videos: number };
   defaults: { narrator: NarratorConfig; styleId: string; duration: DurationTarget };
+  blender: {
+    /** Path to the Blender binary. Empty = BLENDER_PATH env or `blender` on PATH. */
+    path: string;
+    quality: RenderQuality;
+    /** Parallel Blender processes (each uses all CPU threads; 1 is right for most machines). */
+    concurrency: number;
+    /** Animate on twos (12/15 fps motion, classic cartoon feel, half the render time). */
+    onTwos: boolean;
+    /** Max minutes a single Blender job may run. */
+    timeoutMinutes: number;
+  };
   /** Cost estimates (USD) used for the pre-generation estimate. */
   pricing: { imagePerFrame: number; videoPerSecond: number };
 }

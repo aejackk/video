@@ -68,6 +68,48 @@ export function SettingsPage({ catalog }: { catalog: Catalog }) {
         ))}
       </div>
 
+      <div className="card col" style={{ marginTop: 14 }}>
+        <h2>🧊 3D engine (Blender, runs locally)</h2>
+        <div className="muted small">
+          Real 3D animation is built and rendered by Blender on this machine: no per-video cost, but render time depends on your hardware. A GPU (NVIDIA / AMD / Apple Silicon) is many times faster than CPU-only.
+        </div>
+        <div className="grid3">
+          <label className="field">
+            Blender binary
+            <input value={s.blender.path} onChange={(e) => set("blender", { path: e.target.value })} placeholder="blender (on PATH) or BLENDER_PATH" />
+          </label>
+          <label className="field">
+            Default render quality
+            <select value={s.blender.quality} onChange={(e) => set("blender", { quality: e.target.value as Settings["blender"]["quality"] })}>
+              <option value="draft">Draft: Workbench, very fast (checking timing)</option>
+              <option value="standard">Standard: EEVEE 540×960 upscaled</option>
+              <option value="final">Final: EEVEE full 1080×1920</option>
+              <option value="cycles">Cycles: path traced (slowest, best light)</option>
+            </select>
+          </label>
+          <label className="field">
+            Timeout per Blender job (minutes)
+            <input type="number" min={5} value={s.blender.timeoutMinutes} onChange={(e) => set("blender", { timeoutMinutes: Number(e.target.value) })} />
+          </label>
+          <label className="field">
+            Parallel Blender jobs
+            <input type="number" min={1} max={4} value={s.blender.concurrency} onChange={(e) => set("blender", { concurrency: Number(e.target.value) })} />
+            <span className="muted small" style={{ fontWeight: 400 }}>
+              1 is best unless you have several GPUs: each job already uses every CPU thread.
+            </span>
+          </label>
+          <label className="field">
+            <span>
+              <input type="checkbox" checked={s.blender.onTwos} onChange={(e) => set("blender", { onTwos: e.target.checked })} style={{ width: "auto", marginRight: 6 }} />
+              Animate on twos
+            </span>
+            <span className="muted small" style={{ fontWeight: 400 }}>
+              Classic cartoon timing (every pose held 2 frames). Halves render time.
+            </span>
+          </label>
+        </div>
+      </div>
+
       <div className="grid2" style={{ marginTop: 14 }}>
         <div className="card col">
           <h2>Script writer</h2>

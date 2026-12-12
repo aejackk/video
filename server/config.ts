@@ -71,6 +71,7 @@ export const DEFAULT_SETTINGS: Settings = {
     styleId: "toon3d",
     duration: 30,
   },
+  blender: { path: "", quality: "standard", concurrency: 1, onTwos: false, timeoutMinutes: 240 },
   pricing: { imagePerFrame: 0.15, videoPerSecond: 0.112 },
 };
 

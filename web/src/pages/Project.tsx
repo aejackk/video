@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { NarratorConfig, Scene } from "../../../shared/types";
 import { api, media, type Catalog, type ProjectWithMeta, type Voice } from "../api";
 import { ScriptEditor } from "../components/ScriptEditor";
+import { StudioScriptEditor } from "../components/StudioScriptEditor";
 import { copy, Field, Progress, StatusChip, useAction, useLoad, useToast } from "../ui";
 
 const isWorking = (p?: ProjectWithMeta) =>
@@ -10,7 +11,9 @@ const isWorking = (p?: ProjectWithMeta) =>
     ["scripting", "generating", "rendering"].includes(p.status) ||
     p.voice.status === "running" ||
     p.render.status === "running" ||
-    !!p.script?.scenes.some((s) => ["running", "queued"].includes(s.keyframe.status) || ["running", "queued"].includes(s.clip.status)));
+    !!p.script?.scenes.some(
+      (s) => ["running", "queued"].includes(s.keyframe.status) || ["running", "queued"].includes(s.clip.status) || s.storyboard?.status === "running",
+    ));
 
 export function ProjectPage({ id, tab, catalog, go }: { id: string; tab?: string; catalog: Catalog; go: (to: string) => void }) {
   const { data: p, setData, error, reload } = useLoad(() => api.project(id), [id], (d) => (isWorking(d) ? 2000 : 8000));
@@ -21,12 +24,21 @@ export function ProjectPage({ id, tab, catalog, go }: { id: string; tab?: string
 
   const scenes = p.script?.scenes ?? [];
   const allClips = scenes.length > 0 && scenes.every((s) => s.clip.status === "done" && !s.clip.draft && !s.keyframe.draft);
-  const tabs = [
-    { id: "script", label: "Script", done: p.approved },
-    { id: "voice", label: "Narrator", done: p.voice.status === "done" && !p.meta.voiceStale },
-    { id: "scenes", label: "Animate scenes", done: allClips },
-    { id: "export", label: "Preview & export", done: p.render.status === "done" },
-  ];
+  const is3d = p.engine === "blender";
+  const tabs = is3d
+    ? [
+        { id: "script", label: "Story, dialogue & staging", done: p.approved },
+        { id: "storyboard", label: "Storyboard", done: scenes.length > 0 && scenes.every((s) => s.storyboard?.status === "done") },
+        { id: "voice", label: "Voices", done: p.voice.status === "done" && !p.meta.voiceStale },
+        { id: "scenes", label: "Render 3D scenes", done: allClips },
+        { id: "export", label: "Preview & export", done: p.render.status === "done" },
+      ]
+    : [
+        { id: "script", label: "Script", done: p.approved },
+        { id: "voice", label: "Narrator", done: p.voice.status === "done" && !p.meta.voiceStale },
+        { id: "scenes", label: "Animate scenes", done: allClips },
+        { id: "export", label: "Preview & export", done: p.render.status === "done" },
+      ];
   const style = catalog.styles.find((s) => s.id === p.styleId);
 
   return (
@@ -41,7 +53,7 @@ export function ProjectPage({ id, tab, catalog, go }: { id: string; tab?: string
             <StatusChip status={p.status} />
             <span className="chip">{p.category}</span>
             <span className="chip">{p.duration}s</span>
-            <span className="chip">🎨 {style?.name}</span>
+            {is3d ? <span className="chip">🧊 Blender 3D · {p.renderQuality ?? "default"} · {p.fps ?? 30}fps</span> : <span className="chip">🎨 {style?.name}</span>}
             {p.batchId && <span className="chip info">batch</span>}
             {p.busy && (
               <span className="chip info">
@@ -68,9 +80,15 @@ export function ProjectPage({ id, tab, catalog, go }: { id: string; tab?: string
         ))}
       </div>
 
-      {current === "script" && <ScriptEditor project={p} onSaved={setData} onApproved={() => (void reload(), go(`/project/${p.id}/voice`))} />}
+      {current === "script" &&
+        (is3d ? (
+          <StudioScriptEditor project={p} catalog={catalog} onSaved={setData} onApproved={() => (void reload(), go(`/project/${p.id}/storyboard`))} />
+        ) : (
+          <ScriptEditor project={p} onSaved={setData} onApproved={() => (void reload(), go(`/project/${p.id}/voice`))} />
+        ))}
+      {current === "storyboard" && <StoryboardTab p={p} reload={reload} go={go} />}
       {current === "voice" && <VoiceTab p={p} catalog={catalog} reload={reload} go={go} />}
-      {current === "scenes" && <ScenesTab p={p} reload={reload} />}
+      {current === "scenes" && (is3d ? <Scenes3DTab p={p} reload={reload} /> : <ScenesTab p={p} reload={reload} />)}
       {current === "export" && <ExportTab p={p} reload={reload} go={go} />}
 
       <details style={{ marginTop: 24 }}>
@@ -110,7 +128,7 @@ function VoiceTab({ p, catalog, reload, go }: { p: ProjectWithMeta; catalog: Cat
     <div className="grid2" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
       <div className="card col">
         <div className="row between">
-          <h2 style={{ margin: 0 }}>Choose a narrator</h2>
+          <h2 style={{ margin: 0 }}>{p.engine === "blender" ? "Narrator voice (for narrator lines)" : "Choose a narrator"}</h2>
           <div className="row" style={{ gap: 6 }}>
             <span className={`chip pick ${n.provider === "elevenlabs" ? "on" : ""}`} onClick={() => setN({ ...n, provider: "elevenlabs" })}>
               ElevenLabs
@@ -163,8 +181,9 @@ function VoiceTab({ p, catalog, reload, go }: { p: ProjectWithMeta; catalog: Cat
       </div>
 
       <div className="col">
+        {p.engine === "blender" && <CastVoices p={p} />}
         <div className="card col">
-          <h2>Delivery</h2>
+          <h2>{p.engine === "blender" ? "Narrator delivery (narrator lines only)" : "Delivery"}</h2>
           <Field label={`Speaking speed: ${n.speed.toFixed(2)}×`} hint="1.05–1.15 suits TikTok pacing.">
             <input type="range" min={0.8} max={1.2} step={0.01} value={n.speed} onChange={(e) => setN({ ...n, speed: +e.target.value })} />
           </Field>
@@ -196,7 +215,7 @@ function VoiceTab({ p, catalog, reload, go }: { p: ProjectWithMeta; catalog: Cat
         </div>
 
         <div className="card col">
-          <h2>Narration track</h2>
+          <h2>{p.engine === "blender" ? "Dialogue track (all voices, mixed)" : "Narration track"}</h2>
           <div className="row">
             <StatusChip status={p.voice.status} />
             {p.voice.duration && <span className="chip">{p.voice.duration.toFixed(1)}s</span>}
@@ -214,7 +233,7 @@ function VoiceTab({ p, catalog, reload, go }: { p: ProjectWithMeta; catalog: Cat
               disabled={!!busy || !p.approved || p.voice.status === "running"}
               onClick={() => run("voice", async () => (await saveNarrator(), await api.voice(p.id, true), await reload()), "Recording narration…")}
             >
-              🎙️ {p.voice.status === "done" ? "Re-record" : "Record"} narration
+              🎙️ {p.voice.status === "done" ? "Re-record" : "Record"} {p.engine === "blender" ? "dialogue" : "narration"}
             </button>
             <button disabled={p.voice.status !== "done" || p.meta.voiceStale} onClick={() => go(`/project/${p.id}/scenes`)}>
               Next: animate →
@@ -379,6 +398,209 @@ function SceneCard({ p, s, i, reload }: { p: ProjectWithMeta; s: Scene; i: numbe
   );
 }
 
+// ---------------------------------------------------------------- 3D engine
+
+function CastVoices({ p }: { p: ProjectWithMeta }) {
+  const { data: chars } = useLoad(() => api.characters());
+  const speakers = [...new Set((p.script?.scenes ?? []).flatMap((s) => (s.lines ?? []).map((l) => l.speaker)))];
+  return (
+    <div className="card col">
+      <h2>Cast voices</h2>
+      <div className="muted small">Every character speaks with their own voice (set on the Characters page). Lines are recorded one by one and lip-synced in Blender.</div>
+      {speakers.map((sp) => {
+        const c = chars?.find((x) => x.id === sp);
+        const lines = (p.script?.scenes ?? []).flatMap((s) => s.lines ?? []).filter((l) => l.speaker === sp).length;
+        return (
+          <div key={sp} className="row between small">
+            <span>
+              <b>{sp === "narrator" ? "🎙 Narrator" : (c?.name ?? sp)}</b> · {lines} line{lines === 1 ? "" : "s"}
+            </span>
+            <span className="muted">{sp === "narrator" ? (p.narrator.voiceName ?? p.narrator.voiceId) : (c?.voice?.voiceName ?? c?.voice?.voiceId ?? `narrator voice (${p.narrator.voiceName ?? "default"})`)}</span>
+          </div>
+        );
+      })}
+      <a className="small" href="#/characters">
+        Change character voices →
+      </a>
+    </div>
+  );
+}
+
+function StoryboardTab({ p, reload, go }: { p: ProjectWithMeta; reload: () => Promise<unknown>; go: (to: string) => void }) {
+  const { busy, run } = useAction();
+  const scenes = p.script?.scenes ?? [];
+  const drawing = scenes.some((s) => s.storyboard?.status === "running");
+  return (
+    <div>
+      <div className="card col">
+        <div className="row between">
+          <div>
+            <h2>Storyboard (rendered in Blender)</h2>
+            <div className="muted small">
+              Fast draft stills of the real 3D scene at the start, middle and end of each shot, so you can check sets, blocking, props and camera before the slow final render. Each scene is saved as an editable .blend
+              file you can open in Blender.
+            </div>
+          </div>
+          <div className="row" style={{ gap: 6 }}>
+            <button disabled={!!busy || !!p.busy || drawing} onClick={() => run("all", async () => (await api.storyboard(p.id), await reload()), "Drawing the storyboard…")}>
+              {drawing ? <span className="spinner" /> : "🗒️"} Draw {scenes.some((s) => s.storyboard?.stills) ? "again" : "storyboard"}
+            </button>
+            <button className="primary" disabled={!p.approved} onClick={() => go(`/project/${p.id}/voice`)} title={p.approved ? "" : "Approve the plan on the Script tab first"}>
+              Next: voices →
+            </button>
+          </div>
+        </div>
+        {!p.approved && <div className="notice small">Happy with the storyboard? Approve the plan on the first tab, then record the voices.</div>}
+      </div>
+      <div className="gap" />
+      <div className="col" style={{ gap: 12 }}>
+        {scenes.map((s, i) => (
+          <div key={s.id} className="card row top" style={{ gap: 14 }}>
+            <div className="col" style={{ width: 230, gap: 6 }}>
+              <b>
+                #{i + 1} · {s.environment}
+              </b>
+              <span className="muted small">{s.visual}</span>
+              <span className="small">🎥 {s.camera}</span>
+              <div className="col small" style={{ gap: 2 }}>
+                {(s.lines ?? []).map((l, k) => (
+                  <span key={k}>
+                    <b>{l.speaker}:</b> {l.text}
+                  </span>
+                ))}
+              </div>
+              <div className="row" style={{ gap: 4 }}>
+                <button className="sm" disabled={!!busy || s.storyboard?.status === "running"} onClick={() => run(`s${i}`, async () => (await api.storyboard(p.id, s.id), await reload()))}>
+                  🔄 Redraw
+                </button>
+                {s.blend && (
+                  <a className="btn sm" href={api.blendUrl(p.id, s.id)}>
+                    ⬇️ .blend
+                  </a>
+                )}
+              </div>
+              {s.storyboard?.status === "running" && (
+                <span className="small">
+                  <span className="spinner" /> {s.storyboard.message}
+                </span>
+              )}
+              {s.storyboard?.message && s.storyboard.status !== "running" && <span className="chip warn small">{s.storyboard.message}</span>}
+              {s.storyboard?.error && <div className="notice err small">{s.storyboard.error}</div>}
+            </div>
+            <div className="row" style={{ gap: 8, flex: 1 }}>
+              {(s.storyboard?.stills ?? [null, null, null]).map((st, k) => (
+                <div key={k} style={{ flex: 1, aspectRatio: "9/16", background: "#0b0b14", borderRadius: 10, overflow: "hidden", display: "grid", placeItems: "center", maxWidth: 200 }}>
+                  {st ? <img src={media(st, s.storyboard?.finishedAt)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span className="muted small">{["start", "middle", "end"][k]}</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Scenes3DTab({ p, reload }: { p: ProjectWithMeta; reload: () => Promise<unknown> }) {
+  const { data: status } = useLoad(() => api.status(), [p.id]);
+  const { busy, run } = useAction();
+  const scenes = p.script?.scenes ?? [];
+  const done = scenes.filter((s) => s.clip.status === "done").length;
+  const running = scenes.filter((s) => s.clip.status === "running").length;
+  if (!p.approved) return <div className="notice warn">Approve the plan first (first tab).</div>;
+  return (
+    <div>
+      <div className="card col">
+        <div className="row between">
+          <div>
+            <h2>Render the 3D scenes</h2>
+            <div className="muted small">
+              Each scene is built, animated (walks, gestures, lip sync to the recorded voices) and rendered frame by frame in Blender on this machine. Frames are kept, so a cancelled render resumes where it stopped.
+            </div>
+          </div>
+          <div className="row" style={{ gap: 6 }}>
+            <span className="chip ok">
+              {done}/{scenes.length} rendered
+            </span>
+            {running > 0 && (
+              <span className="chip info">
+                <span className="spinner" /> rendering
+              </span>
+            )}
+          </div>
+        </div>
+        <Progress value={(done / Math.max(1, scenes.length)) * 100} />
+        {status && !status.blenderReady && <div className="notice err small">{status.blenderProblems.join(" ")}</div>}
+        <div className="notice small">
+          Render time depends on your hardware. On a 4-core CPU without a GPU, <b>Draft</b> takes ~1–3 s per frame and <b>Standard</b> ~8–20 s per frame (a 30-second video is 900 frames). A machine with an NVIDIA/AMD/Apple GPU is many
+          times faster. <b>Animate on twos</b> (Settings) halves the frame count.
+        </div>
+        <div className="row">
+          <button className="primary" disabled={!!busy || !!p.busy || !status?.blenderReady} onClick={() => run("go", async () => (await api.produce(p.id, "final"), await reload()), "Rendering in Blender…")}>
+            🎬 Render all scenes + final edit
+          </button>
+          <select
+            value={p.renderQuality ?? ""}
+            onChange={(e) => void run("q", async () => (await api.patchProject(p.id, { renderQuality: (e.target.value || undefined) as never }), await reload()))}
+            style={{ width: 220 }}
+          >
+            <option value="">Quality: default (Settings)</option>
+            <option value="draft">Draft (Workbench)</option>
+            <option value="standard">Standard (EEVEE 540p→1080p)</option>
+            <option value="final">Final (EEVEE 1080p)</option>
+            <option value="cycles">Cycles (path traced)</option>
+          </select>
+          {(running > 0 || p.busy) && (
+            <button className="danger" onClick={() => run("cancel", async () => (await api.cancel(p.id), await reload()), "Cancelled")}>
+              ⏹ Cancel render
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="gap" />
+      <div className="sgrid">
+        {scenes.map((s, i) => (
+          <div key={s.id} className="shot">
+            <div className="media" style={{ aspectRatio: "9/16" }}>
+              {s.clip.status === "done" && s.clip.path ? (
+                <video src={media(s.clip.path, s.clip.finishedAt)} muted loop autoPlay playsInline controls />
+              ) : s.keyframe.path ? (
+                <img src={media(s.keyframe.path, s.storyboard?.finishedAt)} />
+              ) : (
+                <span className="muted">No storyboard yet</span>
+              )}
+              <div className="badge row" style={{ gap: 4 }}>
+                <span className="chip">#{i + 1}</span>
+                <span className="chip">{s.timing ? (s.timing.end - s.timing.start).toFixed(1) : s.estDuration.toFixed(1)}s</span>
+                {s.clip.model && <span className={`chip ${s.clip.draft ? "warn" : ""}`}>{s.clip.model}</span>}
+              </div>
+            </div>
+            <div className="body">
+              <div className="small">{(s.lines ?? []).map((l) => `${l.speaker}: ${l.text}`).join(" / ")}</div>
+              <StatusChip status={s.clip.status} label={s.clip.message ?? s.clip.status} />
+              {s.clip.error && <div className="notice err small">{s.clip.error}</div>}
+              <div className="row" style={{ gap: 4 }}>
+                <button
+                  className="sm"
+                  disabled={!!busy || s.clip.status === "running" || !!p.busy}
+                  onClick={() => run(`r${i}`, async () => (await api.regenerateScene(p.id, s.id, "render", "final"), await reload()), `Rendering scene ${i + 1}…`)}
+                >
+                  🔄 {s.clip.status === "done" ? "Re-render" : "Render"} scene
+                </button>
+                {s.blend && (
+                  <a className="btn sm" href={api.blendUrl(p.id, s.id)}>
+                    ⬇️ .blend
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------- export
 
 function ExportTab({ p, reload, go }: { p: ProjectWithMeta; reload: () => Promise<unknown>; go: (to: string) => void }) {
@@ -457,7 +679,7 @@ function ExportTab({ p, reload, go }: { p: ProjectWithMeta; reload: () => Promis
             <span className="muted">Duration</span>
             <span>{r.duration?.toFixed(1)}s</span>
             <span className="muted">Format</span>
-            <span>1080×1920 · H.264 · 30fps · AAC · −14 LUFS target</span>
+            <span>1080×1920 · H.264 · {p.fps ?? 30}fps · AAC · −14 LUFS target</span>
             <span className="muted">File</span>
             <span className="mono">{r.path}</span>
           </div>

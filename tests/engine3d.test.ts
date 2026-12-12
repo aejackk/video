@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { manifest, sanitizeStage } from "../server/engine3d.js";
+import { layoutDialogue, LEAD_IN, GAP_IN_SCENE, GAP_BETWEEN_SCENES } from "../server/pipeline/dialogue.js";
+import { estimateAlignment } from "../server/providers/audio.js";
+
+test("engine manifest lists the sets, actions and wardrobe the script writer may use", () => {
+  const m = manifest();
+  for (const s of ["bedroom", "doorstep", "warehouse", "store", "street"]) assert.ok(m.sets[s], s);
+  for (const a of ["walk_to", "use_phone", "open_box", "unbox_reveal", "talk", "celebrate"]) assert.ok(m.actions.includes(a), a);
+  for (const t of ["puffer", "varsity", "leather_jacket", "hoodie"]) assert.ok(m.tops.includes(t), t);
+  assert.ok(m.sets.bedroom.marks.includes("center"));
+});
+
+test("stage sanitizer repairs unknown values instead of failing the render", () => {
+  const { stage, fixes } = sanitizeStage(
+    {
+      set: "moon_base",
+      timeOfDay: "teatime",
+      actors: [{ id: "kai", mark: "nowhere" }, { id: "intruder" }, { id: "nova", mark: "nowhere" }],
+      props: [{ id: "b", type: "package", at: "desk" }, { id: "x", type: "spaceship" }],
+      beats: [
+        { actor: "kai", action: "moonwalk", t0: 0.8, t1: 0.2 },
+        { actor: "intruder", action: "wave", t0: 0, t1: 1 },
+        { actor: "nova", action: "open_box", t0: 0.1, t1: 0.1, prop: "b", target: "nope" },
+      ],
+      camera: { shot: "imax", move: "warp" },
+    },
+    ["kai", "nova"],
+  );
+  assert.equal(stage.set, "bedroom");
+  assert.equal(stage.timeOfDay, "day");
+  assert.deepEqual(stage.actors.map((a) => a.id), ["kai", "nova"]);
+  assert.notEqual(stage.actors[0].mark, stage.actors[1].mark, "actors never share a mark");
+  assert.deepEqual(stage.props.map((p) => p.id), ["b"]);
+  assert.equal(stage.beats.length, 2);
+  const kai = stage.beats.find((b) => b.actor === "kai")!;
+  assert.equal(kai.action, "talk");
+  assert.ok(kai.t0 < kai.t1);
+  const nova = stage.beats.find((b) => b.actor === "nova")!;
+  assert.ok(nova.t1 - nova.t0 >= 0.05);
+  assert.equal(nova.target, undefined);
+  assert.equal(nova.prop, "b");
+  assert.equal(stage.camera.shot, "medium");
+  assert.equal(stage.camera.move, "static");
+  assert.ok(fixes.length > 0);
+});
+
+test("dialogue lines are laid back to back with lip-sync timings on the shared timeline", () => {
+  const scenes = [
+    { lines: [{ speaker: "kai", text: "Wait, it shipped?" }, { speaker: "nova", text: "Told you." }] },
+    { lines: [{ speaker: "kai", text: "No way!" }] },
+  ];
+  const rec = scenes.map((s) =>
+    s.lines.map((l) => {
+      const a = estimateAlignment(l.text, 1.2);
+      // simulate TTS lead-in silence of 0.1s
+      return { tts: { path: "x.mp3", duration: 1.4, alignment: { ...a, starts: a.starts.map((x) => x + 0.1), ends: a.ends.map((x) => x + 0.1) } } };
+    }),
+  );
+  const out = layoutDialogue(scenes, rec);
+  const [l1, l2] = out.lines[0];
+  const [l3] = out.lines[1];
+  assert.equal(l1.start, LEAD_IN);
+  assert.ok(Math.abs(l1.starts![0] - LEAD_IN) < 1e-6, "speech starts exactly at the line start");
+  assert.ok(Math.abs(l2.start! - (l1.end! + GAP_IN_SCENE)) < 1e-3);
+  assert.ok(Math.abs(l3.start! - (l2.end! + GAP_BETWEEN_SCENES)) < 1e-3);
+  assert.ok(l1.clipAt! < l1.start!, "audio file starts before speech (lead-in trimmed by offset)");
+  assert.equal(out.words.filter((w) => w.scene === 1).map((w) => w.word).join(" "), "No way!");
+  assert.ok(out.words.every((w, i) => i === 0 || w.start >= out.words[i - 1].start));
+  assert.ok(out.duration > l3.end!);
+});

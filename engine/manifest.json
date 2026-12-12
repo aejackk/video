@@ -1,0 +1,519 @@
+{
+ "accessories": [
+  "chain",
+  "sunglasses",
+  "glasses",
+  "beanie",
+  "bucket_hat",
+  "cap",
+  "cap_back",
+  "headphones",
+  "crossbody",
+  "backpack",
+  "earrings",
+  "scarf",
+  "watch",
+  "tote"
+ ],
+ "actions": [
+  "idle",
+  "walk_to",
+  "run_to",
+  "talk",
+  "wave",
+  "point",
+  "type",
+  "use_phone",
+  "scroll_phone",
+  "pick_up",
+  "put_down",
+  "carry",
+  "open_box",
+  "unbox_reveal",
+  "show_item",
+  "give",
+  "receive",
+  "celebrate",
+  "shocked",
+  "think",
+  "shrug",
+  "nod",
+  "shake_head",
+  "facepalm",
+  "thumbs_up",
+  "clap",
+  "laugh",
+  "sad",
+  "dance",
+  "sit",
+  "sit_type",
+  "look_around",
+  "jump",
+  "excited",
+  "lean_in",
+  "cross_arms",
+  "hands_on_hips",
+  "sleep",
+  "turn"
+ ],
+ "bodyTypes": [
+  "slim",
+  "average",
+  "stocky",
+  "tall",
+  "kid"
+ ],
+ "bottoms": [
+  "sticks",
+  "skirt",
+  "baggy_jeans",
+  "cargo",
+  "joggers",
+  "wide_trousers",
+  "shorts"
+ ],
+ "characterDefaults": {
+  "accentColor": "#F4F1EA",
+  "accessories": [],
+  "bodyColor": "#C9D2DE",
+  "bodyType": "average",
+  "bottom": "sticks",
+  "bottomColor": "#2E3A59",
+  "eyeStyle": "dot",
+  "gearColor": "#1F1F27",
+  "glowColor": "#6CF0FF",
+  "hairColor": "#3B2418",
+  "hairStyle": "messy",
+  "hatColor": "",
+  "innerColor": "#F4F1EA",
+  "limbColor": "#1D1620",
+  "screenColor": "#151B2A",
+  "shoeColor": "#F4F1EA",
+  "shoeColor2": "#E2552B",
+  "shoes": "chunky",
+  "skinTone": "#F3E3D3",
+  "soleColor": "#FAFAF7",
+  "species": "human",
+  "top": "sweater",
+  "topColor": "#4F7A3A",
+  "topColor2": ""
+ },
+ "emotions": [
+  "neutral",
+  "happy",
+  "excited",
+  "sad",
+  "angry",
+  "surprised",
+  "shocked",
+  "confused",
+  "unimpressed",
+  "smug",
+  "worried",
+  "thinking",
+  "determined",
+  "sleepy",
+  "love",
+  "proud"
+ ],
+ "hairStyles": [
+  "messy",
+  "spiky",
+  "buzz",
+  "curly",
+  "afro",
+  "puffs",
+  "buns",
+  "long",
+  "bob",
+  "braids",
+  "slick",
+  "mohawk",
+  "locs",
+  "bald"
+ ],
+ "hats": [
+  "beanie",
+  "bucket_hat",
+  "cap",
+  "cap_back"
+ ],
+ "moves": [
+  "static",
+  "push_in",
+  "pull_out",
+  "pan_left",
+  "pan_right",
+  "orbit_left",
+  "orbit_right",
+  "dolly_left",
+  "dolly_right",
+  "crane_up",
+  "crane_down",
+  "follow",
+  "handheld",
+  "whip_in",
+  "zoom_punch",
+  "tilt_up",
+  "tilt_down"
+ ],
+ "props": [
+  "bed",
+  "bench",
+  "bookshelf",
+  "camera_tripod",
+  "cardboard_stack",
+  "cash_register",
+  "chair",
+  "clothes_rack",
+  "coffee_table",
+  "conveyor",
+  "counter",
+  "desk",
+  "door",
+  "floor_lamp",
+  "glass",
+  "hoodie_folded",
+  "jacket_hanger",
+  "keyboard",
+  "lamp",
+  "laptop",
+  "logo_sign",
+  "mirror",
+  "monitor",
+  "mug",
+  "office_chair",
+  "package",
+  "package_small",
+  "pallet",
+  "pencil_cup",
+  "phone",
+  "plant",
+  "poster",
+  "ring_light",
+  "rug",
+  "scale",
+  "shelf_boxes",
+  "shoebox",
+  "shopping_bag",
+  "sign",
+  "sneaker",
+  "sofa",
+  "stool",
+  "street_lamp",
+  "table",
+  "trash_bin",
+  "tree",
+  "tv",
+  "window"
+ ],
+ "sets": {
+  "bedroom": {
+   "marks": [
+    "bed",
+    "bookshelf",
+    "center",
+    "desk",
+    "door",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "window"
+   ],
+   "props": [
+    "bed",
+    "bookshelf",
+    "chair",
+    "desk",
+    "keyboard",
+    "lamp",
+    "monitor",
+    "poster",
+    "rug",
+    "window"
+   ],
+   "seats": [
+    "bed",
+    "chair"
+   ],
+   "surfaces": [
+    "bed",
+    "desk",
+    "desk_left",
+    "floor"
+   ]
+  },
+  "cafe": {
+   "marks": [
+    "center",
+    "counter",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "table",
+    "window"
+   ],
+   "props": [
+    "counter",
+    "menu",
+    "table",
+    "window"
+   ],
+   "seats": [
+    "stool",
+    "stool2"
+   ],
+   "surfaces": [
+    "counter",
+    "floor",
+    "table"
+   ]
+  },
+  "doorstep": {
+   "marks": [
+    "center",
+    "door",
+    "entrance",
+    "front",
+    "inside",
+    "left",
+    "porch",
+    "right",
+    "street"
+   ],
+   "props": [
+    "door",
+    "window"
+   ],
+   "seats": [],
+   "surfaces": [
+    "doorstep",
+    "floor",
+    "porch"
+   ]
+  },
+  "living_room": {
+   "marks": [
+    "center",
+    "door",
+    "door_outside",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "sofa",
+    "tv",
+    "window"
+   ],
+   "props": [
+    "coffee_table",
+    "door",
+    "floor_lamp",
+    "rug",
+    "sofa",
+    "tv",
+    "window"
+   ],
+   "seats": [
+    "sofa",
+    "sofa_right"
+   ],
+   "surfaces": [
+    "coffee_table",
+    "floor",
+    "sofa"
+   ]
+  },
+  "office": {
+   "marks": [
+    "center",
+    "desk",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "whiteboard"
+   ],
+   "props": [
+    "chair",
+    "desk",
+    "whiteboard"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "surfaces": [
+    "desk",
+    "floor"
+   ]
+  },
+  "qc_station": {
+   "marks": [
+    "center",
+    "conveyor",
+    "dock",
+    "entrance",
+    "front",
+    "left",
+    "pallet",
+    "qc_table",
+    "right",
+    "shelf"
+   ],
+   "props": [
+    "conveyor",
+    "pallet",
+    "qc_table",
+    "ring_light",
+    "scale",
+    "tripod"
+   ],
+   "seats": [],
+   "surfaces": [
+    "conveyor",
+    "floor",
+    "qc_table",
+    "scale"
+   ]
+  },
+  "store": {
+   "marks": [
+    "behind_counter",
+    "center",
+    "counter",
+    "entrance",
+    "front",
+    "left",
+    "mirror",
+    "rack",
+    "right",
+    "shelf"
+   ],
+   "props": [
+    "counter",
+    "mirror",
+    "rack"
+   ],
+   "seats": [],
+   "surfaces": [
+    "counter",
+    "floor"
+   ]
+  },
+  "street": {
+   "marks": [
+    "bench",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "left",
+    "right",
+    "shop"
+   ],
+   "props": [
+    "bench"
+   ],
+   "seats": [
+    "bench"
+   ],
+   "surfaces": [
+    "bench",
+    "floor"
+   ]
+  },
+  "studio": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "warehouse": {
+   "marks": [
+    "center",
+    "conveyor",
+    "dock",
+    "entrance",
+    "front",
+    "left",
+    "pallet",
+    "qc_table",
+    "right",
+    "shelf"
+   ],
+   "props": [
+    "conveyor",
+    "pallet",
+    "qc_table",
+    "ring_light",
+    "scale",
+    "tripod"
+   ],
+   "seats": [],
+   "surfaces": [
+    "conveyor",
+    "floor",
+    "qc_table",
+    "scale"
+   ]
+  }
+ },
+ "shoes": [
+  "chunky",
+  "hightops",
+  "runners",
+  "boots",
+  "slides"
+ ],
+ "shots": [
+  "establishing",
+  "wide",
+  "full",
+  "medium",
+  "medium_close",
+  "close_up",
+  "extreme_close",
+  "two_shot",
+  "over_shoulder",
+  "insert",
+  "pov",
+  "low_angle",
+  "high_angle",
+  "top_down"
+ ],
+ "species": [
+  "human",
+  "robot",
+  "box"
+ ],
+ "timeOfDay": [
+  "morning",
+  "day",
+  "golden",
+  "evening",
+  "night"
+ ],
+ "tops": [
+  "sweater",
+  "hoodie",
+  "puffer",
+  "varsity",
+  "denim_jacket",
+  "leather_jacket",
+  "tee",
+  "tracksuit",
+  "overshirt",
+  "trench"
+ ]
+}

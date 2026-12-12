@@ -3,3 +3,6 @@ dist/
 data/
 .env
 *.tmp.mjs
+__pycache__/
+*.pyc
+*.blend1

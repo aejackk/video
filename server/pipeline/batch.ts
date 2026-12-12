@@ -2,7 +2,7 @@ import type { Batch, BatchBrief, BatchOptions, Project } from "../../shared/type
 import { getSettings } from "../config.js";
 import { getBatch, listProjects, log, newId, saveBatch, saveProject, updateProject } from "../store.js";
 import { errMsg } from "../util.js";
-import { generateScript, produce } from "./produce.js";
+import { generateScript, produce, storyboard3d } from "./produce.js";
 import { planBatch } from "./script.js";
 
 export function newProject(input: Partial<Project> & Pick<Project, "topic" | "category">): Project {
@@ -27,6 +27,9 @@ export function newProject(input: Partial<Project> & Pick<Project, "topic" | "ca
     music: { status: "idle" },
     render: { status: "idle" },
     log: [],
+    engine: input.engine ?? "blender",
+    renderQuality: input.renderQuality,
+    fps: input.fps ?? 30,
   };
 }
 
@@ -60,6 +63,7 @@ export async function runBatch(opts: BatchOptions): Promise<Batch> {
             castIds: b.castIds.length ? b.castIds : undefined,
             narrator: { ...defaults, voiceId: voices[i % voices.length], voiceName: undefined },
             batchId: batch.id,
+            engine: opts.engine ?? "blender",
             brief: b,
             extraDirection: opts.extraDirection,
           }),
@@ -77,9 +81,17 @@ export async function runBatch(opts: BatchOptions): Promise<Batch> {
           try {
             await generateScript(p.id);
             if (opts.autoRun !== "script") {
-              await updateProject(p.id, (x) => void (x.approved = true));
-              await log(p.id, "info", "Auto-approved by batch run. Review the claim warnings before posting.");
-              await produce(p.id, opts.autoRun);
+              if (opts.autoRun !== "storyboard") {
+                await updateProject(p.id, (x) => void (x.approved = true));
+                await log(p.id, "info", "Auto-approved by batch run. Review the claim warnings before posting.");
+              }
+              const fresh = listProjects().find((x) => x.id === p.id) ?? p;
+              if (fresh.engine === "blender") {
+                if (opts.autoRun === "storyboard" || opts.autoRun === "animatic") await storyboard3d(p.id);
+                else await produce(p.id, "final");
+              } else {
+                await produce(p.id, opts.autoRun === "final" || opts.autoRun === "render" ? "final" : "animatic");
+              }
             }
           } catch (e) {
             await log(p.id, "error", `Batch step failed: ${errMsg(e)}`).catch(() => undefined);

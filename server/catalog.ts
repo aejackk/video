@@ -67,6 +67,8 @@ export const STYLES: AnimationStyle[] = [
  * injected verbatim into every prompt, and each character gets a reference sheet per style
  * that is fed to the image model so faces and outfits stay consistent.
  */
+const v = (voiceId: string, voiceName: string, speed = 1.05, stability = 0.4, style = 0.4) => ({ provider: "elevenlabs" as const, voiceId, voiceName, speed, stability, style });
+
 export const DEFAULT_CHARACTERS: Character[] = [
   {
     id: "kai",
@@ -74,9 +76,11 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "Host / sneakerhead",
     personality: "Hyped, curious, funny, always hunting for fresh fits. Reacts big.",
     appearance:
-      "Kai: a lanky young man in his early twenties with warm brown skin, short curly black hair with a fade, large friendly dark-brown eyes and thick expressive eyebrows; wears an oversized mint-green hoodie with a small round orange patch on the chest, loose cream cargo pants, chunky white-and-orange high-top sneakers, and a tiny silver hoop earring in the left ear",
+      "Kai: round pale head with dot eyes, thick dark brows and a messy dark-brown tufted haircut; bean-shaped body in a glossy black puffer jacket over a cream tee, a chunky gold chain, olive cargo pants, cream chunky sneakers with orange panels; thin black noodle arms and legs",
     references: {},
     builtIn: true,
+    spec: { hairStyle: "messy", hairColor: "#2B1A12", top: "puffer", topColor: "#1E1E24", innerColor: "#F4F1EA", bottom: "cargo", bottomColor: "#6B6A4E", shoes: "chunky", shoeColor: "#F4F1EA", shoeColor2: "#E2552B", accessories: ["chain"] },
+    voice: v("TX3LPaxmHKxFdv7VOQHJ", "Liam", 1.08),
   },
   {
     id: "nova",
@@ -84,9 +88,11 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "Streetwear stylist",
     personality: "Confident, witty, effortlessly cool, explains things clearly and teases Kai.",
     appearance:
-      "Nova: a petite young woman in her early twenties with light-olive skin, glossy black hair in two high space buns with a few loose strands, bright hazel eyes with bold winged liner; wears a cropped lilac puffer jacket over a black graphic tee with an abstract star shape, wide-leg light-wash denim, and platform black sneakers with lilac laces",
+      "Nova: round warm-brown head with dot eyes and two high black hair puffs, small hoop earrings; slim bean body in a burgundy varsity jacket with cream sleeves and a big letter patch, light-wash baggy jeans, cream high-tops with burgundy panels",
     references: {},
     builtIn: true,
+    spec: { skinTone: "#8D5A3B", hairStyle: "puffs", hairColor: "#1A1010", top: "varsity", topColor: "#7B2C3A", topColor2: "#F1E6D2", accentColor: "#F1E6D2", bottom: "baggy_jeans", bottomColor: "#5D7FA8", shoes: "hightops", shoeColor: "#F4F1EA", shoeColor2: "#7B2C3A", accessories: ["earrings"], bodyType: "slim" },
+    voice: v("cgSgspJ2msm6clMCkdW9", "Jessica", 1.05),
   },
   {
     id: "dex",
@@ -94,9 +100,35 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "The beginner",
     personality: "Skeptical, anxious first-timer who makes every beginner mistake, lovable.",
     appearance:
-      "Dex: a stocky young man with pale freckled skin, messy ginger hair poking out of a mustard-yellow knit beanie, round black glasses, a slightly worried expression; wears a navy zip-up track jacket with white stripes on the sleeves, grey joggers, and worn-out grey runners",
+      "Dex: round freckled head with dot eyes and messy ginger-brown hair under a tan bucket hat; stocky bean body in a green chevron knit sweater, thin black noodle legs, charcoal chunky sneakers with lime accents",
     references: {},
     builtIn: true,
+    spec: { skinTone: "#F2D2B6", hairStyle: "messy", hairColor: "#6B3E1E", top: "sweater", topColor: "#4F7A3A", bottom: "sticks", shoes: "chunky", shoeColor: "#2B2B33", shoeColor2: "#C8D84A", accessories: ["bucket_hat"], hatColor: "#D9C7A0", bodyType: "stocky" },
+    voice: v("iP95p4xoKVk53GoZ742B", "Chris", 1.0, 0.45),
+  },
+  {
+    id: "zee",
+    name: "Zee",
+    role: "Fashion insider",
+    personality: "Laid-back, dry humour, knows every drop. Says a lot with one raised eyebrow.",
+    appearance:
+      "Zee: tall, round tan head with dot eyes, shoulder-length black locs and black sunglasses; black leather jacket over a red tee, silver chain, wide cream trousers, brown boots",
+    references: {},
+    builtIn: true,
+    spec: { skinTone: "#C68B5E", hairStyle: "locs", hairColor: "#1A120E", top: "leather_jacket", topColor: "#18161A", innerColor: "#D94A3A", bottom: "wide_trousers", bottomColor: "#C9B79A", shoes: "boots", shoeColor: "#3A2A20", accessories: ["sunglasses", "chain"], bodyType: "tall" },
+    voice: v("IKne3meq5aSn9XLyUdCD", "Charlie", 1.0, 0.5, 0.3),
+  },
+  {
+    id: "mira",
+    name: "Mira",
+    role: "Haul queen",
+    personality: "Bubbly, organised, loves unboxing and comparing QC photos.",
+    appearance:
+      "Mira: round pale head with big round eyes and long honey-blonde hair, white headphones around the neck; mid-blue denim jacket over a white tee, black mini skirt, a crossbody bag, white runners with pink accents",
+    references: {},
+    builtIn: true,
+    spec: { skinTone: "#F3E3D3", hairStyle: "long", hairColor: "#D9A35A", top: "denim_jacket", topColor: "#6E8DB5", innerColor: "#F4F1EA", bottom: "skirt", bottomColor: "#2B2B3B", shoes: "runners", shoeColor: "#F4F1EA", shoeColor2: "#F28BB0", accessories: ["crossbody", "headphones"], eyeStyle: "round" },
+    voice: v("hpp4J3VqNfWAUOO0d1Us", "Bella", 1.06),
   },
   {
     id: "bo",
@@ -104,9 +136,11 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "Warehouse QC robot",
     personality: "Cheerful, precise little robot who inspects and photographs every item.",
     appearance:
-      "Bo: a small friendly warehouse robot about knee height, round white egg-shaped body with mint-green panel accents, a large single camera-lens eye that glows soft cyan with an expressive digital eyebrow, two stubby arms with three-finger grippers, rolling on one fat rubber wheel, a little antenna with a blinking orange light",
+      "Bo: a friendly bean-shaped robot with a light-grey shell, a dark screen face with glowing cyan eyes and smile, thin black noodle arms and legs",
     references: {},
     builtIn: true,
+    spec: { species: "robot", bodyColor: "#C9D2DE", glowColor: "#6CF0FF" },
+    voice: v("bIHbv24MWmeRgasZH58o", "Will", 1.1, 0.55, 0.2),
   },
   {
     id: "parcel",
@@ -114,9 +148,11 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "Package mascot",
     personality: "Adventurous, brave cardboard box who narrates its journey across the world.",
     appearance:
-      "Parcel: a living cardboard shipping box mascot with a cute face drawn into the front panel (big oval eyes, small smile), short stubby legs and arms, a strip of packing tape across the top like a headband, a few colourful travel stickers on its sides",
+      "Parcel: a living cardboard shipping box with a drawn-on face (dot eyes, small smile), packing tape across the top and thin black noodle arms and legs",
     references: {},
     builtIn: true,
+    spec: { species: "box", bodyType: "kid" },
+    voice: v("FGY2WhTYpPnrIDTdsKH5", "Laura", 1.1),
   },
 ];
 

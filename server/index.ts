@@ -27,7 +27,12 @@ import {
   estimateCost,
   generateScript,
   generateVoice,
+  cancel3d,
   preflight,
+  preflight3d,
+  produce3d,
+  renderScene3d,
+  storyboard3d,
   produce,
   recheckCompliance,
   regenerateScene,
@@ -37,6 +42,9 @@ import {
   type Mode,
 } from "./pipeline/produce.js";
 import { publishKit } from "./pipeline/publish.js";
+import { blenderInfo, buildAssetLibrary, renderCharacterPreview, resetBlenderLimiter, specHash } from "./pipeline/blender.js";
+import { blankStudioScene, syncDerivedFields } from "./pipeline/story3d.js";
+import { characterSpec, manifest, sanitizeStage, SET_DESCRIPTIONS } from "./engine3d.js";
 import { blankScene, scriptWordCount, WORD_BUDGET } from "./pipeline/script.js";
 import { deleteProject, getBatch, listBatches, listProjects, log, mustGetProject, newId, recoverInterrupted, saveProject, updateProject } from "./store.js";
 import { errMsg, hashString } from "./util.js";
@@ -45,7 +53,7 @@ const app = express();
 app.use(express.json({ limit: "5mb" }));
 
 // Generated media. Only asset folders are exposed, never settings.json (which holds API keys).
-for (const sub of ["projects", "brand", "characters", "music", "cache"]) {
+for (const sub of ["projects", "brand", "characters", "music", "cache", "library"]) {
   app.use(`/media/${sub}`, express.static(path.join(DATA_DIR, sub), { fallthrough: false, maxAge: "1h" }));
 }
 
@@ -91,6 +99,7 @@ app.get(
     openaiVoices: OPENAI_VOICES,
     durations: [15, 30, 45, 60],
     wordBudget: WORD_BUDGET,
+    engine: { ...manifest(), setDescriptions: SET_DESCRIPTIONS },
   })),
 );
 
@@ -110,8 +119,18 @@ app.get(
       { id: "tts", label: "Narrator", configured: s.tts.provider === "elevenlabs" ? true : !!s.keys.openai, detail: s.tts.provider === "elevenlabs" ? `ElevenLabs ${s.tts.elevenModel}${s.keys.elevenlabs ? "" : " (no key stored: relies on proxy)"}` : `OpenAI ${s.tts.openaiModel}` },
       { id: "audio", label: "Music & SFX", configured: true, detail: `Music: ${s.audio.music}, SFX: ${s.audio.sfx}` },
     ];
+    const b = blenderInfo();
+    providers.unshift({ id: "blender", label: "3D animation (Blender, local)", configured: !!b.path, detail: b.path ? `Blender ${b.version} · ${s.blender.quality} quality${s.blender.onTwos ? " · on twos" : ""}` : (b.error ?? "not found") });
     const brand = getBrand();
-    return { providers, finalReady: preflight("final").length === 0, finalProblems: preflight("final"), brandReady: !!brand.logoPath, referralSet: !!brand.referralLink };
+    return {
+      providers,
+      finalReady: preflight("final").length === 0,
+      finalProblems: preflight("final"),
+      blenderReady: preflight3d().length === 0,
+      blenderProblems: preflight3d(),
+      brandReady: !!brand.logoPath,
+      referralSet: !!brand.referralLink,
+    };
   }),
 );
 
@@ -123,6 +142,7 @@ app.put(
   h((req) => {
     saveSettings(req.body);
     resetLimiters();
+    resetBlenderLimiter();
     return maskedSettings();
   }),
 );
@@ -197,6 +217,9 @@ app.put(
       appearance: body.appearance ?? existing?.appearance ?? "",
       // A new look invalidates the old reference sheets.
       references: appearanceChanged ? {} : (existing?.references ?? {}),
+      spec: body.spec !== undefined ? cleanSpec(body.spec) : existing?.spec,
+      voice: body.voice !== undefined ? (body.voice ?? undefined) : existing?.voice,
+      preview: existing?.preview,
     };
     return upsertCharacter(next);
   }),
@@ -205,10 +228,19 @@ app.post(
   "/api/characters",
   h((req) => {
     const body = req.body as Partial<Character>;
-    if (!body.name || !body.appearance) throw Object.assign(new Error("Name and appearance are required"), { status: 400 });
-    const id = body.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || newId();
-    if (getCharacters().some((c) => c.id === id)) throw Object.assign(new Error("A character with that name exists"), { status: 409 });
-    return upsertCharacter({ id, name: body.name, role: body.role ?? "", personality: body.personality ?? "", appearance: body.appearance, references: {} });
+    if (!body.name || (!body.appearance && !body.spec)) throw Object.assign(new Error("Name and an appearance or 3D spec are required"), { status: 400 });
+    const id = body.name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || newId();
+    if (id === "narrator" || getCharacters().some((c) => c.id === id)) throw Object.assign(new Error("A character with that name exists"), { status: 409 });
+    return upsertCharacter({
+      id,
+      name: body.name,
+      role: body.role ?? "",
+      personality: body.personality ?? "",
+      appearance: body.appearance ?? "",
+      references: {},
+      spec: body.spec ? cleanSpec(body.spec) : undefined,
+      voice: body.voice,
+    });
   }),
 );
 app.delete(
@@ -249,6 +281,54 @@ app.post(
   }),
 );
 
+/** Keep only spec keys the engine knows, with values from its option lists. */
+function cleanSpec(spec: Record<string, unknown>): Record<string, unknown> {
+  const m = manifest();
+  const defaults = m.characterDefaults;
+  const lists: Record<string, string[]> = { species: m.species, bodyType: m.bodyTypes, hairStyle: m.hairStyles, top: m.tops, bottom: m.bottoms, shoes: m.shoes, eyeStyle: ["dot", "round"] };
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(spec ?? {})) {
+    if (!(k in defaults)) continue;
+    if (lists[k] && !lists[k].includes(String(v))) continue;
+    if (k === "accessories") {
+      if (Array.isArray(v)) out[k] = v.map(String).filter((a) => m.accessories.includes(a)).slice(0, 6);
+      continue;
+    }
+    if (k.toLowerCase().includes("color") || k === "skinTone") {
+      if (typeof v === "string" && (v === "" || /^#[0-9a-fA-F]{6}$/.test(v))) out[k] = v;
+      continue;
+    }
+    out[k] = v;
+  }
+  return out;
+}
+
+app.post(
+  "/api/characters/:id/preview",
+  h(async (req) => {
+    const c = getCharacters().find((x) => x.id === req.params.id);
+    if (!c) throw Object.assign(new Error("Character not found"), { status: 404 });
+    const fresh = c.preview?.hash === specHash(c) && c.preview.front && fs.existsSync(dataPath(c.preview.front));
+    if (!fresh || req.body?.force) {
+      const r = await renderCharacterPreview(c);
+      upsertCharacter({ ...c, preview: { front: relData(r.front), threeQuarter: relData(r.threeQuarter), blend: relData(r.blend), hash: r.hash } });
+    }
+    return getCharacters();
+  }),
+);
+
+app.get("/api/characters/:id/spec", h((req) => characterSpec(getCharacters().find((x) => x.id === req.params.id))));
+
+let libraryJob: Promise<string> | null = null;
+app.post(
+  "/api/library/build",
+  h(async () => {
+    libraryJob ??= buildAssetLibrary().finally(() => (libraryJob = null));
+    const file = await libraryJob;
+    return { path: relData(file), url: `/media/${relData(file)}` };
+  }),
+);
+
 // ---------------------------------------------------------------- music library
 
 app.get("/api/music", h(() => fs.readdirSync(path.join(DATA_DIR, "music")).filter((f) => /\.(mp3|wav|m4a|aac|ogg)$/i.test(f))));
@@ -285,6 +365,7 @@ app.get(
       thumbnail: p.render.thumbnail,
       scenes: p.script?.scenes.length ?? 0,
       scenesDone: p.script?.scenes.filter((s) => s.clip.status === "done").length ?? 0,
+      engine: p.engine ?? "ai",
       lastError: [...p.log].reverse().find((l) => l.level === "error")?.msg,
     })),
   ),
@@ -303,6 +384,9 @@ app.post(
       extraDirection?: string;
       generate?: boolean;
       blank?: boolean;
+      engine?: "ai" | "blender";
+      renderQuality?: "draft" | "standard" | "final" | "cycles";
+      fps?: 30 | 60;
     };
     if (!b.topic?.trim()) throw Object.assign(new Error("Enter a topic"), { status: 400 });
     const p = saveProject(newProject({ ...b, topic: b.topic.trim() }));
@@ -317,7 +401,7 @@ app.post(
         caption: "",
         hashtags: ["litbuy"],
         musicPrompt: "upbeat playful hip-hop instrumental, bouncy bass, 100 bpm",
-        scenes: [blankScene({ transitionIn: "cut" })],
+        scenes: [p.engine === "blender" ? blankStudioScene(p.castIds) : blankScene({ transitionIn: "cut" })],
       };
       p.status = "script_ready";
       saveProject(p);
@@ -343,7 +427,7 @@ app.delete(
 app.patch(
   "/api/projects/:id",
   h(async (req) => {
-    const allowed = ["topic", "category", "duration", "styleId", "castIds", "narrator", "extraDirection"] as const;
+    const allowed = ["topic", "category", "duration", "styleId", "castIds", "narrator", "extraDirection", "renderQuality", "fps"] as const;
     const p = await updateProject(String(req.params.id), (x) => {
       for (const k of allowed) if (k in req.body) (x as unknown as Record<string, unknown>)[k] = req.body[k];
       if ("styleId" in req.body) {
@@ -388,8 +472,27 @@ app.put(
           clip: base.clip,
           sfxAudio: base.sfxAudio,
           timing: base.timing,
+          storyboard: base.storyboard,
+          blend: base.blend,
         };
         if (prev && prev.sfx !== merged.sfx) merged.sfxAudio = { status: "idle" };
+        if (x.engine === "blender") {
+          const cast = (merged.stage?.actors ?? []).map((a) => a.id).filter((id) => getCharacters().some((c) => c.id === id));
+          merged.stage = sanitizeStage(merged.stage, cast, merged.stage?.set ?? "bedroom").stage;
+          merged.lines = (merged.lines ?? [])
+            .filter((l) => l && String(l.text ?? "").trim())
+            .map((l) => {
+              const keep = prev?.lines?.find((o) => o.text === l.text && o.speaker === l.speaker);
+              return keep ? { ...keep, emotion: l.emotion } : { speaker: String(l.speaker || "narrator"), text: String(l.text).trim(), emotion: l.emotion };
+            });
+          syncDerivedFields(merged);
+          // A changed plan makes the rendered scene and its storyboard stale.
+          const sig = (sc?: Scene) => JSON.stringify([sc?.stage, (sc?.lines ?? []).map((l) => [l.speaker, l.text, l.emotion])]);
+          if (prev && sig(prev) !== sig(merged)) {
+            merged.clip = { status: "idle" };
+            merged.storyboard = { ...(merged.storyboard ?? { status: "idle" }), status: merged.storyboard?.stills ? "done" : "idle", message: merged.storyboard?.stills ? "Plan changed: re-draw to update" : undefined };
+          }
+        }
         return merged;
       });
       x.script = {
@@ -402,6 +505,7 @@ app.put(
         caption: incoming.caption ?? "",
         hashtags: (incoming.hashtags ?? []).map((t) => String(t).replace(/^#/, "")),
         musicPrompt: incoming.musicPrompt ?? "",
+        acts: incoming.acts ?? x.script?.acts,
         scenes,
       };
       if (x.music.prompt && x.music.prompt !== x.script.musicPrompt) x.music = { status: "idle" };
@@ -416,6 +520,7 @@ function pickSceneFields(s: Partial<Scene>): Partial<Scene> {
   const keys: (keyof Scene)[] = [
     "narration", "estDuration", "visual", "characters", "characterActions", "expressions", "camera", "environment",
     "props", "animation", "transitionIn", "cameraFx", "sfx", "emphasis", "onScreenText", "brandMoment", "promptNotes",
+    "lines", "stage",
   ];
   const out: Partial<Scene> = {};
   for (const k of keys) if (k in s) (out as Record<string, unknown>)[k] = s[k];
@@ -427,8 +532,13 @@ app.post(
   h(async (req) => {
     const p = await updateProject(String(req.params.id), (x) => {
       if (!x.script?.scenes.length) throw Object.assign(new Error("Nothing to approve"), { status: 400 });
-      const empty = x.script.scenes.findIndex((s) => !s.narration.trim() || !s.visual.trim());
-      if (empty >= 0) throw Object.assign(new Error(`Scene ${empty + 1} needs narration and a visual description.`), { status: 400 });
+      if (x.engine === "blender") {
+        const empty = x.script.scenes.findIndex((s) => !s.lines?.length || !s.stage);
+        if (empty >= 0) throw Object.assign(new Error(`Scene ${empty + 1} needs at least one line and a stage plan.`), { status: 400 });
+      } else {
+        const empty = x.script.scenes.findIndex((s) => !s.narration.trim() || !s.visual.trim());
+        if (empty >= 0) throw Object.assign(new Error(`Scene ${empty + 1} needs narration and a visual description.`), { status: 400 });
+      }
       x.approved = req.body?.approved !== false;
       if (x.approved && (x.status === "script_ready" || x.status === "draft")) x.status = "approved";
       if (!x.approved) x.status = "script_ready";
@@ -454,11 +564,12 @@ app.post(
     const id = String(req.params.id);
     const mode: Mode = req.body?.mode === "animatic" ? "animatic" : "final";
     const p = mustGetProject(id);
-    const problems = preflight(mode);
+    const problems = p.engine === "blender" ? preflight3d() : preflight(mode);
     if (problems.length) throw Object.assign(new Error(problems.join(" ")), { status: 400 });
     if (!p.approved) throw Object.assign(new Error("Approve the script first."), { status: 400 });
     if (p.busy) throw Object.assign(new Error(`Busy: ${p.busy}`), { status: 409 });
-    background(id, "Production", () => produce(id, mode, { render: req.body?.render !== false }));
+    if (p.engine === "blender") background(id, "3D production", () => produce3d(id, { render: req.body?.render !== false }));
+    else background(id, "Production", () => produce(id, mode, { render: req.body?.render !== false }));
     return { ok: true };
   }),
 );
@@ -481,6 +592,13 @@ app.post(
   h(async (req) => {
     const id = String(req.params.id);
     const sceneId = String(req.params.sceneId);
+    if (mustGetProject(id).engine === "blender") {
+      const problems = preflight3d();
+      if (problems.length) throw Object.assign(new Error(problems.join(" ")), { status: 400 });
+      if (req.body?.what === "storyboard") background(id, "Storyboard", () => storyboard3d(id, sceneId));
+      else background(id, "Scene render", () => renderScene3d(id, sceneId));
+      return { ok: true };
+    }
     const what = (["keyframe", "clip", "both"].includes(req.body?.what) ? req.body.what : "both") as "keyframe" | "clip" | "both";
     const mode: Mode = req.body?.mode === "animatic" ? "animatic" : "final";
     const problems = preflight(mode);
@@ -493,6 +611,41 @@ app.post(
     }
     background(id, "Scene regeneration", () => regenerateScene(id, sceneId, what, mode));
     return { ok: true };
+  }),
+);
+
+app.post(
+  "/api/projects/:id/storyboard",
+  h((req) => {
+    const id = String(req.params.id);
+    const p = mustGetProject(id);
+    if (p.engine !== "blender") throw Object.assign(new Error("Storyboards are drawn by the 3D engine."), { status: 400 });
+    const problems = preflight3d();
+    if (problems.length) throw Object.assign(new Error(problems.join(" ")), { status: 400 });
+    if (p.busy) throw Object.assign(new Error(`Busy: ${p.busy}`), { status: 409 });
+    const sceneId = typeof req.body?.sceneId === "string" ? req.body.sceneId : undefined;
+    background(id, "Storyboard", () => storyboard3d(id, sceneId));
+    return { ok: true };
+  }),
+);
+
+app.post(
+  "/api/projects/:id/cancel",
+  h(async (req) => {
+    const id = String(req.params.id);
+    const n = cancel3d(id);
+    if (n) await log(id, "warn", "Blender render cancelled. Finished frames are kept; rendering again resumes where it stopped.");
+    return { cancelled: n };
+  }),
+);
+
+app.get(
+  "/api/projects/:id/scenes/:sceneId/blend",
+  h((req, res) => {
+    const p = mustGetProject(String(req.params.id));
+    const sc = p.script?.scenes.find((s) => s.id === req.params.sceneId);
+    if (!sc?.blend || !fs.existsSync(dataPath(sc.blend))) throw Object.assign(new Error("No .blend for this scene yet (draw the storyboard first)."), { status: 404 });
+    res.download(dataPath(sc.blend), `${p.id}-scene-${p.script!.scenes.indexOf(sc) + 1}.blend`);
   }),
 );
 
@@ -517,7 +670,7 @@ app.post(
     const b = req.body as BatchOptions;
     const count = Math.min(20, Math.max(1, Number(b.count) || 1));
     if (b.autoRun !== "script") {
-      const problems = preflight(b.autoRun === "final" ? "final" : "animatic");
+      const problems = (b.engine ?? "blender") === "blender" ? preflight3d() : preflight(b.autoRun === "final" ? "final" : "animatic");
       if (problems.length) throw Object.assign(new Error(problems.join(" ")), { status: 400 });
     }
     const s = getSettings();

@@ -14,6 +14,7 @@ export function BatchPage({ catalog, go }: { catalog: Catalog; go: (to: string) 
   const [topics, setTopics] = useState("");
   const [voices, setVoices] = useState<string[]>([]);
   const [autoRun, setAutoRun] = useState<BatchOptions["autoRun"]>("script");
+  const [engine, setEngine] = useState<"blender" | "ai">("blender");
   const [direction, setDirection] = useState("");
   const { busy, run } = useAction();
   const style = styleId || settings?.defaults.styleId || "toon3d";
@@ -71,14 +72,29 @@ export function BatchPage({ catalog, go }: { catalog: Catalog; go: (to: string) 
               ))}
             </div>
           </Field>
+          <Field label="Engine">
+            <div className="row">
+              <span className={`chip pick ${engine === "blender" ? "on" : ""}`} onClick={() => (setEngine("blender"), autoRun === "animatic" && setAutoRun("storyboard"))}>
+                🧊 3D (Blender)
+              </span>
+              <span className={`chip pick ${engine === "ai" ? "on" : ""}`} onClick={() => (setEngine("ai"), autoRun === "storyboard" && setAutoRun("animatic"))}>
+                🤖 AI image-to-video
+              </span>
+            </div>
+          </Field>
           <Field label="How far to go automatically">
             <div className="col" style={{ gap: 6 }}>
-              {(
-                [
-                  ["script", "Scripts only: I'll review and approve each one (recommended)"],
-                  ["animatic", "Scripts + animatic previews (free, draft visuals)"],
-                  ["final", "Everything: fully animated videos (uses paid generation)"],
-                ] as const
+              {(engine === "blender"
+                ? ([
+                    ["script", "Scripts + staging only: I'll review and approve each one (recommended)"],
+                    ["storyboard", "Scripts + Blender storyboards (fast draft stills)"],
+                    ["render", "Everything: render every video in Blender (long on CPU)"],
+                  ] as const)
+                : ([
+                    ["script", "Scripts only: I'll review and approve each one (recommended)"],
+                    ["animatic", "Scripts + animatic previews (free, draft visuals)"],
+                    ["final", "Everything: fully animated videos (uses paid generation)"],
+                  ] as const)
               ).map(([v, label]) => (
                 <label key={v} className="row" style={{ gap: 8, cursor: "pointer" }}>
                   <input type="radio" checked={autoRun === v} onChange={() => setAutoRun(v)} /> {label}
@@ -105,6 +121,7 @@ export function BatchPage({ catalog, go }: { catalog: Catalog; go: (to: string) 
                     topics: topics.split("\n").map((t) => t.trim()).filter(Boolean),
                     narratorVoiceIds: voices,
                     autoRun,
+                    engine,
                     extraDirection: direction || undefined,
                   });
                   await reload();

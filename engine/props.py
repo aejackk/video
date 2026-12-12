@@ -1,0 +1,761 @@
+"""Reusable 3D props, built procedurally (no external downloads).
+
+Every builder creates its parts around the origin (bottom centre, front facing -Y), parents them
+to one root object and returns that root, so a prop can be placed, picked up or animated as a unit.
+Screens, posters and signs take image paths prepared by the server (UI screens, the official logo):
+images are mapped at their true aspect ratio and never stretched.
+"""
+import math
+import random
+
+import bpy
+from mathutils import Vector
+
+from common import box, cylinder, image_mat, plane, sphere, toon, torus, cone, capsule
+
+PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "shopping_bag", "phone",
+              "laptop", "desk", "chair", "office_chair", "stool", "bookshelf", "bed", "sofa", "coffee_table", "rug", "plant",
+              "lamp", "floor_lamp", "window", "door", "poster", "sign", "logo_sign", "monitor", "keyboard", "mug", "clothes_rack",
+              "shelf_boxes", "pallet", "conveyor", "scale", "ring_light", "camera_tripod", "counter", "mirror", "tv",
+              "cardboard_stack", "table", "cash_register", "trash_bin", "street_lamp", "tree", "bench", "glass", "pencil_cup"]
+
+
+def _root(name, coll=None):
+    r = bpy.data.objects.new(name, None)
+    r.empty_display_size = 0.15
+    (coll or bpy.context.scene.collection).objects.link(r)
+    r["prop"] = True
+    return r
+
+
+def _own(root, *objs):
+    for o in objs:
+        if o is None:
+            continue
+        o.parent = root
+    return root
+
+
+def _image_size(path):
+    try:
+        img = bpy.data.images.load(path, check_existing=True)
+        w, h = img.size
+        if w and h:
+            return w, h
+    except Exception:
+        pass
+    return 1, 1
+
+
+def image_panel(name, path, height=None, width=None, loc=(0, 0, 0), rot=(math.pi / 2, 0, 0), emission=1.0, coll=None):
+    """Flat panel showing an image at its true aspect ratio (fit to the given height or width)."""
+    w, h = _image_size(path)
+    aspect = w / h
+    if height is None and width is None:
+        height = 1.0
+    if width is not None and height is not None:
+        # fit inside the box, never stretch
+        if width / height > aspect:
+            width = height * aspect
+        else:
+            height = width / aspect
+    elif width is None:
+        width = height * aspect
+    else:
+        height = width / aspect
+    mat, _ = image_mat(path, f"{name}_img", emission)
+    return plane(name, width, height, loc, rot, mat=mat, coll=coll)
+
+
+# ------------------------------------------------------------------ packages & products
+
+def package(name="package", size=(0.42, 0.34, 0.3), color="#C98E55", tape="#E9C877", label=None, coll=None, openable=True):
+    w, d, h = size
+    r = _root(name, coll)
+    card = toon(color, pattern="canvas", rough=0.85)
+    body = box(f"{name}_body", (w, d, h), (0, 0, h / 2), None, mat=card, bevel=0.008, outline=0.004, coll=coll)
+    tm = toon(tape, rough=0.3)
+    t1 = box(f"{name}_tape", (0.07, d + 0.004, 0.006), (0, 0, h + 0.003), None, mat=tm, bevel=0, outline=0, coll=coll)
+    t2 = box(f"{name}_tape2", (0.07, 0.006, h * 0.35), (0, -d / 2 - 0.002, h - h * 0.175), None, mat=tm, bevel=0, outline=0, coll=coll)
+    _own(r, body, t1, t2)
+    if label:
+        lp = image_panel(f"{name}_label", label, height=h * 0.35, loc=(w * 0.18, -d / 2 - 0.004, h * 0.4), coll=coll, emission=0.9)
+        _own(r, lp)
+    if openable:
+        # flaps hinge on the long edges: animate rotation_euler.y to open
+        for sign in (1, -1):
+            hinge = bpy.data.objects.new(f"{name}_hinge{sign}", None)
+            (coll or bpy.context.scene.collection).objects.link(hinge)
+            hinge.location = (sign * w / 2, 0, h)
+            flap = box(f"{name}_flap{sign}", (w / 2, d, 0.008), (sign * w / 4, 0, h + 0.004), None, mat=card, bevel=0.002, outline=0.003, coll=coll)
+            flap.parent = hinge
+            flap.matrix_parent_inverse = hinge.matrix_basis.inverted()
+            hinge.parent = r
+            r[f"hinge{sign}"] = hinge.name
+        r["openable"] = True
+        t1.name = f"{name}_tape_seal"
+    r["height"] = h
+    return r
+
+
+def open_flaps(root, t0, t1, fps, angle=2.2):
+    """Animate the flaps of a package root opening between t0 and t1 (seconds)."""
+    prefs = bpy.context.preferences.edit
+    for sign in (1, -1):
+        hn = root.get(f"hinge{sign}")
+        if not hn:
+            continue
+        h = bpy.data.objects[hn]
+        h.rotation_euler = (0, 0, 0)
+        h.keyframe_insert("rotation_euler", frame=int(t0 * fps))
+        h.rotation_euler = (0, angle * sign, 0)
+        h.keyframe_insert("rotation_euler", frame=int(t1 * fps))
+    seal = bpy.data.objects.get(f"{root.name}_tape_seal")
+    if seal:
+        seal.hide_render = False
+        seal.keyframe_insert("hide_render", frame=max(0, int(t0 * fps) - 1))
+        seal.hide_render = True
+        seal.keyframe_insert("hide_render", frame=int(t0 * fps))
+
+
+def shoebox(name="shoebox", color="#E2552B", lid="#1F1F27", coll=None):
+    r = _root(name, coll)
+    w, d, h = 0.36, 0.22, 0.13
+    b = box(f"{name}_base", (w, d, h), (0, 0, h / 2), color, bevel=0.006, outline=0.003, coll=coll)
+    l = box(f"{name}_lid", (w + 0.012, d + 0.012, 0.045), (0, 0, h + 0.012), lid, bevel=0.006, outline=0.003, coll=coll)
+    _own(r, b, l)
+    r["height"] = h + 0.035
+    return r
+
+
+def sneaker(name="sneaker", main="#F4F1EA", accent="#E2552B", sole="#FAFAF7", coll=None):
+    r = _root(name, coll)
+    s = box(f"{name}_sole", (0.11, 0.3, 0.045), (0, 0, 0.0225), sole, bevel=0.016, outline=0.004, coll=coll)
+    u = box(f"{name}_upper", (0.1, 0.27, 0.08), (0, 0.01, 0.085), main, bevel=0.03, outline=0.005, coll=coll)
+    t = sphere(f"{name}_toe", 0.055, (0, -0.1, 0.05), (1, 1.15, 0.85), main, outline=0.005, coll=coll, cut_below=-0.05)
+    p1 = box(f"{name}_panel", (0.104, 0.12, 0.035), (0, 0.02, 0.075), accent, bevel=0.005, outline=0, coll=coll)
+    h = box(f"{name}_heel", (0.06, 0.02, 0.07), (0, 0.14, 0.09), accent, bevel=0.006, outline=0, coll=coll)
+    _own(r, s, u, t, p1, h)
+    r["height"] = 0.13
+    return r
+
+
+def hoodie_folded(name="hoodie", color="#5ED3A5", coll=None):
+    r = _root(name, coll)
+    b = box(f"{name}_fold", (0.34, 0.26, 0.07), (0, 0, 0.035), None, mat=toon(color, pattern="fleece"), bevel=0.03, outline=0.004, coll=coll)
+    h = torus(f"{name}_hood", 0.07, 0.025, (0, 0.06, 0.075), None, mat=toon(color, pattern="fleece"), coll=coll, outline=0)
+    _own(r, b, h)
+    r["height"] = 0.1
+    return r
+
+
+def jacket_hanger(name="jacket", color="#7B2C3A", coll=None):
+    r = _root(name, coll)
+    hook = torus(f"{name}_hook", 0.03, 0.005, (0, 0, 0.62), "#C0C0C8", rot=(math.pi / 2, 0, 0), coll=coll, outline=0)
+    bar = cylinder(f"{name}_bar", 0.006, 0.36, (0, 0, 0.57), "#8A6A4A", rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    body = box(f"{name}_body", (0.38, 0.08, 0.5), (0, 0, 0.32), None, mat=toon(color, pattern="fleece"), bevel=0.05, outline=0.004, coll=coll)
+    _own(r, hook, bar, body)
+    r["height"] = 0.65
+    return r
+
+
+def shopping_bag(name="bag", color="#FF6A13", logo=None, coll=None):
+    r = _root(name, coll)
+    b = box(f"{name}_body", (0.3, 0.12, 0.34), (0, 0, 0.17), None, mat=toon(color, pattern="canvas", rough=0.8), bevel=0.006, outline=0.004, coll=coll)
+    h = torus(f"{name}_handle", 0.07, 0.008, (0, 0, 0.34), "#1F1F27", rot=(math.pi / 2, 0, 0), coll=coll, outline=0)
+    _own(r, b, h)
+    if logo:
+        _own(r, image_panel(f"{name}_logo", logo, width=0.2, height=0.12, loc=(0, -0.062, 0.2), coll=coll))
+    r["height"] = 0.4
+    return r
+
+
+# ------------------------------------------------------------------ devices
+
+def phone(name="phone", screen=None, color="#1F1F27", coll=None):
+    r = _root(name, coll)
+    b = box(f"{name}_body", (0.075, 0.01, 0.15), (0, 0, 0.075), color, bevel=0.008, outline=0.002, coll=coll)
+    _own(r, b)
+    if screen:
+        _own(r, image_panel(f"{name}_screen", screen, height=0.138, width=0.066, loc=(0, -0.0055, 0.075), coll=coll, emission=1.4))
+    else:
+        _own(r, plane(f"{name}_screen", 0.066, 0.138, (0, -0.0055, 0.075), (math.pi / 2, 0, 0), mat=toon("#2B3550", emission=1.0), coll=coll))
+    r["height"] = 0.15
+    return r
+
+
+def laptop(name="laptop", screen=None, color="#B8BCC6", coll=None, open_angle=1.85):
+    r = _root(name, coll)
+    base = box(f"{name}_base", (0.36, 0.25, 0.018), (0, 0, 0.009), None, mat=toon(color, metallic=0.4, rough=0.35), bevel=0.006, outline=0.002, coll=coll)
+    kb = box(f"{name}_keys", (0.3, 0.12, 0.004), (0, -0.01, 0.019), "#2A2A33", bevel=0.001, outline=0, coll=coll)
+    hinge = bpy.data.objects.new(f"{name}_hinge", None)
+    (coll or bpy.context.scene.collection).objects.link(hinge)
+    hinge.location = (0, 0.12, 0.018)
+    lid = box(f"{name}_lid", (0.36, 0.012, 0.24), (0, 0.12, 0.018 + 0.12), None, mat=toon(color, metallic=0.4, rough=0.35), bevel=0.006, outline=0.002, coll=coll)
+    parts = [lid]
+    if screen:
+        parts.append(image_panel(f"{name}_screen", screen, width=0.33, height=0.21, loc=(0, 0.12 - 0.0065, 0.018 + 0.12), coll=coll, emission=1.3))
+    else:
+        parts.append(plane(f"{name}_screen", 0.33, 0.21, (0, 0.12 - 0.0065, 0.138), (math.pi / 2, 0, 0), mat=toon("#2B3550", emission=1.0), coll=coll))
+    for o in parts:
+        o.parent = hinge
+        o.matrix_parent_inverse = hinge.matrix_basis.inverted()
+    hinge.rotation_euler = (math.pi / 2 - open_angle + math.pi / 2 - math.pi / 2, 0, 0)
+    hinge.rotation_euler = (-(open_angle - math.pi / 2), 0, 0)
+    _own(r, base, kb, hinge)
+    r["height"] = 0.02
+    return r
+
+
+def monitor(name="monitor", screen=None, coll=None):
+    r = _root(name, coll)
+    st = cylinder(f"{name}_stand", 0.08, 0.015, (0, 0.05, 0.0075), "#2A2A33", outline=0, coll=coll)
+    neck = box(f"{name}_neck", (0.04, 0.03, 0.18), (0, 0.06, 0.1), "#2A2A33", bevel=0.005, outline=0, coll=coll)
+    sc = box(f"{name}_frame", (0.56, 0.03, 0.34), (0, 0.04, 0.33), "#1D1D24", bevel=0.01, outline=0.003, coll=coll)
+    _own(r, st, neck, sc)
+    if screen:
+        _own(r, image_panel(f"{name}_screen", screen, width=0.53, height=0.31, loc=(0, 0.024, 0.33), coll=coll, emission=1.3))
+    else:
+        _own(r, plane(f"{name}_screen", 0.53, 0.31, (0, 0.024, 0.33), (math.pi / 2, 0, 0), mat=toon("#F2EEE6", emission=1.1), coll=coll))
+    r["height"] = 0.5
+    return r
+
+
+def keyboard(name="keyboard", coll=None):
+    r = _root(name, coll)
+    _own(r, box(f"{name}_kb", (0.42, 0.14, 0.022), (0, 0, 0.011), "#2A2A33", bevel=0.006, outline=0, coll=coll),
+         box(f"{name}_mouse", (0.05, 0.08, 0.025), (0.3, 0, 0.0125), "#2A2A33", bevel=0.012, outline=0, coll=coll),
+         box(f"{name}_pad", (0.22, 0.2, 0.004), (0.3, 0, 0.002), "#9E2B25", bevel=0.002, outline=0, coll=coll))
+    return r
+
+
+def tv(name="tv", screen=None, coll=None):
+    r = _root(name, coll)
+    fr = box(f"{name}_frame", (1.1, 0.05, 0.64), (0, 0, 0.32), "#17171D", bevel=0.01, outline=0, coll=coll)
+    _own(r, fr)
+    if screen:
+        _own(r, image_panel(f"{name}_screen", screen, width=1.06, height=0.6, loc=(0, -0.027, 0.32), coll=coll, emission=1.2))
+    r["height"] = 0.64
+    return r
+
+
+# ------------------------------------------------------------------ furniture
+
+def desk(name="desk", color="#8A5A3A", coll=None, w=1.3, d=0.62, h=0.62):
+    r = _root(name, coll)
+    wood = toon(color, pattern="wood", scale=2.0, rough=0.55)
+    top = box(f"{name}_top", (w, d, 0.04), (0, 0, h - 0.02), None, mat=wood, bevel=0.008, outline=0, coll=coll)
+    ped = box(f"{name}_drawers", (0.4, d - 0.04, h - 0.04), (w / 2 - 0.22, 0, (h - 0.04) / 2), None, mat=wood, bevel=0.006, outline=0, coll=coll)
+    parts = [top, ped]
+    for i in range(3):
+        z = 0.1 + i * (h - 0.12) / 3
+        parts.append(box(f"{name}_drawer{i}", (0.36, 0.01, (h - 0.12) / 3 - 0.03), (w / 2 - 0.22, -d / 2 + 0.015, z + 0.07), None, mat=wood, bevel=0.004, outline=0, coll=coll))
+        parts.append(sphere(f"{name}_knob{i}", 0.014, (w / 2 - 0.22, -d / 2 + 0.002, z + 0.08), (1, 1, 1), "#C9A24A", outline=0, coll=coll))
+    parts.append(box(f"{name}_leg", (0.04, d - 0.06, h - 0.04), (-w / 2 + 0.04, 0, (h - 0.04) / 2), None, mat=wood, bevel=0.004, outline=0, coll=coll))
+    _own(r, *parts)
+    r["height"] = h
+    r["top"] = h
+    return r
+
+
+def chair(name="chair", color="#7A4A2A", coll=None, seat=0.34):
+    r = _root(name, coll)
+    wood = toon(color, pattern="wood", scale=3.0)
+    parts = [box(f"{name}_seat", (0.42, 0.4, 0.04), (0, 0, seat), None, mat=wood, bevel=0.01, outline=0, coll=coll)]
+    for sx in (1, -1):
+        for sy in (1, -1):
+            parts.append(box(f"{name}_leg{sx}{sy}", (0.035, 0.035, seat), (sx * 0.18, sy * 0.17, seat / 2), None, mat=wood, bevel=0.004, outline=0, coll=coll))
+    for sx in (1, -1):
+        parts.append(box(f"{name}_post{sx}", (0.035, 0.035, 0.45), (sx * 0.18, 0.18, seat + 0.24), None, mat=wood, bevel=0.004, outline=0, coll=coll))
+    parts.append(box(f"{name}_back", (0.4, 0.03, 0.1), (0, 0.18, seat + 0.42), None, mat=wood, bevel=0.006, outline=0, coll=coll))
+    for i in range(4):
+        parts.append(box(f"{name}_slat{i}", (0.03, 0.025, 0.3), (-0.12 + i * 0.08, 0.18, seat + 0.2), None, mat=wood, bevel=0.003, outline=0, coll=coll))
+    _own(r, *parts)
+    r["seat"] = seat
+    return r
+
+
+def office_chair(name="office_chair", color="#2A2A33", coll=None, seat=0.34):
+    r = _root(name, coll)
+    m = toon(color, pattern="fleece")
+    parts = [box(f"{name}_seat", (0.46, 0.44, 0.07), (0, 0, seat), None, mat=m, bevel=0.03, outline=0, coll=coll),
+             box(f"{name}_back", (0.44, 0.06, 0.5), (0, 0.22, seat + 0.32), None, mat=m, bevel=0.04, outline=0, coll=coll),
+             cylinder(f"{name}_post", 0.025, seat - 0.06, (0, 0, (seat - 0.06) / 2 + 0.04), "#555560", outline=0, coll=coll)]
+    for i in range(5):
+        a = i * math.tau / 5
+        leg = box(f"{name}_star{i}", (0.03, 0.28, 0.03), (math.sin(a) * 0.13, math.cos(a) * 0.13, 0.05), "#555560", bevel=0.005, outline=0, coll=coll)
+        leg.rotation_euler = (0, 0, -a)
+        parts.append(leg)
+        parts.append(sphere(f"{name}_wheel{i}", 0.025, (math.sin(a) * 0.26, math.cos(a) * 0.26, 0.025), (1, 1, 1), "#1A1A20", outline=0, coll=coll))
+    _own(r, *parts)
+    r["seat"] = seat
+    return r
+
+
+def stool(name="stool", color="#3A3A44", coll=None, seat=0.55):
+    r = _root(name, coll)
+    _own(r, cylinder(f"{name}_seat", 0.18, 0.05, (0, 0, seat), None, mat=toon(color, pattern="leather"), outline=0, coll=coll),
+         cylinder(f"{name}_post", 0.025, seat, (0, 0, seat / 2), "#B0B0B8", outline=0, coll=coll),
+         cylinder(f"{name}_base", 0.16, 0.02, (0, 0, 0.01), "#B0B0B8", outline=0, coll=coll))
+    r["seat"] = seat
+    return r
+
+
+def table(name="table", color="#8A5A3A", coll=None, w=0.8, d=0.8, h=0.55, round_top=True):
+    r = _root(name, coll)
+    wood = toon(color, pattern="wood", scale=2.0)
+    if round_top:
+        top = cylinder(f"{name}_top", w / 2, 0.035, (0, 0, h), None, mat=wood, outline=0, coll=coll)
+        parts = [top, cylinder(f"{name}_post", 0.04, h, (0, 0, h / 2), "#2A2A33", outline=0, coll=coll), cylinder(f"{name}_base", 0.22, 0.03, (0, 0, 0.015), "#2A2A33", outline=0, coll=coll)]
+    else:
+        parts = [box(f"{name}_top", (w, d, 0.04), (0, 0, h), None, mat=wood, bevel=0.006, outline=0, coll=coll)]
+        for sx in (1, -1):
+            for sy in (1, -1):
+                parts.append(box(f"{name}_leg{sx}{sy}", (0.04, 0.04, h), (sx * (w / 2 - 0.05), sy * (d / 2 - 0.05), h / 2), None, mat=wood, bevel=0.004, outline=0, coll=coll))
+    _own(r, *parts)
+    r["top"] = h + 0.02
+    return r
+
+
+def coffee_table(name="coffee_table", coll=None):
+    return table(name, "#6E4A30", coll, w=0.9, d=0.5, h=0.32, round_top=False)
+
+
+def counter(name="counter", color="#F1E6D2", top_color="#2A2A33", coll=None, w=1.8, h=0.85):
+    r = _root(name, coll)
+    _own(r, box(f"{name}_body", (w, 0.6, h - 0.04), (0, 0, (h - 0.04) / 2), None, mat=toon(color, pattern="plaster"), bevel=0.01, outline=0, coll=coll),
+         box(f"{name}_top", (w + 0.06, 0.66, 0.05), (0, 0, h - 0.02), None, mat=toon(top_color, rough=0.3), bevel=0.01, outline=0, coll=coll))
+    r["top"] = h
+    return r
+
+
+def cash_register(name="register", coll=None):
+    r = _root(name, coll)
+    _own(r, box(f"{name}_base", (0.3, 0.3, 0.1), (0, 0, 0.05), "#2A2A33", bevel=0.01, outline=0, coll=coll),
+         box(f"{name}_screen", (0.26, 0.02, 0.18), (0, 0.04, 0.22), "#1A1A20", bevel=0.01, outline=0, coll=coll),
+         plane(f"{name}_glow", 0.23, 0.15, (0, 0.028, 0.22), (math.pi / 2, 0, 0), mat=toon("#9FE7C8", emission=1.2), coll=coll))
+    return r
+
+
+def bookshelf(name="bookshelf", color="#7A4A2A", coll=None, w=0.9, h=1.8, d=0.32, seed=3):
+    r = _root(name, coll)
+    wood = toon(color, pattern="wood", scale=2.0)
+    parts = [box(f"{name}_back", (w, 0.02, h), (0, d / 2 - 0.01, h / 2), None, mat=wood, bevel=0, outline=0, coll=coll)]
+    for sx in (1, -1):
+        parts.append(box(f"{name}_side{sx}", (0.03, d, h), (sx * (w / 2 - 0.015), 0, h / 2), None, mat=wood, bevel=0.004, outline=0, coll=coll))
+    rnd = random.Random(seed)
+    palette = ["#C94F3D", "#E0A33A", "#3E6E8E", "#6A4C93", "#2F7D5B", "#D97B4F", "#8C2F39", "#F2D06B", "#4A90A4"]
+    shelves = 5
+    for i in range(shelves + 1):
+        z = 0.02 + i * (h - 0.04) / shelves
+        parts.append(box(f"{name}_shelf{i}", (w - 0.04, d, 0.025), (0, 0, z), None, mat=wood, bevel=0.003, outline=0, coll=coll))
+        if i == shelves:
+            continue
+        x = -w / 2 + 0.06
+        while x < w / 2 - 0.08:
+            bw = rnd.uniform(0.025, 0.05)
+            bh = rnd.uniform(0.18, 0.28)
+            if rnd.random() < 0.12:
+                x += 0.08
+                continue
+            book = box(f"{name}_book{i}_{int(x*1000)}", (bw, d * 0.75, bh), (x + bw / 2, -0.02, z + 0.0125 + bh / 2), rnd.choice(palette), bevel=0.003, outline=0, coll=coll)
+            if rnd.random() < 0.08:
+                book.rotation_euler = (0, 0.25, 0)
+            parts.append(book)
+            x += bw + 0.004
+    _own(r, *parts)
+    r["height"] = h
+    return r
+
+
+def bed(name="bed", color="#3E5C8A", coll=None):
+    r = _root(name, coll)
+    wood = toon("#7A4A2A", pattern="wood")
+    _own(r, box(f"{name}_frame", (1.1, 2.0, 0.3), (0, 0, 0.15), None, mat=wood, bevel=0.01, outline=0, coll=coll),
+         box(f"{name}_mattress", (1.04, 1.94, 0.18), (0, 0, 0.38), "#F1ECE2", bevel=0.05, outline=0, coll=coll),
+         box(f"{name}_blanket", (1.1, 1.3, 0.2), (0, -0.33, 0.4), None, mat=toon(color, pattern="knit", scale=0.6), bevel=0.07, outline=0, coll=coll),
+         box(f"{name}_pillow", (0.7, 0.35, 0.14), (0, 0.72, 0.52), "#FFFFFF", bevel=0.06, outline=0, coll=coll),
+         box(f"{name}_head", (1.16, 0.06, 0.9), (0, 1.0, 0.45), None, mat=wood, bevel=0.01, outline=0, coll=coll))
+    return r
+
+
+def sofa(name="sofa", color="#C46A3C", coll=None, seat=0.34):
+    r = _root(name, coll)
+    m = toon(color, pattern="fleece")
+    _own(r, box(f"{name}_base", (1.9, 0.85, seat - 0.06), (0, 0, (seat - 0.06) / 2 + 0.04), None, mat=m, bevel=0.05, outline=0, coll=coll),
+         box(f"{name}_cushL", (0.86, 0.72, 0.14), (-0.44, -0.04, seat), None, mat=m, bevel=0.06, outline=0, coll=coll),
+         box(f"{name}_cushR", (0.86, 0.72, 0.14), (0.44, -0.04, seat), None, mat=m, bevel=0.06, outline=0, coll=coll),
+         box(f"{name}_back", (1.9, 0.22, 0.6), (0, 0.33, seat + 0.2), None, mat=m, bevel=0.08, outline=0, coll=coll),
+         box(f"{name}_armL", (0.2, 0.85, 0.5), (-0.95, 0, 0.3), None, mat=m, bevel=0.08, outline=0, coll=coll),
+         box(f"{name}_armR", (0.2, 0.85, 0.5), (0.95, 0, 0.3), None, mat=m, bevel=0.08, outline=0, coll=coll))
+    r["seat"] = seat + 0.05
+    return r
+
+
+def rug(name="rug", color="#B83A2E", border="#E7B04B", coll=None, w=2.2, d=1.5):
+    r = _root(name, coll)
+    _own(r, box(f"{name}_base", (w, d, 0.012), (0, 0, 0.006), None, mat=toon(border, pattern="canvas"), bevel=0.003, outline=0, coll=coll),
+         box(f"{name}_inner", (w - 0.2, d - 0.2, 0.014), (0, 0, 0.007), None, mat=toon(color, pattern="canvas"), bevel=0.002, outline=0, coll=coll),
+         box(f"{name}_inner2", (w - 0.45, d - 0.45, 0.016), (0, 0, 0.008), None, mat=toon("#2B3A67", pattern="canvas"), bevel=0.002, outline=0, coll=coll))
+    return r
+
+
+def plant(name="plant", pot="#C9673F", leaf="#4E8B3A", coll=None, size=1.0, seed=1):
+    r = _root(name, coll)
+    rnd = random.Random(seed)
+    s = size
+    parts = [cylinder(f"{name}_pot", 0.12 * s, 0.22 * s, (0, 0, 0.11 * s), None, mat=toon(pot, pattern="plaster"), r2=0.09 * s, outline=0, coll=coll)]
+    for i in range(9):
+        a = i * math.tau / 9 + rnd.uniform(-0.2, 0.2)
+        l = sphere(f"{name}_leaf{i}", 0.09 * s, (math.sin(a) * 0.08 * s, math.cos(a) * 0.08 * s, 0.32 * s + rnd.uniform(0, 0.15) * s), (0.6, 0.6, 1.5), None, mat=toon(leaf, rough=0.5), outline=0, coll=coll)
+        l.rotation_euler = (math.cos(a) * 0.5, -math.sin(a) * 0.5, 0)
+        parts.append(l)
+    _own(r, *parts)
+    r["height"] = 0.55 * s
+    return r
+
+
+def lamp(name="lamp", color="#E7B04B", coll=None):
+    r = _root(name, coll)
+    _own(r, cylinder(f"{name}_base", 0.07, 0.02, (0, 0, 0.01), "#2A2A33", outline=0, coll=coll),
+         cylinder(f"{name}_stem", 0.008, 0.3, (0, 0, 0.16), "#2A2A33", outline=0, coll=coll),
+         cylinder(f"{name}_shade", 0.06, 0.1, (0, 0, 0.32), None, mat=toon(color, emission=0.0), r2=0.1, outline=0, coll=coll))
+    lt = bpy.data.lights.new(f"{name}_light", "POINT")
+    lt.energy = 25
+    lt.color = (1.0, 0.78, 0.5)
+    lt.shadow_soft_size = 0.2
+    lo = bpy.data.objects.new(f"{name}_light", lt)
+    (coll or bpy.context.scene.collection).objects.link(lo)
+    lo.location = (0, 0, 0.27)
+    _own(r, lo)
+    return r
+
+
+def floor_lamp(name="floor_lamp", coll=None):
+    r = lamp(name, "#F1E6D2", coll)
+    for o in r.children:
+        if o.type == "MESH":
+            o.location.z = o.location.z * 4.5 if "stem" not in o.name else o.location.z
+    return r
+
+
+def window(name="window", w=1.0, h=1.2, frame="#8A5A3A", sky="#CFE7F5", outside="foliage", coll=None, seed=2):
+    """Window with a glowing exterior (sky + stylised foliage blobs), like the reference rooms."""
+    r = _root(name, coll)
+    wood = toon(frame, pattern="wood", scale=3)
+    parts = [plane(f"{name}_sky", w, h, (0, 0.06, 0), (math.pi / 2, 0, 0), mat=toon(sky, emission=1.4, name=f"sky_{sky}"), coll=coll)]
+    rnd = random.Random(seed)
+    if outside == "foliage":
+        for i in range(14):
+            parts.append(sphere(f"{name}_leaf{i}", rnd.uniform(0.06, 0.12), (rnd.uniform(-w / 2, w / 2), 0.05, rnd.uniform(-h / 2, h / 2)), (1, 0.3, 0.8), None, mat=toon(rnd.choice(["#8FAE4A", "#C2B94F", "#6E9B3E", "#B7A23C"]), emission=0.9, name=f"leaf_glow{i % 4}"), outline=0, coll=coll))
+    t = 0.06
+    parts += [box(f"{name}_top", (w + 2 * t, 0.1, t), (0, 0, h / 2 + t / 2), None, mat=wood, bevel=0.006, outline=0, coll=coll),
+              box(f"{name}_bot", (w + 2 * t + 0.08, 0.16, t), (0, -0.03, -h / 2 - t / 2), None, mat=wood, bevel=0.006, outline=0, coll=coll),
+              box(f"{name}_l", (t, 0.1, h), (-w / 2 - t / 2, 0, 0), None, mat=wood, bevel=0.006, outline=0, coll=coll),
+              box(f"{name}_r", (t, 0.1, h), (w / 2 + t / 2, 0, 0), None, mat=wood, bevel=0.006, outline=0, coll=coll),
+              box(f"{name}_mid", (0.035, 0.06, h), (0, 0, 0), None, mat=wood, bevel=0.003, outline=0, coll=coll),
+              box(f"{name}_midh", (w, 0.06, 0.035), (0, 0, h * 0.1), None, mat=wood, bevel=0.003, outline=0, coll=coll)]
+    _own(r, *parts)
+    return r
+
+
+def door(name="door", color="#5A3A28", coll=None):
+    r = _root(name, coll)
+    wood = toon(color, pattern="wood", scale=2)
+    hinge = bpy.data.objects.new(f"{name}_hinge", None)
+    (coll or bpy.context.scene.collection).objects.link(hinge)
+    hinge.location = (-0.45, 0, 0)
+    slab = box(f"{name}_slab", (0.9, 0.05, 2.05), (0, 0, 1.025), None, mat=wood, bevel=0.01, outline=0, coll=coll)
+    knob = sphere(f"{name}_knob", 0.03, (0.35, -0.05, 1.0), (1, 1, 1), "#C9A24A", outline=0, coll=coll)
+    for pnl in range(2):
+        p = box(f"{name}_panel{pnl}", (0.6, 0.02, 0.7), (0, -0.03, 0.55 + pnl * 0.9), None, mat=toon(color, pattern="wood", scale=2.5), bevel=0.02, outline=0, coll=coll)
+        p.parent = hinge
+        p.matrix_parent_inverse = hinge.matrix_basis.inverted()
+    for o in (slab, knob):
+        o.parent = hinge
+        o.matrix_parent_inverse = hinge.matrix_basis.inverted()
+    frame = box(f"{name}_frame", (1.06, 0.12, 2.15), (0, 0.03, 1.075), None, mat=toon("#F1E6D2"), bevel=0.005, outline=0, coll=coll)
+    _own(r, hinge, frame)
+    r["hinge"] = hinge.name
+    return r
+
+
+def poster(name="poster", path=None, color="#2B3A67", w=0.5, h=0.7, coll=None, seed=4):
+    r = _root(name, coll)
+    if path:
+        _own(r, image_panel(f"{name}_img", path, width=w, height=h, coll=coll, emission=0.9))
+    else:
+        rnd = random.Random(seed)
+        _own(r, plane(f"{name}_bg", w, h, (0, 0, 0), (math.pi / 2, 0, 0), color=color, coll=coll))
+        for i in range(4):
+            _own(r, sphere(f"{name}_dot{i}", rnd.uniform(0.03, 0.09), (rnd.uniform(-w / 3, w / 3), -0.005, rnd.uniform(-h / 3, h / 3)), (1, 0.1, 1), rnd.choice(["#F2D06B", "#E07A5F", "#F4F1EA", "#81B29A"]), outline=0, coll=coll))
+    return r
+
+
+def logo_sign(name="logo_sign", logo=None, width=1.2, height=0.5, backing="#FFFFFF", coll=None, glow=False):
+    """The official logo on a backing board. The logo image is fit inside, never stretched or redrawn."""
+    r = _root(name, coll)
+    _own(r, box(f"{name}_board", (width + 0.12, 0.05, height + 0.12), (0, 0.03, 0), None, mat=toon(backing, rough=0.4, emission=0.0), bevel=0.02, outline=0, coll=coll))
+    if logo:
+        _own(r, image_panel(f"{name}_logo", logo, width=width, height=height, loc=(0, 0.0, 0), coll=coll, emission=1.3 if glow else 1.0))
+    r["logo"] = bool(logo)
+    return r
+
+
+def mirror(name="mirror", coll=None):
+    r = _root(name, coll)
+    _own(r, box(f"{name}_frame", (0.6, 0.04, 1.5), (0, 0, 0.75), "#C9A24A", bevel=0.02, outline=0, coll=coll),
+         box(f"{name}_glass", (0.52, 0.01, 1.42), (0, -0.02, 0.75), None, mat=toon("#C9DDE6", rough=0.02, metallic=1.0, name="mirror_glass"), bevel=0, outline=0, coll=coll))
+    return r
+
+
+def clothes_rack(name="rack", coll=None, seed=5, colors=None):
+    r = _root(name, coll)
+    rnd = random.Random(seed)
+    parts = [cylinder(f"{name}_bar", 0.015, 1.4, (0, 0, 1.4), "#B0B0B8", rot=(0, math.pi / 2, 0), outline=0, coll=coll)]
+    for sx in (1, -1):
+        parts.append(cylinder(f"{name}_post{sx}", 0.015, 1.4, (sx * 0.7, 0, 0.7), "#B0B0B8", outline=0, coll=coll))
+        parts.append(box(f"{name}_foot{sx}", (0.05, 0.45, 0.03), (sx * 0.7, 0, 0.015), "#B0B0B8", bevel=0.005, outline=0, coll=coll))
+    colors = colors or ["#7B2C3A", "#1E1E24", "#6E8DB5", "#D9C7A0", "#4F7A3A", "#E2552B", "#F1E6D2", "#B9A2F2"]
+    for i in range(9):
+        x = -0.6 + i * 0.15
+        c = rnd.choice(colors)
+        g = box(f"{name}_g{i}", (0.06, 0.4, 0.7), (x, 0, 1.0), None, mat=toon(c, pattern=rnd.choice(["fleece", "denim", "knit", "leather", "canvas"])), bevel=0.03, outline=0, coll=coll)
+        g.rotation_euler = (0, rnd.uniform(-0.06, 0.06), 0)
+        parts.append(g)
+    _own(r, *parts)
+    return r
+
+
+def shelf_boxes(name="shelf", coll=None, w=2.2, h=2.6, seed=6, levels=4, logo=None):
+    """Warehouse rack loaded with parcels."""
+    r = _root(name, coll)
+    rnd = random.Random(seed)
+    steel = toon("#3E5C8A", metallic=0.4, rough=0.4)
+    beam = toon("#E2702B", metallic=0.2, rough=0.4)
+    parts = []
+    for sx in (1, -1):
+        for sy in (1, -1):
+            parts.append(box(f"{name}_up{sx}{sy}", (0.06, 0.06, h), (sx * w / 2, sy * 0.4, h / 2), None, mat=steel, bevel=0.004, outline=0, coll=coll))
+    for i in range(levels):
+        z = 0.15 + i * (h - 0.2) / levels
+        for sy in (1, -1):
+            parts.append(box(f"{name}_beam{i}{sy}", (w, 0.05, 0.08), (0, sy * 0.4, z), None, mat=beam, bevel=0.004, outline=0, coll=coll))
+        parts.append(box(f"{name}_deck{i}", (w, 0.8, 0.02), (0, 0, z + 0.05), "#9A9AA2", bevel=0.002, outline=0, coll=coll))
+        x = -w / 2 + 0.08
+        while x < w / 2 - 0.3:
+            bw = rnd.uniform(0.3, 0.5)
+            bh = rnd.uniform(0.22, (h - 0.2) / levels - 0.12)
+            c = rnd.choice(["#C98E55", "#B97D48", "#D4A06A", "#C08552"])
+            parts.append(box(f"{name}_b{i}_{int(x*100)}", (bw, rnd.uniform(0.4, 0.65), bh), (x + bw / 2, 0, z + 0.06 + bh / 2), None, mat=toon(c, pattern="canvas", rough=0.85), bevel=0.006, outline=0, coll=coll))
+            x += bw + rnd.uniform(0.02, 0.08)
+    _own(r, *parts)
+    return r
+
+
+def pallet(name="pallet", coll=None, stacked=3, seed=7):
+    r = _root(name, coll)
+    rnd = random.Random(seed)
+    wood = toon("#B98A55", pattern="wood", scale=3)
+    parts = [box(f"{name}_deck", (1.2, 1.0, 0.04), (0, 0, 0.13), None, mat=wood, bevel=0.003, outline=0, coll=coll)]
+    for i in range(3):
+        parts.append(box(f"{name}_runner{i}", (1.2, 0.1, 0.1), (0, -0.45 + i * 0.45, 0.05), None, mat=wood, bevel=0.003, outline=0, coll=coll))
+    z = 0.15
+    for j in range(stacked):
+        for k in range(2):
+            for m in range(2):
+                bw, bd, bh = 0.55, 0.45, rnd.uniform(0.28, 0.36)
+                parts.append(box(f"{name}_box{j}{k}{m}", (bw, bd, bh), (-0.28 + k * 0.57, -0.23 + m * 0.47, z + bh / 2), None, mat=toon(rnd.choice(["#C98E55", "#B97D48", "#D4A06A"]), pattern="canvas", rough=0.85), bevel=0.006, outline=0, coll=coll))
+        z += 0.36
+    _own(r, *parts)
+    return r
+
+
+def conveyor(name="conveyor", length=3.0, coll=None):
+    r = _root(name, coll)
+    parts = [box(f"{name}_belt", (length, 0.6, 0.06), (0, 0, 0.72), "#2A2A33", bevel=0.01, outline=0, coll=coll),
+             box(f"{name}_rail1", (length, 0.05, 0.1), (0, -0.33, 0.75), "#9A9AA2", bevel=0.005, outline=0, coll=coll),
+             box(f"{name}_rail2", (length, 0.05, 0.1), (0, 0.33, 0.75), "#9A9AA2", bevel=0.005, outline=0, coll=coll)]
+    for i in range(4):
+        x = -length / 2 + 0.2 + i * (length - 0.4) / 3
+        parts.append(box(f"{name}_leg{i}", (0.06, 0.55, 0.7), (x, 0, 0.35), "#9A9AA2", bevel=0.004, outline=0, coll=coll))
+    _own(r, *parts)
+    r["top"] = 0.75
+    return r
+
+
+def scale(name="scale", coll=None):
+    r = _root(name, coll)
+    _own(r, box(f"{name}_base", (0.4, 0.4, 0.06), (0, 0, 0.03), "#B0B0B8", bevel=0.01, outline=0, coll=coll),
+         box(f"{name}_display", (0.14, 0.02, 0.06), (0, -0.2, 0.06), "#1A1A20", bevel=0.005, outline=0, coll=coll),
+         plane(f"{name}_digits", 0.11, 0.035, (0, -0.212, 0.062), (math.pi / 2, 0, 0), mat=toon("#7CF2A0", emission=1.5), coll=coll))
+    r["top"] = 0.06
+    return r
+
+
+def ring_light(name="ring_light", coll=None):
+    r = _root(name, coll)
+    _own(r, cylinder(f"{name}_pole", 0.012, 1.5, (0, 0, 0.75), "#2A2A33", outline=0, coll=coll),
+         torus(f"{name}_ring", 0.22, 0.025, (0, 0, 1.55), None, mat=toon("#FFF8EC", emission=3.0, name="ringlight"), rot=(math.pi / 2, 0, 0), outline=0, coll=coll))
+    lt = bpy.data.lights.new(f"{name}_light", "AREA")
+    lt.energy = 60
+    lt.size = 0.4
+    lo = bpy.data.objects.new(f"{name}_light", lt)
+    (coll or bpy.context.scene.collection).objects.link(lo)
+    lo.location = (0, -0.05, 1.55)
+    lo.rotation_euler = (math.pi / 2, 0, 0)
+    _own(r, lo)
+    return r
+
+
+def camera_tripod(name="tripod", coll=None):
+    r = _root(name, coll)
+    parts = [box(f"{name}_cam", (0.16, 0.1, 0.11), (0, 0, 1.25), "#1A1A20", bevel=0.01, outline=0, coll=coll),
+             cylinder(f"{name}_lens", 0.04, 0.08, (0, -0.08, 1.25), "#2A2A33", rot=(math.pi / 2, 0, 0), outline=0, coll=coll)]
+    for i in range(3):
+        a = i * math.tau / 3
+        lg = cylinder(f"{name}_leg{i}", 0.01, 1.25, (math.sin(a) * 0.15, math.cos(a) * 0.15, 0.6), "#2A2A33", outline=0, coll=coll)
+        lg.rotation_euler = (math.cos(a) * 0.25, -math.sin(a) * 0.25, 0)
+        parts.append(lg)
+    _own(r, *parts)
+    return r
+
+
+def cardboard_stack(name="stack", coll=None, seed=8):
+    r = _root(name, coll)
+    rnd = random.Random(seed)
+    z = 0
+    parts = []
+    for i in range(rnd.randint(2, 4)):
+        w, d, h = rnd.uniform(0.35, 0.55), rnd.uniform(0.3, 0.45), rnd.uniform(0.2, 0.32)
+        b = box(f"{name}_{i}", (w, d, h), (rnd.uniform(-0.04, 0.04), rnd.uniform(-0.04, 0.04), z + h / 2), None, mat=toon(rnd.choice(["#C98E55", "#B97D48", "#D4A06A"]), pattern="canvas", rough=0.85), bevel=0.006, outline=0.003, coll=coll)
+        b.rotation_euler = (0, 0, rnd.uniform(-0.2, 0.2))
+        parts.append(b)
+        z += h
+    _own(r, *parts)
+    return r
+
+
+def mug(name="mug", color="#E07A5F", coll=None):
+    r = _root(name, coll)
+    _own(r, cylinder(f"{name}_body", 0.04, 0.09, (0, 0, 0.045), color, outline=0.002, coll=coll),
+         torus(f"{name}_handle", 0.025, 0.008, (0.045, 0, 0.05), color, rot=(math.pi / 2, 0, 0), outline=0, coll=coll))
+    return r
+
+
+def glass(name="glass", coll=None):
+    r = _root(name, coll)
+    g = cylinder(f"{name}_glass", 0.045, 0.12, (0, 0, 0.06), None, mat=toon("#DDEFF5", rough=0.05, name="glass_mat"), r2=0.05, outline=0.002, coll=coll)
+    g.data.materials[0].diffuse_color = (0.85, 0.93, 0.97, 0.4)
+    w = cylinder(f"{name}_water", 0.042, 0.08, (0, 0, 0.042), None, mat=toon("#BFE3F0", rough=0.05, name="water_mat"), r2=0.046, outline=0, coll=coll)
+    _own(r, g, w)
+    return r
+
+
+def pencil_cup(name="pencils", coll=None):
+    r = _root(name, coll)
+    parts = [cylinder(f"{name}_cup", 0.045, 0.11, (0, 0, 0.055), None, mat=toon("#B5562E", pattern="wood"), outline=0, coll=coll)]
+    for i, c in enumerate(["#3E6E8E", "#E0A33A", "#C94F3D"]):
+        p = cylinder(f"{name}_p{i}", 0.006, 0.2, (-0.015 + i * 0.015, 0, 0.13), c, outline=0, coll=coll)
+        p.rotation_euler = (0, -0.15 + i * 0.15, 0)
+        parts.append(p)
+    _own(r, *parts)
+    return r
+
+
+def trash_bin(name="bin", coll=None):
+    r = _root(name, coll)
+    _own(r, cylinder(f"{name}_body", 0.16, 0.4, (0, 0, 0.2), "#4A4A55", r2=0.18, outline=0, coll=coll))
+    return r
+
+
+def street_lamp(name="street_lamp", coll=None):
+    r = _root(name, coll)
+    _own(r, cylinder(f"{name}_pole", 0.05, 3.4, (0, 0, 1.7), "#2A2A33", outline=0, coll=coll),
+         sphere(f"{name}_bulb", 0.18, (0, 0, 3.5), (1, 1, 1), None, mat=toon("#FFE7B0", emission=2.0, name="streetbulb"), outline=0, coll=coll))
+    return r
+
+
+def tree(name="tree", coll=None, seed=9, color="#6E9B3E"):
+    r = _root(name, coll)
+    rnd = random.Random(seed)
+    parts = [cylinder(f"{name}_trunk", 0.1, 1.6, (0, 0, 0.8), None, mat=toon("#6B4A30", pattern="wood"), r2=0.07, outline=0, coll=coll)]
+    for i in range(6):
+        parts.append(sphere(f"{name}_leaf{i}", rnd.uniform(0.5, 0.75), (rnd.uniform(-0.45, 0.45), rnd.uniform(-0.3, 0.3), 1.9 + rnd.uniform(-0.2, 0.6)), (1, 1, 0.85), None, mat=toon(color, pattern="fleece", rough=0.8), outline=0, coll=coll))
+    _own(r, *parts)
+    return r
+
+
+def bench(name="bench", coll=None):
+    r = _root(name, coll)
+    wood = toon("#A0683A", pattern="wood", scale=3)
+    parts = []
+    for i in range(3):
+        parts.append(box(f"{name}_slat{i}", (1.5, 0.11, 0.035), (0, -0.14 + i * 0.13, 0.42), None, mat=wood, bevel=0.005, outline=0, coll=coll))
+    parts.append(box(f"{name}_back", (1.5, 0.035, 0.3), (0, 0.18, 0.65), None, mat=wood, bevel=0.005, outline=0, coll=coll))
+    for sx in (1, -1):
+        parts.append(box(f"{name}_leg{sx}", (0.05, 0.4, 0.42), (sx * 0.65, 0, 0.21), "#2A2A33", bevel=0.005, outline=0, coll=coll))
+    _own(r, *parts)
+    r["seat"] = 0.42
+    return r
+
+
+BUILDERS = {
+    "package": lambda n, o, c: package(n, tuple(o.get("size", (0.42, 0.34, 0.3))), o.get("color", "#C98E55"), label=o.get("label"), coll=c),
+    "package_small": lambda n, o, c: package(n, (0.28, 0.22, 0.18), o.get("color", "#C98E55"), label=o.get("label"), coll=c),
+    "shoebox": lambda n, o, c: shoebox(n, o.get("color", "#E2552B"), coll=c),
+    "sneaker": lambda n, o, c: sneaker(n, o.get("color", "#F4F1EA"), o.get("accent", "#E2552B"), coll=c),
+    "hoodie_folded": lambda n, o, c: hoodie_folded(n, o.get("color", "#5ED3A5"), coll=c),
+    "jacket_hanger": lambda n, o, c: jacket_hanger(n, o.get("color", "#7B2C3A"), coll=c),
+    "shopping_bag": lambda n, o, c: shopping_bag(n, o.get("color", "#FF6A13"), o.get("logo"), coll=c),
+    "phone": lambda n, o, c: phone(n, o.get("screen"), coll=c),
+    "laptop": lambda n, o, c: laptop(n, o.get("screen"), coll=c),
+    "monitor": lambda n, o, c: monitor(n, o.get("screen"), coll=c),
+    "keyboard": lambda n, o, c: keyboard(n, coll=c),
+    "tv": lambda n, o, c: tv(n, o.get("screen"), coll=c),
+    "desk": lambda n, o, c: desk(n, o.get("color", "#8A5A3A"), coll=c),
+    "chair": lambda n, o, c: chair(n, o.get("color", "#7A4A2A"), coll=c),
+    "office_chair": lambda n, o, c: office_chair(n, o.get("color", "#2A2A33"), coll=c),
+    "stool": lambda n, o, c: stool(n, coll=c),
+    "table": lambda n, o, c: table(n, o.get("color", "#8A5A3A"), coll=c),
+    "coffee_table": lambda n, o, c: coffee_table(n, coll=c),
+    "counter": lambda n, o, c: counter(n, o.get("color", "#F1E6D2"), coll=c),
+    "cash_register": lambda n, o, c: cash_register(n, coll=c),
+    "bookshelf": lambda n, o, c: bookshelf(n, o.get("color", "#7A4A2A"), coll=c, seed=o.get("seed", 3)),
+    "bed": lambda n, o, c: bed(n, o.get("color", "#3E5C8A"), coll=c),
+    "sofa": lambda n, o, c: sofa(n, o.get("color", "#C46A3C"), coll=c),
+    "rug": lambda n, o, c: rug(n, o.get("color", "#B83A2E"), coll=c),
+    "plant": lambda n, o, c: plant(n, coll=c, size=o.get("size", 1.0), seed=o.get("seed", 1)),
+    "lamp": lambda n, o, c: lamp(n, coll=c),
+    "floor_lamp": lambda n, o, c: floor_lamp(n, coll=c),
+    "window": lambda n, o, c: window(n, coll=c),
+    "door": lambda n, o, c: door(n, o.get("color", "#5A3A28"), coll=c),
+    "poster": lambda n, o, c: poster(n, o.get("image"), o.get("color", "#2B3A67"), coll=c),
+    "sign": lambda n, o, c: logo_sign(n, o.get("image") or o.get("logo"), coll=c),
+    "logo_sign": lambda n, o, c: logo_sign(n, o.get("logo"), coll=c),
+    "mirror": lambda n, o, c: mirror(n, coll=c),
+    "clothes_rack": lambda n, o, c: clothes_rack(n, coll=c, seed=o.get("seed", 5)),
+    "shelf_boxes": lambda n, o, c: shelf_boxes(n, coll=c, seed=o.get("seed", 6)),
+    "pallet": lambda n, o, c: pallet(n, coll=c, seed=o.get("seed", 7)),
+    "conveyor": lambda n, o, c: conveyor(n, coll=c),
+    "scale": lambda n, o, c: scale(n, coll=c),
+    "ring_light": lambda n, o, c: ring_light(n, coll=c),
+    "camera_tripod": lambda n, o, c: camera_tripod(n, coll=c),
+    "cardboard_stack": lambda n, o, c: cardboard_stack(n, coll=c, seed=o.get("seed", 8)),
+    "mug": lambda n, o, c: mug(n, coll=c),
+    "glass": lambda n, o, c: glass(n, coll=c),
+    "pencil_cup": lambda n, o, c: pencil_cup(n, coll=c),
+    "trash_bin": lambda n, o, c: trash_bin(n, coll=c),
+    "street_lamp": lambda n, o, c: street_lamp(n, coll=c),
+    "tree": lambda n, o, c: tree(n, coll=c, seed=o.get("seed", 9)),
+    "bench": lambda n, o, c: bench(n, coll=c),
+}
+
+
+def build(kind, name, opts=None, coll=None):
+    fn = BUILDERS.get(kind)
+    if fn is None:
+        fn = BUILDERS["package"]
+    r = fn(name, opts or {}, coll)
+    r["kind"] = kind
+    return r

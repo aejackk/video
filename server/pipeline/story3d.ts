@@ -1,0 +1,215 @@
+// Script writer for the Blender (real 3D animation) engine. The writer produces a story with
+// acts, spoken dialogue per character, and a stage plan per scene that uses ONLY the sets,
+// marks, actions, props and camera moves the engine actually implements.
+import { z } from "zod";
+import type { Character, Scene, Script, Stage } from "../../shared/types.js";
+import { HOOK_ARCHETYPES } from "../catalog.js";
+import { getBrand, getCharacters } from "../config.js";
+import { ACTION_NOTES, describeSpec, manifest, SET_DESCRIPTIONS, sanitizeStage } from "../engine3d.js";
+import { generateJson } from "../providers/llm.js";
+import { blankScene, buildSystemPrompt, checkCompliance, type ScriptRequest, WORD_BUDGET } from "./script.js";
+
+const TRANSITIONS = ["cut", "whip", "zoom", "slide", "circle", "fade", "wipe", "pixel", "radial"] as const;
+const BRAND_MOMENTS = ["none", "device-popup", "logo-reveal"] as const;
+
+function schemas() {
+  const m = manifest();
+  const e = <T extends string>(xs: T[]) => z.enum(xs as [T, ...T[]]);
+  const Line = z.object({
+    speaker: z.string().describe('"narrator" or a cast id'),
+    text: z.string().describe("Exactly what is said. Short, natural, spoken."),
+    emotion: e(m.emotions),
+  });
+  const Beat = z.object({
+    actor: z.string(),
+    action: e(m.actions),
+    t0: z.number().describe("start as a fraction 0-1 of the scene"),
+    t1: z.number().describe("end as a fraction 0-1 of the scene"),
+    target: z.string().describe("mark/seat/actor/prop id the action goes to or aims at, or empty"),
+    prop: z.string().describe("prop id used by the action, or empty"),
+    emotion: z.string().describe("emotion during this beat, or empty"),
+  });
+  const Stage = z.object({
+    set: e(Object.keys(m.sets)),
+    timeOfDay: e(m.timeOfDay),
+    actors: z.array(z.object({ id: z.string(), mark: z.string(), emotion: e(m.emotions), holding: z.string().describe("prop id or empty") })),
+    props: z.array(z.object({ id: z.string(), type: e(m.props), at: z.string().describe("surface, mark or actor id"), appearAt: z.number().describe("-1 = visible from the start, else fraction 0-1 when it appears") })),
+    beats: z.array(Beat),
+    camera: z.object({ shot: e(m.shots), move: e(m.moves), subjects: z.array(z.string()), target: z.string().describe("prop/mark to frame on for inserts, or empty"), angle: z.enum(["front", "left", "right", "behind"]) }),
+    screen: z.enum(["brand", "neutral"]).describe("brand = phones/laptops/TVs show the Litbuy logo card"),
+  });
+  const Scene = z.object({
+    description: z.string().describe("One or two sentences: what the viewer sees and why it matters to the story."),
+    act: z.enum(["beginning", "middle", "end"]),
+    lines: z.array(Line),
+    estDuration: z.number(),
+    stage: Stage,
+    transitionIn: z.enum(TRANSITIONS),
+    sfx: z.string(),
+    emphasis: z.array(z.string()),
+    onScreenText: z.string(),
+    brandMoment: z.enum(BRAND_MOMENTS),
+  });
+  return z.object({
+    title: z.string(),
+    logline: z.string(),
+    acts: z.object({ beginning: z.string(), middle: z.string(), end: z.string() }),
+    hookArchetype: z.string(),
+    hookText: z.string().describe("On-screen hook text, max 6 words."),
+    thumbnailText: z.string(),
+    cta: z.string(),
+    caption: z.string(),
+    hashtags: z.array(z.string()),
+    musicPrompt: z.string(),
+    scenes: z.array(Scene),
+  });
+}
+
+type Out = z.infer<ReturnType<typeof schemas>>;
+
+function engineGuide(cast: Character[]): string {
+  const m = manifest();
+  const sets = Object.entries(m.sets)
+    .map(([id, s]) => `- ${id}: ${SET_DESCRIPTIONS[id] ?? id}. marks: ${s.marks.join(", ")}${s.seats.length ? `; seats: ${s.seats.join(", ")}` : ""}; surfaces: ${s.surfaces.join(", ")}`)
+    .join("\n");
+  const actions = m.actions.map((a) => (ACTION_NOTES[a] ? `${a} (${ACTION_NOTES[a]})` : a)).join(", ");
+  return `## The 3D engine (Blender): you are also the director
+Every scene is staged in a real 3D set with rigged characters. Use ONLY these building blocks.
+
+SETS (with named marks where characters stand, seats, and surfaces where props can sit):
+${sets}
+
+ACTIONS: ${actions}
+EMOTIONS: ${m.emotions.join(", ")}
+PROPS (type names): ${m.props.join(", ")}
+SHOTS: ${m.shots.join(", ")}
+CAMERA MOVES: ${m.moves.join(", ")}
+TIME OF DAY: ${m.timeOfDay.join(", ")}
+
+CAST (3D models already exist; outfits are fixed):
+${cast.map((c) => `- ${c.id}: ${c.name}, ${c.role}. ${c.personality} Wears: ${describeSpec(c)}.`).join("\n")}
+
+Staging rules:
+- stage.actors lists every cast member visible in the scene with a starting mark (or seat) from that set. 1-3 actors per scene.
+- Beats are the physical acting, timed as fractions of the scene (t0..t1 between 0 and 1). Give each visible actor 1-4 beats. Speakers should talk/gesture while speaking and REACT when others speak (nod, shocked, laugh, cross_arms...). Leave no one frozen.
+- Props: declare every prop the scene uses with a unique id (e.g. "box1", "sneaker1"). A package delivered mid-scene gets appearAt. For an unboxing: a package prop + a sneaker/hoodie_folded prop with appearAt ≈ the unbox_reveal beat, open_box then unbox_reveal.
+- Phones appear in hand automatically for use_phone/scroll_phone; with screen "brand" they show the ${getBrand().name} logo card (never invented UI text).
+- Camera: vary shot sizes and moves across scenes (wide establishing, medium two_shot, close_up reactions, insert on a prop, low_angle hero, over_shoulder, top_down on unboxing). camera.subjects = who the shot is about.
+- Keep scenes physically possible: walk_to before acting somewhere else; don't put two actors on one mark.`;
+}
+
+export async function writeStudioScript(req: ScriptRequest): Promise<Script> {
+  const brand = getBrand();
+  const all = getCharacters();
+  const cast = all.filter((c) => req.castIds.includes(c.id));
+  const castList = cast.length ? cast : all.slice(0, 3);
+  const budget = WORD_BUDGET[req.duration];
+  const hook = req.brief?.hookArchetype ?? HOOK_ARCHETYPES[Math.floor(Math.random() * HOOK_ARCHETYPES.length)];
+  const cta = req.brief?.ctaVariant ?? brand.ctaOptions[Math.floor(Math.random() * brand.ctaOptions.length)];
+
+  const system = `${buildSystemPrompt(brand)
+    .replace(/Your output feeds AI image \+ video generators[^\n]*/, "Your output drives a real 3D animation engine, so staging must be concrete and use only its building blocks.")
+    .replace(/- Characters never speak on camera[^\n]*\n/, "")}
+
+## Dialogue (this format has lip-synced characters)
+- Characters TALK on camera with their own voices. Mix in-character dialogue with optional short narrator lines (speaker "narrator"). At least half the spoken words are character dialogue.
+- Every line is short (max ~14 words), sounds like real people talking, and fits the character's personality.
+- The very first line is the hook (first 1-3 seconds).
+- The story has a real arc: BEGINNING (setup + problem/curiosity), MIDDLE (discovery/attempt/twist with ${brand.name}), END (payoff + CTA). Fill "acts" and tag each scene's act.
+
+${engineGuide(castList)}`;
+
+  const user = `Write and stage a ${req.duration}-second 3D cartoon video.
+
+TOPIC: ${req.topic}
+CATEGORY: ${req.category}
+USE THESE CAST IDS: ${castList.map((c) => c.id).join(", ")}
+LENGTH: ${budget.words[0]}-${budget.words[1]} spoken words total across ${Math.max(3, budget.scenes[0] - 2)}-${budget.scenes[1] - 2} scenes (about 2.7 words per second). Each scene is 2.5-6 seconds.
+HOOK ARCHETYPE: ${hook}
+CTA DIRECTION: ${cta}
+${req.brief?.storyline ? `STORYLINE TO FOLLOW: ${req.brief.storyline}\n` : ""}${req.brief?.environments?.length ? `PREFERRED SETS: ${req.brief.environments.join("; ")}\n` : ""}${req.extraDirection ? `EXTRA DIRECTION FROM THE PRODUCER: ${req.extraDirection}\n` : ""}${req.avoid?.length ? `ALREADY USED ON THE CHANNEL (be fresh): ${req.avoid.slice(0, 25).join(" | ")}\n` : ""}
+hashtags: 5-8 relevant lowercase tags without '#'. Include ${brand.name.toLowerCase()}.`;
+
+  const out = await generateJson<Out>({ system, user, schema: schemas() as z.ZodType<Out>, label: "script-3d" });
+  return normalizeStudioScript(out, castList.map((c) => c.id));
+}
+
+export function normalizeStudioScript(out: Out, castIds: string[]): Script {
+  const valid = new Set([...castIds, ...getCharacters().map((c) => c.id)]);
+  let lastSet = "bedroom";
+  const scenes = out.scenes.map((s, i) => {
+    const actorIds = [...new Set(s.stage.actors.map((a) => a.id).filter((id) => valid.has(id)))];
+    const raw: Partial<Stage> = {
+      ...s.stage,
+      actors: s.stage.actors.map((a) => ({ id: a.id, mark: a.mark, emotion: a.emotion, holding: a.holding || undefined })),
+      props: s.stage.props.map((p) => ({ id: p.id, type: p.type, at: p.at, appearAt: p.appearAt < 0 ? undefined : p.appearAt })),
+      beats: s.stage.beats.map((b) => ({ ...b, target: b.target || undefined, prop: b.prop || undefined, emotion: b.emotion || undefined })),
+      camera: { ...s.stage.camera, target: s.stage.camera.target || undefined },
+    };
+    const { stage } = sanitizeStage(raw, actorIds, lastSet);
+    lastSet = stage.set;
+    const lines = s.lines
+      .filter((l) => l.text.trim())
+      .map((l) => ({ speaker: l.speaker === "narrator" || valid.has(l.speaker) ? l.speaker : "narrator", text: l.text.trim(), emotion: l.emotion }));
+    return studioScene({
+      narration: lines.map((l) => l.text).join(" "),
+      estDuration: s.estDuration,
+      visual: s.description,
+      characters: actorIds,
+      lines,
+      stage,
+      transitionIn: i === 0 ? "cut" : s.transitionIn,
+      sfx: s.sfx,
+      emphasis: s.emphasis.slice(0, 3),
+      onScreenText: s.onScreenText?.trim() || "",
+      brandMoment: i === 0 && s.brandMoment === "device-popup" ? "none" : s.brandMoment,
+    });
+  });
+  const script: Script = {
+    title: out.title,
+    logline: out.logline,
+    acts: out.acts,
+    hookArchetype: out.hookArchetype,
+    hookText: out.hookText,
+    thumbnailText: out.thumbnailText,
+    cta: out.cta,
+    caption: out.caption,
+    hashtags: out.hashtags.map((h) => h.replace(/^#/, "").replace(/\s+/g, "").toLowerCase()).filter(Boolean),
+    musicPrompt: out.musicPrompt,
+    scenes,
+  };
+  script.warnings = checkCompliance(script);
+  return script;
+}
+
+/** A scene for the 3D engine, with the AI-only description fields derived from the stage. */
+export function studioScene(partial: Partial<Scene>): Scene {
+  const sc = blankScene({ cameraFx: "none", ...partial });
+  syncDerivedFields(sc);
+  return sc;
+}
+
+/** Keep the human-readable fields (environment, camera, actions) in step with the stage. */
+export function syncDerivedFields(sc: Scene): void {
+  const st = sc.stage;
+  if (!st) return;
+  sc.narration = (sc.lines ?? []).map((l) => l.text).join(" ");
+  sc.characters = st.actors.map((a) => a.id);
+  sc.environment = `${st.set.replace(/_/g, " ")} (${st.timeOfDay})`;
+  sc.camera = `${st.camera.shot.replace(/_/g, " ")}, ${st.camera.move.replace(/_/g, " ")}`;
+  sc.props = st.props.map((p) => p.type);
+  sc.characterActions = st.beats.map((b) => `${b.actor} ${b.action.replace(/_/g, " ")}${b.target ? ` → ${b.target}` : ""}`).join("; ");
+  sc.cameraFx = "none";
+}
+
+/** An empty, valid 3D scene to start a hand-written script from. */
+export function blankStudioScene(castIds: string[]): Scene {
+  const ids = castIds.slice(0, 2);
+  const { stage } = sanitizeStage({ set: "bedroom", timeOfDay: "golden", actors: ids.map((id) => ({ id })), beats: [], props: [], camera: { shot: ids.length > 1 ? "two_shot" : "medium", move: "push_in" } }, ids);
+  return studioScene({
+    transitionIn: "cut",
+    visual: "",
+    stage,
+    lines: [{ speaker: ids[0] ?? "narrator", text: "", emotion: "happy" }],
+  });
+}

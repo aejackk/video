@@ -1,6 +1,6 @@
 import type {
   AnimationStyle, Batch, BatchOptions, BrandKit, Category, Character, DurationTarget, NarratorConfig,
-  Project, ProviderStatus, Script, Settings, VideoModelInfo,
+  Project, ProviderStatus, RenderEngine, RenderQuality, Script, Settings, VideoModelInfo,
 } from "../../shared/types";
 
 export type ProjectWithMeta = Project & {
@@ -11,6 +11,7 @@ export interface ProjectSummary {
   id: string; createdAt: string; topic: string; category: Category; duration: DurationTarget; styleId: string;
   status: Project["status"]; busy?: string | null; title?: string; hookText?: string; batchId?: string;
   render: Project["render"]; thumbnail?: string; approved: boolean; scenes: number; scenesDone: number; lastError?: string;
+  engine: "ai" | "blender";
 }
 
 export interface Catalog {
@@ -22,6 +23,26 @@ export interface Catalog {
   recommendedVoices: { id: string; name: string; gender: string }[];
   openaiVoices: string[];
   durations: DurationTarget[];
+  engine: EngineCatalog;
+}
+
+export interface EngineCatalog {
+  sets: Record<string, { marks: string[]; seats: string[]; surfaces: string[]; props: string[] }>;
+  setDescriptions: Record<string, string>;
+  actions: string[];
+  emotions: string[];
+  shots: string[];
+  moves: string[];
+  props: string[];
+  timeOfDay: string[];
+  tops: string[];
+  bottoms: string[];
+  shoes: string[];
+  hairStyles: string[];
+  accessories: string[];
+  bodyTypes: string[];
+  species: string[];
+  characterDefaults: Record<string, unknown>;
 }
 
 export interface Voice { id: string; name: string; gender?: string; accent?: string; description?: string; previewUrl?: string; provider: "elevenlabs" | "openai" }
@@ -44,7 +65,9 @@ export const media = (rel?: string, bust?: string) => (rel ? `/media/${rel}${bus
 
 export const api = {
   catalog: () => req<Catalog>("GET", "/api/catalog"),
-  status: () => req<{ providers: ProviderStatus[]; finalReady: boolean; finalProblems: string[]; brandReady: boolean; referralSet: boolean }>("GET", "/api/status"),
+  status: () =>
+    req<{ providers: ProviderStatus[]; finalReady: boolean; finalProblems: string[]; blenderReady: boolean; blenderProblems: string[]; brandReady: boolean; referralSet: boolean }>(
+      "GET", "/api/status"),
   settings: () => req<Settings & { keySources: Record<string, string> }>("GET", "/api/settings"),
   saveSettings: (s: Partial<Settings>) => req<Settings & { keySources: Record<string, string> }>("PUT", "/api/settings", s),
   voices: () => req<{ eleven: Voice[]; elevenError?: string; recommended: Catalog["recommendedVoices"]; openai: Voice[] }>("GET", "/api/voices"),
@@ -74,7 +97,12 @@ export const api = {
   },
   projects: () => req<ProjectSummary[]>("GET", "/api/projects"),
   project: (id: string) => req<ProjectWithMeta>("GET", `/api/projects/${id}`),
-  createProject: (b: { topic: string; category: Category; duration: DurationTarget; styleId: string; castIds: string[]; narrator?: NarratorConfig; extraDirection?: string; blank?: boolean }) =>
+  characterPreview: (id: string, force = false) => req<Character[]>("POST", `/api/characters/${id}/preview`, { force }),
+  buildLibrary: () => req<{ path: string; url: string }>("POST", "/api/library/build"),
+  createProject: (b: {
+    topic: string; category: Category; duration: DurationTarget; styleId: string; castIds: string[]; narrator?: NarratorConfig; extraDirection?: string; blank?: boolean;
+    engine?: RenderEngine; renderQuality?: RenderQuality; fps?: 30 | 60;
+  }) =>
     req<ProjectWithMeta>("POST", "/api/projects", b),
   patchProject: (id: string, b: Partial<Project>) => req<ProjectWithMeta>("PATCH", `/api/projects/${id}`, b),
   deleteProject: (id: string) => req("DELETE", `/api/projects/${id}`),
@@ -84,7 +112,10 @@ export const api = {
   voice: (id: string, force = false) => req("POST", `/api/projects/${id}/voice`, { force }),
   produce: (id: string, mode: "final" | "animatic", render = true) => req("POST", `/api/projects/${id}/produce`, { mode, render }),
   render: (id: string) => req("POST", `/api/projects/${id}/render`),
-  regenerateScene: (id: string, sceneId: string, what: "keyframe" | "clip" | "both", mode: "final" | "animatic", promptNotes?: string) =>
+  storyboard: (id: string, sceneId?: string) => req("POST", `/api/projects/${id}/storyboard`, { sceneId }),
+  cancel: (id: string) => req<{ cancelled: number }>("POST", `/api/projects/${id}/cancel`),
+  blendUrl: (id: string, sceneId: string) => `/api/projects/${id}/scenes/${sceneId}/blend`,
+  regenerateScene: (id: string, sceneId: string, what: "keyframe" | "clip" | "both" | "storyboard" | "render", mode: "final" | "animatic", promptNotes?: string) =>
     req("POST", `/api/projects/${id}/scenes/${sceneId}/regenerate`, { what, mode, promptNotes }),
   publish: (id: string) =>
     req<{ title: string; tiktok: string; instagram: string; youtube: { title: string; description: string }; hashtags: string[]; referralLink: string; pinnedComment: string }>(
