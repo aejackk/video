@@ -37,9 +37,12 @@ Measured on a 4-core cloud CPU with **no GPU** (software OpenGL):
 | Quality | Renderer | Per frame (1080×1920 output) | 30 s video (900 frames) |
 |---|---|---|---|
 | Draft | Workbench (flat studio light) | ~1–3 s | ~20–45 min |
-| Standard | EEVEE at 540×960, 8 samples, upscaled | ~8–20 s | ~2–5 h |
-| Final | EEVEE at 1080×1920 | ~30–60 s | many hours |
+| Standard | EEVEE at 540×960, 8 samples, upscaled | ~10–11 s (measured) | ~1.3 h on twos, ~2.7 h full |
+| Final | EEVEE at 1080×1920 | ~30–45 s (estimated) | many hours |
 | Cycles | path traced, denoised | ~10–40 s at 540×960 | hours |
+
+Measured example: the 9.9 s two-scene test video ([docs/samples/sample-standard.mp4](docs/samples/sample-standard.mp4)) took
+23 min end to end at Standard, on twos (storyboard 15 s, dialogue 8 s, scenes 15.0 + 7.2 min, edit about 1 min).
 
 **Animate on twos** (Settings → 3D engine) holds every pose for two frames, the classic cartoon look, and halves
 these times. On a desktop with a modern NVIDIA, AMD or Apple Silicon GPU, EEVEE renders take well under a second per
