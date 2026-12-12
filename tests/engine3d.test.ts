@@ -70,3 +70,39 @@ test("dialogue lines are laid back to back with lip-sync timings on the shared t
   assert.ok(out.words.every((w, i) => i === 0 || w.start >= out.words[i - 1].start));
   assert.ok(out.duration > l3.end!);
 });
+
+test("3D script schema converts to JSON schema and model output normalises into renderable scenes", async () => {
+  const { z } = await import("zod");
+  const { schemas, normalizeStudioScript } = await import("../server/pipeline/story3d.js");
+  const js = z.toJSONSchema(schemas()) as { properties: Record<string, unknown> };
+  assert.ok(js.properties.scenes && js.properties.acts);
+  const out = {
+    title: "T", logline: "L", acts: { beginning: "b", middle: "m", end: "e" }, hookArchetype: "h", hookText: "WAIT", thumbnailText: "x",
+    cta: "Sign up", caption: "c", hashtags: ["#Litbuy"], musicPrompt: "m",
+    scenes: [
+      {
+        description: "d", act: "beginning" as const, estDuration: 3,
+        lines: [{ speaker: "kai", text: "It shipped?", emotion: "shocked" }, { speaker: "ghost", text: "boo", emotion: "happy" }],
+        stage: {
+          set: "bedroom", timeOfDay: "night",
+          actors: [{ id: "kai", mark: "desk", emotion: "worried", holding: "" }],
+          props: [{ id: "p1", type: "package", at: "desk", appearAt: -1 }],
+          beats: [{ actor: "kai", action: "open_box", t0: 0.2, t1: 0.6, target: "", prop: "p1", emotion: "" }],
+          camera: { shot: "close_up", move: "push_in", subjects: ["kai"], target: "", angle: "left" as const },
+          screen: "brand" as const,
+        },
+        transitionIn: "whip" as const, sfx: "", emphasis: ["shipped"], onScreenText: "", brandMoment: "device-popup" as const,
+      },
+    ],
+  };
+  const s = normalizeStudioScript(out as never, ["kai"]);
+  const sc = s.scenes[0];
+  assert.equal(sc.transitionIn, "cut");
+  assert.equal(sc.brandMoment, "none", "no logo pop-up on the hook scene");
+  assert.equal(sc.lines![1].speaker, "narrator", "unknown speakers fall back to the narrator");
+  assert.equal(sc.narration, "It shipped? boo");
+  assert.equal(sc.stage!.props[0].appearAt, undefined);
+  assert.equal(sc.stage!.beats[0].prop, "p1");
+  assert.equal(sc.cameraFx, "none");
+  assert.deepEqual(s.hashtags, ["litbuy"]);
+});

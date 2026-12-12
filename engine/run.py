@@ -70,7 +70,7 @@ def item_in_hand(kind):
 def build_scene(job, fps, for_storyboard=False):
     t_start = time.time()
     duration = float(job.get("duration", 4.0))
-    seed = int(job.get("seed", 1))
+    seed = int(job.get("seed") or 1)
     scn = bpy.context.scene
     set_opts = dict(job.get("set") or {})
     set_opts.setdefault("seed", seed)
@@ -389,6 +389,7 @@ def save_blend(path):
 def mode_scene(job):
     fps = configure(job)
     actors, info, n = build_scene(job, fps)
+    look.finalize_lights(job.get("preset", "draft"))
     out = job.get("output") or {}
     if out.get("blend"):
         save_blend(out["blend"])
@@ -406,6 +407,7 @@ def mode_storyboard(job):
     job["anim_step"] = 2
     fps = configure(job)
     actors, info, n = build_scene(job, fps, for_storyboard=True)
+    look.finalize_lights(job.get("preset", "draft"))
     stills = (job.get("output") or {}).get("stills") or []
     for i, st in enumerate(stills):
         render_still(st["path"], min(max(0, n - 1), int(float(st["time"]) * fps)))

@@ -12,7 +12,7 @@ import { blankScene, buildSystemPrompt, checkCompliance, type ScriptRequest, WOR
 const TRANSITIONS = ["cut", "whip", "zoom", "slide", "circle", "fade", "wipe", "pixel", "radial"] as const;
 const BRAND_MOMENTS = ["none", "device-popup", "logo-reveal"] as const;
 
-function schemas() {
+export function schemas() {
   const m = manifest();
   const e = <T extends string>(xs: T[]) => z.enum(xs as [T, ...T[]]);
   const Line = z.object({

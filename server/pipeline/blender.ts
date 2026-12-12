@@ -204,7 +204,10 @@ async function screenImages(brand: BrandKit, mode: "brand" | "neutral"): Promise
 const PRESET: Record<RenderQuality, string> = { draft: "draft", standard: "standard", final: "final", cycles: "cycles" };
 
 function seedOf(s: string): number {
-  return parseInt(hashString(s).slice(0, 6), 16) % 100000;
+  // FNV-1a: deterministic per scene id, always a finite integer.
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+  return h % 100000;
 }
 
 /** Scene length on the render timeline: its slot plus the overlap the next transition needs. */
