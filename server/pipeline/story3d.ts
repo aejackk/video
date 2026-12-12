@@ -98,16 +98,11 @@ Staging rules:
 - Keep scenes physically possible: walk_to before acting somewhere else; don't put two actors on one mark.`;
 }
 
-export async function writeStudioScript(req: ScriptRequest): Promise<Script> {
+/** The writer's full brief: brand rules, dialogue rules and the engine's building blocks. Shared by
+ * the API writer and by Claude Code (`npm run studio -- guide`), so both follow the same rules. */
+export function studioSystemPrompt(castList: Character[]): string {
   const brand = getBrand();
-  const all = getCharacters();
-  const cast = all.filter((c) => req.castIds.includes(c.id));
-  const castList = cast.length ? cast : all.slice(0, 3);
-  const budget = WORD_BUDGET[req.duration];
-  const hook = req.brief?.hookArchetype ?? HOOK_ARCHETYPES[Math.floor(Math.random() * HOOK_ARCHETYPES.length)];
-  const cta = req.brief?.ctaVariant ?? brand.ctaOptions[Math.floor(Math.random() * brand.ctaOptions.length)];
-
-  const system = `${buildSystemPrompt(brand)
+  return `${buildSystemPrompt(brand)
     .replace(/Your output feeds AI image \+ video generators[^\n]*/, "Your output drives a real 3D animation engine, so staging must be concrete and use only its building blocks.")
     .replace(/- Characters never speak on camera[^\n]*\n/, "")}
 
@@ -119,6 +114,18 @@ export async function writeStudioScript(req: ScriptRequest): Promise<Script> {
 
 ${engineGuide(castList)}`;
 
+}
+
+export async function writeStudioScript(req: ScriptRequest): Promise<Script> {
+  const brand = getBrand();
+  const all = getCharacters();
+  const cast = all.filter((c) => req.castIds.includes(c.id));
+  const castList = cast.length ? cast : all.slice(0, 3);
+  const budget = WORD_BUDGET[req.duration];
+  const hook = req.brief?.hookArchetype ?? HOOK_ARCHETYPES[Math.floor(Math.random() * HOOK_ARCHETYPES.length)];
+  const cta = req.brief?.ctaVariant ?? brand.ctaOptions[Math.floor(Math.random() * brand.ctaOptions.length)];
+
+  const system = studioSystemPrompt(castList);
   const user = `Write and stage a ${req.duration}-second 3D cartoon video.
 
 TOPIC: ${req.topic}
@@ -134,7 +141,7 @@ hashtags: 5-8 relevant lowercase tags without '#'. Include ${brand.name.toLowerC
   return normalizeStudioScript(out, castList.map((c) => c.id));
 }
 
-export function normalizeStudioScript(out: Out, castIds: string[]): Script {
+export function normalizeStudioScript(out: Out, castIds: string[], fixes?: string[]): Script {
   const valid = new Set([...castIds, ...getCharacters().map((c) => c.id)]);
   let lastSet = "bedroom";
   const scenes = out.scenes.map((s, i) => {
@@ -146,7 +153,8 @@ export function normalizeStudioScript(out: Out, castIds: string[]): Script {
       beats: s.stage.beats.map((b) => ({ ...b, target: b.target || undefined, prop: b.prop || undefined, emotion: b.emotion || undefined })),
       camera: { ...s.stage.camera, target: s.stage.camera.target || undefined },
     };
-    const { stage } = sanitizeStage(raw, actorIds, lastSet);
+    const { stage, fixes: f } = sanitizeStage(raw, actorIds, lastSet);
+    if (fixes) fixes.push(...f.map((x) => `Scene ${i + 1}: ${x}`));
     lastSet = stage.set;
     const lines = s.lines
       .filter((l) => l.text.trim())
@@ -180,6 +188,45 @@ export function normalizeStudioScript(out: Out, castIds: string[]): Script {
   };
   script.warnings = checkCompliance(script);
   return script;
+}
+
+/**
+ * Parse a hand-written studio script (e.g. written by Claude Code). Optional fields get the same
+ * defaults the API writer would have filled; everything else is checked against the engine schema.
+ */
+export function parseStudioScript(raw: unknown): { ok: true; out: Out } | { ok: false; errors: string[] } {
+  const r = structuredClone(raw ?? {}) as Record<string, any>;
+  const str = (o: Record<string, any>, k: string, d = "") => { if (o[k] == null) o[k] = d; };
+  for (const k of ["logline", "hookArchetype", "thumbnailText", "cta", "caption", "musicPrompt"]) str(r, k);
+  if (r.hookText == null) r.hookText = "";
+  r.acts ??= { beginning: "", middle: "", end: "" };
+  r.hashtags ??= [];
+  const acts = ["beginning", "middle", "end"];
+  for (const [i, sc] of (Array.isArray(r.scenes) ? r.scenes : []).entries()) {
+    if (!sc || typeof sc !== "object") continue;
+    str(sc, "description"); str(sc, "sfx"); str(sc, "onScreenText");
+    sc.act ??= acts[Math.min(2, Math.floor((i / Math.max(1, r.scenes.length)) * 3))];
+    sc.transitionIn ??= i === 0 ? "cut" : "whip";
+    sc.emphasis ??= [];
+    sc.brandMoment ??= "none";
+    sc.lines ??= [];
+    for (const l of sc.lines) if (l && typeof l === "object") l.emotion ??= "happy";
+    sc.estDuration ??= Math.max(2.5, ((sc.lines as { text?: string }[]).map((l) => l?.text ?? "").join(" ").split(/\s+/).filter(Boolean).length) / 2.7 + 0.6);
+    const st = (sc.stage ??= {});
+    st.timeOfDay ??= "day";
+    st.screen ??= "brand";
+    st.props ??= [];
+    st.beats ??= [];
+    st.actors ??= [];
+    for (const a of st.actors) if (a && typeof a === "object") { a.mark ??= ""; a.emotion ??= "happy"; a.holding ??= ""; }
+    for (const p of st.props) if (p && typeof p === "object") { p.at ??= "floor"; p.appearAt ??= -1; }
+    for (const b of st.beats) if (b && typeof b === "object") { b.target ??= ""; b.prop ??= ""; b.emotion ??= ""; }
+    const cam = (st.camera ??= {});
+    cam.shot ??= "medium"; cam.move ??= "static"; cam.subjects ??= []; cam.target ??= ""; cam.angle ??= "front";
+  }
+  const res = schemas().safeParse(r);
+  if (res.success) return { ok: true, out: res.data as Out };
+  return { ok: false, errors: res.error.issues.map((x) => `${x.path.join(".") || "(root)"}: ${x.message}`) };
 }
 
 /** A scene for the 3D engine, with the AI-only description fields derived from the stage. */

@@ -22,7 +22,7 @@ Topic ─▶ Claude: story (beginning/middle/end) + dialogue + staging (sets, ma
 | Part | Where | Cost |
 |---|---|---|
 | **3D animation**: modelling, rigging, acting, lip sync, cameras, lighting, rendering | **Blender, locally** (`engine/*.py`, driven via bpy) | Free. Uses your CPU/GPU and time. |
-| Story, dialogue and staging | Anthropic API (Claude Opus 5.5) | A few cents per script |
+| Story, dialogue and staging | Claude Code writes it (part of your Claude Code usage), or the Anthropic API from the dashboard | API: a few cents per script |
 | Voices (several male and female), SFX, music | ElevenLabs API | Covered by an ElevenLabs plan |
 | Editing, captions, branding | ffmpeg, locally | Free |
 | *Optional* AI engine: AI keyframes + image-to-video | fal.ai (Nano Banana Pro, Kling 3.0, Seedance 2.0, Veo 3.1) | ≈ $4–9 per 30s video |
@@ -95,6 +95,26 @@ Then:
 
 **Batch studio** plans N different videos (different hooks, storylines, lead characters, sets and CTAs, avoiding
 titles already in your library) and can stop at scripts, continue to storyboards, or render everything.
+
+## Making videos with Claude Code (no script-writer API key)
+
+Claude Code can write the scripts itself, so the studio does not need an Anthropic API key. Open the repo in
+Claude Code and ask for a video, for example "make a 15 s video about checking QC photos with Kai and Nova".
+`CLAUDE.md` and the `/make-video` skill walk it through these steps:
+
+```bash
+npm run -s studio -- guide kai nova --duration 15             # brand rules, verified facts, sets/actions/props/shots
+npm run -s studio -- check scripts/videos/qc-wrong-color.json # validate the script Claude wrote
+npm run -s studio -- new scripts/videos/qc-wrong-color.json --quality standard
+npm run -s studio -- storyboard <id>                          # draft stills to review, plus an editable .blend per scene
+npm run -s studio -- update <id> <file> && npm run -s studio -- storyboard <id> 2   # fix one scene and redraw it
+npm run -s studio -- render <id>                              # voices, Blender scenes, final MP4 (resumable)
+npm run -s studio -- show <id>                                # MP4 path, caption, hashtags, referral link
+npm run -s studio -- make a.json b.json --quality draft       # batch: new, storyboard and render for each file
+```
+
+Voices, music and SFX still come from ElevenLabs, and rendering still runs in Blender on your machine.
+Projects made this way also appear in the dashboard.
 
 ## The 3D engine (`engine/`)
 

@@ -106,3 +106,24 @@ test("3D script schema converts to JSON schema and model output normalises into 
   assert.equal(sc.cameraFx, "none");
   assert.deepEqual(s.hashtags, ["litbuy"]);
 });
+
+test("hand-written (Claude Code) scripts parse with defaults and the example passes cleanly", async () => {
+  const fs = await import("node:fs");
+  const { parseStudioScript, normalizeStudioScript } = await import("../server/pipeline/story3d.js");
+  const raw = JSON.parse(fs.readFileSync(new URL("../scripts/videos/qc-wrong-color.json", import.meta.url), "utf8"));
+  const res = parseStudioScript(raw);
+  assert.ok(res.ok, res.ok ? "" : res.errors.join("\n"));
+  const fixes: string[] = [];
+  const script = normalizeStudioScript(res.out, raw.cast, fixes);
+  assert.deepEqual(fixes, []);
+  assert.deepEqual(script.warnings ?? [], []);
+  assert.equal(script.scenes.length, 4);
+  assert.equal(script.scenes[0].transitionIn, "cut");
+  assert.equal(script.scenes[1].stage!.props[0].type, "hoodie_folded");
+  // Minimal scene: only lines + set + actors; the rest is defaulted.
+  const min = parseStudioScript({ title: "x", scenes: [{ lines: [{ speaker: "kai", text: "hi" }], stage: { set: "cafe", actors: [{ id: "kai" }] } }] });
+  assert.ok(min.ok);
+  // Wrong enum values are reported with their path.
+  const bad = parseStudioScript({ title: "x", scenes: [{ lines: [], stage: { set: "moon", actors: [] } }] });
+  assert.ok(!bad.ok && bad.errors.some((e) => e.startsWith("scenes.0.stage.set")));
+});

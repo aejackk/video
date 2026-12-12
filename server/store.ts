@@ -112,31 +112,34 @@ export function listBatches(): Batch[] {
  * paying for a new generation.
  */
 export function recoverInterrupted(): void {
-  for (const p of listProjects()) {
-    let changed = false;
-    const fix = (a: { status: string; error?: string }) => {
-      if (a.status === "running" || a.status === "queued") {
-        a.status = "failed";
-        a.error = "Interrupted by a server restart. Retry to resume.";
-        changed = true;
-      }
-    };
-    for (const s of p.script?.scenes ?? []) {
-      fix(s.keyframe);
-      fix(s.clip);
-      fix(s.sfxAudio);
-    }
-    fix(p.voice);
-    fix(p.music);
-    fix(p.render);
-    if (p.busy) {
-      p.busy = null;
+  for (const p of listProjects()) if (resetInterrupted(p, "Interrupted by a server restart. Retry to resume.")) saveProject(p);
+}
+
+/** Clear in-flight markers on one project (busy flag, running assets). Returns true if anything changed. */
+export function resetInterrupted(p: Project, reason: string): boolean {
+  let changed = false;
+  const fix = (a: { status: string; error?: string }) => {
+    if (a.status === "running" || a.status === "queued") {
+      a.status = "failed";
+      a.error = reason;
       changed = true;
     }
-    if (p.status === "generating" || p.status === "rendering" || p.status === "scripting") {
-      p.status = p.status === "scripting" ? "draft" : "failed";
-      changed = true;
-    }
-    if (changed) saveProject(p);
+  };
+  for (const s of p.script?.scenes ?? []) {
+    fix(s.keyframe);
+    fix(s.clip);
+    fix(s.sfxAudio);
   }
+  fix(p.voice);
+  fix(p.music);
+  fix(p.render);
+  if (p.busy) {
+    p.busy = null;
+    changed = true;
+  }
+  if (p.status === "generating" || p.status === "rendering" || p.status === "scripting") {
+    p.status = p.status === "scripting" ? "draft" : "failed";
+    changed = true;
+  }
+  return changed;
 }

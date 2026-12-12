@@ -1,0 +1,280 @@
+{
+  "topic": "Checking QC photos before your order ships",
+  "category": "entertaining",
+  "duration": 15,
+  "cast": [
+    "kai",
+    "nova"
+  ],
+  "title": "Wrong color?",
+  "logline": "Kai panics that his new hoodie is the wrong color until Nova shows him the QC photos.",
+  "acts": {
+    "beginning": "Kai is scared his hoodie will arrive in the wrong color.",
+    "middle": "Nova shows him Litbuy's warehouse QC photos.",
+    "end": "Kai checks the photos, loves the color and ships it."
+  },
+  "hookArchetype": "relatable problem",
+  "hookText": "WRONG COLOR??",
+  "thumbnailText": "CHECK FIRST",
+  "cta": "Create your free Litbuy account: link in bio.",
+  "caption": "check the QC photos before it ships",
+  "hashtags": [
+    "litbuy",
+    "streetwear",
+    "qcphotos",
+    "haul",
+    "fitcheck"
+  ],
+  "musicPrompt": "playful bouncy lofi hip hop beat",
+  "scenes": [
+    {
+      "description": "Kai scrolls his order on his phone and panics; Nova strolls in.",
+      "act": "beginning",
+      "sfx": "record scratch",
+      "lines": [
+        {
+          "speaker": "kai",
+          "text": "Bro... what if my hoodie shows up the wrong color?",
+          "emotion": "worried"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "golden",
+        "actors": [
+          {
+            "id": "kai",
+            "mark": "center",
+            "emotion": "worried"
+          },
+          {
+            "id": "nova",
+            "mark": "door"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "kai",
+            "action": "scroll_phone",
+            "t0": 0,
+            "t1": 0.55
+          },
+          {
+            "actor": "kai",
+            "action": "facepalm",
+            "t0": 0.6,
+            "t1": 1,
+            "emotion": "worried"
+          },
+          {
+            "actor": "nova",
+            "action": "walk_to",
+            "t0": 0.2,
+            "t1": 0.7,
+            "target": "left"
+          },
+          {
+            "actor": "nova",
+            "action": "cross_arms",
+            "t0": 0.72,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "two_shot",
+          "move": "push_in",
+          "subjects": [
+            "kai",
+            "nova"
+          ]
+        }
+      }
+    },
+    {
+      "description": "At the warehouse QC table, Nova picks up the folded hoodie and holds it up to the camera.",
+      "act": "middle",
+      "transitionIn": "whip",
+      "sfx": "camera shutter click",
+      "lines": [
+        {
+          "speaker": "nova",
+          "text": "Relax. Litbuy takes QC photos at the warehouse, so you check it first.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "qc_station",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "nova",
+            "mark": "qc_table",
+            "emotion": "smug"
+          }
+        ],
+        "props": [
+          {
+            "id": "hoodie1",
+            "type": "hoodie_folded",
+            "at": "qc_table"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "nova",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.35
+          },
+          {
+            "actor": "nova",
+            "action": "pick_up",
+            "t0": 0.35,
+            "t1": 0.55,
+            "prop": "hoodie1"
+          },
+          {
+            "actor": "nova",
+            "action": "show_item",
+            "t0": 0.55,
+            "t1": 1,
+            "prop": "hoodie1",
+            "emotion": "proud"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "nova"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Back in the bedroom, Kai checks the photos on his phone and celebrates; Nova gives a thumbs up.",
+      "act": "end",
+      "transitionIn": "zoom",
+      "sfx": "cash-register ding",
+      "brandMoment": "device-popup",
+      "lines": [
+        {
+          "speaker": "kai",
+          "text": "Okay, the color is perfect. Ship it!",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "golden",
+        "actors": [
+          {
+            "id": "kai",
+            "mark": "center",
+            "emotion": "excited"
+          },
+          {
+            "id": "nova",
+            "mark": "left",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "kai",
+            "action": "use_phone",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "kai",
+            "action": "celebrate",
+            "t0": 0.55,
+            "t1": 1,
+            "emotion": "excited"
+          },
+          {
+            "actor": "nova",
+            "action": "nod",
+            "t0": 0.1,
+            "t1": 0.45
+          },
+          {
+            "actor": "nova",
+            "action": "thumbs_up",
+            "t0": 0.55,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "two_shot",
+          "move": "pull_out",
+          "subjects": [
+            "kai",
+            "nova"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Both on the brand studio backdrop: Nova waves the CTA while Kai dances.",
+      "act": "end",
+      "transitionIn": "circle",
+      "sfx": "pop",
+      "brandMoment": "logo-reveal",
+      "onScreenText": "Link in bio",
+      "lines": [
+        {
+          "speaker": "nova",
+          "text": "Making a Litbuy account is free. Link in bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "studio",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "nova",
+            "mark": "left",
+            "emotion": "happy"
+          },
+          {
+            "id": "kai",
+            "mark": "right",
+            "emotion": "excited"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "nova",
+            "action": "wave",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "nova",
+            "action": "point",
+            "t0": 0.55,
+            "t1": 1
+          },
+          {
+            "actor": "kai",
+            "action": "dance",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "two_shot",
+          "move": "static",
+          "subjects": [
+            "nova",
+            "kai"
+          ]
+        }
+      }
+    }
+  ]
+}
