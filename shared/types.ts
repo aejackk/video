@@ -335,6 +335,8 @@ export interface BrandKit {
   facts: string[];
   /** Official offers confirmed by the user (e.g. "40% off shipping"): the only discount wording scripts may use. */
   offers: string[];
+  /** Real names the user approved for factual mentions in narration (e.g. a designer's past fashion houses). Never drawn as logos. */
+  approvedNames?: string[];
   /** Phrases that must never appear. */
   bannedPhrases: string[];
   ctaOptions: string[];

@@ -10,7 +10,7 @@
     "worker"
   ],
   "title": "The jeans that changed menswear",
-  "logline": "Ace tells the story of the skinny black jean: the baggy nineties, Hedi Slimane making menswear razor thin in Paris, the rock bands that spread it, its comeback, and how to wear and get the look today with Litbuy.",
+  "logline": "Ace tells the story of the skinny black jean: the baggy nineties, Hedi Slimane making menswear razor thin at Dior Homme, then Saint Laurent and Celine, the rock bands that spread it, its comeback, and how to wear and get the look today with Litbuy.",
   "acts": {
     "beginning": "Ace points at his jeans: these changed menswear, and it started in Paris. Rewind to the baggy late nineties.",
     "middle": "Hedi Slimane flips everything razor thin in Paris, inspired by young rock musicians; a legendary designer slims down to fit the clothes; indie bands spread it; malls make it normal; he doubles down years later; baggy returns.",
@@ -130,7 +130,7 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "Around two thousand, designer Hedi Slimane flips it. Razor-thin suits, painted-on black jeans.",
+          "text": "Two thousand, Dior Homme. Hedi Slimane flips it. Razor-thin suits, painted-on black jeans.",
           "emotion": "determined"
         }
       ],
@@ -195,7 +195,7 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "His inspiration? Young rock musicians. He was obsessed with their scruffy, skinny style.",
+          "text": "His inspiration? Young rock musicians and their scruffy, skinny style.",
           "emotion": "thinking"
         }
       ],
@@ -431,7 +431,7 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "Years later, at another Paris house, Hedi doubled down. Leather, boots, pure rock.",
+          "text": "Then Saint Laurent, then Celine. Hedi doubled down. Leather, boots, pure rock.",
           "emotion": "proud"
         }
       ],
@@ -581,7 +581,7 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "Want a pair? Find them on Litbuy. They buy it for you.",
+          "text": "Want the cut? Find slim black pairs on Litbuy. They buy it for you.",
           "emotion": "happy"
         }
       ],

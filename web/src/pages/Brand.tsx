@@ -108,6 +108,11 @@ export function BrandPage() {
             <textarea rows={2} value={(b.offers ?? []).join("\n")} onChange={(e) => set({ offers: lines(e.target.value) })} />
           </div>
           <div className="card col">
+            <h2>Approved names</h2>
+            <p className="muted small">Real names (designers' fashion houses, for example) that scripts may say as facts, one per line. They are never drawn as logos.</p>
+            <textarea rows={2} value={(b.approvedNames ?? []).join("\n")} onChange={(e) => set({ approvedNames: lines(e.target.value) })} />
+          </div>
+          <div className="card col">
             <h2>Calls to action</h2>
             <textarea rows={4} value={b.ctaOptions.join("\n")} onChange={(e) => set({ ctaOptions: lines(e.target.value) })} />
             <Field label="Banned phrases (comma separated; flagged by the claim checker and forbidden to the writer)">
