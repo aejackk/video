@@ -456,7 +456,7 @@ def mode_manifest(job):
            "timeOfDay": list(look.TIME_OF_DAY.keys()), "tops": list(character.TOPS.keys()),
            "bottoms": ["sticks", "skirt"] + list(character.PANTS.keys()), "shoes": ["chunky", "hightops", "runners", "boots", "slides"],
            "hairStyles": ["messy", "spiky", "buzz", "curly", "afro", "puffs", "buns", "long", "bob", "braids", "slick", "mohawk", "locs", "bald"],
-           "accessories": ["chain", "sunglasses", "glasses", "beanie", "bucket_hat", "cap", "cap_back", "headphones", "crossbody", "backpack", "earrings", "scarf", "watch", "tote"],
+           "accessories": list(character.ACCESSORIES), "patterns": list(character.PATTERNS), "layers": ["", "vest"], "metals": ["gold", "silver"],
            "species": ["human", "robot", "box"], "hats": sorted(character.HATS), "bodyTypes": list(character.BODY.keys()),
            "characterDefaults": character.DEFAULT}
     for i, sid in enumerate(sets.SETS):

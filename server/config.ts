@@ -64,7 +64,7 @@ export const DEFAULT_SETTINGS: Settings = {
   video: { provider: "fal", falModel: "fal-ai/kling-video/v3/pro/image-to-video", resolution: "1080p" },
   tts: { provider: "elevenlabs", elevenModel: "eleven_v4", openaiModel: "gpt-4o-mini-tts" },
   audio: { music: "elevenlabs", sfx: "elevenlabs", musicVolume: 0.16, sfxVolume: 0.55 },
-  captions: { font: "Lilita One", uppercase: true, wordsPerChunk: 3, position: 0.66 },
+  captions: { font: "Inter Black", uppercase: true, wordsPerChunk: 3, position: 0.68 },
   concurrency: { images: 3, videos: 3 },
   defaults: {
     narrator: { provider: "elevenlabs", voiceId: "TX3LPaxmHKxFdv7VOQHJ", voiceName: "Liam", speed: 1.08, stability: 0.4, style: 0.35 },
@@ -88,6 +88,8 @@ function deepMerge<T>(base: T, over: unknown): T {
 export function getSettings(): Settings {
   const stored = readJson<Partial<Settings>>(SETTINGS_FILE, {});
   const s = deepMerge(DEFAULT_SETTINGS, stored);
+  // The old bubbly caption default moved to the black & white Inter look.
+  if (s.captions.font === "Lilita One" && s.captions.position === 0.66) s.captions = { ...s.captions, font: "Inter Black", position: 0.68 };
   // Environment variables win over stored keys.
   s.keys = {
     anthropic: process.env.ANTHROPIC_API_KEY || s.keys.anthropic,
@@ -172,9 +174,14 @@ export function saveBrand(patch: Partial<BrandKit>): BrandKit {
 const CHAR_FILE = path.join(DATA_DIR, "characters", "characters.json");
 
 export function getCharacters(): Character[] {
-  const stored = readJson<Character[]>(CHAR_FILE, []);
+  // Stored copies of built-ins only override the defaults when they were saved against the
+  // current revision; built-ins that were retired (builtIn without a current default) are dropped.
+  const stored = readJson<Character[]>(CHAR_FILE, []).filter((c) => !c.builtIn || DEFAULT_CHARACTERS.some((d) => d.id === c.id));
   const byId = new Map(stored.map((c) => [c.id, c]));
-  const merged: Character[] = DEFAULT_CHARACTERS.map((d) => ({ ...d, ...(byId.get(d.id) ?? {}), builtIn: true }));
+  const merged: Character[] = DEFAULT_CHARACTERS.map((d) => {
+    const s = byId.get(d.id);
+    return s && s.rev === d.rev ? { ...d, ...s, builtIn: true } : { ...d };
+  });
   for (const c of stored) if (!DEFAULT_CHARACTERS.some((d) => d.id === c.id)) merged.push(c);
   return merged;
 }

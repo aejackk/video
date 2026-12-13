@@ -69,6 +69,9 @@ export const STYLES: AnimationStyle[] = [
  */
 const v = (voiceId: string, voiceName: string, speed = 1.05, stability = 0.4, style = 0.4) => ({ provider: "elevenlabs" as const, voiceId, voiceName, speed, stability, style });
 
+/** Bump when the built-in looks change: stored edits made against an older revision are dropped. */
+export const CHARACTER_REV = 2;
+
 export const DEFAULT_CHARACTERS: Character[] = [
   {
     id: "kai",
@@ -76,23 +79,25 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "Host / sneakerhead",
     personality: "Hyped, curious, funny, always hunting for fresh fits. Reacts big.",
     appearance:
-      "Kai: round pale head with dot eyes, thick dark brows and a messy dark-brown tufted haircut; bean-shaped body in a glossy black puffer jacket over a cream tee, a chunky gold chain, olive cargo pants, cream chunky sneakers with orange panels; thin black noodle arms and legs",
+      "Kai: round pale head with dot eyes, thick dark brows and a messy dark-brown tufted haircut; bean body in a glossy black puffer over a cream tee, layered gold choker and long silver chain, gold and silver rings, gold watch, black crossbody bag, olive camo cargo pants, cream chunky sneakers with orange panels; thin black noodle limbs",
     references: {},
     builtIn: true,
-    spec: { hairStyle: "messy", hairColor: "#2B1A12", top: "puffer", topColor: "#1E1E24", innerColor: "#F4F1EA", bottom: "cargo", bottomColor: "#6B6A4E", shoes: "chunky", shoeColor: "#F4F1EA", shoeColor2: "#E2552B", accessories: ["chain"] },
+    rev: CHARACTER_REV,
+    spec: { hairStyle: "messy", hairColor: "#2B1A12", top: "puffer", topColor: "#1E1E24", innerColor: "#F4F1EA", bottom: "cargo", bottomColor: "#6B6A4E", bottomPattern: "camo", shoes: "chunky", shoeColor: "#F4F1EA", shoeColor2: "#E2552B", accessories: ["chains", "rings", "watch", "crossbody"], gearColor: "#16161C" },
     voice: v("TX3LPaxmHKxFdv7VOQHJ", "Liam", 1.08),
   },
   {
-    id: "nova",
-    name: "Nova",
+    id: "jax",
+    name: "Jax",
     role: "Streetwear stylist",
-    personality: "Confident, witty, effortlessly cool, explains things clearly and teases Kai.",
+    personality: "Smooth, confident and witty. Always the best-dressed in the room, explains things clearly and teases Kai.",
     appearance:
-      "Nova: round warm-brown head with dot eyes and two high black hair puffs, small hoop earrings; slim bean body in a burgundy varsity jacket with cream sleeves and a big letter patch, light-wash baggy jeans, cream high-tops with burgundy panels",
+      "Jax: round warm-brown head with dot eyes under a glossy black durag with tails; bean body in a burgundy varsity jacket with cream sleeves and a letter patch over a white tee, silver chain and stud earring, silver rings and bracelet, light-wash baggy jeans, cream high-tops with burgundy panels",
     references: {},
     builtIn: true,
-    spec: { skinTone: "#8D5A3B", hairStyle: "puffs", hairColor: "#1A1010", top: "varsity", topColor: "#7B2C3A", topColor2: "#F1E6D2", accentColor: "#F1E6D2", bottom: "baggy_jeans", bottomColor: "#5D7FA8", shoes: "hightops", shoeColor: "#F4F1EA", shoeColor2: "#7B2C3A", accessories: ["earrings"], bodyType: "slim" },
-    voice: v("cgSgspJ2msm6clMCkdW9", "Jessica", 1.05),
+    rev: CHARACTER_REV,
+    spec: { skinTone: "#8D5A3B", hairStyle: "buzz", hairColor: "#1A1010", top: "varsity", topColor: "#7B2C3A", topColor2: "#F1E6D2", accentColor: "#F1E6D2", bottom: "baggy_jeans", bottomColor: "#7E9CC2", shoes: "hightops", shoeColor: "#F4F1EA", shoeColor2: "#7B2C3A", accessories: ["durag", "chain_silver", "stud", "rings", "bracelet"], hatColor: "#141418", metal: "silver", bodyType: "slim" },
+    voice: v("cjVigY5qzO86Huf0OWal", "Eric", 1.06, 0.45, 0.35),
   },
   {
     id: "dex",
@@ -100,10 +105,11 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "The beginner",
     personality: "Skeptical, anxious first-timer who makes every beginner mistake, lovable.",
     appearance:
-      "Dex: round freckled head with dot eyes and messy ginger-brown hair under a tan bucket hat; stocky bean body in a green chevron knit sweater, thin black noodle legs, charcoal chunky sneakers with lime accents",
+      "Dex: round freckled head with dot eyes and messy ginger-brown hair under a tan bucket hat; stocky bean body in a teal and cream colour-block windbreaker, black crossbody bag, gold watch, black shorts with tall white striped socks, white runners with lime accents",
     references: {},
     builtIn: true,
-    spec: { skinTone: "#F2D2B6", hairStyle: "messy", hairColor: "#6B3E1E", top: "sweater", topColor: "#4F7A3A", bottom: "sticks", shoes: "chunky", shoeColor: "#2B2B33", shoeColor2: "#C8D84A", accessories: ["bucket_hat"], hatColor: "#D9C7A0", bodyType: "stocky" },
+    rev: CHARACTER_REV,
+    spec: { skinTone: "#F2D2B6", hairStyle: "messy", hairColor: "#6B3E1E", top: "windbreaker", topColor: "#2F7F7A", topColor2: "#EFE6D2", accentColor: "#C8D84A", bottom: "shorts", bottomColor: "#22222A", shoes: "runners", shoeColor: "#F4F1EA", shoeColor2: "#C8D84A", accessories: ["bucket_hat", "crossbody", "watch", "socks"], hatColor: "#D9C7A0", bodyType: "stocky" },
     voice: v("iP95p4xoKVk53GoZ742B", "Chris", 1.0, 0.45),
   },
   {
@@ -112,23 +118,25 @@ export const DEFAULT_CHARACTERS: Character[] = [
     role: "Fashion insider",
     personality: "Laid-back, dry humour, knows every drop. Says a lot with one raised eyebrow.",
     appearance:
-      "Zee: tall, round tan head with dot eyes, shoulder-length black locs and black sunglasses; black leather jacket over a red tee, silver chain, wide cream trousers, brown boots",
+      "Zee: tall, round tan head with dot eyes, shoulder-length black locs and black sunglasses; black leather jacket over a red tee, layered gold and silver chains, silver rings and bracelet, a wallet chain, wide cream trousers, brown boots",
     references: {},
     builtIn: true,
-    spec: { skinTone: "#C68B5E", hairStyle: "locs", hairColor: "#1A120E", top: "leather_jacket", topColor: "#18161A", innerColor: "#D94A3A", bottom: "wide_trousers", bottomColor: "#C9B79A", shoes: "boots", shoeColor: "#3A2A20", accessories: ["sunglasses", "chain"], bodyType: "tall" },
+    rev: CHARACTER_REV,
+    spec: { skinTone: "#C68B5E", hairStyle: "locs", hairColor: "#1A120E", top: "leather_jacket", topColor: "#18161A", innerColor: "#D94A3A", bottom: "wide_trousers", bottomColor: "#C9B79A", shoes: "boots", shoeColor: "#3A2A20", accessories: ["sunglasses", "chains", "rings", "bracelet", "wallet_chain"], metal: "silver", bodyType: "tall" },
     voice: v("IKne3meq5aSn9XLyUdCD", "Charlie", 1.0, 0.5, 0.3),
   },
   {
-    id: "mira",
-    name: "Mira",
-    role: "Haul queen",
-    personality: "Bubbly, organised, loves unboxing and comparing QC photos.",
+    id: "milo",
+    name: "Milo",
+    role: "Haul king",
+    personality: "Bubbly, organised, lives for unboxings and comparing QC photos.",
     appearance:
-      "Mira: round pale head with big round eyes and long honey-blonde hair, white headphones around the neck; mid-blue denim jacket over a white tee, black mini skirt, a crossbody bag, white runners with pink accents",
+      "Milo: round light-tan head with dot eyes and dark curly hair under a black ribbed beanie; red-and-black plaid flannel over a white tee under a black puffer vest, gold chain, rings, black backpack, dark baggy jeans, white chunky sneakers with black panels",
     references: {},
     builtIn: true,
-    spec: { skinTone: "#F3E3D3", hairStyle: "long", hairColor: "#D9A35A", top: "denim_jacket", topColor: "#6E8DB5", innerColor: "#F4F1EA", bottom: "skirt", bottomColor: "#2B2B3B", shoes: "runners", shoeColor: "#F4F1EA", shoeColor2: "#F28BB0", accessories: ["crossbody", "headphones"], eyeStyle: "round" },
-    voice: v("hpp4J3VqNfWAUOO0d1Us", "Bella", 1.06),
+    rev: CHARACTER_REV,
+    spec: { skinTone: "#E9C2A0", hairStyle: "curly", hairColor: "#24160F", top: "flannel", topColor: "#B3262E", innerColor: "#F4F1EA", layer: "vest", layerColor: "#17171C", bottom: "baggy_jeans", bottomColor: "#2E3D5C", shoes: "chunky", shoeColor: "#F4F1EA", shoeColor2: "#1E1E24", accessories: ["beanie", "chain", "rings", "backpack"], hatColor: "#18181D", gearColor: "#18181D" },
+    voice: v("bIHbv24MWmeRgasZH58o", "Will", 1.08, 0.45, 0.4),
   },
   {
     id: "bo",
@@ -139,8 +147,9 @@ export const DEFAULT_CHARACTERS: Character[] = [
       "Bo: a friendly bean-shaped robot with a light-grey shell, a dark screen face with glowing cyan eyes and smile, thin black noodle arms and legs",
     references: {},
     builtIn: true,
+    rev: CHARACTER_REV,
     spec: { species: "robot", bodyColor: "#C9D2DE", glowColor: "#6CF0FF" },
-    voice: v("bIHbv24MWmeRgasZH58o", "Will", 1.1, 0.55, 0.2),
+    voice: v("N2lVS1w4EtoT3dr4eOWO", "Callum", 1.1, 0.55, 0.2),
   },
   {
     id: "parcel",
@@ -151,8 +160,9 @@ export const DEFAULT_CHARACTERS: Character[] = [
       "Parcel: a living cardboard shipping box with a drawn-on face (dot eyes, small smile), packing tape across the top and thin black noodle arms and legs",
     references: {},
     builtIn: true,
+    rev: CHARACTER_REV,
     spec: { species: "box", bodyType: "kid" },
-    voice: v("FGY2WhTYpPnrIDTdsKH5", "Laura", 1.1),
+    voice: v("CwhRBWXzGAHq8TQ4Fs17", "Roger", 1.08),
   },
 ];
 

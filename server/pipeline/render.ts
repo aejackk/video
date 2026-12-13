@@ -176,7 +176,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
       const pi = idx++;
       args.push("-loop", "1", "-t", total.toFixed(2), "-i", card);
       vf.push(`[${pi}:v]format=rgba,fade=t=in:st=${st.toFixed(2)}:d=0.18:alpha=1,fade=t=out:st=${(en - 0.2).toFixed(2)}:d=0.2:alpha=1[pop${k}]`);
-      vf.push(`${v}[pop${k}]overlay=x=(W-w)/2:y='760-max(0,1-(t-${st.toFixed(2)})/0.22)*120':enable='between(t,${st.toFixed(2)},${en.toFixed(2)})'[vp${k}]`);
+      vf.push(`${v}[pop${k}]overlay=x=(W-w)/2:y='700-max(0,1-(t-${st.toFixed(2)})/0.22)*120':enable='between(t,${st.toFixed(2)},${en.toFixed(2)})'[vp${k}]`);
       v = `[vp${k}]`;
     });
   }
@@ -186,7 +186,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
     const card = await endCard(brand, { cta: brand.endCardText || "Sign up on Litbuy", sub }, path.join(work, "endcard.png"));
     const ei = idx++;
     args.push("-loop", "1", "-t", total.toFixed(2), "-i", card);
-    vf.push(`${v}drawbox=x=0:y=0:w=iw:h=ih:color=black@0.45:t=fill:enable='gte(t,${endStart.toFixed(2)})'[vdim]`);
+    vf.push(`${v}drawbox=x=0:y=0:w=iw:h=ih:color=black@0.8:t=fill:enable='gte(t,${endStart.toFixed(2)})'[vdim]`);
     vf.push(`[${ei}:v]format=rgba,fade=t=in:st=${endStart.toFixed(2)}:d=0.3:alpha=1[ecard]`);
     vf.push(`[vdim][ecard]overlay=x=0:y='max(0,(1-(t-${endStart.toFixed(2)})/0.3)*160)':enable='gte(t,${endStart.toFixed(2)})'[vend]`);
     v = "[vend]";

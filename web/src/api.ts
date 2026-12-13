@@ -40,6 +40,9 @@ export interface EngineCatalog {
   shoes: string[];
   hairStyles: string[];
   accessories: string[];
+  patterns?: string[];
+  layers?: string[];
+  metals?: string[];
   bodyTypes: string[];
   species: string[];
   characterDefaults: Record<string, unknown>;

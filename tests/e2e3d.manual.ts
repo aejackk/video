@@ -20,23 +20,23 @@ if (logo) {
 }
 saveSettings({ audio: { music: "none", sfx: "none", musicVolume: 0.16, sfxVolume: 0.5 }, blender: { path: "", quality, concurrency: 1, onTwos: true, timeoutMinutes: 60 } });
 
-const p = newProject({ topic: "Kai's first haul arrives", category: "entertaining", duration: 15, castIds: ["kai", "nova"], engine: "blender", renderQuality: quality });
+const p = newProject({ topic: "Kai's first haul arrives", category: "entertaining", duration: 15, castIds: ["kai", "jax"], engine: "blender", renderQuality: quality });
 const s1 = sanitizeStage(
   {
     set: "bedroom",
     timeOfDay: "golden",
-    actors: [{ id: "kai", mark: "center", emotion: "worried" }, { id: "nova", mark: "entrance" }],
+    actors: [{ id: "kai", mark: "center", emotion: "worried" }, { id: "jax", mark: "entrance" }],
     props: [],
     beats: [
       { actor: "kai", action: "scroll_phone", t0: 0, t1: 0.45 },
       { actor: "kai", action: "shocked", t0: 0.45, t1: 0.7, emotion: "shocked" },
-      { actor: "nova", action: "walk_to", t0: 0.1, t1: 0.55, target: "left" },
-      { actor: "nova", action: "wave", t0: 0.6, t1: 0.9 },
+      { actor: "jax", action: "walk_to", t0: 0.1, t1: 0.55, target: "left" },
+      { actor: "jax", action: "wave", t0: 0.6, t1: 0.9 },
     ],
-    camera: { shot: "two_shot", move: "push_in", subjects: ["kai", "nova"], angle: "front" },
+    camera: { shot: "two_shot", move: "push_in", subjects: ["kai", "jax"], angle: "front" },
     screen: "brand",
   },
-  ["kai", "nova"],
+  ["kai", "jax"],
 ).stage;
 const s2 = sanitizeStage(
   {
@@ -55,7 +55,7 @@ const s2 = sanitizeStage(
 p.script = {
   title: "The haul is here",
   logline: "Kai doubts his first order until it lands on the porch.",
-  acts: { beginning: "Kai panics over his order", middle: "Nova reassures him", end: "The box arrives" },
+  acts: { beginning: "Kai panics over his order", middle: "Jax reassures him", end: "The box arrives" },
   hookArchetype: "reaction",
   hookText: "WAIT... IT CAME?",
   thumbnailText: "IT CAME",
@@ -64,7 +64,7 @@ p.script = {
   hashtags: ["litbuy"],
   musicPrompt: "lofi hip hop",
   scenes: [
-    studioScene({ transitionIn: "cut", visual: "Kai doubts", stage: s1, lines: [{ speaker: "kai", text: "Wait... my order actually shipped?", emotion: "shocked" }, { speaker: "nova", text: "Told you. Check the photos.", emotion: "smug" }] }),
+    studioScene({ transitionIn: "cut", visual: "Kai doubts", stage: s1, lines: [{ speaker: "kai", text: "Wait... my order actually shipped?", emotion: "shocked" }, { speaker: "jax", text: "Told you. Check the photos.", emotion: "smug" }] }),
     studioScene({ transitionIn: "whip", visual: "Unboxing", stage: s2, lines: [{ speaker: "kai", text: "No way. They're perfect!", emotion: "excited" }] }),
   ],
 };

@@ -63,14 +63,18 @@ export function chunkWords(words: WordTiming[], maxWords: number, maxChars = 18)
   return chunks;
 }
 
+/**
+ * Caption look: black & white only. Bold sans (Inter Black), white text with a heavy black outline.
+ * The chunk being spoken shows at reduced opacity and the current word pops to full white, a
+ * little larger. Hook title = white on a black bar; on-screen stickers = black on a white bar.
+ */
 export function buildAss(input: CaptionInput): string {
-  const { brand, settings } = input;
-  const font = settings.font || "Lilita One";
-  const y = Math.round(1920 * (settings.position || 0.66));
+  const { settings } = input;
+  const font = settings.font || CAPTION_FONT;
+  const y = Math.round(1920 * (settings.position || 0.68));
   const white = assColor("#FFFFFF");
   const black = assColor("#000000");
-  const hi = assColor(brand.colors.accent);
-  const emph = assColor(brand.colors.primary);
+  const dim = "&H80&"; // inactive words: 50% opaque
 
   const header = `[Script Info]
 ScriptType: v4.00+
@@ -82,39 +86,35 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,${font},94,${white},${white},${black},${assColor("#000000", 0x60)},0,0,0,0,100,100,1,0,1,8,5,5,60,60,0,1
-Style: Hook,${font},88,${black},${black},${assColor(brand.colors.accent)},${assColor("#000000", 0x50)},0,0,0,0,100,100,1,0,3,22,0,5,80,80,0,1
-Style: Sticker,${font},66,${assColor(brand.colors.secondary)},${white},${white},${assColor("#000000", 0x70)},0,0,0,0,100,100,1,0,3,16,4,5,80,80,0,1
+Style: Cap,${font},88,${white},${white},${black},${assColor("#000000", 0x80)},0,0,0,0,100,100,0,0,1,8,4,5,50,50,0,1
+Style: Hook,${font},80,${white},${white},${black},${assColor("#000000", 0xff)},0,0,0,0,100,100,1,0,3,26,0,5,80,80,0,1
+Style: Sticker,${font},58,${black},${black},${white},${assColor("#000000", 0xff)},0,0,0,0,100,100,1,0,3,18,0,5,80,80,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 `;
   const lines: string[] = [];
 
-  // Hook title: big boxed text that slams in over the first ~2.3 seconds.
+  // Hook title: black bar that drops in over the first ~2.3 seconds.
   if (input.hookText.trim()) {
     const hook = clean(settings.uppercase ? input.hookText.toUpperCase() : input.hookText);
-    const hookLines = wrapHook(hook);
-    lines.push(
-      `Dialogue: 5,${ts(0.05)},${ts(Math.min(2.4, input.duration))},Hook,,0,0,0,,{\\pos(540,360)\\frz-3\\fad(60,220)\\fscx40\\fscy40\\t(0,160,\\fscx108\\fscy108)\\t(160,260,\\fscx100\\fscy100)}${hookLines}`,
-    );
+    const end = Math.min(2.4, input.duration);
+    lines.push(`Dialogue: 5,${ts(0.05)},${ts(end)},Hook,,0,0,0,,{\\move(540,300,540,360,0,180)\\fad(80,200)\\fscx92\\fscy92\\t(0,180,\\fscx100\\fscy100)}${wrapHook(hook)}`);
   }
 
-  // Stickers: short on-screen text that pops in during a scene.
+  // Stickers: short on-screen text in an inverted (black on white) bar.
   for (const s of input.scenes) {
     if (!s.onScreenText?.trim() || !s.timing) continue;
     const st = s.timing.start + 0.25;
     const en = Math.max(st + 0.8, s.timing.end - 0.15);
     const txt = clean(s.onScreenText.toUpperCase());
-    lines.push(
-      `Dialogue: 4,${ts(st)},${ts(en)},Sticker,,0,0,0,,{\\pos(540,560)\\frz4\\fad(40,120)\\fscx30\\fscy30\\t(0,140,\\fscx112\\fscy112)\\t(140,230,\\fscx100\\fscy100)}${txt}`,
-    );
+    lines.push(`Dialogue: 4,${ts(st)},${ts(en)},Sticker,,0,0,0,,{\\pos(540,560)\\fad(60,120)\\fscx85\\fscy85\\t(0,150,\\fscx100\\fscy100)}${txt}`);
   }
 
-  // Word-by-word captions: the spoken word pops and lights up; emphasis words stay coloured.
+  // Word-by-word captions.
   const emphasis = new Map<number, Set<string>>();
   input.scenes.forEach((s, i) => emphasis.set(i, new Set(s.emphasis.flatMap((e) => e.split(/\s+/)).map(norm).filter(Boolean))));
-  const chunks = chunkWords(input.words, Math.max(1, settings.wordsPerChunk || 3));
+  const chunks = chunkWords(input.words, Math.max(1, settings.wordsPerChunk || 3), 16);
   for (const c of chunks) {
     for (let k = 0; k < c.words.length; k++) {
       const evStart = k === 0 ? c.start : c.words[k].start;
@@ -125,18 +125,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if (settings.uppercase) text = text.toUpperCase();
         const isEmph = emphasis.get(w.scene)?.has(norm(w.word));
         if (j === k) {
-          const scale = isEmph ? 124 : 112;
-          return `{\\c${isEmph ? emph : hi}\\fscx${scale}\\fscy${scale}\\t(0,90,\\fscx${isEmph ? 112 : 100}\\fscy${isEmph ? 112 : 100})}${text}{\\c${white}\\fscx100\\fscy100}`;
+          const big = isEmph ? 118 : 108;
+          return `{\\1a&H00&\\3a&H00&\\fscx${big}\\fscy${big}\\t(0,100,\\fscx${isEmph ? 110 : 100}\\fscy${isEmph ? 110 : 100})}${text}{\\fscx100\\fscy100}`;
         }
-        if (isEmph) return `{\\c${emph}}${text}{\\c${white}}`;
-        return text;
+        return `{\\1a${dim}\\3a&H30&}${text}`;
       });
-      const intro = k === 0 ? "\\fad(50,0)" : "";
-      lines.push(`Dialogue: 2,${ts(evStart)},${ts(evEnd)},Cap,,0,0,0,,{\\pos(540,${y})${intro}}${parts.join(" ")}`);
+      // the chunk rises in slightly when it first appears
+      const intro = k === 0 ? `\\move(540,${y + 18},540,${y},0,120)\\fad(60,0)` : `\\pos(540,${y})`;
+      lines.push(`Dialogue: 2,${ts(evStart)},${ts(evEnd)},Cap,,0,0,0,,{${intro}}${parts.join(" ")}`);
     }
   }
   return header + lines.join("\n") + "\n";
 }
+
+export const CAPTION_FONT = "Inter Black";
 
 function wrapHook(text: string): string {
   if (text.length <= 16) return text;

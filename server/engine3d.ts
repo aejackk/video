@@ -26,6 +26,9 @@ export interface EngineManifest {
   shoes: string[];
   hairStyles: string[];
   accessories: string[];
+  patterns?: string[];
+  layers?: string[];
+  metals?: string[];
   bodyTypes: string[];
   species: string[];
   hats: string[];
@@ -172,5 +175,7 @@ export function describeSpec(c: Character): string {
   if (s.species === "robot") return "robot";
   if (s.species === "box") return "cardboard box mascot";
   const acc = Array.isArray(s.accessories) && s.accessories.length ? `, ${(s.accessories as string[]).join(", ")}` : "";
-  return `${s.top} + ${s.bottom} + ${s.shoes}${acc}`;
+  const top = `${s.topPattern ? `${s.topPattern} ` : ""}${s.top}${s.layer === "vest" ? " under a puffer vest" : ""}`;
+  const bottom = `${s.bottomPattern ? `${s.bottomPattern} ` : ""}${s.bottom}`;
+  return `${top} + ${bottom} + ${s.shoes}${acc}`.replace(/_/g, " ");
 }

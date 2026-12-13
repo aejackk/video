@@ -32,18 +32,23 @@ DEFAULT = {
     "hairStyle": "messy",        # messy | spiky | buzz | curly | afro | puffs | buns | long | bob | braids | slick | mohawk | locs | bald
     "hairColor": "#3B2418",
     "eyeStyle": "dot",           # dot | round
-    "top": "sweater",            # sweater | hoodie | puffer | varsity | denim_jacket | leather_jacket | tee | tracksuit | overshirt | trench
+    "top": "sweater",            # sweater | hoodie | puffer | varsity | denim_jacket | leather_jacket | tee | tracksuit | overshirt | trench | flannel | windbreaker | jersey
+    "topPattern": "",            # override fabric: camo | plaid | stripes | denim | leather | knit ...
+    "layer": "",                 # vest = puffer vest worn over the top
+    "layerColor": "#1E1E24",
     "topColor": "#4F7A3A",
     "topColor2": "",             # sleeves / panels (varsity sleeves...)
     "innerColor": "#F4F1EA",     # shirt under open jackets
     "accentColor": "#F4F1EA",
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
+    "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
     "shoes": "chunky",           # chunky | hightops | runners | boots | slides
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
-    "accessories": [],           # chain | sunglasses | glasses | beanie | bucket_hat | cap | cap_back | headphones | crossbody | backpack | earrings | scarf | watch | tote
+    "accessories": [],           # see ACCESSORIES
+    "metal": "gold",             # gold | silver (chains, rings, watch...)
     "hatColor": "",
     "gearColor": "#1F1F27",
     "limbColor": INK,
@@ -64,9 +69,17 @@ TOPS = {
     "tracksuit": ("fleece", True),
     "overshirt": ("cord", True),
     "trench": ("canvas", True),
+    "flannel": ("plaid", True),
+    "windbreaker": ("canvas", True),
+    "jersey": ("canvas", False),
 }
-OPEN_FRONT = {"puffer", "varsity", "denim_jacket", "leather_jacket", "tracksuit", "overshirt", "trench"}
-HATS = {"beanie", "cap", "cap_back", "bucket_hat"}
+PATTERNS = ["camo", "plaid", "stripes", "denim", "leather", "knit", "fleece", "cord", "canvas"]
+BOLD = {"camo": 0.5, "plaid": 0.45, "stripes": 0.55}
+ACCESSORIES = ["chain", "chain_silver", "chains", "pendant", "sunglasses", "glasses", "goggles", "beanie", "bucket_hat", "cap",
+               "cap_back", "durag", "headband", "headphones", "earrings", "stud", "bandana", "scarf", "watch", "rings", "bracelet",
+               "crossbody", "backpack", "tote", "wallet_chain", "socks"]
+OPEN_FRONT = {"puffer", "varsity", "denim_jacket", "leather_jacket", "tracksuit", "overshirt", "trench", "flannel"}
+HATS = {"beanie", "cap", "cap_back", "bucket_hat", "durag"}
 
 BODY = {
     #            height, width, head, leg
@@ -96,7 +109,26 @@ def spec_with_defaults(spec):
     if not s["hatColor"]:
         s["hatColor"] = shade(s["topColor"], 0.75)
     s["accessories"] = list(s.get("accessories") or [])
+    if s["topPattern"] not in PATTERNS:
+        s["topPattern"] = ""
+    if s["bottomPattern"] not in PATTERNS:
+        s["bottomPattern"] = ""
     return s
+
+
+def fabric(s, part):
+    """(pattern, contrast) for the top or bottom, honouring the pattern override."""
+    if part == "top":
+        pat = s["topPattern"] or TOPS[s["top"]][0]
+    else:
+        pat = s["bottomPattern"] or PANTS.get(s["bottom"], ("canvas",))[0]
+    return pat, BOLD.get(pat, 0.25)
+
+
+def metal_mat(s):
+    if s.get("metal") == "silver":
+        return toon("#D9DCE2", metallic=1.0, rough=0.2, name="silver")
+    return toon("#E3B341", metallic=1.0, rough=0.25, name="gold")
 
 
 def proportions(s):
@@ -284,7 +316,7 @@ def build(cid, spec, coll=None):
 def _body(ch):
     P, s, c = ch.P, ch.spec, ch.coll
     top = s["top"]
-    pattern, _ = TOPS[top]
+    pattern, contrast = fabric(s, "top")
     col, col2, acc = s["topColor"], s["topColor2"], s["accentColor"]
     R, H = P["bodyR"], P["bodyH"]
     bottom = P["bodyBottom"]
@@ -294,7 +326,7 @@ def _body(ch):
     if top == "puffer":
         R *= 1.08
     cz = bottom + H / 2
-    ch.attach(egg(f"{ch.id}_body", R, H, 0.84, (0, 0, cz), mat=toon(col, pattern=pattern), coll=c), "chest")
+    ch.attach(egg(f"{ch.id}_body", R, H, 0.84, (0, 0, cz), mat=toon(col, pattern=pattern, contrast=contrast), coll=c), "chest")
 
     def zl(z):
         return (z - cz) / (H / 2)
@@ -381,6 +413,35 @@ def _body(ch):
         ch.attach(torus(f"{ch.id}_collar", R * 0.5, 0.04, (0, 0, neck_z), shade(col, 0.92), coll=c), "chest")
     if top == "overshirt":
         ch.attach(torus(f"{ch.id}_collar", R * 0.46, 0.03, (0, 0, neck_z), shade(col, 0.88), coll=c), "chest")
+    if top == "flannel":
+        fm = toon(col, pattern=pattern, contrast=contrast)
+        ch.attach(torus(f"{ch.id}_collar", R * 0.47, 0.032, (0, 0, neck_z), mat=fm, coll=c), "chest")
+        for sign in (1, -1):
+            z = bottom + H * 0.66
+            pk = box(f"{ch.id}_fpocket{sign}", (R * 0.32, 0.02, 0.07), (R * 0.45 * sign, front(z, 0.86) - 0.012, z), None, mat=fm, bevel=0.01, coll=c, outline=0.003)
+            ch.attach(pk, "chest")
+    if top == "windbreaker":
+        # colour-blocked shell: contrasting yoke + half zip
+        yoke = egg(f"{ch.id}_yoke", R * 0.985, H * 0.26, 0.84, (0, 0, bottom + H * 0.74), mat=toon(col2 if col2 != col else acc, pattern="canvas", rough=0.3), coll=c, outline=0.004)
+        ch.attach(yoke, "chest")
+        ch.attach(torus(f"{ch.id}_collar", R * 0.45, 0.04, (0, 0, neck_z), mat=toon(shade(col, 0.9), rough=0.3), coll=c), "chest")
+        ch.attach(box(f"{ch.id}_zip", (0.012, 0.012, H * 0.3), (0, front(bottom + H * 0.8) - 0.008, bottom + H * 0.8), None, mat=toon("#C8C8CC", metallic=1.0, rough=0.25, name="chrome"), bevel=0, coll=c, outline=0), "chest")
+        ring(f"{ch.id}_hem", bottom + 0.05, 1.0, toon(shade(col, 0.8)), "spine")
+    if top == "jersey":
+        trim = toon(acc)
+        ch.attach(torus(f"{ch.id}_collar", R * 0.42, 0.026, (0, 0, neck_z), mat=trim, coll=c), "chest")
+        for sign in (1, -1):
+            ch.attach(egg(f"{ch.id}_side{sign}", R * 0.07, H * 0.85, 1.0, (R * 0.97 * sign, 0, cz - H * 0.04), acc, coll=c, outline=0), "chest")
+        ring(f"{ch.id}_hem", bottom + 0.05, 1.0, trim, "spine")
+    if s.get("layer") == "vest":
+        lc = s.get("layerColor") or "#1E1E24"
+        vm = toon(lc, pattern="puffer")
+        ch.attach(egg(f"{ch.id}_vest", R * 1.12, H * 0.86, 0.84, (0, 0, cz + H * 0.05), mat=vm, coll=c), "chest")
+        seam = toon(shade(lc, 0.6), rough=0.5)
+        for i in range(3):
+            ring(f"{ch.id}_vpuff{i}", cz + (-0.45 + i * 0.42) * H / 2, 1.1, seam, thick=0.009)
+        ch.attach(egg(f"{ch.id}_vgap", R * 0.18, H * 0.8, 4.2 * 0.84, (0, -0.012, cz + H * 0.07), s["topColor"], coll=c, outline=0.004), "chest")
+        ch.attach(torus(f"{ch.id}_vcollar", R * 0.47, 0.05, (0, 0, neck_z), mat=vm, coll=c), "chest")
 
 
 def _letter(ch, text, loc, size, color, rz=0.0):
@@ -401,10 +462,11 @@ def _letter(ch, text, loc, size, color, rz=0.0):
 def _arms(ch):
     P, s, c = ch.P, ch.spec, ch.coll
     top = s["top"]
-    pattern, long_sleeve = TOPS[top]
+    long_sleeve = TOPS[top][1]
+    pattern, contrast = fabric(s, "top")
     sleeve = s["topColor2"]
     ink = s["limbColor"]
-    smat = toon(sleeve, pattern=pattern if top != "varsity" else "leather")
+    smat = toon(sleeve, pattern=pattern if top != "varsity" else "leather", contrast=contrast)
     for side, sign in (("L", 1), ("R", -1)):
         x = P["shoulderX"] * sign
         sz = P["shoulderZ"]
@@ -420,7 +482,7 @@ def _arms(ch):
                 ch.attach(capsule(f"{ch.id}_slstripe_{side}", 0.012, P["upperArm"] - 0.02, (x + sr * 0.92 * sign, 0, sz - 0.01), s["accentColor"], coll=c, outline=0), f"upper_arm.{side}")
                 ch.attach(capsule(f"{ch.id}_slstripe2_{side}", 0.011, P["foreArm"] - 0.04, (x + sr * 0.8 * sign, 0, e), s["accentColor"], coll=c, outline=0), f"forearm.{side}")
         else:
-            if top == "tee":
+            if top in ("tee", "jersey"):
                 ch.attach(capsule(f"{ch.id}_sleeve_u_{side}", 0.055, 0.07, (x, 0, sz), None, coll=c, r2=0.05, outline=0.006, mat=smat), f"upper_arm.{side}")
             ch.attach(capsule(f"{ch.id}_uarm_{side}", P["limbR"], P["upperArm"], (x, 0, sz), ink, coll=c, outline=0), f"upper_arm.{side}")
             ch.attach(capsule(f"{ch.id}_farm_{side}", P["limbR"], P["foreArm"], (x, 0, e), ink, coll=c, outline=0), f"forearm.{side}")
@@ -450,8 +512,9 @@ def _legs(ch):
         thighL = P["hipJ"] - P["knee"]
         shinL = P["knee"] - P["ankle"]
         if kind in PANTS:
-            pat, r1, r2 = PANTS[kind]
-            pm = toon(col, pattern=pat)
+            _, r1, r2 = PANTS[kind]
+            pat, contrast = fabric(s, "bottom")
+            pm = toon(col, pattern=pat, contrast=contrast)
             ch.attach(capsule(f"{ch.id}_pant_u_{side}", r1, thighL, (hx, 0, P["hipJ"]), None, coll=c, r2=r1 * 0.95, outline=0.006, mat=pm), f"thigh.{side}")
             if kind == "cargo":
                 ch.attach(box(f"{ch.id}_cargo_{side}", (0.03, 0.08, 0.09), (hx + r1 * 0.95 * sign, 0, (P["hipJ"] + P["knee"]) / 2 - 0.02), None, mat=toon(shade(col, 0.9), pattern="canvas"), bevel=0.012, coll=c, outline=0.003), f"thigh.{side}")
@@ -682,7 +745,8 @@ def _accessories(ch):
     hz = ch.head_center.z
     Rx, Ry, Rz = ch.dims
     acc = set(s["accessories"])
-    gold = toon("#E3B341", metallic=1.0, rough=0.25, name="gold")
+    gold = metal_mat(s)
+    silver = toon("#D9DCE2", metallic=1.0, rough=0.2, name="silver")
     gear = s["gearColor"]
     hatc = s["hatColor"]
     ez = R * 0.06
@@ -725,11 +789,68 @@ def _accessories(ch):
         ch.attach(torus(f"{ch.id}_band", Rx * 1.1, 0.022, (0, 0, hz + 0.02), mat=m, rot=(math.pi / 2, 0, 0), coll=c, outline=0.004), "head")
         for sign in (1, -1):
             ch.attach(cylinder(f"{ch.id}_cup{sign}", R * 0.24, 0.07, (Rx * 1.04 * sign, 0, hz), None, mat=m, rot=(0, math.pi / 2, 0), coll=c, outline=0.004), "head")
-    if "chain" in acc:
-        chain = torus(f"{ch.id}_chain", P["bodyR"] * 0.5, 0.009, (0, -P["bodyR"] * 0.32, P["bodyTop"] - 0.05), mat=gold, coll=c, outline=0, minor_seg=6)
+    def necklace(name, mat, size, drop, thick=0.009, pendant=True):
+        chain = torus(f"{ch.id}_{name}", P["bodyR"] * size, thick, (0, -P["bodyR"] * 0.32 * (size / 0.5), P["bodyTop"] - drop), mat=mat, coll=c, outline=0, minor_seg=6)
         chain.rotation_euler = (1.05, 0, 0)
         ch.attach(chain, "chest")
-        ch.attach(sphere(f"{ch.id}_pendant", 0.028, (0, -P["bodyR"] * 0.8, P["bodyTop"] - 0.17), (1, 0.4, 1), None, mat=gold, coll=c, outline=0), "chest")
+        if pendant:
+            ch.attach(sphere(f"{ch.id}_{name}_pendant", 0.028, (0, -P["bodyR"] * 0.82, P["bodyTop"] - drop - 0.12 * (size / 0.5)), (1, 0.4, 1), None, mat=mat, coll=c, outline=0), "chest")
+
+    if "chain" in acc:
+        necklace("chain", gold, 0.5, 0.05)
+    if "chain_silver" in acc:
+        necklace("chain_s", silver, 0.5, 0.05)
+    if "chains" in acc:  # layered: short choker + long chain with a pendant
+        necklace("choker", gold, 0.4, 0.02, thick=0.011, pendant=False)
+        necklace("longchain", silver, 0.62, 0.08, thick=0.008)
+    if "pendant" in acc:
+        necklace("cord", toon("#1A1A1A"), 0.55, 0.06, thick=0.006, pendant=False)
+        ch.attach(box(f"{ch.id}_dogtag", (0.04, 0.012, 0.06), (0, -P["bodyR"] * 0.86, P["bodyTop"] - 0.2), None, mat=silver, bevel=0.008, coll=c, outline=0), "chest")
+    if "bandana" in acc:
+        bm = toon(s["accentColor"], pattern="plaid", contrast=0.35)
+        ch.attach(torus(f"{ch.id}_bandana", R * 0.42, 0.035, (0, 0, P["bodyTop"] - 0.03), mat=bm, coll=c, outline=0.004), "chest")
+        tri = cone(f"{ch.id}_bandana_tip", 0.09, 0.14, (0, -P["bodyR"] * 0.72, P["bodyTop"] - 0.12), None, mat=bm, rot=(math.pi, 0, 0), coll=c, outline=0.004)
+        tri.scale = (1, 0.25, 1)
+        ch.attach(tri, "chest")
+    if "durag" in acc:
+        dm = toon(hatc, rough=0.2, name=f"durag_{hatc}")
+        ch.attach(sphere(f"{ch.id}_durag", 1.0, (0, R * 0.02, hz + R * 0.06), (Rx * 1.04, Ry * 1.05, Rz * 1.06), None, mat=dm, coll=c, cut_below=0.12, segs=32, outline=0.01), "head")
+        for sign in (1, -1):
+            tail = box(f"{ch.id}_duragtail{sign}", (0.05, 0.012, R * 0.7), (0.03 * sign, Ry * 1.02, hz - R * 0.35), None, mat=dm, bevel=0.01, coll=c, outline=0.003)
+            tail.rotation_euler = (-0.25, 0, 0.12 * sign)
+            ch.attach(tail, "head")
+    if "headband" in acc:
+        hb = torus(f"{ch.id}_headband", Rx * 1.0, 0.03, (0, 0, hz + R * 0.42), mat=toon(s["accentColor"], pattern="rib"), coll=c, outline=0.004)
+        hb.scale = (1, Ry / Rx, 1)
+        ch.attach(hb, "head")
+    if "goggles" in acc:  # ski goggles pushed up on the forehead
+        gm = toon(gear, rough=0.3)
+        band = torus(f"{ch.id}_gogband", Rx * 1.02, 0.025, (0, 0, hz + R * 0.48), mat=gm, coll=c, outline=0.004)
+        band.scale = (1, Ry / Rx, 1)
+        ch.attach(band, "head")
+        lens = box(f"{ch.id}_goglens", (R * 0.9, 0.05, R * 0.3), ch.head_point((0, -1, 0.55), 0.03), None, mat=toon("#7FD3FF", rough=0.05, metallic=0.6, name="goglens"), bevel=0.04, coll=c, outline=0.006)
+        lens.rotation_euler = (-0.35, 0, 0)
+        ch.attach(lens, "head")
+    if "stud" in acc:
+        ch.attach(sphere(f"{ch.id}_stud", 0.016, (Rx * 0.99, -0.02, hz - R * 0.2), (1, 1, 1), None, mat=silver, coll=c, outline=0), "head")
+    wr_z = P["shoulderZ"] - P["upperArm"] - P["foreArm"]
+    if "rings" in acc:
+        for side, sign in (("L", 1), ("R", -1)):
+            for i in range(2):
+                ch.attach(torus(f"{ch.id}_ring{side}{i}", 0.015, 0.006, (P["shoulderX"] * sign + 0.012 * (i - 0.5), -0.03, wr_z - 0.05 - 0.012 * i), mat=gold if i == 0 else silver, rot=(math.pi / 2, 0, 0), coll=c, outline=0), f"hand.{side}")
+    if "bracelet" in acc:
+        ch.attach(torus(f"{ch.id}_bracelet", 0.028, 0.01, (P["shoulderX"], 0, wr_z + 0.035), mat=silver, coll=c, outline=0, minor_seg=6), "forearm.L")
+    if "wallet_chain" in acc:
+        # silver chain looping from the belt down the side of the left leg
+        x = P["hipX"] + 0.068
+        wc = torus(f"{ch.id}_walletchain", 0.05, 0.005, (x, -0.01, P["hipJ"] - 0.06), mat=silver, rot=(math.pi / 2, 0, 0.35), coll=c, outline=0, minor_seg=5)
+        wc.scale = (0.7, 1.5, 1)
+        ch.attach(wc, "thigh.L")
+    if "socks" in acc:
+        for side, sign in (("L", 1), ("R", -1)):
+            hx = P["hipX"] * sign
+            ch.attach(capsule(f"{ch.id}_sock_{side}", P["limbR"] * 1.9, 0.12, (hx, 0, P["ankle"] + 0.12), "#F6F4EF", coll=c, outline=0.004), f"shin.{side}")
+            ch.attach(torus(f"{ch.id}_sockstripe_{side}", P["limbR"] * 1.95, 0.007, (hx, 0, P["ankle"] + 0.1), s["accentColor"], coll=c, outline=0), f"shin.{side}")
     if "crossbody" in acc:
         strap = torus(f"{ch.id}_strap", P["bodyR"] * 1.02, 0.012, (0, 0, P["chest"]), gear, coll=c, outline=0)
         strap.rotation_euler = (0, 0.75, 0)

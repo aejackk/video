@@ -16,7 +16,7 @@ import random
 import bpy
 from mathutils import Matrix, Vector
 
-from common import angle_to, ease, lerp
+from common import angle_to, ease, lerp, smooth_series
 
 BODY_BONES = ["hips", "spine", "chest", "neck", "head",
               "upper_arm.L", "forearm.L", "hand.L", "upper_arm.R", "forearm.R", "hand.R",
@@ -601,33 +601,39 @@ def bake(actors, fps, duration, step=1):
         frames = list(range(0, n + 1, step))
         if frames[-1] != n:
             frames.append(n)
+        body = {}  # bone -> list of [x, y, z] per frame; smoothed before keying
+        hips_z, roots, yaws = [], [], []
         for f in frames:
             t = f / fps
             b, prev = a.beat_at(t)
             ctx = {"seated": a.seated_at(t)}
             pose = action_pose(a, b, t, ctx) if b else idle_pose(a, t)
-            if b and prev and t - b["start"] < 0.3 and prev["action"] != b["action"]:
+            if b and prev and t - b["start"] < BLEND_IN and prev["action"] != b["action"]:
+                # ease out of the previous action into this one
                 pp = action_pose(a, prev, min(t, prev["end"] - 1e-3), ctx)
-                pose = blend(pp, pose, ease((t - b["start"]) / 0.3))
+                pose = blend(pp, pose, ease((t - b["start"]) / BLEND_IN))
+            elif b and not prev and b["start"] > 0 and t - b["start"] < BLEND_IN:
+                pose = blend(idle_pose(a, t), pose, ease((t - b["start"]) / BLEND_IN))
+            elif not b and prev and t - prev["end"] < BLEND_OUT:
+                # settle back to idle instead of snapping
+                pp = action_pose(a, prev, prev["end"] - 1e-3, ctx)
+                pose = blend(pp, pose, ease((t - prev["end"]) / BLEND_OUT))
             ln = a.speaking_at(t)
             if ln and (not b or b["action"] in ("idle", "talk", "sit", "carry", "hands_on_hips")):
                 talk_layer(a, t, pose, 0.8)
-            # body keys
+            # body: collect, smoothed and keyed after the loop
             for name in BODY_BONES:
-                pb = pbs.get(name)
-                if pb is None:
-                    continue
-                v = pose.get(name, [0.0, 0.0, 0.0])
-                pb.rotation_euler = v
-                pb.keyframe_insert("rotation_euler", frame=f)
-            hips = pbs["hips"]
-            hips.location = (0.0, pose.get("hips_z", 0.0), 0.0)
-            hips.keyframe_insert("location", frame=f)
+                body.setdefault(name, []).append(list(pose.get(name, [0.0, 0.0, 0.0])))
+            hips_z.append(pose.get("hips_z", 0.0))
             p = a.position_at(t)
-            a.rig.location = (p.x, p.y, p.z + pose.get("root_z", 0.0))
-            a.rig.rotation_euler = (0, 0, a.yaw_at(t))
-            a.rig.keyframe_insert("location", frame=f)
-            a.rig.keyframe_insert("rotation_euler", frame=f)
+            roots.append([p.x, p.y, p.z + pose.get("root_z", 0.0)])
+            y = a.yaw_at(t)
+            if yaws:  # unwrap so smoothing never spins the long way round
+                while y - yaws[-1] > math.pi:
+                    y -= 2 * math.pi
+                while y - yaws[-1] < -math.pi:
+                    y += 2 * math.pi
+            yaws.append(y)
             # face
             emo = EMOTIONS[emotion_at(a, t)]
             fo = pose.get("face", {})
@@ -687,7 +693,36 @@ def bake(actors, fps, duration, step=1):
                 br.rotation_euler = (rot.x, rot.y + fs["brow_tilt"] * sign, rot.z)
                 br.keyframe_insert("location", frame=f)
                 br.keyframe_insert("rotation_euler", frame=f)
+        # Light Gaussian smoothing over time: removes pops between poses while keeping gestures,
+        # walk cycles and talk beats (~90% of a 2 Hz motion survives).
+        sig = SMOOTH_SECONDS * fps / step
+        for name, vals in body.items():
+            pb = pbs.get(name)
+            if pb is None:
+                continue
+            sm = [smooth_series([v[i] for v in vals], sig) for i in range(3)]
+            for k, f in enumerate(frames):
+                pb.rotation_euler = (sm[0][k], sm[1][k], sm[2][k])
+                pb.keyframe_insert("rotation_euler", frame=f)
+        hz = smooth_series(hips_z, sig)
+        rs = [smooth_series([r[i] for r in roots], sig * 0.6) for i in range(3)]
+        ys = smooth_series(yaws, sig * 1.5)
+        hips = pbs["hips"]
+        for k, f in enumerate(frames):
+            hips.location = (0.0, hz[k], 0.0)
+            hips.keyframe_insert("location", frame=f)
+            a.rig.location = (rs[0][k], rs[1][k], rs[2][k])
+            a.rig.rotation_euler = (0, 0, ys[k])
+            a.rig.keyframe_insert("location", frame=f)
+            a.rig.keyframe_insert("rotation_euler", frame=f)
     prefs.keyframe_new_interpolation_type = old_interp
+
+
+BLEND_IN = 0.35
+BLEND_OUT = 0.4
+SMOOTH_SECONDS = 0.045
+
+
 
 
 # ======================================================================= props in hands

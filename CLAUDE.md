@@ -41,8 +41,9 @@ It runs new, then storyboard, then render for each file without a review stop, s
 
 ## Render cost on this kind of machine (4 CPU cores, no GPU)
 
-- **Standard** (EEVEE at 540×960, upscaled): about 10–11 s per rendered frame. Animated on twos
-  (`npm run -s studio -- config blender.onTwos=true`), a 15 s video takes about 40 min.
+- **Standard** (EEVEE at 540×960, upscaled): about 10–11 s per frame. Every frame is drawn by default for
+  smooth motion, so a 15 s video takes about 80 min. Animating on twos
+  (`npm run -s studio -- config blender.onTwos=true`) halves that, but the motion is choppier.
 - **Draft** (Workbench): about 3× faster. Use it to check motion.
 - **Final**: full resolution and much slower. On a machine with a GPU, everything takes minutes.
 
@@ -53,7 +54,7 @@ It runs new, then storyboard, then render for each file without a review stop, s
 - No real brands, logos or trademarks on products. Products are generic: "chunky sneakers", "folded
   hoodie". The real Litbuy logo is placed by the engine on screens, signs and the end card. Never draw or
   describe it yourself.
-- Characters come from the library (`kai`, `nova`, `dex`, `zee`, `mira`, `bo`, `parcel`). Their outfits are
+- Characters come from the library (`kai`, `jax`, `dex`, `zee`, `milo` and the mascots `bo` and `parcel`; all characters are male). Their outfits are
   fixed, so they stay consistent.
 
 ## Other commands

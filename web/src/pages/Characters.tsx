@@ -59,6 +59,8 @@ const COLOR_KEYS: [string, string][] = [
   ["shoeColor2", "Shoe accent"],
   ["hatColor", "Hat"],
   ["gearColor", "Bags / gear"],
+  ["layerColor", "Vest"],
+  ["accentColor", "Accents / trims"],
   ["bodyColor", "Robot / box body"],
   ["glowColor", "Robot glow"],
 ];
@@ -72,7 +74,7 @@ export function SpecEditor({ spec, onChange, catalog }: { spec: Record<string, u
       <select value={String(full[k] ?? "")} onChange={(ev) => set(k, ev.target.value)}>
         {opts.map((o) => (
           <option key={o} value={o}>
-            {o.replace(/_/g, " ")}
+            {o ? o.replace(/_/g, " ") : "default"}
           </option>
         ))}
       </select>
@@ -90,6 +92,10 @@ export function SpecEditor({ spec, onChange, catalog }: { spec: Record<string, u
         {human && sel("top", "Top", e.tops)}
         {human && sel("bottom", "Bottoms", e.bottoms)}
         {human && sel("shoes", "Shoes", e.shoes)}
+        {human && sel("topPattern", "Top fabric", ["", ...(e.patterns ?? [])])}
+        {human && sel("bottomPattern", "Bottoms fabric", ["", ...(e.patterns ?? [])])}
+        {human && sel("layer", "Layer", e.layers ?? [""])}
+        {human && sel("metal", "Jewellery", e.metals ?? ["gold"])}
       </div>
       {human && (
         <Field label="Accessories">

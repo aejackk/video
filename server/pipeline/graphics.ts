@@ -20,7 +20,7 @@ async function logoBuffer(brand: BrandKit, maxW: number, maxH: number, light = f
 
 /** Placeholder wordmark when no logo has been uploaded yet (clearly not the official logo). */
 async function wordmark(brand: BrandKit, w: number, h: number, color: string): Promise<{ buf: Buffer; w: number; h: number }> {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><text x="50%" y="62%" text-anchor="middle" font-family="'Lilita One'" font-size="${Math.round(h * 0.62)}" fill="${color}">${escapeXml(brand.name)}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><text x="50%" y="62%" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${Math.round(h * 0.62)}" fill="${color}">${escapeXml(brand.name)}</text></svg>`;
   return { buf: await sharp(Buffer.from(svg)).png().toBuffer(), w, h };
 }
 
@@ -37,43 +37,51 @@ export async function cornerLogo(brand: BrandKit, dest: string): Promise<string 
   return dest;
 }
 
+const FONT = `font-family="Inter" font-weight="900"`;
+
+/** Pop-up shown when a character looks at Litbuy: white card, black outline, hard offset shadow. */
 export async function popupCard(brand: BrandKit, dest: string): Promise<string> {
   const W = 780;
-  const H = 250;
-  const logo = (await logoBuffer(brand, 420, 120)) ?? (await wordmark(brand, 420, 120, brand.colors.primary));
+  const H = 260;
+  const logo = (await logoBuffer(brand, 440, 130)) ?? (await wordmark(brand, 440, 130, "#000000"));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    <defs><filter id="s" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/></filter></defs>
-    <rect x="20" y="14" width="${W - 40}" height="${H - 44}" rx="46" fill="#ffffff" filter="url(#s)"/>
-    <rect x="20" y="14" width="${W - 40}" height="12" rx="6" fill="${brand.colors.primary}"/>
+    <rect x="34" y="30" width="${W - 54}" height="${H - 50}" rx="40" fill="#000000"/>
+    <rect x="16" y="12" width="${W - 54}" height="${H - 50}" rx="40" fill="#ffffff" stroke="#000000" stroke-width="7"/>
   </svg>`;
   await sharp(Buffer.from(svg))
-    .composite([{ input: logo.buf, left: Math.round((W - logo.w) / 2), top: Math.round((H - 30 - logo.h) / 2) + 8 }])
+    .composite([{ input: logo.buf, left: Math.round((W - 54 - logo.w) / 2) + 16, top: Math.round((H - 50 - logo.h) / 2) + 12 }])
     .png()
     .toFile(dest);
   return dest;
 }
 
+/**
+ * End card (black & white): the official logo on a white pill, a big white call to action and a
+ * white "link in bio" button with black text. Drawn over the darkened last shot.
+ */
 export async function endCard(brand: BrandKit, opts: { cta: string; sub: string }, dest: string): Promise<string> {
   const W = 1080;
   const H = 1920;
-  const cardW = 900;
-  const cardH = 760;
-  const cardX = (W - cardW) / 2;
-  const cardY = 360;
-  const logo = (await logoBuffer(brand, 640, 220)) ?? (await wordmark(brand, 640, 200, brand.colors.primary));
-  const ctaLines = wrap(opts.cta, 18, 2);
+  const logo = (await logoBuffer(brand, 560, 170)) ?? (await wordmark(brand, 560, 170, "#000000"));
+  const pillW = logo.w + 120;
+  const pillH = logo.h + 70;
+  const pillY = 560;
+  const ctaLines = wrap(opts.cta.toUpperCase(), 14, 3);
+  const ctaY = pillY + pillH + 170;
   const ctaSvg = ctaLines
-    .map((l, i) => `<text x="${W / 2}" y="${cardY + 420 + i * 92}" text-anchor="middle" font-family="'Lilita One'" font-size="84" fill="${brand.colors.secondary}">${escapeXml(l)}</text>`)
+    .map((l, i) => `<text x="${W / 2}" y="${ctaY + i * 104}" text-anchor="middle" ${FONT} font-size="96" letter-spacing="-1" fill="#ffffff">${escapeXml(l)}</text>`)
     .join("");
+  const btnY = ctaY + (ctaLines.length - 1) * 104 + 90;
+  const sub = opts.sub.toUpperCase();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    <defs><filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000" flood-opacity="0.45"/></filter></defs>
-    <rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="64" fill="#ffffff" filter="url(#s)"/>
+    <rect x="${(W - pillW) / 2}" y="${pillY}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="#ffffff"/>
+    <rect x="${W / 2 - 60}" y="${pillY + pillH + 52}" width="120" height="8" rx="4" fill="#ffffff"/>
     ${ctaSvg}
-    <rect x="${W / 2 - 250}" y="${cardY + cardH - 170}" width="500" height="112" rx="56" fill="${brand.colors.primary}"/>
-    <text x="${W / 2}" y="${cardY + cardH - 95}" text-anchor="middle" font-family="'Lilita One'" font-size="56" fill="${brand.colors.text}">${escapeXml(opts.sub)}</text>
+    <rect x="${W / 2 - 280}" y="${btnY}" width="560" height="124" rx="62" fill="#ffffff"/>
+    <text x="${W / 2}" y="${btnY + 82}" text-anchor="middle" ${FONT} font-size="54" letter-spacing="2" fill="#000000">${escapeXml(sub)} →</text>
   </svg>`;
   await sharp(Buffer.from(svg))
-    .composite([{ input: logo.buf, left: Math.round((W - logo.w) / 2), top: cardY + 70 + Math.round((220 - logo.h) / 2) }])
+    .composite([{ input: logo.buf, left: Math.round((W - logo.w) / 2), top: pillY + Math.round((pillH - logo.h) / 2) }])
     .png()
     .toFile(dest);
   return dest;
@@ -86,7 +94,7 @@ export async function thumbnail(brand: BrandKit, frame: string, text: string, de
   const txt = lines
     .map(
       (l, i) =>
-        `<text x="${W / 2}" y="${420 + i * 150}" text-anchor="middle" font-family="'Lilita One'" font-size="140" fill="#ffffff" stroke="#000" stroke-width="16" paint-order="stroke" transform="rotate(-3 ${W / 2} 500)">${escapeXml(l)}</text>`,
+        `<text x="${W / 2}" y="${420 + i * 150}" text-anchor="middle" ${FONT} font-size="132" fill="#ffffff" stroke="#000" stroke-width="16" paint-order="stroke">${escapeXml(l)}</text>`,
     )
     .join("");
   const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">

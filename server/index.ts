@@ -285,13 +285,16 @@ app.post(
 function cleanSpec(spec: Record<string, unknown>): Record<string, unknown> {
   const m = manifest();
   const defaults = m.characterDefaults;
-  const lists: Record<string, string[]> = { species: m.species, bodyType: m.bodyTypes, hairStyle: m.hairStyles, top: m.tops, bottom: m.bottoms, shoes: m.shoes, eyeStyle: ["dot", "round"] };
+  const lists: Record<string, string[]> = {
+    species: m.species, bodyType: m.bodyTypes, hairStyle: m.hairStyles, top: m.tops, bottom: m.bottoms, shoes: m.shoes, eyeStyle: ["dot", "round"],
+    topPattern: ["", ...(m.patterns ?? [])], bottomPattern: ["", ...(m.patterns ?? [])], layer: m.layers ?? [""], metal: m.metals ?? ["gold"],
+  };
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(spec ?? {})) {
     if (!(k in defaults)) continue;
     if (lists[k] && !lists[k].includes(String(v))) continue;
     if (k === "accessories") {
-      if (Array.isArray(v)) out[k] = v.map(String).filter((a) => m.accessories.includes(a)).slice(0, 6);
+      if (Array.isArray(v)) out[k] = v.map(String).filter((a) => m.accessories.includes(a)).slice(0, 10);
       continue;
     }
     if (k.toLowerCase().includes("color") || k === "skinTone") {

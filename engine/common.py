@@ -82,6 +82,40 @@ def _pattern(nt, kind, scale=1.0):
             return w.outputs["Fac"], 0.05
         nt.links.new(co, n.inputs["Vector"])
         return n.outputs["Fac"], {"paint": 0.02, "plaster": 0.08, "concrete": 0.1, "fleece": 0.15, "leather": 0.08, "puffer": 0.0, "canvas": 0.1}[kind]
+    if kind == "camo":
+        # blotchy 3-tone camouflage: noise quantised into flat steps
+        n = nt.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = 7 * scale
+        n.inputs["Detail"].default_value = 3
+        n.inputs["Distortion"].default_value = 0.6
+        nt.links.new(co, n.inputs["Vector"])
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.interpolation_type = "STEPPED"
+        mr.inputs["From Min"].default_value = 0.38
+        mr.inputs["From Max"].default_value = 0.62
+        mr.inputs["Steps"].default_value = 2
+        nt.links.new(n.outputs["Fac"], mr.inputs["Value"])
+        return mr.outputs["Result"], 0.0
+    if kind in ("plaid", "stripes"):
+        wx = nt.nodes.new("ShaderNodeTexWave"); wx.wave_type = "BANDS"; wx.bands_direction = "Z"
+        wx.wave_profile = "SAW" if kind == "plaid" else "SIN"
+        wx.inputs["Scale"].default_value = (9 if kind == "plaid" else 11) * scale
+        nt.links.new(co, wx.inputs["Vector"])
+        st = nt.nodes.new("ShaderNodeMath"); st.operation = "GREATER_THAN"; st.inputs[1].default_value = 0.5
+        nt.links.new(wx.outputs["Fac"], st.inputs[0])
+        if kind == "stripes":
+            return st.outputs[0], 0.0
+        wz = nt.nodes.new("ShaderNodeTexWave"); wz.wave_type = "BANDS"; wz.bands_direction = "X"; wz.wave_profile = "SAW"
+        wz.inputs["Scale"].default_value = 9 * scale
+        nt.links.new(co, wz.inputs["Vector"])
+        sz = nt.nodes.new("ShaderNodeMath"); sz.operation = "GREATER_THAN"; sz.inputs[1].default_value = 0.5
+        nt.links.new(wz.outputs["Fac"], sz.inputs[0])
+        add = nt.nodes.new("ShaderNodeMath"); add.operation = "MULTIPLY_ADD"; add.inputs[1].default_value = 0.5
+        nt.links.new(st.outputs[0], add.inputs[0]); nt.links.new(sz.outputs[0], add.inputs[2])
+        add2 = nt.nodes.new("ShaderNodeMath"); add2.operation = "MULTIPLY"; add2.inputs[1].default_value = 0.5
+        nt.links.new(sz.outputs[0], add2.inputs[0])
+        nt.links.new(add2.outputs[0], add.inputs[2])
+        return add.outputs[0], 0.04
     return None, 0
 
 
@@ -483,3 +517,21 @@ def set_interp_all(interp="BEZIER"):
                     kp.interpolation = "CONSTANT"
                 else:
                     kp.interpolation = interp
+
+
+def smooth_series(xs, sigma):
+    """Gaussian smoothing with clamped edges (pure Python; series are a few hundred samples)."""
+    if sigma < 0.3 or len(xs) < 3:
+        return list(xs)
+    r = int(math.ceil(sigma * 3))
+    w = [math.exp(-0.5 * (i / sigma) ** 2) for i in range(-r, r + 1)]
+    n = len(xs)
+    out = []
+    for k in range(n):
+        acc = tot = 0.0
+        for j, wj in enumerate(w):
+            i = min(n - 1, max(0, k + j - r))
+            acc += xs[i] * wj
+            tot += wj
+        out.append(acc / tot)
+    return out

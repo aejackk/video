@@ -301,6 +301,8 @@ export interface Character {
   /** Reference sheet image per style id (path relative to data dir). */
   references: Record<string, string>;
   builtIn?: boolean;
+  /** Built-in revision this entry was saved against (see CHARACTER_REV). */
+  rev?: number;
   /** 3D model spec for the Blender engine (wardrobe, colours, hair, accessories). */
   spec?: Record<string, unknown>;
   /** The character's own voice. Falls back to the project narrator. */

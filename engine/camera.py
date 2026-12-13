@@ -8,7 +8,7 @@ import math
 import bpy
 from mathutils import Vector
 
-from common import ease
+from common import ease, smooth_series
 
 SHOTS = ["establishing", "wide", "full", "medium", "medium_close", "close_up", "extreme_close", "two_shot",
          "over_shoulder", "insert", "pov", "low_angle", "high_angle", "top_down"]
@@ -178,18 +178,29 @@ def plan_shot(spec, actors, set_info, duration, fps, focus_points=None, seed=0):
         return loc, c + off * 0.6
 
     handheld = move == "handheld" or spec.get("shake")
-    step = 2
     n = int(round(duration * fps))
     prefs = bpy.context.preferences.edit
     old = prefs.keyframe_new_interpolation_type
     prefs.keyframe_new_interpolation_type = "LINEAR"
-    for f in list(range(0, n + 1, step)) + ([n] if n % step else []):
+    frames = list(range(0, n + 1))
+    samples = [place(f / fps) for f in frames]
+    # Camera operators don't jerk: heavy temporal smoothing of position and aim (subjects walking,
+    # gesturing or bobbing no longer shake the frame). Shot moves are slow eases, so they survive.
+    sig = 0.22 * fps
+    if shot not in ("over_shoulder", "pov"):
+        locs = [smooth_series([sm[0][i] for sm in samples], sig) for i in range(3)]
+        aims = [smooth_series([sm[1][i] for sm in samples], sig * 0.8) for i in range(3)]
+    else:
+        locs = [smooth_series([sm[0][i] for sm in samples], sig * 0.5) for i in range(3)]
+        aims = [smooth_series([sm[1][i] for sm in samples], sig * 0.5) for i in range(3)]
+    for k, f in enumerate(frames):
         t = f / fps
-        loc, aim = place(t)
+        loc = Vector((locs[0][k], locs[1][k], locs[2][k]))
+        aim = Vector((aims[0][k], aims[1][k], aims[2][k]))
         if handheld:
-            k = 0.012 if move == "handheld" else 0.006
-            loc = loc + Vector((k * math.sin(t * 7.1) + k * 0.5 * math.sin(t * 13.3), k * 0.4 * math.sin(t * 5.3), k * math.sin(t * 9.7 + 1)))
-            aim = aim + Vector((k * 0.6 * math.sin(t * 6.1 + 2), 0, k * 0.6 * math.sin(t * 8.3)))
+            kk = 0.012 if move == "handheld" else 0.006
+            loc = loc + Vector((kk * math.sin(t * 7.1) + kk * 0.5 * math.sin(t * 13.3), kk * 0.4 * math.sin(t * 5.3), kk * math.sin(t * 9.7 + 1)))
+            aim = aim + Vector((kk * 0.6 * math.sin(t * 6.1 + 2), 0, kk * 0.6 * math.sin(t * 8.3)))
         cam.location = loc
         cam.keyframe_insert("location", frame=f)
         tgt.location = aim

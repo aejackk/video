@@ -44,8 +44,9 @@ Measured on a 4-core cloud CPU with **no GPU** (software OpenGL):
 Measured example: the 9.9 s two-scene test video ([docs/samples/sample-standard.mp4](docs/samples/sample-standard.mp4)) took
 23 min end to end at Standard, on twos (storyboard 15 s, dialogue 8 s, scenes 15.0 + 7.2 min, edit about 1 min).
 
-**Animate on twos** (Settings → 3D engine) holds every pose for two frames, the classic cartoon look, and halves
-these times. On a desktop with a modern NVIDIA, AMD or Apple Silicon GPU, EEVEE renders take well under a second per
+**Animate on twos** (Settings → 3D engine) holds every pose for two frames and halves these times, but the motion is
+choppier. It is off by default: every frame is drawn, and the motion is smoothed (eased transitions between actions, a
+light temporal filter on the body, and a steady camera). On a desktop with a modern NVIDIA, AMD or Apple Silicon GPU, EEVEE renders take well under a second per
 frame, so a final 30 s video takes minutes. For volume (batches of 10+ videos), run the studio on a GPU machine. You
 can also install Blender on a GPU box and point **Settings → 3D engine → Blender binary** at it. Renders are
 resumable: finished frames are kept, and a cancelled or crashed render continues where it stopped.
@@ -77,7 +78,7 @@ Then:
 
 1. **Brand kit**: upload the official logo (transparent PNG or SVG), set the brand colours, paste your referral link,
    and review the *verified facts*. The writer may only claim what is on that list.
-2. **Characters**: the recurring cast (Kai, Nova, Dex, Zee, Mira, Bo the robot and Parcel the box) wear streetwear
+2. **Characters**: the recurring cast (Kai, Jax, Dex, Zee, Milo, Bo the robot and Parcel the box; all male) wear streetwear
    (puffers, varsity, leather and denim jackets, cargos, baggy jeans, chunky sneakers, chains, sunglasses…). Edit their
    wardrobe, colours and voice, add new characters, and render 3D previews. **Build Blender asset library** exports
    every rigged character and prop to one `.blend` for Blender's Asset Browser.
@@ -99,11 +100,11 @@ titles already in your library) and can stop at scripts, continue to storyboards
 ## Making videos with Claude Code (no script-writer API key)
 
 Claude Code can write the scripts itself, so the studio does not need an Anthropic API key. Open the repo in
-Claude Code and ask for a video, for example "make a 15 s video about checking QC photos with Kai and Nova".
+Claude Code and ask for a video, for example "make a 15 s video about checking QC photos with Kai and Jax".
 `CLAUDE.md` and the `/make-video` skill walk it through these steps:
 
 ```bash
-npm run -s studio -- guide kai nova --duration 15             # brand rules, verified facts, sets/actions/props/shots
+npm run -s studio -- guide kai jax --duration 15             # brand rules, verified facts, sets/actions/props/shots
 npm run -s studio -- check scripts/videos/qc-wrong-color.json # validate the script Claude wrote
 npm run -s studio -- new scripts/videos/qc-wrong-color.json --quality standard
 npm run -s studio -- storyboard <id>                          # draft stills to review, plus an editable .blend per scene

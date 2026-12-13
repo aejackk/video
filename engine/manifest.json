@@ -1,19 +1,31 @@
 {
  "accessories": [
   "chain",
+  "chain_silver",
+  "chains",
+  "pendant",
   "sunglasses",
   "glasses",
+  "goggles",
   "beanie",
   "bucket_hat",
   "cap",
   "cap_back",
+  "durag",
+  "headband",
   "headphones",
-  "crossbody",
-  "backpack",
   "earrings",
+  "stud",
+  "bandana",
   "scarf",
   "watch",
-  "tote"
+  "rings",
+  "bracelet",
+  "crossbody",
+  "backpack",
+  "tote",
+  "wallet_chain",
+  "socks"
  ],
  "actions": [
   "idle",
@@ -79,6 +91,7 @@
   "bodyType": "average",
   "bottom": "sticks",
   "bottomColor": "#2E3A59",
+  "bottomPattern": "",
   "eyeStyle": "dot",
   "gearColor": "#1F1F27",
   "glowColor": "#6CF0FF",
@@ -86,7 +99,10 @@
   "hairStyle": "messy",
   "hatColor": "",
   "innerColor": "#F4F1EA",
+  "layer": "",
+  "layerColor": "#1E1E24",
   "limbColor": "#1D1620",
+  "metal": "gold",
   "screenColor": "#151B2A",
   "shoeColor": "#F4F1EA",
   "shoeColor2": "#E2552B",
@@ -96,7 +112,8 @@
   "species": "human",
   "top": "sweater",
   "topColor": "#4F7A3A",
-  "topColor2": ""
+  "topColor2": "",
+  "topPattern": ""
  },
  "emotions": [
   "neutral",
@@ -136,7 +153,16 @@
   "beanie",
   "bucket_hat",
   "cap",
-  "cap_back"
+  "cap_back",
+  "durag"
+ ],
+ "layers": [
+  "",
+  "vest"
+ ],
+ "metals": [
+  "gold",
+  "silver"
  ],
  "moves": [
   "static",
@@ -156,6 +182,17 @@
   "zoom_punch",
   "tilt_up",
   "tilt_down"
+ ],
+ "patterns": [
+  "camo",
+  "plaid",
+  "stripes",
+  "denim",
+  "leather",
+  "knit",
+  "fleece",
+  "cord",
+  "canvas"
  ],
  "props": [
   "bed",
@@ -514,6 +551,9 @@
   "tee",
   "tracksuit",
   "overshirt",
-  "trench"
+  "trench",
+  "flannel",
+  "windbreaker",
+  "jersey"
  ]
 }

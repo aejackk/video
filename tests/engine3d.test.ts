@@ -17,30 +17,30 @@ test("stage sanitizer repairs unknown values instead of failing the render", () 
     {
       set: "moon_base",
       timeOfDay: "teatime",
-      actors: [{ id: "kai", mark: "nowhere" }, { id: "intruder" }, { id: "nova", mark: "nowhere" }],
+      actors: [{ id: "kai", mark: "nowhere" }, { id: "intruder" }, { id: "jax", mark: "nowhere" }],
       props: [{ id: "b", type: "package", at: "desk" }, { id: "x", type: "spaceship" }],
       beats: [
         { actor: "kai", action: "moonwalk", t0: 0.8, t1: 0.2 },
         { actor: "intruder", action: "wave", t0: 0, t1: 1 },
-        { actor: "nova", action: "open_box", t0: 0.1, t1: 0.1, prop: "b", target: "nope" },
+        { actor: "jax", action: "open_box", t0: 0.1, t1: 0.1, prop: "b", target: "nope" },
       ],
       camera: { shot: "imax", move: "warp" },
     },
-    ["kai", "nova"],
+    ["kai", "jax"],
   );
   assert.equal(stage.set, "bedroom");
   assert.equal(stage.timeOfDay, "day");
-  assert.deepEqual(stage.actors.map((a) => a.id), ["kai", "nova"]);
+  assert.deepEqual(stage.actors.map((a) => a.id), ["kai", "jax"]);
   assert.notEqual(stage.actors[0].mark, stage.actors[1].mark, "actors never share a mark");
   assert.deepEqual(stage.props.map((p) => p.id), ["b"]);
   assert.equal(stage.beats.length, 2);
   const kai = stage.beats.find((b) => b.actor === "kai")!;
   assert.equal(kai.action, "talk");
   assert.ok(kai.t0 < kai.t1);
-  const nova = stage.beats.find((b) => b.actor === "nova")!;
-  assert.ok(nova.t1 - nova.t0 >= 0.05);
-  assert.equal(nova.target, undefined);
-  assert.equal(nova.prop, "b");
+  const jax = stage.beats.find((b) => b.actor === "jax")!;
+  assert.ok(jax.t1 - jax.t0 >= 0.05);
+  assert.equal(jax.target, undefined);
+  assert.equal(jax.prop, "b");
   assert.equal(stage.camera.shot, "medium");
   assert.equal(stage.camera.move, "static");
   assert.ok(fixes.length > 0);
@@ -48,7 +48,7 @@ test("stage sanitizer repairs unknown values instead of failing the render", () 
 
 test("dialogue lines are laid back to back with lip-sync timings on the shared timeline", () => {
   const scenes = [
-    { lines: [{ speaker: "kai", text: "Wait, it shipped?" }, { speaker: "nova", text: "Told you." }] },
+    { lines: [{ speaker: "kai", text: "Wait, it shipped?" }, { speaker: "jax", text: "Told you." }] },
     { lines: [{ speaker: "kai", text: "No way!" }] },
   ];
   const rec = scenes.map((s) =>

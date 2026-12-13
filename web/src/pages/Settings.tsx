@@ -234,9 +234,10 @@ export function SettingsPage({ catalog }: { catalog: Catalog }) {
           <div className="grid2">
             <Field label="Font">
               <select value={s.captions.font} onChange={(e) => set("captions", { font: e.target.value })}>
+                <option>Inter Black</option>
+                <option>Inter ExtraBold</option>
                 <option>Lilita One</option>
                 <option>Baloo 2</option>
-                <option>Inter</option>
               </select>
             </Field>
             <Field label="Words per caption">
