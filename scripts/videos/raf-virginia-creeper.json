@@ -1,0 +1,548 @@
+{
+  "topic": "Fit breakdown: Raf Simons AW02 Virginia Creeper",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "ace": {
+      "top": "sweater",
+      "topColor": "#6E2230",
+      "innerColor": "#6E2230",
+      "topPattern": "fleece",
+      "topGraphic": "vc-print",
+      "shoes": "hightops",
+      "shoeColor": "#141416",
+      "shoeColor2": "#141416",
+      "soleColor": "#F2EFE6"
+    }
+  },
+  "cast": [
+    "ace",
+    "rocker"
+  ],
+  "title": "The vine that changed menswear",
+  "logline": "Ace, in the Virginia Creeper crewneck, tells the story of Raf Simons' fall/winter 2002 collection: named after a vine, built on the duality of nature, giant puffers, camo and bondage, and its long shadow on menswear.",
+  "acts": {
+    "beginning": "Collectors still hunt Virginia Creeper. Ace finds the vine itself in the wild.",
+    "middle": "The vine spreads and turns red; the runway show: puffers, camo, bondage, black high-tops; the oversized shape; Closer next season.",
+    "end": "Comment your pick out in the wild, then the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "VIRGINIA CREEPER, EXPLAINED",
+  "thumbnailText": "RAF SIMONS AW02",
+  "cta": "Want Virginia Creeper? My finds are in my bio.",
+  "caption": "raf simons virginia creeper, explained. my finds are in my bio",
+  "hashtags": [
+    "rafsimons",
+    "archivefashion",
+    "virginiacreeper",
+    "fashionhistory",
+    "menswear"
+  ],
+  "musicPrompt": "moody new wave, driving bass",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "In a Raf Simons store hung with AW02 puffers, burgundy Virginia Creeper sweats, camo knits and bondage trousers, Ace (in the Virginia Creeper crewneck) points at a glossy black puffer on a stand, then crosses his arms.",
+      "transitionIn": "cut",
+      "sfx": "file:boom",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Collectors still hunt this collection, over twenty years later. Virginia Creeper.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "boutique",
+        "timeOfDay": "day",
+        "signage": "Raf Simons",
+        "dressing": "virginia_creeper",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.45
+          },
+          {
+            "actor": "ace",
+            "action": "cross_arms",
+            "t0": 0.5,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "puffer1",
+            "type": "puffer_jacket",
+            "at": "left",
+            "label": "Raf Simons"
+          }
+        ]
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "At sunset in the woods, Ace walks along an old stone wall and spots it smothered in Virginia creeper, five-leaf clusters turning from green to red; he leans in, amazed.",
+      "transitionIn": "fade",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Fall two thousand two. Raf Simons names a whole collection after a vine.",
+          "emotion": "surprised"
+        }
+      ],
+      "stage": {
+        "set": "wild",
+        "timeOfDay": "sunset",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "left",
+            "emotion": "surprised"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.4,
+            "target": "center"
+          },
+          {
+            "actor": "ace",
+            "action": "lean_in",
+            "t0": 0.45,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "dolly_right",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "By a huge tree wrapped in red and green creeper, Ace looks around at the vine covering the wall and trees, then points up at it.",
+      "transitionIn": "cut",
+      "sfx": "file:pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "The Virginia creeper spreads over everything, then turns red in the fall.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "wild",
+        "timeOfDay": "sunset",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "log",
+            "emotion": "excited"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "look_around",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0.55,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "crane_up",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The Raf Simons fall/winter 2002 show: packed front rows filming on phones, photographers' flashes popping, models in giant black puffers and burgundy sweats walking out and back under the lighting truss, Raf Simons on the backdrop. Ace stands at the front of the catwalk.",
+      "transitionIn": "whip",
+      "sfx": "file:bass-drop-soft",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "His starting point? The duality of nature.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "runway",
+        "timeOfDay": "night",
+        "signage": "Raf Simons",
+        "dressing": "virginia_creeper",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "front",
+            "emotion": "determined"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "hands_on_hips",
+            "t0": 0.05,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "establishing",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Ace struts down the catwalk himself while the models keep walking behind him and the flashes go off.",
+      "transitionIn": "cut",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Giant puffers. Camouflage. Bondage trousers. Coats swallowing the body.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "runway",
+        "timeOfDay": "night",
+        "signage": "Raf Simons",
+        "dressing": "virginia_creeper",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "runway_mid",
+            "emotion": "excited"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.75,
+            "target": "front"
+          },
+          {
+            "actor": "ace",
+            "action": "excited",
+            "t0": 0.77,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "follow",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "At the end of the catwalk Ace points down at his own black canvas high-tops.",
+      "transitionIn": "cut",
+      "sfx": "file:pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "And the same black Converse, on every single look.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "runway",
+        "timeOfDay": "night",
+        "signage": "Raf Simons",
+        "dressing": "virginia_creeper",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "front",
+            "emotion": "smug"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.65,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "tilt_down",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Back in the Raf Simons store Ace holds up the huge glossy black puffer with its Raf Simons tag to show how big it is.",
+      "transitionIn": "cut",
+      "sfx": "file:check",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "That oversized shape? People trace a lot of today's menswear back to it.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "boutique",
+        "timeOfDay": "day",
+        "signage": "Raf Simons",
+        "dressing": "virginia_creeper",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy",
+            "holding": "puffer2"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 1,
+            "prop": "puffer2"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "puffer2",
+            "type": "puffer_jacket",
+            "at": "ace",
+            "label": "Raf Simons"
+          }
+        ]
+      }
+    },
+    {
+      "act": "middle",
+      "description": "A packed new-wave club, band on stage under coloured lights: Ace and a rocker dance in the crowd.",
+      "transitionIn": "whip",
+      "sfx": "file:bass-drop-soft",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Next season, Raf went into Peter Saville's archive for Closer. But that's another video.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "gig",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "excited"
+          },
+          {
+            "id": "rocker",
+            "mark": "left",
+            "emotion": "excited"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "dance",
+            "t0": 0,
+            "t1": 0.75
+          },
+          {
+            "actor": "ace",
+            "action": "laugh",
+            "t0": 0.77,
+            "t1": 1
+          },
+          {
+            "actor": "rocker",
+            "action": "dance",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "handheld",
+          "subjects": [
+            "ace",
+            "rocker"
+          ]
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Out in the woods at sunset, in front of the creeper-covered wall, Ace points at the viewer, then shrugs with a grin.",
+      "transitionIn": "fade",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Virginia Creeper or Riot Riot Riot? Comment your pick.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "wild",
+        "timeOfDay": "sunset",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.55
+          },
+          {
+            "actor": "ace",
+            "action": "shrug",
+            "t0": 0.6,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "In the store Ace holds up a burgundy Virginia Creeper crewneck, then gives a thumbs up.",
+      "transitionIn": "cut",
+      "sfx": "file:pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Want Virginia Creeper? My finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "boutique",
+        "timeOfDay": "day",
+        "signage": "Raf Simons",
+        "dressing": "virginia_creeper",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy",
+            "holding": "crew1"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 0.6,
+            "prop": "crew1"
+          },
+          {
+            "actor": "ace",
+            "action": "thumbs_up",
+            "t0": 0.65,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "crew1",
+            "type": "vc_crewneck",
+            "at": "ace"
+          }
+        ]
+      }
+    }
+  ]
+}

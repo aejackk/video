@@ -38,6 +38,7 @@ export function schemas() {
     camera: z.object({ shot: e(m.shots), move: e(m.moves), subjects: z.array(z.string()), target: z.string().describe("prop/mark to frame on for inserts, or empty"), angle: z.enum(["front", "left", "right", "behind"]) }),
     screen: z.enum(["brand", "neutral"]).describe("brand = phones/laptops/TVs show the Litbuy logo card"),
     signage: z.string().optional().describe("logo/name on the set's own signs and backdrop"),
+    dressing: z.string().optional().describe("set dressing variant, e.g. virginia_creeper (boutique rails of puffers, camo knits, bondage trousers)"),
   });
   const Scene = z.object({
     description: z.string().describe("One or two sentences: what the viewer sees and why it matters to the story."),
@@ -63,6 +64,7 @@ export function schemas() {
     hashtags: z.array(z.string()),
     musicPrompt: z.string(),
     branded: z.boolean().optional(),
+    wardrobe: z.record(z.string(), z.record(z.string(), z.any())).optional(),
     titleCards: z.boolean().optional(),
     scenes: z.array(Scene),
   });
@@ -223,6 +225,7 @@ export function normalizeStudioScript(out: Out, castIds: string[], fixes?: strin
     hashtags: out.hashtags.map((h) => h.replace(/^#/, "").replace(/\s+/g, "").toLowerCase()).filter(Boolean),
     musicPrompt: out.musicPrompt,
     ...(out.branded === false ? { branded: false } : {}),
+    ...(out.wardrobe ? { wardrobe: out.wardrobe } : {}),
     ...(out.titleCards ? { titleCards: true } : {}),
     scenes,
   };

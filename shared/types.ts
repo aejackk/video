@@ -157,6 +157,8 @@ export interface Stage {
   screen?: "brand" | "neutral";
   /** Logo or name on the set's own signs and backdrop (e.g. "Saint Laurent" on the runway wall). */
   signage?: string;
+  /** Set dressing variant, e.g. "virginia_creeper" fills the boutique rails with puffers, camo knits and bondage trousers. */
+  dressing?: string;
 }
 
 export type RenderEngine = "ai" | "blender";
@@ -179,6 +181,8 @@ export interface Script {
   acts?: { beginning: string; middle: string; end: string };
   /** false = no brand (Litbuy) anywhere: no logo on sets or screens, no end card, pop-ups or corner logo. */
   branded?: boolean;
+  /** Per-video outfit overrides by character id, e.g. { ace: { topColor, topGraphic: "vc-print" } }. */
+  wardrobe?: Record<string, Record<string, unknown>>;
   /** Show the hook title and per-scene name cards (onScreenText) even if the brand kit turns them off. */
   titleCards?: boolean;
   /** Compliance warnings found by the claim checker. */

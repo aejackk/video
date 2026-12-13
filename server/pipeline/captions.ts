@@ -58,8 +58,8 @@ export function wordWindows(words: WordTiming[], gap = 0.35, tail = 0.18): { wor
 
 /**
  * Caption look: black & white only, one word at a time. The word being said pops in big (Inter
- * Black, white with a heavy black outline) with a quick overshoot bounce and a slight alternating
- * tilt, then disappears when the next word starts. Emphasis words flip to black on a white box.
+ * Black, white with a heavy black outline) with a quick overshoot bounce, kept
+ * level, then disappears when the next word starts. Emphasis words flip to black on a white box.
  * Hook title = white on a black bar; on-screen stickers = black on a white bar.
  */
 export function buildAss(input: CaptionInput): string {
@@ -121,7 +121,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const isEmph = emphasis.get(w.scene)?.has(norm(w.word));
     // Long words are narrowed so they always fit the frame.
     const fit = Math.min(100, Math.round((11 / Math.max(11, text.length)) * 100));
-    const tilt = isEmph ? (i % 2 ? 3 : -3) : i % 3 === 0 ? -1.5 : i % 3 === 1 ? 1.5 : 0;
+    const tilt = 0; // captions stay level
     const pop = isEmph ? 150 : 132;
     const cy = ec !== undefined && start >= ec - 0.05 ? 400 : y;
     const fx = `\\pos(540,${cy})\\frz${tilt}\\fscx${Math.round((pop * fit) / 100)}\\fscy${pop}` +

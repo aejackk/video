@@ -14,7 +14,7 @@ from mathutils import Vector
 from common import box, cylinder, image_mat, plane, sphere, toon, torus, cone, capsule
 
 PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "jeans_hanging", "jeans_folded",
-              "chelsea_boots", "leather_jacket", "shopping_bag", "phone",
+              "chelsea_boots", "leather_jacket", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "hightops", "vc_crewneck", "vc_hoodie", "vc_raglan_tee", "shopping_bag", "phone",
               "laptop", "desk", "chair", "office_chair", "stool", "bookshelf", "bed", "sofa", "coffee_table", "rug", "plant",
               "lamp", "floor_lamp", "window", "door", "poster", "sign", "logo_sign", "monitor", "keyboard", "mug", "clothes_rack",
               "shelf_boxes", "pallet", "conveyor", "scale", "ring_light", "camera_tripod", "counter", "mirror", "tv",
@@ -353,7 +353,7 @@ def leather_jacket(name="leather_jacket", color="#17171C", coll=None, label_dark
     return r
 
 
-HANGING = {"jeans_hanging", "leather_jacket", "jacket_hanger"}
+HANGING = {"jeans_hanging", "leather_jacket", "jacket_hanger", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "vc_crewneck", "vc_hoodie", "vc_raglan_tee"}
 
 
 def hook_height(root):
@@ -730,13 +730,230 @@ def mirror(name="mirror", coll=None):
     return r
 
 
+# ----------------------------------------------------------------- AW02 "Virginia Creeper"-style pieces
+
+def _hanger(name, z, width, coll):
+    return [torus(f"{name}_hook", 0.03, 0.005, (0, 0, z), None, mat=toon("#B9BCC4", metallic=0.8, rough=0.3, name="hanger_metal"), rot=(math.pi / 2, 0, 0), coll=coll, outline=0),
+            cylinder(f"{name}_bar", 0.009, width, (0, 0, z - 0.065), None, mat=toon("#2A2A33", rough=0.4, name="hanger_black"), rot=(0, math.pi / 2, 0), outline=0, coll=coll)]
+
+
+def _labels(name, parts, coll, label_dark, label_light, tag_at, woven_at):
+    if label_dark:
+        parts += hang_tag(f"{name}_tag", label_dark, tag_at, coll)
+    if label_light:
+        parts += woven_label(f"{name}_wlabel", label_light, woven_at, (0.07, 0.024), coll=coll)
+
+
+def puffer_jacket(name="puffer", color="#0E0E11", coll=None, label_dark=None, label_light=None):
+    """Oversized glossy black puffer (AW02-style): square box quilting, snap placket, stand collar with a
+    D-ring strap, elasticated cuffs and hem."""
+    r = _root(name, coll)
+    gloss = toon(color, rough=0.12, name=f"puffer_gloss_{color}")
+    seam = toon(_shade(color, 0.6), rough=0.3, name="puffer_seam")
+    parts = _hanger(name, 0.86, 0.52, coll)
+    w, z0, z1 = 0.6, 0.14, 0.76
+    parts.append(box(f"{name}_body", (w, 0.17, z1 - z0), (0, 0, (z0 + z1) / 2), None, mat=gloss, bevel=0.07, outline=0.004, coll=coll))
+    cols, rows = 4, 4
+    for i in range(cols):  # square quilting: puffy pads bulging between stitch lines
+        for j in range(rows):
+            x = -w / 2 + (i + 0.5) * w / cols
+            z = z0 + (j + 0.5) * (z1 - z0) / rows
+            parts.append(box(f"{name}_pad{i}{j}", (w / cols * 0.97, 0.05, (z1 - z0) / rows * 0.95), (x, -0.07, z), None, mat=gloss, bevel=0.03, outline=0, coll=coll))
+    for i in range(1, rows):
+        parts.append(box(f"{name}_hstitch{i}", (w, 0.004, 0.006), (0, -0.1, z0 + i * (z1 - z0) / rows), None, mat=seam, bevel=0, outline=0, coll=coll))
+    for sd in (-1, 1):
+        sh = box(f"{name}_shoulder{sd}", (0.27, 0.17, 0.09), (sd * 0.17, 0, 0.77), None, mat=gloss, bevel=0.045, outline=0.004, coll=coll)
+        sh.rotation_euler = (0, -sd * 0.18, 0)
+        parts.append(sh)
+        parts.append(capsule(f"{name}_sleeve{sd}", 0.085, 0.5, (sd * 0.36, 0.0, 0.74), None, rot=(0, -sd * 0.07, 0), r2=0.075, outline=0.004, coll=coll, mat=gloss))
+        for k in range(3):  # quilting lines round the sleeve
+            parts.append(torus(f"{name}_slq{sd}_{k}", 0.083 - k * 0.003, 0.005, (sd * (0.365 + k * 0.009), 0.0, 0.62 - k * 0.12), None, mat=seam, coll=coll, outline=0))
+        parts.append(cylinder(f"{name}_cuff{sd}", 0.058, 0.06, (sd * 0.395, 0.0, 0.2), None, mat=seam, outline=0, coll=coll))
+    parts.append(box(f"{name}_hem", (w + 0.01, 0.175, 0.06), (0, 0, z0), None, mat=seam, bevel=0.02, outline=0.003, coll=coll))
+    parts.append(box(f"{name}_placket", (0.05, 0.01, z1 - z0 + 0.04), (0, -0.108, (z0 + z1) / 2), None, mat=gloss, bevel=0.006, outline=0.003, coll=coll))
+    for k in range(5):
+        parts.append(sphere(f"{name}_snap{k}", 0.012, (0, -0.115, z0 + 0.06 + k * 0.13), (1, 0.4, 1), "#050506", outline=0, coll=coll))
+    parts.append(cylinder(f"{name}_collar", 0.12, 0.11, (0, 0.0, 0.83), None, mat=gloss, outline=0.004, coll=coll))
+    parts.append(box(f"{name}_strap", (0.1, 0.01, 0.025), (0.04, -0.118, 0.84), None, mat=gloss, bevel=0.004, outline=0.002, coll=coll))
+    parts.append(torus(f"{name}_dring", 0.016, 0.004, (0.095, -0.12, 0.84), None, mat=toon("#6A6A70", metallic=0.6, rough=0.3), rot=(math.pi / 2, 0, 0), coll=coll, outline=0))
+    _labels(name, parts, coll, label_dark, label_light, (0.27, -0.06, 0.8), (0, -0.104, 0.73))
+    _own(r, *parts)
+    r["height"] = 0.96
+    r["hook_z"] = 0.86
+    return r
+
+
+def _vc_print(dark=False):
+    import os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "brand", "logos", "vc-print-dark.png" if dark else "vc-print.png")
+    return os.path.normpath(p) if os.path.exists(p) else None
+
+
+def _top(name, coll, body_col, sleeve_col, hook, length, sleeve_len, label_dark, label_light, print_w, print_x=0.0, print_dark=False, hood=False, vneck=False, pocket=False):
+    """Shared sweatshirt / hoodie / raglan tee body on a hanger, with the AW02 arch print on the chest."""
+    r = _root(name, coll)
+    fab = toon(body_col, pattern="fleece", rough=0.85, name=f"jersey_{body_col}")
+    slv = toon(sleeve_col, pattern="fleece", rough=0.85, name=f"jersey_{sleeve_col}")
+    rib = toon(_shade(body_col, 0.82), pattern="fleece", rough=0.9, name=f"rib_{body_col}")
+    parts = _hanger(name, hook, 0.42, coll)
+    top = hook - 0.08
+    parts.append(box(f"{name}_body", (0.5, 0.1, length), (0, 0, top - length / 2), None, mat=fab, bevel=0.035, outline=0.004, coll=coll))
+    for sd in (-1, 1):
+        rg = box(f"{name}_raglan{sd}", (0.2, 0.102, 0.08), (sd * 0.15, 0, top - 0.02), None, mat=slv, bevel=0.03, outline=0.003, coll=coll)
+        rg.rotation_euler = (0, -sd * 0.42, 0)
+        parts.append(rg)
+        parts.append(capsule(f"{name}_sleeve{sd}", 0.058, sleeve_len, (sd * 0.27, 0, top - 0.04), None, rot=(0, -sd * (0.08 if sleeve_len > 0.25 else 0.3), 0), r2=0.052, outline=0.004, coll=coll, mat=slv))
+        if sleeve_len > 0.25:
+            parts.append(cylinder(f"{name}_cuff{sd}", 0.05, 0.07, (sd * 0.31, 0, top - 0.04 - sleeve_len), None, mat=rib, rot=(0, -sd * 0.08, 0), outline=0, coll=coll))
+    parts.append(box(f"{name}_hem", (0.505, 0.105, 0.06), (0, 0, top - length + 0.02), None, mat=rib, bevel=0.015, outline=0.002, coll=coll))
+    if hood:
+        parts.append(sphere(f"{name}_hood", 0.15, (0, 0.06, top + 0.02), (1.1, 0.75, 1.0), None, mat=fab, outline=0.004, coll=coll))
+        parts.append(torus(f"{name}_hoodrim", 0.09, 0.022, (0, -0.04, top - 0.01), None, mat=rib, rot=(math.pi / 2 - 0.3, 0, 0), coll=coll, outline=0))
+    else:
+        parts.append(torus(f"{name}_neck", 0.075, 0.016, (0, -0.01, top + 0.005), None, mat=rib, coll=coll, outline=0))
+    if vneck:
+        v = box(f"{name}_vee", (0.05, 0.004, 0.05), (0, -0.052, top - 0.045), None, mat=rib, bevel=0, outline=0, coll=coll)
+        v.rotation_euler = (0, math.pi / 4, 0)
+        parts.append(v)
+    if pocket:
+        parts.append(box(f"{name}_pocket", (0.3, 0.01, 0.15), (0, -0.054, top - length + 0.14), None, mat=fab, bevel=0.03, outline=0.003, coll=coll))
+    art = _vc_print(print_dark)
+    if art:
+        parts.append(image_panel(f"{name}_print", art, width=print_w, loc=(print_x, -0.0525, top - 0.1 - print_w * 0.38), emission=0.85, coll=coll))
+    _labels(name, parts, coll, label_dark, label_light, (0.22, -0.03, top + 0.02), (0, -0.052, top - 0.035))
+    _own(r, *parts)
+    r["height"] = hook + 0.04
+    r["hook_z"] = hook
+    return r
+
+
+def vc_crewneck(name="vc_crewneck", color="#6E2230", coll=None, label_dark=None, label_light=None):
+    """Washed burgundy raglan crewneck with the big arched VIRGINIA CREEPER plant print and V insert."""
+    return _top(name, coll, color, color, 0.74, 0.56, 0.5, label_dark, label_light, 0.34, vneck=True)
+
+
+def vc_hoodie(name="vc_hoodie", color="#6B2328", coll=None, label_dark=None, label_light=None):
+    """Burgundy hoodie with a small arched VIRGINIA CREEPER print on the left chest and a kangaroo pocket."""
+    return _top(name, coll, color, color, 0.76, 0.6, 0.52, label_dark, label_light, 0.14, print_x=0.11, hood=True, pocket=True)
+
+
+def vc_raglan_tee(name="vc_raglan_tee", color="#7A2238", coll=None, label_dark=None, label_light=None):
+    """Burgundy raglan sweat tee with short navy sleeves and a small dark arched print."""
+    return _top(name, coll, color, "#1A1C2C", 0.7, 0.54, 0.18, label_dark, label_light, 0.13, print_x=0.1, print_dark=True)
+
+
+def bomber_coat(name="bomber_coat", color="#8C7F55", coll=None, label_dark=None, label_light=None):
+    """Long khaki bomber coat: knee-length body, ribbed collar, cuffs and hem, flap pockets, zip."""
+    r = _root(name, coll)
+    fab = toon(color, pattern="canvas", rough=0.6)
+    rib = toon("#2A2A26", pattern="fleece", rough=0.8)
+    parts = _hanger(name, 1.02, 0.46, coll)
+    parts.append(box(f"{name}_body", (0.48, 0.13, 0.82), (0, 0, 0.5), None, mat=fab, bevel=0.05, outline=0.004, coll=coll))
+    for sd in (-1, 1):
+        sh = box(f"{name}_shoulder{sd}", (0.22, 0.13, 0.07), (sd * 0.12, 0, 0.92), None, mat=fab, bevel=0.03, outline=0.004, coll=coll)
+        sh.rotation_euler = (0, -sd * 0.2, 0)
+        parts.append(sh)
+        parts.append(capsule(f"{name}_sleeve{sd}", 0.062, 0.6, (sd * 0.265, 0.005, 0.88), None, rot=(0, -sd * 0.06, 0), r2=0.055, outline=0.004, coll=coll, mat=fab))
+        parts.append(cylinder(f"{name}_cuff{sd}", 0.056, 0.07, (sd * 0.3, 0.005, 0.25), None, mat=rib, rot=(0, -sd * 0.06, 0), outline=0, coll=coll))
+        parts.append(box(f"{name}_flap{sd}", (0.13, 0.012, 0.045), (sd * 0.13, -0.068, 0.42), None, mat=toon(_shade(color, 0.85), pattern="canvas"), bevel=0.006, outline=0.003, coll=coll))
+        parts.append(box(f"{name}_armpocket{sd}", (0.06, 0.01, 0.09), (sd * 0.28, -0.05, 0.7), None, mat=toon(_shade(color, 0.85), pattern="canvas"), bevel=0.006, outline=0, coll=coll))
+    parts.append(box(f"{name}_collar", (0.24, 0.13, 0.06), (0, 0.005, 0.95), None, mat=rib, bevel=0.02, outline=0.003, coll=coll))
+    parts.append(box(f"{name}_hem", (0.49, 0.135, 0.06), (0, 0, 0.11), None, mat=rib, bevel=0.015, outline=0.003, coll=coll))
+    parts.append(box(f"{name}_zip", (0.01, 0.006, 0.78), (0, -0.068, 0.52), None, mat=_silver(), bevel=0, outline=0, coll=coll))
+    _labels(name, parts, coll, label_dark, label_light, (0.22, -0.04, 0.96), (0, -0.068, 0.88))
+    _own(r, *parts)
+    r["height"] = 1.08
+    r["hook_z"] = 1.02
+    return r
+
+
+CAMO = ("#4A5A3A", "#6B7A4E", "#2E3526", "#8C8A66", "#3B4A33")
+
+
+def camo_sweater(name="camo_sweater", coll=None, label_dark=None, label_light=None, seed=7):
+    """Chunky knit sweater in digital (pixel) camouflage, on a hanger."""
+    r = _root(name, coll)
+    rnd = random.Random(seed)
+    base = toon(CAMO[0], pattern="fleece", rough=0.85)
+    mats = [toon(c, rough=0.85, name=f"digicamo{k}") for k, c in enumerate(CAMO)]
+    parts = _hanger(name, 0.7, 0.4, coll)
+    parts.append(box(f"{name}_body", (0.44, 0.1, 0.5), (0, 0, 0.38), None, mat=base, bevel=0.04, outline=0.004, coll=coll))
+    for sd in (-1, 1):
+        parts.append(capsule(f"{name}_sleeve{sd}", 0.055, 0.46, (sd * 0.25, 0, 0.6), None, rot=(0, -sd * 0.08, 0), r2=0.048, outline=0.004, coll=coll, mat=base))
+        parts.append(cylinder(f"{name}_cuff{sd}", 0.049, 0.06, (sd * 0.288, 0, 0.13), None, mat=mats[2], rot=(0, -sd * 0.08, 0), outline=0, coll=coll))
+    parts.append(box(f"{name}_rib", (0.45, 0.105, 0.06), (0, 0, 0.13), None, mat=mats[2], bevel=0.015, outline=0, coll=coll))
+    parts.append(torus(f"{name}_neck", 0.07, 0.018, (0, 0, 0.635), None, mat=mats[2], coll=coll, outline=0))
+    px = 0.034  # pixel blocks on the front, clustered so it reads as digital camo
+    for gx in range(-6, 6):
+        for gz in range(0, 13):
+            if rnd.random() < 0.55:
+                m = mats[1 + (gx // 2 + gz // 3 + rnd.randint(0, 2)) % 4]
+                parts.append(box(f"{name}_px{gx}_{gz}", (px, 0.004, px), (gx * px + px / 2, -0.051, 0.16 + gz * px), None, mat=m, bevel=0, outline=0, coll=coll))
+    _labels(name, parts, coll, label_dark, label_light, (0.2, -0.03, 0.64), (0, -0.054, 0.58))
+    _own(r, *parts)
+    r["height"] = 0.74
+    r["hook_z"] = 0.7
+    return r
+
+
+def bondage_pants(name="bondage_pants", color="#16161A", coll=None, label_dark=None, label_light=None):
+    """Black bondage trousers on a clip hanger: straight legs, a strap joining the knees, zips and D-rings."""
+    r = _root(name, coll)
+    fab = toon(color, pattern="canvas", rough=0.6)
+    strap = toon(_shade(color, 1.6), rough=0.5)
+    parts = list(_clip_hanger(name, 1.08, 0.36, coll))
+    parts.append(box(f"{name}_waist", (0.36, 0.11, 0.07), (0, 0, 1.0), None, mat=fab, bevel=0.02, outline=0.004, coll=coll))
+    parts.append(box(f"{name}_seat", (0.36, 0.11, 0.2), (0, 0, 0.87), None, mat=fab, bevel=0.03, outline=0.004, coll=coll))
+    for sd in (-1, 1):
+        parts.append(cylinder(f"{name}_leg{sd}", 0.075, 0.82, (sd * 0.09, 0, 0.38), None, mat=fab, r2=0.08, outline=0.004, coll=coll))
+        parts.append(box(f"{name}_legzip{sd}", (0.008, 0.005, 0.3), (sd * 0.09, -0.078, 0.25), None, mat=_silver(), bevel=0, outline=0, coll=coll))
+        for z in (0.62, 0.2):
+            parts.append(torus(f"{name}_dring{sd}{z}", 0.018, 0.004, (sd * 0.16, -0.03, z), None, mat=_silver(), rot=(math.pi / 2, 0, 0), coll=coll, outline=0))
+            parts.append(box(f"{name}_tab{sd}{z}", (0.04, 0.012, 0.02), (sd * 0.15, -0.03, z + 0.025), None, mat=strap, bevel=0.003, outline=0, coll=coll))
+    parts.append(box(f"{name}_kneestrap", (0.26, 0.015, 0.035), (0, -0.07, 0.48), None, mat=strap, bevel=0.005, outline=0.003, coll=coll))
+    for sd in (-1, 1):
+        parts.append(box(f"{name}_buckle{sd}", (0.025, 0.008, 0.035), (sd * 0.09, -0.08, 0.48), None, mat=_silver(), bevel=0.003, outline=0, coll=coll))
+    parts.append(box(f"{name}_flap", (0.24, 0.012, 0.2), (0, 0.065, 0.78), None, mat=strap, bevel=0.01, outline=0.003, coll=coll))
+    parts.append(sphere(f"{name}_button", 0.012, (0, -0.058, 1.0), (1, 0.4, 1), None, mat=_silver(), outline=0, coll=coll))
+    _labels(name, parts, coll, label_dark, label_light, (0.17, -0.02, 1.08), (-0.1, -0.058, 1.0))
+    _own(r, *parts)
+    r["height"] = 1.17
+    r["hook_z"] = 1.135
+    return r
+
+
+def hightops(name="hightops", color="#141416", coll=None, label_dark=None, label_light=None):
+    """A pair of black canvas high-top sneakers: white rubber sole and toe cap, white laces, ankle patch."""
+    r = _root(name, coll)
+    can = toon(color, pattern="canvas", rough=0.8)
+    white = toon("#F2EFE6", rough=0.5, name="rubber_white")
+    parts = []
+    for sd in (-1, 1):
+        x = sd * 0.075
+        parts.append(box(f"{name}_sole{sd}", (0.1, 0.29, 0.035), (x, 0, 0.0175), None, mat=white, bevel=0.015, outline=0.004, coll=coll))
+        parts.append(box(f"{name}_stripe{sd}", (0.102, 0.292, 0.008), (x, 0, 0.03), "#1A1A1D", bevel=0.004, outline=0, coll=coll))
+        parts.append(box(f"{name}_upper{sd}", (0.09, 0.24, 0.07), (x, 0.01, 0.07), None, mat=can, bevel=0.03, outline=0.004, coll=coll))
+        parts.append(sphere(f"{name}_toe{sd}", 0.048, (x, -0.1, 0.045), (1, 1.1, 0.7), None, mat=white, outline=0.004, coll=coll, cut_below=-0.04))
+        parts.append(cylinder(f"{name}_ankle{sd}", 0.05, 0.14, (x, 0.07, 0.16), None, mat=can, r2=0.045, outline=0.004, coll=coll))
+        parts.append(cylinder(f"{name}_patch{sd}", 0.022, 0.004, (x + sd * 0.05, 0.07, 0.15), None, mat=white, rot=(0, math.pi / 2, 0), outline=0, coll=coll))
+        for k in range(4):
+            parts.append(box(f"{name}_lace{sd}{k}", (0.05, 0.008, 0.006), (x, -0.03 + k * 0.035, 0.108 + k * 0.012), None, mat=white, bevel=0.002, outline=0, coll=coll))
+    _own(r, *parts)
+    r["height"] = 0.23
+    return r
+
+
+RACK_VC = [("puffer", "#0E0E11"), ("crew", "#6E2230"), ("hoodie", "#6B2328"), ("tee", "#7A2238"), ("bomber", "#8C7F55"),
+           ("camo", None), ("crew", "#6E2230"), ("bondage", "#16161A"), ("puffer", "#0E0E11")]
+
+
 RACK_ITEMS = [  # (builder, colour): mostly black skinny jeans and leather jackets, a few other washes
     ("jeans", "#24252C"), ("leather", "#17171C"), ("jeans", "#1B1C21"), ("jeans", "#2E4A7A"), ("leather", "#4A2C20"),
     ("jeans", "#24252C"), ("jeans", "#5A5D66"), ("leather", "#17171C"), ("jeans", "#1B1C21"),
 ]
 
 
-def clothes_rack(name="rack", coll=None, seed=5, colors=None):
+def clothes_rack(name="rack", coll=None, seed=5, colors=None, items=None):
     """Chrome rail hung with real garments: skinny jeans on clip hangers and leather jackets."""
     r = _root(name, coll)
     rnd = random.Random(seed)
@@ -745,13 +962,18 @@ def clothes_rack(name="rack", coll=None, seed=5, colors=None):
     for sx in (1, -1):
         parts.append(cylinder(f"{name}_post{sx}", 0.015, 1.4, (sx * 0.7, 0, 0.7), "#B0B0B8", outline=0, coll=coll))
         parts.append(box(f"{name}_foot{sx}", (0.05, 0.45, 0.03), (sx * 0.7, 0, 0.015), "#B0B0B8", bevel=0.005, outline=0, coll=coll))
-    items = list(RACK_ITEMS)
+    items = list(items or RACK_ITEMS)
     rnd.shuffle(items)
     n = len(items)
     for i, (kind, col) in enumerate(items):
         if colors:
             col = colors[i % len(colors)]
-        g = (jeans_hanging if kind == "jeans" else leather_jacket)(f"{name}_{kind}{i}", col, coll=coll)
+        if kind == "camo":
+            g = camo_sweater(f"{name}_{kind}{i}", coll=coll, seed=seed + i)
+        else:
+            fn = {"jeans": jeans_hanging, "leather": leather_jacket, "puffer": puffer_jacket, "bomber": bomber_coat, "bondage": bondage_pants,
+                  "crew": vc_crewneck, "hoodie": vc_hoodie, "tee": vc_raglan_tee}[kind]
+            g = fn(f"{name}_{kind}{i}", col, coll=coll)
         g["prop"] = False
         # hook ring sits over the rail; garments turned mostly side-on, like a real rack, so a bit of each front shows
         g.location = (-0.6 + i * 1.2 / (n - 1), 0, bar_z - g["hook_z"] - 0.004)
@@ -945,6 +1167,14 @@ BUILDERS = {
     "jeans_hanging": lambda n, o, c: jeans_hanging(n, o.get("color", "#24252C"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "jeans_folded": lambda n, o, c: jeans_folded(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "chelsea_boots": lambda n, o, c: chelsea_boots(n, o.get("color", "#18181D"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "puffer_jacket": lambda n, o, c: puffer_jacket(n, o.get("color", "#0E0E11"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "bomber_coat": lambda n, o, c: bomber_coat(n, o.get("color", "#8C7F55"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "camo_sweater": lambda n, o, c: camo_sweater(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "bondage_pants": lambda n, o, c: bondage_pants(n, o.get("color", "#16161A"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "vc_crewneck": lambda n, o, c: vc_crewneck(n, o.get("color", "#6E2230"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "vc_hoodie": lambda n, o, c: vc_hoodie(n, o.get("color", "#6B2328"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "vc_raglan_tee": lambda n, o, c: vc_raglan_tee(n, o.get("color", "#7A2238"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "hightops": lambda n, o, c: hightops(n, o.get("color", "#141416"), coll=c),
     "leather_jacket": lambda n, o, c: leather_jacket(n, o.get("color", "#17171C"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "shopping_bag": lambda n, o, c: shopping_bag(n, o.get("color", "#FF6A13"), o.get("logo"), coll=c),
     "phone": lambda n, o, c: phone(n, o.get("screen"), coll=c),

@@ -41,6 +41,7 @@ DEFAULT = {
     "topColor2": "",             # sleeves / panels (varsity sleeves...)
     "innerColor": "#F4F1EA",     # shirt under open jackets
     "accentColor": "#F4F1EA",
+    "topGraphic": "",            # image printed on the chest (absolute path), e.g. a collection graphic
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
@@ -315,6 +316,43 @@ def build(cid, spec, coll=None):
 
 # ================================================================ body / outfit
 
+def _chest_print(ch, path, z, front, R):
+    """A flat printed graphic on the chest, sized to the torso and tilted to sit on the curve."""
+    import os
+    from common import image_mat
+    if not os.path.exists(path):
+        return
+    mat, img = image_mat(path, f"{ch.id}_print_mat", emission=0.85)
+    w = R * 1.05
+    h = w * img.size[1] / max(1, img.size[0])
+    bm = bmesh.new()
+    nx, nz = 12, 6  # subdivided so it can wrap the body's curve
+    verts = []
+    for j in range(nz + 1):
+        row = []
+        for i in range(nx + 1):
+            u, v = i / nx, j / nz
+            x = (u - 0.5) * w
+            zz = z + (v - 0.5) * h
+            # wrap around the egg: push back toward the surface as it moves sideways
+            yy = front(zz) - 0.006 + (x * x) / (R * 1.6)
+            row.append(bm.verts.new((x, yy, zz)))
+        verts.append(row)
+    uv = bm.loops.layers.uv.new()
+    for j in range(nz):
+        for i in range(nx):
+            f = bm.faces.new((verts[j][i], verts[j][i + 1], verts[j + 1][i + 1], verts[j + 1][i]))
+            for loop, (a, b) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
+                loop[uv].uv = (a / nx, b / nz)
+    me = bpy.data.meshes.new(f"{ch.id}_print")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(f"{ch.id}_print", me)
+    ch.coll.objects.link(ob)
+    me.materials.append(mat)
+    ch.attach(ob, "chest")
+
+
 def _body(ch):
     P, s, c = ch.P, ch.spec, ch.coll
     top = s["top"]
@@ -352,6 +390,8 @@ def _body(ch):
         ch.attach(torus(f"{ch.id}_collar", R * 0.4, 0.022, (0, 0, neck_z), s["innerColor"] if top == "sweater" else shade(col, 0.85), coll=c), "chest")
     if top == "sweater":
         ring(f"{ch.id}_hem", bottom + 0.05, 0.99, toon(shade(col, 0.85), pattern="rib"), "spine")
+    if s.get("topGraphic"):
+        _chest_print(ch, s["topGraphic"], bottom + H * 0.62, front, R)
     if top == "tee":
         z = bottom + H * 0.6
         ch.attach(sphere(f"{ch.id}_graphic", R * 0.28, (0, front(z) + 0.012, z), (1, 0.12, 1), acc, coll=c, outline=0), "chest")

@@ -118,6 +118,7 @@
   "top": "sweater",
   "topColor": "#4F7A3A",
   "topColor2": "",
+  "topGraphic": "",
   "topPattern": ""
  },
  "emotions": [
@@ -203,8 +204,11 @@
  "props": [
   "bed",
   "bench",
+  "bomber_coat",
+  "bondage_pants",
   "bookshelf",
   "camera_tripod",
+  "camo_sweater",
   "cardboard_stack",
   "cash_register",
   "chair",
@@ -217,6 +221,7 @@
   "door",
   "floor_lamp",
   "glass",
+  "hightops",
   "hoodie_folded",
   "jacket_hanger",
   "jeans_folded",
@@ -237,6 +242,7 @@
   "phone",
   "plant",
   "poster",
+  "puffer_jacket",
   "ring_light",
   "rug",
   "scale",
@@ -252,6 +258,9 @@
   "trash_bin",
   "tree",
   "tv",
+  "vc_crewneck",
+  "vc_hoodie",
+  "vc_raglan_tee",
   "window"
  ],
  "sets": {
@@ -576,6 +585,31 @@
     "qc_table",
     "scale"
    ]
+  },
+  "wild": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "log",
+    "right",
+    "trail",
+    "tree",
+    "vine",
+    "wall"
+   ],
+   "props": [
+    "wall"
+   ],
+   "seats": [
+    "log"
+   ],
+   "surfaces": [
+    "floor",
+    "log",
+    "wall"
+   ]
   }
  },
  "shoes": [
@@ -611,6 +645,7 @@
   "morning",
   "day",
   "golden",
+  "sunset",
   "evening",
   "night"
  ],

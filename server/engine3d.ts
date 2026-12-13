@@ -57,6 +57,7 @@ export const SET_DESCRIPTIONS: Record<string, string> = {
   studio: "seamless coloured studio backdrop (title cards, character intros, end-card moments)",
   runway: "fashion-show venue: long glossy catwalk with light strips, packed front rows on both sides, photographer pit with flashes at the end, lighting truss, huge backdrop with the signage logo",
   gig: "packed indie-rock club at night: stage with amps, drum kit, mic stands and a band, coloured stage lights, crowd, posters on the walls",
+  wild: "overgrown woodland edge: old stone wall and big trees smothered in Virginia creeper (green turning red), ferns, rocks, mossy log, mushrooms, dirt trail, autumn tree line; marks wall/vine, tree, log, trail",
   boutique: "luxury designer flagship: black walls, pale stone floor, rails of leather jackets and skinny jeans, boots on white plinths, folded denim table, mirror, track lights, wall logo (signage)",
 };
 
@@ -165,7 +166,8 @@ export function sanitizeStage(stage: Partial<Stage> | undefined, castIds: string
   if (!camera.subjects.length && actors.length) camera.subjects = actors.map((a) => a.id);
 
   const signage = typeof stage?.signage === "string" && stage.signage.trim() ? stage.signage.trim() : undefined;
-  return { stage: { set, timeOfDay: tod, actors, props, beats, camera, screen: stage?.screen === "neutral" ? "neutral" : "brand", ...(signage ? { signage } : {}) }, fixes };
+  const dressing = typeof stage?.dressing === "string" && stage.dressing.trim() ? stage.dressing.trim() : undefined;
+  return { stage: { set, timeOfDay: tod, actors, props, beats, camera, screen: stage?.screen === "neutral" ? "neutral" : "brand", ...(signage ? { signage } : {}), ...(dressing ? { dressing } : {}) }, fixes };
 }
 
 /** Full engine spec for a character: defaults + the character's own spec. */

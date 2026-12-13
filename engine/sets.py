@@ -10,14 +10,15 @@ Each set returns a dict:
 import math
 import random
 
+import bmesh
 import bpy
 from mathutils import Vector
 
 import props as P
-from common import box, capsule, cylinder, image_mat, plane, sphere, toon
+from common import box, capsule, cylinder, image_mat, plane, sphere, toon, torus
 from look import area_light, lights, TIME_OF_DAY
 
-SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station", "store", "cafe", "office", "studio", "runway", "gig", "boutique"]
+SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station", "store", "cafe", "office", "studio", "runway", "gig", "boutique", "wild"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -461,7 +462,7 @@ SKIN = ["#8D5524", "#C68642", "#E0AC69", "#F1C27D", "#FFDBAC", "#5C3A21", "#A052
 HAIR = ["#1A1410", "#2B1D14", "#4A3020", "#B5894B", "#0E0E10", "#6B4226"]
 
 
-def person(coll, name, x, y, yaw=0.0, seated=False, seed=0, top=None, prop=None, scale=1.0):
+def person(coll, name, x, y, yaw=0.0, seated=False, seed=0, top=None, prop=None, scale=1.0, outfit=None):
     """Cheap toon background figure (audience, crowd, photographers): never rigged, never speaks."""
     rnd = random.Random(seed)
     skin = rnd.choice(SKIN)
@@ -470,7 +471,11 @@ def person(coll, name, x, y, yaw=0.0, seated=False, seed=0, top=None, prop=None,
     root = bpy.data.objects.new(name, None)
     coll.objects.link(root)
     hip = 0.47 if seated else 0.84
-    parts = [capsule(f"{name}_torso", 0.15, 0.34, (0, 0, hip + 0.5), top, outline=0.006, coll=coll, r2=0.13),
+    torso_r = 0.22 if outfit == "puffer" else 0.15
+    tmat = toon(top, rough=0.12, name=f"gloss_{top}") if outfit == "puffer" else None
+    if outfit:
+        legs = "#141418"
+    parts = [capsule(f"{name}_torso", torso_r, 0.34, (0, 0, hip + 0.5), None if tmat else top, mat=tmat, outline=0.006, coll=coll, r2=torso_r * 0.9),
              sphere(f"{name}_head", 0.125, (0, 0, hip + 0.72), (1, 1, 1.05), skin, outline=0.006, coll=coll),
              sphere(f"{name}_hair", 0.132, (0, 0.012, hip + 0.75), (1, 1, 0.9), rnd.choice(HAIR), outline=0, coll=coll, cut_below=-0.1)]
     for sx in (1, -1):
@@ -481,6 +486,13 @@ def person(coll, name, x, y, yaw=0.0, seated=False, seed=0, top=None, prop=None,
         else:
             parts.append(capsule(f"{name}_leg{sx}", 0.065, 0.72, (sx * 0.085, 0, hip), legs, outline=0.005, coll=coll, r2=0.055))
             parts.append(box(f"{name}_shoe{sx}", (0.09, 0.17, 0.06), (sx * 0.085, -0.03, 0.03), "#111114", bevel=0.02, outline=0.004, coll=coll))
+            if outfit:  # black canvas high-tops on white soles
+                parts.append(box(f"{name}_sole{sx}", (0.095, 0.18, 0.022), (sx * 0.085, -0.03, 0.011), "#F2EFE6", bevel=0.008, outline=0.003, coll=coll))
+    if outfit == "puffer":
+        for k in range(3):
+            q = torus(f"{name}_quilt{k}", torso_r * 1.0, 0.008, (0, 0, hip + 0.3 + k * 0.12), "#050506", coll=coll, outline=0)
+            parts.append(q)
+        parts.append(cylinder(f"{name}_collar", 0.1, 0.1, (0, 0, hip + 0.6), None, mat=tmat, outline=0.004, coll=coll))
     if prop == "camera":
         parts.append(box(f"{name}_cam", (0.15, 0.1, 0.1), (0, -0.3, hip + 0.68), "#111114", bevel=0.01, outline=0.004, coll=coll))
         parts.append(cylinder(f"{name}_lens", 0.04, 0.12, (0, -0.4, hip + 0.68), "#2A2A33", rot=(math.pi / 2, 0, 0), outline=0, coll=coll))
@@ -564,6 +576,8 @@ def runway(coll, opts):
         sx = 1 if i % 2 else -1
         x = sx * (1.25 + (i // 2) * 0.42) + rnd.uniform(-0.06, 0.06)
         person(coll, f"photog{i}", x, -L / 2 + 0.2 - (i // 2 % 2) * 0.4, yaw=180 + sx * 25, seed=500 + i, prop="camera", top="#141418")
+    if opts.get("rack") == "virginia_creeper" or opts.get("show"):
+        _runway_show(coll, rnd, L)
     # lighting truss over the catwalk with spots raking it
     for sx in (1, -1):
         box(f"truss{sx}", (0.18, L, 0.18), (sx * 1.2, 0.5, h - 1.6), "#2A2A33", bevel=0.01, outline=0, coll=coll)
@@ -581,6 +595,52 @@ def runway(coll, opts):
         "surfaces": {"floor": (0.4, -1.0, 0)}, "seats": {}, "props": pr,
         "camera": {"wide": (0, -L / 2 - 1.5, 1.7), "target": (0, 1.0, 1.1)},
     }
+
+
+def _runway_show(coll, rnd, L):
+    """A live show: models in AW02-style looks walk out and back in two lanes, flashes pop, phones are up."""
+    looks = [("puffer", "#0E0E11"), (None, "#6E2230"), ("puffer", "#0E0E11"), (None, "#7A2238"), (None, "#8C7F55"), ("puffer", "#1A1A1D")]
+    top_y, turn_y = L / 2 - 0.4, 2.6  # models stay upstage so the host can own the front of the catwalk
+    cycle = 300
+    for i, (out, col) in enumerate(looks):
+        m = person(coll, f"runway_model{i}", 0, top_y, yaw=0, seed=3000 + i, top=col, outfit=out or "plain")
+        off = i * cycle // len(looks)
+        for f, y, x, yaw in ((0, top_y, -0.32, 0), (cycle * 0.45, turn_y, -0.32, 0), (cycle * 0.5, turn_y, 0.32, 180), (cycle * 0.95, top_y, 0.32, 180), (cycle, top_y, -0.32, 0)):
+            fr = f - off
+            m.location = (x, y, 0)
+            m.rotation_euler = (0, 0, math.radians(yaw))
+            m.keyframe_insert("location", frame=fr)
+            m.keyframe_insert("rotation_euler", frame=fr)
+        act = m.animation_data.action
+        try:
+            curves = list(act.fcurves)
+        except Exception:
+            curves = [fc for layer in act.layers for strip in layer.strips for bag in getattr(strip, "channelbags", []) for fc in bag.fcurves]
+        for fc in curves:
+            fc.modifiers.new("CYCLES")
+    # camera flashes: point lights flickering at random moments in the photographer pit
+    for i in range(10):
+        lt = bpy.data.lights.new(f"flash{i}", "POINT")
+        lt.color = (0.95, 0.97, 1.0)
+        lt.shadow_soft_size = 0.05
+        lo = bpy.data.objects.new(f"flash{i}", lt)
+        coll.objects.link(lo)
+        sx = 1 if i % 2 else -1
+        lo.location = (sx * (1.2 + (i // 2) * 0.4), -L / 2 + 0.1, 1.55)
+        f = rnd.randint(0, 20)
+        while f < 1200:
+            lt.energy = 0
+            lt.keyframe_insert("energy", frame=f)
+            lt.energy = 1500
+            lt.keyframe_insert("energy", frame=f + 1)
+            lt.energy = 0
+            lt.keyframe_insert("energy", frame=f + 3)
+            f += rnd.randint(18, 70)
+    # front row: some guests film on their phones
+    for o in list(coll.objects):
+        if o.name.startswith("guest") and o.type == "EMPTY" and rnd.random() < 0.3:
+            ph = box(f"{o.name}_phone", (0.07, 0.01, 0.13), (0.1, -0.28, 0.47 + 0.85), None, mat=toon("#CFE7F5", emission=1.6, name="crowdphone"), bevel=0.004, outline=0, coll=coll)
+            ph.parent = o
 
 
 def gig(coll, opts):
@@ -668,13 +728,17 @@ def boutique(coll, opts):
     # long wall rails, garments hung side-on
     for side, x in (("L", -w / 2 + 0.45), ("R", w / 2 - 0.45)):
         for j, y in enumerate((1.4, -0.2)):
-            _place(P.clothes_rack(f"rail{side}{j}", coll=coll, seed=(31 if side == "L" else 37) + j), x, y, 0, 90)
+            _place(P.clothes_rack(f"rail{side}{j}", coll=coll, seed=(31 if side == "L" else 37) + j,
+                                  items=P.RACK_VC if opts.get("rack") == "virginia_creeper" else None), x, y, 0, 90)
         box(f"rail_light{side}", (0.06, 2.4, 0.03), (x + (0.25 if side == "L" else -0.25), 0.6, 2.2), None, mat=toon("#FFF6E8", emission=3.0, name="cove"), bevel=0, outline=0, coll=coll)
     pr["rack"] = bpy.data.objects["railL0"]
     # plinths with boots, a folded denim table, a leather bench
     for i, (x, y, ph) in enumerate(((-1.4, 1.2, 0.55), (-0.9, 1.6, 0.85), (1.2, 1.4, 0.7))):
         box(f"plinth{i}", (0.45, 0.45, ph), (x, y, ph / 2), "#F2F0EB", bevel=0.005, outline=0.003, coll=coll)
-        _place(P.chelsea_boots(f"plinth_boots{i}", coll=coll, label_light=opts.get("sign_light")), x, y, ph, 20 - i * 15)
+        if opts.get("rack") == "virginia_creeper":
+            _place(P.hightops(f"plinth_shoes{i}", coll=coll), x, y, ph, 20 - i * 15)
+        else:
+            _place(P.chelsea_boots(f"plinth_boots{i}", coll=coll, label_light=opts.get("sign_light")), x, y, ph, 20 - i * 15)
     pr["table"] = _place(P.table("table", "#141417", coll=coll, w=1.4, d=0.7, h=0.75, round_top=False), 1.2, -0.2)
     for i in range(3):
         _place(P.jeans_folded(f"table_jeans{i}", coll=coll, label_dark=opts.get("sign_dark")), 0.75 + i * 0.45, -0.2, 0.77, (-6, 4, -2)[i])
@@ -701,10 +765,155 @@ def boutique(coll, opts):
     }
 
 
+
+# ------------------------------------------------------------------------- outdoors
+
+def _leaf_mesh(name, mat):
+    """One Virginia creeper leaf: five toothed leaflets radiating from a point (palmately compound), facing -Y."""
+    bm = bmesh.new()
+    for k, ang in enumerate((-70, -35, 0, 35, 70)):
+        L = 0.16 if k == 2 else (0.14 if k in (1, 3) else 0.11)
+        a = math.radians(ang)
+        ring = []
+        n = 14
+        for i in range(n):
+            t = 2 * math.pi * i / n
+            r = 1.0 + (0.12 if i % 2 else 0.0)  # serrated edge
+            lx, lz = math.sin(t) * 0.36 * r, (math.cos(t) * 0.5 + 0.5) * r
+            x = lx * math.cos(a) * L + lz * math.sin(a) * L
+            z = -lx * math.sin(a) * L + lz * math.cos(a) * L
+            ring.append(bm.verts.new((x, 0, z)))
+        bm.faces.new(ring)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mat)
+    return me
+
+
+CREEPER = ("#3E7A2E", "#5C8F2F", "#B8452A", "#8E1F2A", "#D9762B", "#6A1A24")
+
+
+def creeper(coll, name, rnd, anchors, leaves=120, autumn=0.6, spread=0.35, face=(0, 0, 0)):
+    """Virginia creeper covering a surface: wandering stems plus leaf clusters, green turning red.
+    anchors: list of (x, y, z) points the vine grows over; face: rotation that turns the leaf toward the viewer."""
+    meshes = []
+    for k, c in enumerate(CREEPER):
+        meshes.append(_leaf_mesh(f"{name}_leafmesh{k}", toon(c, rough=0.6, name=f"creeper_leaf{k}")))
+    stem = toon("#4A2A1E", rough=0.8, name="creeper_stem")
+    for i, (ax, ay, az) in enumerate(anchors):
+        prev = Vector((ax, ay, az))
+        for j in range(5):  # stems wander up and across
+            nxt = prev + Vector((rnd.uniform(-spread, spread), 0, rnd.uniform(0.05, spread)))
+            mid = (prev + nxt) / 2
+            d = nxt - prev
+            o = cylinder(f"{name}_stem{i}_{j}", 0.006, d.length, tuple(mid), None, mat=stem, outline=0, coll=coll)
+            o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+            prev = nxt
+    for i in range(leaves):
+        ax, ay, az = anchors[rnd.randrange(len(anchors))]
+        x = ax + rnd.uniform(-spread * 1.6, spread * 1.6)
+        z = az + rnd.uniform(-0.1, spread * 3.2)
+        red = rnd.random() < autumn * min(1.0, 0.4 + (z - az) / 1.2)  # tips turn first
+        mi = rnd.choice((2, 3, 4, 5)) if red else rnd.choice((0, 1))
+        o = bpy.data.objects.new(f"{name}_leaf{i}", meshes[mi])
+        coll.objects.link(o)
+        o.location = (x, ay - 0.01 - rnd.uniform(0, 0.03), z)
+        o.rotation_euler = (face[0] + rnd.uniform(-0.35, 0.2), rnd.uniform(-math.pi, math.pi) + face[1], face[2] + rnd.uniform(-0.3, 0.3))
+        sc = rnd.uniform(0.8, 1.35)
+        o.scale = (sc, sc, sc)
+
+
+def wild(coll, opts):
+    """Overgrown woodland edge: an old stone wall and big trees smothered in Virginia creeper (green turning red),
+    ferns, rocks, a mossy log, mushrooms, a dirt trail and layered trees fading into the distance."""
+    rnd = random.Random(opts.get("seed", 41))
+    t = opts.get("timeOfDay", "sunset")
+    tod = TIME_OF_DAY.get(t, TIME_OF_DAY["sunset"])
+    lights(**{k: v for k, v in tod.items()})
+    if t in ("sunset", "golden", "evening"):
+        # painted sunset sky behind the tree line: bands from deep violet down to hot orange, and a low sun
+        for k, (c, z, hgt) in enumerate((("#3E2A5C", 16, 12), ("#7A3E6A", 8.5, 4), ("#C9576A", 5.5, 3), ("#F08A4E", 3.0, 3), ("#FFC27A", 0.9, 1.9))):
+            plane(f"sky{k}", 80, hgt, (0, 22, z), (math.pi / 2, 0, 0), mat=toon(c, emission=1.0, name=f"sky_band{k}"), coll=coll)
+        sphere("sun", 1.4, (3.5, 21.5, 2.2), (1, 0.2, 1), None, mat=toon("#FFE2A8", emission=4.0, name="sun_disc"), outline=0, coll=coll)
+        sphere("sun_glow", 3.0, (3.5, 21.8, 2.2), (1, 0.1, 1), None, mat=toon("#FFB070", emission=1.6, name="sun_glow"), outline=0, coll=coll)
+    plane("ground", 60, 60, (0, 0, 0), mat=toon("#5E7F3A", pattern="fleece", scale=0.3, rough=0.95), coll=coll)
+    trail = plane("trail", 1.3, 14, (0.9, -2.0, 0.004), mat=toon("#8A6A48", pattern="concrete", scale=0.8, rough=0.95), coll=coll)
+    trail.rotation_euler = (0, 0, math.radians(12))
+    pr = {}
+    # old dry-stone wall behind the cast, smothered in creeper
+    wall = box("wall", (6.5, 0.5, 1.5), (0, 2.2, 0.75), None, mat=toon("#6E6A60", rough=0.95), bevel=0.04, outline=0.004, coll=coll)
+    stone_m = [toon(c, rough=0.9, name=f"stone{k}") for k, c in enumerate(("#9A958A", "#8A857A", "#A8A296", "#7E7A70", "#B0A898"))]
+    for row in range(6):  # irregular dry-stone courses on the face
+        x = -3.2 + rnd.uniform(0, 0.2)
+        while x < 3.15:
+            wdt = rnd.uniform(0.25, 0.5)
+            box(f"stone{row}_{x:.2f}", (min(wdt, 3.2 - x) - 0.03, 0.06, 0.22), (x + wdt / 2, 1.93, 0.13 + row * 0.245 + rnd.uniform(-0.02, 0.02)), None,
+                mat=stone_m[rnd.randrange(5)], bevel=0.035, outline=0.002, coll=coll)
+            x += wdt
+    for k in range(16):
+        box(f"capstone{k}", (0.42, 0.55, 0.12), (-3.05 + k * 0.4, 2.2, 1.56 + rnd.uniform(-0.02, 0.03)), None, mat=toon(rnd.choice(["#7E796E", "#9A958A", "#6E6A60"]), rough=0.9), bevel=0.04, outline=0.003, coll=coll)
+    pr["wall"] = wall
+    creeper(coll, "wallvine", rnd, [(x, 1.88, rnd.uniform(0.1, 0.5)) for x in (-2.8, -2.0, -1.1, -0.3, 0.5, 1.3, 2.1, 2.9)], leaves=650, autumn=opts.get("autumn", 0.65), spread=0.4)
+    # big trees: one right behind the wall wrapped in creeper, others framing the shot
+    for i, (x, y, r, h) in enumerate(((-2.4, 3.2, 0.34, 7.0), (2.7, 3.0, 0.3, 6.5), (-4.6, 1.0, 0.26, 6.0), (4.8, 0.6, 0.28, 6.2), (0.6, 5.5, 0.25, 6.0))):
+        cylinder(f"trunk{i}", r, h, (x, y, h / 2), None, mat=toon("#5A4130", pattern="wood", scale=2.5, rough=0.9), r2=r * 0.7, outline=0.005, coll=coll)
+        for k in range(3):
+            root = cylinder(f"root{i}{k}", r * 0.35, r * 2.2, (x + math.cos(k * 2.1) * r, y + math.sin(k * 2.1) * r, 0.08), None, mat=toon("#5A4130", pattern="wood"), outline=0, coll=coll)
+            root.rotation_euler = (math.sin(k * 2.1) * 1.2, -math.cos(k * 2.1) * 1.2, 0)
+        for k in range(5):
+            sphere(f"canopy{i}{k}", rnd.uniform(1.1, 1.7), (x + rnd.uniform(-1.2, 1.2), y + rnd.uniform(-0.6, 0.8), h - 0.4 + rnd.uniform(-0.6, 0.6)), (1, 1, 0.8), None,
+                   mat=toon(rnd.choice(["#3F6B2A", "#56802F", "#B8682A", "#9A3A24", "#D99A3A"]), pattern="fleece", scale=0.4, rough=0.9), outline=0, coll=coll)
+        if i in (0, 1):
+            creeper(coll, f"treevine{i}", rnd, [(x + dx, y - r - 0.02, z) for dx in (-0.15, 0.0, 0.15) for z in (0.2, 1.4, 2.6)], leaves=260, autumn=0.8, spread=0.2)
+    # distant tree line in layers, fading into the haze
+    for k in range(26):
+        x = -14 + k * 1.1 + rnd.uniform(-0.3, 0.3)
+        y = 8 + rnd.uniform(0, 4)
+        hgt = rnd.uniform(3.5, 6.5)
+        cylinder(f"far_trunk{k}", 0.12, hgt * 0.5, (x, y, hgt * 0.25), "#4A3A2E", outline=0, coll=coll)
+        sphere(f"far_crown{k}", rnd.uniform(0.9, 1.5), (x, y, hgt * 0.6), (1, 1, 1.25), None,
+               mat=toon(rnd.choice(["#4E7A3A", "#6B8F4A", "#B97A3A", "#A8452E", "#C9A04A"]), rough=0.9, name=f"far_leaf{k % 5}"), outline=0, coll=coll)
+    # undergrowth: ferns, bushes, rocks, a mossy log, mushrooms, fallen leaves
+    for k in range(14):
+        x = rnd.choice([-1, 1]) * rnd.uniform(1.6, 4.5)
+        y = rnd.uniform(-1.5, 1.9)
+        for f in range(7):
+            fr = box(f"fern{k}_{f}", (0.05, 0.36, 0.01), (x, y, 0.18), None, mat=toon("#4E8B3A", rough=0.8, name="fern"), bevel=0.004, outline=0, coll=coll)
+            fr.rotation_euler = (0.7, 0, f * math.pi * 2 / 7)
+    for k in range(9):
+        x = rnd.choice([-1, 1]) * rnd.uniform(1.2, 4.0)
+        sphere(f"bush{k}", rnd.uniform(0.3, 0.55), (x, rnd.uniform(0.6, 1.9), 0.25), (1.3, 1, 0.8), None, mat=toon(rnd.choice(["#4E7A2E", "#3E6A2A", "#7A8A3A"]), pattern="fleece", rough=0.9), outline=0.004, coll=coll)
+    for k in range(10):
+        sphere(f"rock{k}", rnd.uniform(0.08, 0.28), (rnd.uniform(-4, 4), rnd.uniform(-2.5, 1.8), 0.05), (1.3, 1, 0.65), None, mat=toon(rnd.choice(["#8A867C", "#6E6B63", "#A29E94"]), rough=0.9), outline=0.004, coll=coll)
+    log = cylinder("log", 0.18, 2.2, (-2.6, -0.6, 0.18), None, mat=toon("#5A4130", pattern="wood", scale=3), rot=(0, math.pi / 2, math.radians(20)), outline=0.005, coll=coll)
+    for k in range(6):
+        sphere(f"moss{k}", 0.1, (-3.4 + k * 0.32, -0.9 + k * 0.11, 0.33), (1.4, 1, 0.5), None, mat=toon("#6E9A3A", pattern="fleece", rough=0.95), outline=0, coll=coll)
+    for k in range(5):
+        x, y = -2.0 + rnd.uniform(-0.6, 0.6), -0.2 + rnd.uniform(-0.3, 0.3)
+        cylinder(f"mush_stem{k}", 0.015, 0.07, (x, y, 0.035), "#EDE6D6", outline=0, coll=coll)
+        sphere(f"mush_cap{k}", 0.04, (x, y, 0.075), (1, 1, 0.55), "#B5562E", outline=0.003, coll=coll, cut_below=0)
+    leaf_mats = [toon(c, rough=0.7, name=f"fallen{k}") for k, c in enumerate(("#B8452A", "#D9762B", "#8E1F2A", "#C9A04A"))]
+    for k in range(140):
+        pl = plane(f"fallen{k}", 0.07, 0.05, (rnd.uniform(-3.5, 3.5), rnd.uniform(-2.8, 1.9), 0.006 + k * 0.00002), (0, 0, rnd.uniform(0, 6.28)), mat=leaf_mats[k % 4], coll=coll)
+    # warm low sun raking through
+    warm = t in ("sunset", "evening")
+    area_light("sunfill", (-3.5, -4.0, 2.4), energy=420 if warm else 650, size=5, color="#FFB27A" if warm else "#FFD9A8", rot=(math.radians(65), 0, math.radians(-35)))
+    if warm:
+        area_light("rim", (2.5, 6.0, 2.0), energy=500, size=4, color="#FF7A3A", rot=(math.radians(-70), 0, 0))
+    return {
+        "marks": {"center": (0, -0.4, 0), "wall": (-0.4, 1.35, 0), "vine": (-0.4, 1.35, 0), "tree": (-2.0, 2.2, -20), "left": (-1.0, -0.5, 15),
+                  "right": (1.0, -0.5, -15), "front": (0, -1.4, 0), "trail": (1.1, -2.2, 0), "log": (-2.3, -0.2, 20), "entrance": (-4.5, -1.0, -90)},
+        "surfaces": {"wall": (0.6, 2.0, 1.62), "log": (-2.4, -0.55, 0.36), "floor": (0.4, -0.6, 0)},
+        "seats": {"log": (-2.2, -0.75, 0)}, "props": pr,
+        "camera": {"wide": (0.2, -4.4, 1.5), "target": (0, 1.0, 1.0)},
+    }
+
+
 BUILD = {
     "bedroom": bedroom, "living_room": living_room, "doorstep": doorstep, "street": street,
     "warehouse": warehouse, "qc_station": lambda c, o: warehouse(c, o, qc=True), "store": store,
-    "cafe": cafe, "office": office, "studio": studio, "runway": runway, "gig": gig, "boutique": boutique,
+    "cafe": cafe, "office": office, "studio": studio, "runway": runway, "gig": gig, "boutique": boutique, "wild": wild,
 }
 
 

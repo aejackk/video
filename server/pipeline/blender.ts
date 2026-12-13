@@ -297,7 +297,16 @@ export async function buildSceneJob(p: Project, sceneIdx: number, opts: { mode: 
   const span = sceneSpan(p, sceneIdx);
   const dur = span.duration;
   const castSpecs: Record<string, unknown> = {};
-  for (const a of stage.actors) castSpecs[a.id] = characterSpec(cast.find((c) => c.id === a.id));
+  for (const a of stage.actors) {
+    // per-video wardrobe; a topGraphic name resolves to data/brand/logos/<name>.png
+    const w = { ...(p.script!.wardrobe?.[a.id] ?? {}) };
+    if (typeof w.topGraphic === "string") {
+      const g = path.join(DATA_DIR, "brand", "logos", `${w.topGraphic}.png`);
+      if (fs.existsSync(g)) w.topGraphic = g;
+      else delete w.topGraphic;
+    }
+    castSpecs[a.id] = { ...characterSpec(cast.find((c) => c.id === a.id)), ...w };
+  }
   // An unbranded video (script.branded === false) shows no brand logo on sets or screens.
   const branded = p.script!.branded !== false;
   const logo = branded ? await logoPng(brand) : undefined;
@@ -314,7 +323,7 @@ export async function buildSceneJob(p: Project, sceneIdx: number, opts: { mode: 
     fps,
     duration: +dur.toFixed(3),
     seed: seedOf(sc.id),
-    set: { id: stage.set, timeOfDay: stage.timeOfDay, logo, screens, ...(sign ? { sign_dark: sign.dark, sign_light: sign.light } : {}) },
+    set: { id: stage.set, timeOfDay: stage.timeOfDay, logo, screens, ...(sign ? { sign_dark: sign.dark, sign_light: sign.light } : {}), ...(stage.dressing ? { rack: stage.dressing } : {}) },
     cast: castSpecs,
     actors: stage.actors.map((a) => ({ id: a.id, mark: a.mark, emotion: a.emotion, holding: a.holding })),
     props: stage.props.map((pr) => {

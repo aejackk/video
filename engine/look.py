@@ -121,6 +121,7 @@ TIME_OF_DAY = {
     "morning": {"sky": "#CDE8FF", "sun_color": "#FFE9C7", "sun_energy": 3.0, "sun_angle": (60, 0, 60), "ambient": 0.65},
     "day": {"sky": "#BFE3FF", "sun_color": "#FFF6E8", "sun_energy": 3.4, "sun_angle": (45, 0, 30), "ambient": 0.7},
     "golden": {"sky": "#FFD6A8", "sun_color": "#FFC27A", "sun_energy": 3.0, "sun_angle": (70, 0, -50), "ambient": 0.6},
+    "sunset": {"sky": "#E8875A", "sun_color": "#FF8A4A", "sun_energy": 2.0, "sun_angle": (82, 0, 170), "ambient": 0.42},
     "evening": {"sky": "#8E8CD8", "sun_color": "#FFB38A", "sun_energy": 2.2, "sun_angle": (75, 0, -40), "ambient": 0.5},
     "night": {"sky": "#27305C", "sun_color": "#9FB4FF", "sun_energy": 1.2, "sun_angle": (55, 0, 20), "ambient": 0.45},
 }
