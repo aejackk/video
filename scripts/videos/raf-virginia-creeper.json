@@ -195,7 +195,7 @@
       "act": "middle",
       "description": "The Raf Simons fall/winter 2002 show: packed front rows filming on phones, photographers' flashes popping, models in giant black puffers and burgundy sweats walking out and back under the lighting truss, Raf Simons on the backdrop. Ace stands at the front of the catwalk.",
       "transitionIn": "whip",
-      "sfx": "file:bass-drop-soft",
+      "sfx": "none",
       "lines": [
         {
           "speaker": "ace",
@@ -386,7 +386,7 @@
       "act": "middle",
       "description": "A packed new-wave club, band on stage under coloured lights: Ace and a rocker dance in the crowd.",
       "transitionIn": "whip",
-      "sfx": "file:bass-drop-soft",
+      "sfx": "none",
       "lines": [
         {
           "speaker": "ace",

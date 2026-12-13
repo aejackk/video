@@ -332,7 +332,8 @@ export function findOwnSfx(name: string): string | undefined {
 async function generateSceneSfx(projectId: string, sceneId: string): Promise<void> {
   const p = mustGetProject(projectId);
   const scene = sceneOf(p, sceneId);
-  const cue = scene.sfx.trim() || (["whip", "slide", "zoom", "wipe"].includes(scene.transitionIn) ? "quick cartoon whoosh transition" : "");
+  // "none" = silence, even on transitions that would otherwise get a whoosh
+  const cue = scene.sfx.trim().toLowerCase() === "none" ? "" : scene.sfx.trim() || (["whip", "slide", "zoom", "wipe"].includes(scene.transitionIn) ? "quick cartoon whoosh transition" : "");
   // "file:<name>" plays your own sound from data/sfx (any audio extension) instead of generating one.
   const own = /^file:\s*(.+)$/i.exec(cue);
   if (own) {
