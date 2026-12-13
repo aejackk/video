@@ -48,7 +48,7 @@ ACE: "Today it's evolved. Slim through the leg, extra length, stacked over chunk
 
 **11. Bedroom** (end)  
 *In his bedroom Ace scrolls the Litbuy app on his phone, then gives a thumbs up.*  
-ACE: "Want the look? Find slim black denim, submit it on Litbuy, they buy it."
+ACE: "Want a pair? Find them on Litbuy. They buy it for you."
 
 **12. Qc Station** (end)  
 *At the warehouse QC table under the ring light, Ace leans in to inspect, then nods.*  
