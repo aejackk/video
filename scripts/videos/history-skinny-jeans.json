@@ -1,30 +1,30 @@
 {
   "topic": "Fit breakdown: the history of the skinny black jean",
   "category": "educational",
-  "duration": 30,
+  "duration": 60,
   "cast": [
     "ace"
   ],
-  "title": "The jeans that started an era",
-  "logline": "Ace tells the story of the skinny black jean, from a Paris menswear runway in the early 2000s to rock bands to today's stacked fit, and how to get the look through Litbuy.",
+  "title": "The jeans that changed menswear",
+  "logline": "Ace tells the story of the skinny black jean: the baggy nineties, the Paris menswear designer who made everything razor thin, the rock bands that spread it, its comeback, and how to wear and get the look today with Litbuy.",
   "acts": {
-    "beginning": "Ace points at his jeans: these started a whole era.",
-    "middle": "The early-2000s Paris runway, the rock-and-roll look, the bands that made it everywhere, and today's stacked version.",
-    "end": "How to get the look through Litbuy and check the length in the QC photos; viewers comment their era."
+    "beginning": "Ace points at his jeans: these changed menswear, and it started in Paris. Rewind to the baggy late nineties.",
+    "middle": "A Paris menswear designer flips everything razor thin, inspired by young rock musicians; a legendary designer slims down to fit the clothes; indie bands spread it; malls make it normal; he doubles down years later; baggy returns.",
+    "end": "Today's stacked version, how to get slim black denim through Litbuy and check it in the QC photos, and a comment prompt: skinny or baggy?"
   },
   "hookArchetype": "FIT BREAKDOWN: history story",
-  "hookText": "THESE STARTED AN ERA",
+  "hookText": "THESE CHANGED MENSWEAR",
   "thumbnailText": "SKINNY JEAN HISTORY",
   "cta": "Your Litbuy account is free: link in bio.",
-  "caption": "how skinny black jeans took over",
+  "caption": "the whole history of skinny black jeans in one minute",
   "hashtags": [
     "litbuy",
     "fashionhistory",
     "skinnyjeans",
     "allblack",
-    "fitcheck"
+    "menswear"
   ],
-  "musicPrompt": "gritty garage rock inspired beat, driving drums, low-key",
+  "musicPrompt": "gritty garage rock inspired beat, driving drums, builds slowly, low-key",
   "scenes": [
     {
       "description": "In the store Ace looks down at his own black jeans, then up at the camera with a knowing look.",
@@ -34,7 +34,7 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "These jeans started a whole era. Here's the story.",
+          "text": "These jeans changed menswear forever. And it started in Paris.",
           "emotion": "smug"
         }
       ],
@@ -73,15 +73,61 @@
       }
     },
     {
-      "description": "On a dark studio backdrop Ace walks forward like a runway model, slow and serious.",
-      "act": "middle",
+      "description": "Daytime street: Ace shrugs and mimes huge baggy clothes with his arms, unimpressed.",
+      "act": "beginning",
       "transitionIn": "fade",
+      "sfx": "tape rewind",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Late nineties, guys wore everything baggy. Huge jeans, huge tees.",
+          "emotion": "unimpressed"
+        }
+      ],
+      "stage": {
+        "set": "street",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "unimpressed"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "shrug",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "ace",
+            "action": "shake_head",
+            "t0": 0.55,
+            "t1": 1,
+            "emotion": "unimpressed"
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "pan_left",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Dark studio backdrop: Ace walks toward camera like a runway model, slow and serious, flashes popping.",
+      "act": "middle",
+      "transitionIn": "whip",
       "sfx": "camera flashes",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Early two-thousands. A Paris menswear designer cuts men's jeans razor thin.",
-          "emotion": "thinking"
+          "text": "Around two thousand, a Paris menswear designer flips it. Razor-thin suits, painted-on black jeans.",
+          "emotion": "determined"
         }
       ],
       "stage": {
@@ -120,15 +166,15 @@
       }
     },
     {
-      "description": "Night street under the lamps: Ace leans by the shop front, all black, boots, rock-star pose.",
+      "description": "Night street by the shop fronts: Ace looks around like he's scouting the crowd, then nods.",
       "act": "middle",
-      "transitionIn": "whip",
+      "transitionIn": "cut",
       "sfx": "electric guitar sting",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Super slim, all black, with boots. Pure rock and roll.",
-          "emotion": "proud"
+          "text": "His inspiration? Young rock musicians. He was obsessed with their scruffy, skinny style.",
+          "emotion": "thinking"
         }
       ],
       "stage": {
@@ -138,7 +184,7 @@
           {
             "id": "ace",
             "mark": "shop",
-            "emotion": "proud"
+            "emotion": "thinking"
           }
         ],
         "beats": [
@@ -146,18 +192,18 @@
             "actor": "ace",
             "action": "look_around",
             "t0": 0,
-            "t1": 0.4
+            "t1": 0.55
           },
           {
             "actor": "ace",
-            "action": "cross_arms",
-            "t0": 0.45,
+            "action": "nod",
+            "t0": 0.6,
             "t1": 1,
-            "emotion": "proud"
+            "emotion": "happy"
           }
         ],
         "camera": {
-          "shot": "low_angle",
+          "shot": "medium",
           "move": "orbit_right",
           "subjects": [
             "ace"
@@ -166,14 +212,60 @@
       }
     },
     {
-      "description": "On the street Ace nods along and does a small head-banging dance like he's at a show.",
+      "description": "In the cafe Ace leans in toward the camera like he's sharing gossip, then laughs.",
       "act": "middle",
       "transitionIn": "cut",
+      "sfx": "cartoon gasp",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "One legendary designer famously slimmed way down just to fit those clothes.",
+          "emotion": "surprised"
+        }
+      ],
+      "stage": {
+        "set": "cafe",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "table",
+            "emotion": "surprised"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "lean_in",
+            "t0": 0,
+            "t1": 0.55
+          },
+          {
+            "actor": "ace",
+            "action": "laugh",
+            "t0": 0.6,
+            "t1": 1,
+            "emotion": "happy"
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Night street: Ace does a head-banging dance like he's in the crowd at a show.",
+      "act": "middle",
+      "transitionIn": "whip",
       "sfx": "crowd cheer",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Then bands started wearing them, and suddenly every guy wanted that silhouette.",
+          "text": "By the mid two-thousands, indie bands lived in skinny black jeans. Fans followed.",
           "emotion": "excited"
         }
       ],
@@ -192,18 +284,18 @@
             "actor": "ace",
             "action": "dance",
             "t0": 0,
-            "t1": 0.6
+            "t1": 0.7
           },
           {
             "actor": "ace",
-            "action": "point",
-            "t0": 0.65,
+            "action": "jump",
+            "t0": 0.72,
             "t1": 1,
-            "emotion": "happy"
+            "emotion": "excited"
           }
         ],
         "camera": {
-          "shot": "medium",
+          "shot": "low_angle",
           "move": "handheld",
           "subjects": [
             "ace"
@@ -212,14 +304,154 @@
       }
     },
     {
-      "description": "Back at the store mirror Ace turns side-on to show the slim leg stacking over his boots.",
+      "description": "In the store Ace walks along the clothes rack and points at it, shocked at how many there are.",
       "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "cash-register ding",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Soon every mall sold them. Skinny became normal.",
+          "emotion": "shocked"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "rack",
+            "emotion": "shocked"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.45,
+            "target": "center"
+          },
+          {
+            "actor": "ace",
+            "action": "shocked",
+            "t0": 0.5,
+            "t1": 1,
+            "emotion": "shocked"
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "dolly_right",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Dark studio again: Ace stands like a rock star, arms crossed, slow orbit around him.",
+      "act": "middle",
+      "transitionIn": "fade",
+      "sfx": "bass drop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Years later, at another Paris house, he doubled down. Leather, boots, pure rock.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "studio",
+        "timeOfDay": "night",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.35,
+            "target": "front"
+          },
+          {
+            "actor": "ace",
+            "action": "cross_arms",
+            "t0": 0.4,
+            "t1": 1,
+            "emotion": "proud"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "orbit_left",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "In his bedroom Ace thinks, shrugs, then raises an eyebrow at the camera.",
+      "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "record scratch",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Then baggy came back, and everyone said skinny was dead. Was it though?",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "evening",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "thinking"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "think",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "ace",
+            "action": "shrug",
+            "t0": 0.55,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "zoom_punch",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "At the store mirror Ace turns side-on to show the slim leg stacking over his chunky boots.",
+      "act": "end",
       "transitionIn": "zoom",
       "sfx": "cartoon whoosh",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Today it's evolved. Slim through the leg, extra length, stacked over boots.",
+          "text": "Today it's evolved. Slim through the leg, extra length, stacked over chunky boots.",
           "emotion": "happy"
         }
       ],
@@ -261,11 +493,11 @@
       "description": "In his bedroom Ace scrolls the Litbuy app on his phone, then gives a thumbs up.",
       "act": "end",
       "transitionIn": "cut",
-      "sfx": "camera shutter click",
+      "sfx": "phone tap",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Want the look? Order slim black denim through Litbuy and check the QC photos.",
+          "text": "Want it? Submit slim black denim on Litbuy, and they buy it for you.",
           "emotion": "happy"
         }
       ],
@@ -306,6 +538,52 @@
       "brandMoment": "device-popup"
     },
     {
+      "description": "At the warehouse QC table under the ring light, Ace leans in to inspect, then nods.",
+      "act": "end",
+      "transitionIn": "whip",
+      "sfx": "camera shutter click",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Before it ships, check the QC photos for the length and the wash.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "qc_station",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "qc_table",
+            "emotion": "thinking"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "lean_in",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.65,
+            "t1": 1,
+            "emotion": "happy"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
       "description": "On the studio backdrop Ace points at the viewer, then a cool little wave.",
       "act": "end",
       "transitionIn": "circle",
@@ -313,7 +591,7 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "Comment your era. Litbuy accounts are free, link in bio.",
+          "text": "Comment your era, skinny or baggy. Litbuy accounts are free, link in bio.",
           "emotion": "happy"
         }
       ],
