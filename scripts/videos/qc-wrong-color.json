@@ -3,15 +3,14 @@
   "category": "entertaining",
   "duration": 15,
   "cast": [
-    "ace",
-    "kai"
+    "ace"
   ],
   "title": "Wrong color?",
-  "logline": "Kai panics that his new hoodie is the wrong color until Ace shows him the QC photos.",
+  "logline": "Ace worries his new hoodie will arrive in the wrong color, until he checks Litbuy's QC photos.",
   "acts": {
-    "beginning": "Kai is scared his hoodie will arrive in the wrong color.",
-    "middle": "Ace shows him Litbuy's warehouse QC photos.",
-    "end": "Kai checks the photos, loves the color, and Ace ships it."
+    "beginning": "Ace is scared his hoodie will arrive in the wrong color.",
+    "middle": "He checks Litbuy's warehouse QC photos.",
+    "end": "The color is perfect, so he ships it."
   },
   "hookArchetype": "relatable problem",
   "hookText": "WRONG COLOR??",
@@ -28,14 +27,14 @@
   "musicPrompt": "playful bouncy lofi hip hop beat",
   "scenes": [
     {
-      "description": "Kai scrolls his order on his phone and panics; Ace strolls in.",
+      "description": "Ace scrolls his order on his phone in the bedroom and facepalms.",
       "act": "beginning",
       "sfx": "record scratch",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Bro's panicking his hoodie shows up the wrong color.",
-          "emotion": "smug"
+          "text": "My hoodie better not show up the wrong color.",
+          "emotion": "worried"
         }
       ],
       "stage": {
@@ -43,49 +42,30 @@
         "timeOfDay": "golden",
         "actors": [
           {
-            "id": "kai",
+            "id": "ace",
             "mark": "center",
             "emotion": "worried"
-          },
-          {
-            "id": "ace",
-            "mark": "door"
           }
         ],
         "beats": [
           {
-            "actor": "kai",
+            "actor": "ace",
             "action": "scroll_phone",
             "t0": 0,
             "t1": 0.55
           },
           {
-            "actor": "kai",
+            "actor": "ace",
             "action": "facepalm",
             "t0": 0.6,
             "t1": 1,
             "emotion": "worried"
-          },
-          {
-            "actor": "ace",
-            "action": "walk_to",
-            "t0": 0.2,
-            "t1": 0.7,
-            "target": "left"
-          },
-          {
-            "actor": "ace",
-            "action": "cross_arms",
-            "t0": 0.72,
-            "t1": 1,
-            "emotion": "smug"
           }
         ],
         "camera": {
-          "shot": "two_shot",
+          "shot": "medium",
           "move": "push_in",
           "subjects": [
-            "kai",
             "ace"
           ]
         }
@@ -99,7 +79,7 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "Relax. Litbuy takes QC photos at the warehouse, so you check it first.",
+          "text": "Good thing Litbuy takes QC photos at the warehouse, so I check first.",
           "emotion": "smug"
         }
       ],
@@ -153,7 +133,7 @@
       }
     },
     {
-      "description": "Back in the bedroom, Kai checks the photos on his phone and celebrates; Ace gives a thumbs up.",
+      "description": "Back in the bedroom, Ace checks the photos on his phone and celebrates.",
       "act": "end",
       "transitionIn": "zoom",
       "sfx": "cash-register ding",
@@ -161,8 +141,8 @@
       "lines": [
         {
           "speaker": "ace",
-          "text": "Color's perfect. Now we ship it.",
-          "emotion": "happy"
+          "text": "Color's perfect. Now I ship it.",
+          "emotion": "excited"
         }
       ],
       "stage": {
@@ -170,55 +150,37 @@
         "timeOfDay": "golden",
         "actors": [
           {
-            "id": "kai",
+            "id": "ace",
             "mark": "center",
             "emotion": "excited"
-          },
-          {
-            "id": "ace",
-            "mark": "left",
-            "emotion": "happy"
           }
         ],
         "beats": [
           {
-            "actor": "kai",
+            "actor": "ace",
             "action": "use_phone",
             "t0": 0,
             "t1": 0.5
           },
           {
-            "actor": "kai",
+            "actor": "ace",
             "action": "celebrate",
             "t0": 0.55,
             "t1": 1,
             "emotion": "excited"
-          },
-          {
-            "actor": "ace",
-            "action": "nod",
-            "t0": 0.1,
-            "t1": 0.45
-          },
-          {
-            "actor": "ace",
-            "action": "thumbs_up",
-            "t0": 0.55,
-            "t1": 1
           }
         ],
         "camera": {
-          "shot": "two_shot",
+          "shot": "medium",
           "move": "pull_out",
           "subjects": [
-            "kai",
             "ace"
           ]
         }
       }
     },
     {
-      "description": "Both on the brand studio backdrop: Ace waves the CTA while Kai dances.",
+      "description": "On the brand studio backdrop Ace waves and points at the viewer.",
       "act": "end",
       "transitionIn": "circle",
       "sfx": "pop",
@@ -237,13 +199,8 @@
         "actors": [
           {
             "id": "ace",
-            "mark": "left",
+            "mark": "center",
             "emotion": "happy"
-          },
-          {
-            "id": "kai",
-            "mark": "right",
-            "emotion": "excited"
           }
         ],
         "beats": [
@@ -258,20 +215,13 @@
             "action": "point",
             "t0": 0.55,
             "t1": 1
-          },
-          {
-            "actor": "kai",
-            "action": "dance",
-            "t0": 0,
-            "t1": 1
           }
         ],
         "camera": {
-          "shot": "two_shot",
+          "shot": "medium",
           "move": "static",
           "subjects": [
-            "ace",
-            "kai"
+            "ace"
           ]
         }
       }

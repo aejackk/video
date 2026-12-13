@@ -1,122 +1,166 @@
 {
   "topic": "Combining several items into one parcel",
   "category": "entertaining",
-  "duration": 15,
-  "cast": ["ace", "kai"],
+  "duration": 30,
+  "cast": ["ace"],
   "title": "Four fits, one box",
-  "logline": "Kai buys four fits and panics about four shipments until Ace shows him they all go home in one parcel.",
+  "logline": "Ace buys four fits from four different shops and, too lazy for four shipments, gets them all home in one parcel with Litbuy.",
   "acts": {
-    "beginning": "Kai buys four fits and thinks each one ships on its own.",
-    "middle": "Ace shows that everything waits together at Litbuy's warehouse in China.",
-    "end": "One parcel lands at the door, Kai unboxes it, and Ace gives the CTA."
+    "beginning": "Ace realises he just bought four fits from four different shops and dreads four shipments.",
+    "middle": "He submits every link on Litbuy, the items wait at the warehouse in China and he checks the QC photos.",
+    "end": "One parcel arrives at his door, he unboxes it and gives the CTA."
   },
-  "hookArchetype": "funny friend roast",
-  "hookText": "FOUR FITS?",
+  "hookArchetype": "relatable confession",
+  "hookText": "FOUR FITS. FOUR SHOPS.",
   "thumbnailText": "ONE BOX",
   "cta": "Your Litbuy account is free: link in bio.",
-  "caption": "four fits, one parcel",
+  "caption": "four fits, four shops, one box",
   "hashtags": ["litbuy", "streetwear", "haul", "fitcheck", "shoppingfromchina"],
   "musicPrompt": "laid-back bouncy hip hop beat with playful plucks",
   "scenes": [
     {
-      "description": "In the bedroom Kai scrolls his phone, then freezes in shock; Ace leans on the doorway and roasts him to camera.",
+      "description": "Evening in the bedroom: Ace scrolls his phone, freezes, then looks up at the camera, deadpan.",
       "act": "beginning",
       "sfx": "record scratch",
       "lines": [
-        { "speaker": "ace", "text": "Kai just bought four fits and thinks they ship separately.", "emotion": "smug" }
+        { "speaker": "ace", "text": "I just bought four fits. Four. From four different shops.", "emotion": "shocked" }
       ],
       "stage": {
         "set": "bedroom",
         "timeOfDay": "evening",
-        "actors": [
-          { "id": "kai", "mark": "center", "emotion": "worried" },
-          { "id": "ace", "mark": "left", "emotion": "smug" }
-        ],
+        "actors": [{ "id": "ace", "mark": "center", "emotion": "surprised" }],
         "beats": [
-          { "actor": "kai", "action": "scroll_phone", "t0": 0, "t1": 0.5 },
-          { "actor": "kai", "action": "shocked", "t0": 0.55, "t1": 1, "emotion": "shocked" },
-          { "actor": "ace", "action": "talk", "t0": 0, "t1": 0.6 },
-          { "actor": "ace", "action": "cross_arms", "t0": 0.62, "t1": 1, "emotion": "smug" }
+          { "actor": "ace", "action": "scroll_phone", "t0": 0, "t1": 0.45 },
+          { "actor": "ace", "action": "shocked", "t0": 0.5, "t1": 1, "emotion": "shocked" }
         ],
-        "camera": { "shot": "two_shot", "move": "push_in", "subjects": ["ace", "kai"] }
+        "camera": { "shot": "medium", "move": "push_in", "subjects": ["ace"] }
       }
     },
     {
-      "description": "In the big warehouse Ace stands by the boxes, checks the Litbuy app on his phone and points at the stack.",
+      "description": "Close-up: Ace shakes his head slowly, unimpressed at the idea of juggling four deliveries.",
+      "act": "beginning",
+      "transitionIn": "cut",
+      "sfx": "cartoon boing",
+      "lines": [
+        { "speaker": "ace", "text": "Four shipments? Four tracking numbers? Nah.", "emotion": "unimpressed" }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "evening",
+        "actors": [{ "id": "ace", "mark": "center", "emotion": "unimpressed" }],
+        "beats": [
+          { "actor": "ace", "action": "think", "t0": 0, "t1": 0.5 },
+          { "actor": "ace", "action": "shake_head", "t0": 0.55, "t1": 1, "emotion": "unimpressed" }
+        ],
+        "camera": { "shot": "close_up", "move": "zoom_punch", "subjects": ["ace"] }
+      }
+    },
+    {
+      "description": "At the office desk Ace types on the laptop, which shows the Litbuy brand screen, then leans back smug.",
       "act": "middle",
       "transitionIn": "whip",
-      "sfx": "cartoon whoosh",
+      "sfx": "keyboard clicks",
       "brandMoment": "device-popup",
       "lines": [
-        { "speaker": "ace", "text": "Nah. They all wait at Litbuy's warehouse in China.", "emotion": "happy" }
+        { "speaker": "ace", "text": "So I dropped every link into Litbuy, and they bought it all.", "emotion": "smug" }
+      ],
+      "stage": {
+        "set": "office",
+        "timeOfDay": "day",
+        "screen": "brand",
+        "actors": [{ "id": "ace", "mark": "chair", "emotion": "determined" }],
+        "beats": [
+          { "actor": "ace", "action": "sit_type", "t0": 0, "t1": 0.65, "target": "chair" },
+          { "actor": "ace", "action": "thumbs_up", "t0": 0.7, "t1": 1, "emotion": "smug" }
+        ],
+        "camera": { "shot": "medium_close", "move": "dolly_right", "subjects": ["ace"] }
+      }
+    },
+    {
+      "description": "In the giant warehouse Ace walks past shelves of boxes and points at his packages on the conveyor.",
+      "act": "middle",
+      "transitionIn": "zoom",
+      "sfx": "conveyor belt hum",
+      "lines": [
+        { "speaker": "ace", "text": "Everything lands at their warehouse in China and just waits there for me.", "emotion": "happy" }
       ],
       "stage": {
         "set": "warehouse",
         "timeOfDay": "day",
-        "screen": "brand",
-        "actors": [{ "id": "ace", "mark": "pallet", "emotion": "happy" }],
+        "actors": [{ "id": "ace", "mark": "shelf", "emotion": "happy" }],
         "props": [
-          { "id": "box1", "type": "package", "at": "floor" },
-          { "id": "box2", "type": "package_small", "at": "qc_table" }
+          { "id": "box1", "type": "package", "at": "conveyor" },
+          { "id": "box2", "type": "package_small", "at": "conveyor" }
         ],
         "beats": [
-          { "actor": "ace", "action": "use_phone", "t0": 0, "t1": 0.55 },
-          { "actor": "ace", "action": "point", "t0": 0.58, "t1": 1, "target": "box1", "emotion": "proud" }
+          { "actor": "ace", "action": "walk_to", "t0": 0, "t1": 0.5, "target": "center" },
+          { "actor": "ace", "action": "point", "t0": 0.55, "t1": 1, "target": "box1", "emotion": "proud" }
         ],
-        "camera": { "shot": "low_angle", "move": "orbit_right", "subjects": ["ace"] }
+        "camera": { "shot": "wide", "move": "pan_right", "subjects": ["ace"] }
       }
     },
     {
-      "description": "At the front door one big parcel lands; Kai opens it and pulls out a folded hoodie while Ace gives a thumbs up.",
+      "description": "At the QC table under the ring light Ace picks up his folded hoodie and holds it up to the camera.",
+      "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "camera shutter click",
+      "lines": [
+        { "speaker": "ace", "text": "They even snap QC photos, so I check every piece before it ships.", "emotion": "proud" }
+      ],
+      "stage": {
+        "set": "qc_station",
+        "timeOfDay": "day",
+        "actors": [{ "id": "ace", "mark": "qc_table", "emotion": "happy" }],
+        "props": [{ "id": "hoodie1", "type": "hoodie_folded", "at": "qc_table" }],
+        "beats": [
+          { "actor": "ace", "action": "pick_up", "t0": 0.1, "t1": 0.4, "prop": "hoodie1" },
+          { "actor": "ace", "action": "show_item", "t0": 0.42, "t1": 1, "prop": "hoodie1", "emotion": "proud" }
+        ],
+        "camera": { "shot": "medium", "move": "orbit_right", "subjects": ["ace"] }
+      }
+    },
+    {
+      "description": "Golden hour at his front door: one big parcel lands, Ace opens it and pulls out chunky sneakers.",
       "act": "end",
-      "transitionIn": "zoom",
+      "transitionIn": "fade",
       "sfx": "cardboard thump",
       "lines": [
-        { "speaker": "ace", "text": "Then you combine everything into one parcel and track it home.", "emotion": "happy" }
+        { "speaker": "ace", "text": "Then it's one parcel, one shipping line, tracked all the way home.", "emotion": "excited" }
       ],
       "stage": {
         "set": "doorstep",
         "timeOfDay": "golden",
-        "actors": [
-          { "id": "kai", "mark": "porch", "emotion": "excited" },
-          { "id": "ace", "mark": "right", "emotion": "happy" }
-        ],
+        "actors": [{ "id": "ace", "mark": "porch", "emotion": "excited" }],
         "props": [
           { "id": "parcel1", "type": "package", "at": "porch", "appearAt": 0.05 },
-          { "id": "hoodie1", "type": "hoodie_folded", "at": "porch", "appearAt": 0.62 }
+          { "id": "sneaker1", "type": "sneaker", "at": "porch", "appearAt": 0.6 }
         ],
         "beats": [
-          { "actor": "kai", "action": "open_box", "t0": 0.2, "t1": 0.6, "prop": "parcel1" },
-          { "actor": "kai", "action": "unbox_reveal", "t0": 0.62, "t1": 1, "prop": "hoodie1", "emotion": "excited" },
-          { "actor": "ace", "action": "talk", "t0": 0, "t1": 0.6 },
-          { "actor": "ace", "action": "thumbs_up", "t0": 0.65, "t1": 1 }
+          { "actor": "ace", "action": "open_box", "t0": 0.15, "t1": 0.55, "prop": "parcel1" },
+          { "actor": "ace", "action": "unbox_reveal", "t0": 0.58, "t1": 1, "prop": "sneaker1", "emotion": "excited" }
         ],
-        "camera": { "shot": "two_shot", "move": "pull_out", "subjects": ["kai", "ace"] }
+        "camera": { "shot": "full", "move": "pull_out", "subjects": ["ace"] }
       }
     },
     {
-      "description": "On the studio backdrop Ace waves and points at the viewer while Kai dances behind him.",
+      "description": "On the studio backdrop Ace does a small cool wave, then points straight at the viewer.",
       "act": "end",
       "transitionIn": "circle",
       "sfx": "pop",
       "brandMoment": "logo-reveal",
       "onScreenText": "Link in bio",
       "lines": [
-        { "speaker": "ace", "text": "Your Litbuy account's free. Link in bio.", "emotion": "happy" }
+        { "speaker": "ace", "text": "Four fits, one box. Making a Litbuy account is free. Link in bio.", "emotion": "happy" }
       ],
       "stage": {
         "set": "studio",
         "timeOfDay": "day",
-        "actors": [
-          { "id": "ace", "mark": "left", "emotion": "happy" },
-          { "id": "kai", "mark": "right", "emotion": "excited" }
-        ],
+        "actors": [{ "id": "ace", "mark": "center", "emotion": "happy" }],
         "beats": [
-          { "actor": "ace", "action": "wave", "t0": 0, "t1": 0.5 },
-          { "actor": "ace", "action": "point", "t0": 0.55, "t1": 1 },
-          { "actor": "kai", "action": "dance", "t0": 0, "t1": 1 }
+          { "actor": "ace", "action": "wave", "t0": 0, "t1": 0.45 },
+          { "actor": "ace", "action": "point", "t0": 0.5, "t1": 1, "emotion": "smug" }
         ],
-        "camera": { "shot": "two_shot", "move": "static", "subjects": ["ace", "kai"] }
+        "camera": { "shot": "medium", "move": "static", "subjects": ["ace"] }
       }
     }
   ]
