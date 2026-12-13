@@ -202,7 +202,9 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
     v = "[vend]";
   }
 
-  vf.push(`${v}subtitles=filename=captions.ass:fontsdir='${FONTS_DIR.replace(/'/g, "\\'")}'[vout]`);
+  // Relative to ffmpeg's cwd with forward slashes: a Windows drive colon ("C:") or backslash breaks filter parsing.
+  const fontsDir = path.relative(work, FONTS_DIR).split(path.sep).join("/") || ".";
+  vf.push(`${v}subtitles=filename=captions.ass:fontsdir='${fontsDir.replace(/'/g, "\\'")}'[vout]`);
 
   // Audio: narration on top, music ducked under the voice, SFX on scene changes.
   af.push(`[${voiceIdx}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=${total.toFixed(2)},asplit=2[voice][vkey]`);
