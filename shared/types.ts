@@ -338,6 +338,10 @@ export interface BrandKit {
   handle: string;
   showCornerLogo: boolean;
   showEndCard: boolean;
+  /** Animated logo pop-up when a character looks at Litbuy. */
+  showPopups: boolean;
+  /** Hook title bar and on-screen sticker text. */
+  showTitleCards: boolean;
   endCardText: string;
 }
 

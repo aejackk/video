@@ -33,6 +33,8 @@ export interface CaptionInput {
   duration: number;
   /** When the end card appears: captions move above its logo from then on. */
   endCardStart?: number;
+  /** Hook title bar and stickers (default on). */
+  titleCards?: boolean;
 }
 
 export interface Chunk {
@@ -88,7 +90,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   const lines: string[] = [];
 
   // Hook title: black bar that drops in over the first ~2.3 seconds.
-  if (input.hookText.trim()) {
+  const cards = input.titleCards !== false;
+  if (cards && input.hookText.trim()) {
     const hook = clean(settings.uppercase ? input.hookText.toUpperCase() : input.hookText);
     const end = Math.min(2.4, input.duration);
     lines.push(`Dialogue: 5,${ts(0.05)},${ts(end)},Hook,,0,0,0,,{\\move(540,250,540,360,0,200)\\fad(60,200)\\frz-3\\fscx60\\fscy60\\t(0,140,\\fscx112\\fscy112)\\t(140,240,\\fscx100\\fscy100)}${wrapHook(hook)}`);
@@ -96,7 +99,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
   // Stickers: short on-screen text in an inverted (black on white) bar.
   for (const s of input.scenes) {
-    if (!s.onScreenText?.trim() || !s.timing) continue;
+    if (!cards || !s.onScreenText?.trim() || !s.timing) continue;
     const st = s.timing.start + 0.25;
     const en = Math.max(st + 0.8, s.timing.end - 0.15);
     const txt = clean(s.onScreenText.toUpperCase());

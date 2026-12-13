@@ -52,7 +52,7 @@ It runs new, then storyboard, then render for each file without a review stop, s
 - Product claims come only from the verified facts the guide prints. No prices, discounts, delivery times,
   guarantees or promo codes. Never use the banned phrases.
 - No real brands, logos or trademarks on products. Products are generic: "chunky sneakers", "folded
-  hoodie". The real Litbuy logo is placed by the engine on screens, signs and the end card. Never draw or
+  hoodie". The real Litbuy logo is placed by the engine on screens and signs (cards are off by default). Never draw or
   describe it yourself.
 - Characters come from the library (`ace`, `kai`, `jax`, `dex`, `zee`, `milo` and the mascots `bo` and `parcel`; all characters are male). **Ace is the main character**: lead every video with him unless asked otherwise. **Only Ace talks**: every line is his (in the
   user's cloned voice) and there is no narrator; the others act without lines. `check` moves any other speaker's line to Ace and

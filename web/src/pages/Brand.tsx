@@ -69,6 +69,12 @@ export function BrandPage() {
             <label className="row" style={{ gap: 6 }}>
               <input type="checkbox" checked={b.showEndCard} onChange={(e) => set({ showEndCard: e.target.checked })} /> End card with sign-up CTA
             </label>
+            <label className="row" style={{ gap: 6 }}>
+              <input type="checkbox" checked={b.showPopups} onChange={(e) => set({ showPopups: e.target.checked })} /> Logo pop-up cards
+            </label>
+            <label className="row" style={{ gap: 6 }}>
+              <input type="checkbox" checked={b.showTitleCards} onChange={(e) => set({ showTitleCards: e.target.checked })} /> Hook title and sticker text
+            </label>
           </div>
           <Field label="End card headline">
             <input value={b.endCardText} onChange={(e) => set({ endCardText: e.target.value })} />

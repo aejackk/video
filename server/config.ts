@@ -156,12 +156,17 @@ export const DEFAULT_BRAND: BrandKit = {
   referralLink: "",
   handle: "",
   showCornerLogo: true,
-  showEndCard: true,
+  showEndCard: false,
+  showPopups: false,
+  showTitleCards: false,
   endCardText: "Sign up on Litbuy",
 };
 
 export function getBrand(): BrandKit {
-  return deepMerge(DEFAULT_BRAND, readJson<Partial<BrandKit>>(BRAND_FILE, {}));
+  const stored = readJson<Partial<BrandKit>>(BRAND_FILE, {});
+  // Brand kits saved before the card switches existed: cards are now off by default.
+  if (stored.showPopups === undefined) stored.showEndCard = false;
+  return deepMerge(DEFAULT_BRAND, stored);
 }
 
 export function saveBrand(patch: Partial<BrandKit>): BrandKit {

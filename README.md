@@ -160,6 +160,8 @@ video), with a narrator voiceover. Its keys:
   and TV screens and on shop signs in the 3D sets (fitted at its true aspect ratio), and in the edit as pop-up cards,
   a corner watermark, the end card and the thumbnail. The pop-up and end cards are animated (starburst, light rays,
   bounce-in, pulsing button) in black and white; the logo itself is only ever scaled uniformly and kept upright.
+- **Cards are off by default**: no end card, logo pop-ups, hook title bar or sticker text, just the video and the
+  captions. Each can be switched back on under Brand (`showEndCard`, `showPopups`, `showTitleCards` in the brand kit).
 - **Captions** show one word at a time: only the word being said is on screen, popping in with a small bounce.
   Emphasis words flip to black on a white box. During the end card they move above the logo. With no logo uploaded, screens stay neutral.
 - Character clothing uses abstract shapes only (no real brand logos), and no real people or existing IP are recreated.

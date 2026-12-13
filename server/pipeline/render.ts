@@ -127,7 +127,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
   const ass = path.join(work, "captions.ass");
   fs.writeFileSync(
     ass,
-    buildAss({ words: p.voice.words ?? [], scenes: p.script!.scenes, hookText: p.script!.hookText, brand, settings: settings.captions, duration: total, endCardStart: brand.showEndCard ? Math.max(0, total - END_CARD_SECONDS) : undefined }),
+    buildAss({ words: p.voice.words ?? [], scenes: p.script!.scenes, hookText: p.script!.hookText, brand, settings: settings.captions, duration: total, titleCards: brand.showTitleCards, endCardStart: brand.showEndCard ? Math.max(0, total - END_CARD_SECONDS) : undefined }),
   );
 
   const args: string[] = ["-y", "-i", body];
@@ -166,7 +166,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
     }
   }
 
-  const popups = plan.scenes.filter((s) => s.scene.brandMoment === "device-popup");
+  const popups = brand.showPopups ? plan.scenes.filter((s) => s.scene.brandMoment === "device-popup") : [];
   if (popups.length) {
     const POP = 2.2;
     const card = await popupCard(brand, path.join(work, "popup"), POP, FPS);
