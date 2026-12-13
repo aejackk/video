@@ -169,6 +169,27 @@ def _silver():
     return toon(SILVER, metallic=0.9, rough=0.22, name="garment_silver")
 
 
+def hang_tag(name, logo, loc, coll=None, size=(0.05, 0.085)):
+    """White card swing tag on a thin string, printed with a logo (dark ink)."""
+    x, y, z = loc
+    w, h = size
+    parts = [cylinder(f"{name}_string", 0.0015, 0.06, (x, y, z - 0.03), "#E8E4DC", outline=0, coll=coll),
+             box(f"{name}_card", (w, 0.003, h), (x, y, z - 0.06 - h / 2), "#F6F4EF", bevel=0.002, outline=0.002, coll=coll)]
+    if logo:
+        parts.append(image_panel(f"{name}_logo", logo, width=w * 0.86, height=h * 0.5, loc=(x, y - 0.0025, z - 0.06 - h * 0.42), emission=0.0, coll=coll))
+    return parts
+
+
+def woven_label(name, logo, loc, size=(0.07, 0.024), rot=(math.pi / 2, 0, 0), coll=None, ground="#111114"):
+    """A small black woven label with the logo in light ink."""
+    w, h = size
+    parts = [box(f"{name}_tab", (w, 0.003, h) if rot[0] else (w, h, 0.003), loc, ground, bevel=0.001, outline=0, coll=coll, rot=(0, 0, 0))]
+    if logo:
+        off = (0, -0.002, 0) if rot[0] else (0, 0, 0.002)
+        parts.append(image_panel(f"{name}_logo", logo, width=w * 0.9, height=h * 0.8, loc=(loc[0] + off[0], loc[1] + off[1], loc[2] + off[2]), rot=rot, emission=0.85, coll=coll))
+    return parts
+
+
 def _clip_hanger(name, z_bar, width, coll):
     """Metal hook over a slim bar: the hook's top is at z_bar + 0.085."""
     metal = toon("#B9BCC4", metallic=0.8, rough=0.3, name="hanger_metal")
@@ -178,7 +199,7 @@ def _clip_hanger(name, z_bar, width, coll):
     return [hook, neck, bar]
 
 
-def jeans_hanging(name="jeans", color="#24252C", coll=None):
+def jeans_hanging(name="jeans", color="#24252C", coll=None, label_dark=None, label_light=None):
     """Skinny jeans clipped by the waistband to a hanger: tapered legs, stacked hems, belt loops, silver button."""
     r = _root(name, coll)
     denim = toon(color, pattern="denim", scale=1.4)
@@ -217,13 +238,17 @@ def jeans_hanging(name="jeans", color="#24252C", coll=None):
             ring.scale = (1, 0.78, 1)
             parts.append(ring)
         parts.append(cylinder(f"{name}_hem{sx}", 0.043, 0.028, (hx, 0, 0.016), None, mat=seam, outline=0.002, coll=coll))
+    if label_dark:
+        parts += hang_tag(f"{name}_tag", label_dark, (0.17, -0.02, 1.08), coll)
+    if label_light:
+        parts += woven_label(f"{name}_wlabel", label_light, (-0.1, -0.068, 1.0), (0.07, 0.024), coll=coll)
     _own(r, *parts)
     r["height"] = 1.17
     r["hook_z"] = 1.135
     return r
 
 
-def jeans_folded(name="jeans_stack", colors=("#24252C", "#1B1C21", "#2C2D35"), coll=None):
+def jeans_folded(name="jeans_stack", colors=("#24252C", "#1B1C21", "#2C2D35"), coll=None, label_dark=None, label_light=None):
     """A neat stack of folded black jeans; the top pair shows its waistband, button and back pocket."""
     r = _root(name, coll)
     parts = []
@@ -244,12 +269,16 @@ def jeans_folded(name="jeans_stack", colors=("#24252C", "#1B1C21", "#2C2D35"), c
     for k, x in enumerate((-0.1, 0.0, 0.07)):
         parts.append(box(f"{name}_loop{k}", (0.014, 0.05, 0.012), (x, 0.085, z + 0.009), None, mat=seam, bevel=0.003, outline=0, coll=coll))
     parts.append(box(f"{name}_pocket", (0.1, 0.09, 0.006), (-0.05, -0.01, z + 0.002), None, mat=seam, bevel=0.012, outline=0, coll=coll))
+    if label_dark:
+        # leather back patch on the waistband, stamped with the logo
+        parts.append(box(f"{name}_patch", (0.1, 0.045, 0.006), (-0.07, 0.07, z + 0.012), None, mat=toon("#B98A55", pattern="leather"), bevel=0.004, outline=0, coll=coll))
+        parts.append(image_panel(f"{name}_patchlogo", label_dark, width=0.085, height=0.03, loc=(-0.07, 0.07, z + 0.0155), rot=(0, 0, 0), emission=0.0, coll=coll))
     _own(r, *parts)
     r["height"] = z + 0.02
     return r
 
 
-def chelsea_boots(name="boots", color="#18181D", coll=None):
+def chelsea_boots(name="boots", color="#18181D", coll=None, label_dark=None, label_light=None):
     """A pair of plain black chelsea boots: elastic side gores, back pull tabs, stacked heel."""
     r = _root(name, coll)
     lea = toon(color, pattern="leather", rough=0.35)
@@ -272,12 +301,16 @@ def chelsea_boots(name="boots", color="#18181D", coll=None):
             parts.append(box(f"{name}_gore{side}{g}", (0.004, 0.032, 0.085), (x + g * 0.0435, 0.058, 0.12), None, mat=gore, bevel=0.004, outline=0, coll=coll))
         parts.append(cylinder(f"{name}_mouth{side}", 0.038, 0.01, (x, 0.058, 0.172), None, mat=toon("#050506", rough=1.0, rim=False, name="boot_inside"), outline=0, coll=coll))
         parts.append(box(f"{name}_tab{side}", (0.02, 0.006, 0.035), (x, 0.112, 0.18), None, mat=toon("#26262D", pattern="canvas"), bevel=0.005, outline=0, coll=coll))
+    if label_light:
+        # logo stamped on each insole, readable from above
+        for side in (-1, 1):
+            parts.append(image_panel(f"{name}_insole{side}", label_light, width=0.05, height=0.02, loc=(side * 0.072, 0.058, 0.178), rot=(0, 0, 0), emission=0.8, coll=coll))
     _own(r, *parts)
     r["height"] = 0.19
     return r
 
 
-def leather_jacket(name="leather_jacket", color="#17171C", coll=None):
+def leather_jacket(name="leather_jacket", color="#17171C", coll=None, label_dark=None, label_light=None):
     """A black leather jacket on a hanger: wide lapels, off-centre silver zip, zip pockets, belted hem."""
     r = _root(name, coll)
     lea = toon(color, pattern="leather", rough=0.3)
@@ -310,6 +343,10 @@ def leather_jacket(name="leather_jacket", color="#17171C", coll=None):
     # belted hem with a plain silver buckle
     parts.append(box(f"{name}_hem", (0.43, 0.115, 0.045), (0, 0, 0.15), None, mat=lap, bevel=0.015, outline=0.003, coll=coll))
     parts.append(box(f"{name}_buckle", (0.035, 0.006, 0.03), (-0.15, -0.06, 0.15), None, mat=_silver(), bevel=0.003, outline=0, coll=coll))
+    if label_dark:
+        parts += hang_tag(f"{name}_tag", label_dark, (0.16, -0.03, 0.67), coll)
+    if label_light:
+        parts += woven_label(f"{name}_wlabel", label_light, (0, -0.058, 0.615), (0.06, 0.022), coll=coll)
     _own(r, *parts)
     r["height"] = 0.77
     r["hook_z"] = 0.735
@@ -905,10 +942,10 @@ BUILDERS = {
     "sneaker": lambda n, o, c: sneaker(n, o.get("color", "#F4F1EA"), o.get("accent", "#E2552B"), coll=c),
     "hoodie_folded": lambda n, o, c: hoodie_folded(n, o.get("color", "#5ED3A5"), coll=c),
     "jacket_hanger": lambda n, o, c: jacket_hanger(n, o.get("color", "#7B2C3A"), coll=c),
-    "jeans_hanging": lambda n, o, c: jeans_hanging(n, o.get("color", "#24252C"), coll=c),
-    "jeans_folded": lambda n, o, c: jeans_folded(n, coll=c),
-    "chelsea_boots": lambda n, o, c: chelsea_boots(n, o.get("color", "#18181D"), coll=c),
-    "leather_jacket": lambda n, o, c: leather_jacket(n, o.get("color", "#17171C"), coll=c),
+    "jeans_hanging": lambda n, o, c: jeans_hanging(n, o.get("color", "#24252C"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "jeans_folded": lambda n, o, c: jeans_folded(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "chelsea_boots": lambda n, o, c: chelsea_boots(n, o.get("color", "#18181D"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "leather_jacket": lambda n, o, c: leather_jacket(n, o.get("color", "#17171C"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "shopping_bag": lambda n, o, c: shopping_bag(n, o.get("color", "#FF6A13"), o.get("logo"), coll=c),
     "phone": lambda n, o, c: phone(n, o.get("screen"), coll=c),
     "laptop": lambda n, o, c: laptop(n, o.get("screen"), coll=c),
@@ -933,7 +970,8 @@ BUILDERS = {
     "window": lambda n, o, c: window(n, coll=c),
     "door": lambda n, o, c: door(n, o.get("color", "#5A3A28"), coll=c),
     "poster": lambda n, o, c: poster(n, o.get("image"), o.get("color", "#2B3A67"), coll=c),
-    "sign": lambda n, o, c: logo_sign(n, o.get("image") or o.get("logo"), coll=c),
+    "sign": lambda n, o, c: (logo_sign(n, o["label_light"], 1.2, 0.4, backing="#0E0E10", coll=c, glow=True) if o.get("label_light")
+                             else logo_sign(n, o.get("image") or o.get("logo"), coll=c)),
     "logo_sign": lambda n, o, c: logo_sign(n, o.get("logo"), coll=c),
     "mirror": lambda n, o, c: mirror(n, coll=c),
     "clothes_rack": lambda n, o, c: clothes_rack(n, coll=c, seed=o.get("seed", 5)),

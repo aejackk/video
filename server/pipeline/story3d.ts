@@ -33,10 +33,11 @@ export function schemas() {
     set: e(Object.keys(m.sets)),
     timeOfDay: e(m.timeOfDay),
     actors: z.array(z.object({ id: z.string(), mark: z.string(), emotion: e(m.emotions), holding: z.string().describe("prop id or empty") })),
-    props: z.array(z.object({ id: z.string(), type: e(m.props), at: z.string().describe("surface, mark or actor id"), appearAt: z.number().describe("-1 = visible from the start, else fraction 0-1 when it appears") })),
+    props: z.array(z.object({ id: z.string(), type: e(m.props), at: z.string().describe("surface, mark or actor id"), appearAt: z.number().describe("-1 = visible from the start, else fraction 0-1 when it appears"), label: z.string().optional().describe("wordmark on the prop's tag or sign") })),
     beats: z.array(Beat),
     camera: z.object({ shot: e(m.shots), move: e(m.moves), subjects: z.array(z.string()), target: z.string().describe("prop/mark to frame on for inserts, or empty"), angle: z.enum(["front", "left", "right", "behind"]) }),
     screen: z.enum(["brand", "neutral"]).describe("brand = phones/laptops/TVs show the Litbuy logo card"),
+    signage: z.string().optional().describe("logo/name on the set's own signs and backdrop"),
   });
   const Scene = z.object({
     description: z.string().describe("One or two sentences: what the viewer sees and why it matters to the story."),
@@ -61,6 +62,8 @@ export function schemas() {
     caption: z.string(),
     hashtags: z.array(z.string()),
     musicPrompt: z.string(),
+    branded: z.boolean().optional(),
+    titleCards: z.boolean().optional(),
     scenes: z.array(Scene),
   });
 }
@@ -219,6 +222,8 @@ export function normalizeStudioScript(out: Out, castIds: string[], fixes?: strin
     caption: out.caption,
     hashtags: out.hashtags.map((h) => h.replace(/^#/, "").replace(/\s+/g, "").toLowerCase()).filter(Boolean),
     musicPrompt: out.musicPrompt,
+    ...(out.branded === false ? { branded: false } : {}),
+    ...(out.titleCards ? { titleCards: true } : {}),
     scenes,
   };
   script.warnings = [...checkCompliance(script), ...speakerFixes];

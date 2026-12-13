@@ -87,6 +87,8 @@ export interface RenderCallbacks {
 export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ video: string; thumb: string; duration: number; draft: boolean }> {
   const settings = getSettings();
   const brand = getBrand();
+  // An unbranded video (script.branded === false) carries no brand end card, pop-ups or corner logo.
+  const branded = p.script!.branded !== false;
   const dir = projectDir(p.id);
   const work = path.join(dir, "render");
   fs.mkdirSync(work, { recursive: true });
@@ -127,7 +129,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
   const ass = path.join(work, "captions.ass");
   fs.writeFileSync(
     ass,
-    buildAss({ words: p.voice.words ?? [], scenes: p.script!.scenes, hookText: p.script!.hookText, brand, settings: settings.captions, duration: total, titleCards: brand.showTitleCards, endCardStart: brand.showEndCard ? Math.max(0, total - END_CARD_SECONDS) : undefined }),
+    buildAss({ words: p.voice.words ?? [], scenes: p.script!.scenes, hookText: p.script!.hookText, brand, settings: settings.captions, duration: total, titleCards: brand.showTitleCards || !!p.script!.titleCards, endCardStart: branded && brand.showEndCard ? Math.max(0, total - END_CARD_SECONDS) : undefined }),
   );
 
   const args: string[] = ["-y", "-i", body];
@@ -163,18 +165,18 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
 
   const endStart = Math.max(0, total - END_CARD_SECONDS);
 
-  if (brand.showCornerLogo) {
+  if (branded && brand.showCornerLogo) {
     const logo = await cornerLogo(brand, path.join(work, "corner_logo.png"));
     if (logo) {
       const li = idx++;
       args.push("-i", logo);
       vf.push(`[${li}:v]format=rgba,colorchannelmixer=aa=0.9[clogo]`);
-      vf.push(`${v}[clogo]overlay=x=44:y=250:enable='between(t,2.4,${(brand.showEndCard ? endStart : total).toFixed(2)})'[vlogo]`);
+      vf.push(`${v}[clogo]overlay=x=44:y=250:enable='between(t,2.4,${(branded && brand.showEndCard ? endStart : total).toFixed(2)})'[vlogo]`);
       v = "[vlogo]";
     }
   }
 
-  const popups = brand.showPopups ? plan.scenes.filter((s) => s.scene.brandMoment === "device-popup") : [];
+  const popups = branded && brand.showPopups ? plan.scenes.filter((s) => s.scene.brandMoment === "device-popup") : [];
   if (popups.length) {
     const POP = 2.2;
     const card = await popupCard(brand, path.join(work, "popup"), POP, FPS);
@@ -191,7 +193,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
     });
   }
 
-  if (brand.showEndCard) {
+  if (branded && brand.showEndCard) {
     const sub = brand.referralLink ? "Link in bio" : brand.handle ? `@${brand.handle.replace(/^@/, "")}` : "Link in bio";
     const card = await endCard(brand, { cta: brand.endCardText || "Sign up on Litbuy", sub }, path.join(work, "endcard"), END_CARD_SECONDS + 0.2, FPS);
     const ei = idx++;

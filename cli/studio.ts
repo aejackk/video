@@ -94,7 +94,7 @@ function report(l: Loaded): void {
   if (words < budget.words[0] * 0.7 || words > budget.words[1] * 1.3) console.log(`  ! ${l.meta.duration}s videos usually have ${budget.words[0]}-${budget.words[1]} words.`);
   for (const f of l.fixes) console.log(`  ~ auto-fixed: ${f}`);
   for (const w of l.script.warnings ?? []) console.log(`  ! compliance: ${w}`);
-  if (!l.script.scenes.some((s) => s.brandMoment === "logo-reveal")) console.log(`  ! no scene has brandMoment "logo-reveal" (the end card still shows the logo).`);
+  if (l.script.branded !== false && !l.script.scenes.some((s) => s.brandMoment === "logo-reveal")) console.log(`  ! no scene has brandMoment "logo-reveal" (the end card still shows the logo).`);
 }
 
 function create(l: Loaded, flags: Record<string, string>): Project {

@@ -140,6 +140,30 @@ async function logoPng(brand: BrandKit): Promise<string | undefined> {
   return dest;
 }
 
+/**
+ * A prop's wordmark, as dark ink (for white tags) and light ink (for black signs and labels) on
+ * transparent PNGs. Uses data/brand/logos/<slug>-dark.png / -light.png when present (logo files the
+ * user supplied, used as-is), else sets the text in a plain bold face.
+ */
+export async function labelImages(label: string): Promise<{ dark: string; light: string }> {
+  const slug = label.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const dir = path.join(DATA_DIR, "brand", "logos");
+  const own = { dark: path.join(dir, `${slug}-dark.png`), light: path.join(dir, `${slug}-light.png`) };
+  if (fs.existsSync(own.dark) && fs.existsSync(own.light)) return own;
+  const out = { dark: "", light: "" };
+  for (const ink of ["dark", "light"] as const) {
+    const dest = path.join(DATA_DIR, "cache", `label-${hashString(label + ink)}.png`);
+    if (!fs.existsSync(dest)) {
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      const w = Math.max(400, label.length * 70);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="160"><text x="50%" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="110" letter-spacing="6" fill="${ink === "dark" ? "#0c0c0c" : "#fafafa"}">${escapeXml(label.toUpperCase())}</text></svg>`;
+      await sharp(Buffer.from(svg)).trim({ threshold: 1 }).png().toFile(dest);
+    }
+    out[ink] = dest;
+  }
+  return out;
+}
+
 const SCREENS = { phone: [660, 1380], laptop: [1100, 700], monitor: [1060, 620], tv: [1060, 600] } as const;
 
 /**
@@ -274,8 +298,13 @@ export async function buildSceneJob(p: Project, sceneIdx: number, opts: { mode: 
   const dur = span.duration;
   const castSpecs: Record<string, unknown> = {};
   for (const a of stage.actors) castSpecs[a.id] = characterSpec(cast.find((c) => c.id === a.id));
-  const logo = await logoPng(brand);
-  const screens = await screenImages(brand, stage.screen ?? "brand");
+  // An unbranded video (script.branded === false) shows no brand logo on sets or screens.
+  const branded = p.script!.branded !== false;
+  const logo = branded ? await logoPng(brand) : undefined;
+  const screens = await screenImages(brand, branded ? (stage.screen ?? "brand") : "neutral");
+  const labels = new Map<string, { dark: string; light: string }>();
+  for (const pr of stage.props) if (pr.label?.trim() && !labels.has(pr.label)) labels.set(pr.label, await labelImages(pr.label));
+  const sign = stage.signage ? await labelImages(stage.signage) : undefined;
   const fps = p.fps ?? 30;
   return {
     mode: opts.mode,
@@ -285,10 +314,13 @@ export async function buildSceneJob(p: Project, sceneIdx: number, opts: { mode: 
     fps,
     duration: +dur.toFixed(3),
     seed: seedOf(sc.id),
-    set: { id: stage.set, timeOfDay: stage.timeOfDay, logo, screens },
+    set: { id: stage.set, timeOfDay: stage.timeOfDay, logo, screens, ...(sign ? { sign_dark: sign.dark, sign_light: sign.light } : {}) },
     cast: castSpecs,
     actors: stage.actors.map((a) => ({ id: a.id, mark: a.mark, emotion: a.emotion, holding: a.holding })),
-    props: stage.props.map((pr) => ({ id: pr.id, type: pr.type, at: pr.at, hidden_until: pr.appearAt != null ? pr.appearAt * dur : undefined })),
+    props: stage.props.map((pr) => {
+      const lb = pr.label?.trim() ? labels.get(pr.label) : undefined;
+      return { id: pr.id, type: pr.type, at: pr.at, hidden_until: pr.appearAt != null ? pr.appearAt * dur : undefined, opts: lb ? { label_dark: lb.dark, label_light: lb.light } : undefined };
+    }),
     beats: stage.beats.map((b) => ({ actor: b.actor, action: b.action, start: b.t0 * dur, end: b.t1 * dur, target: b.target, prop: b.prop, emotion: b.emotion })),
     lines: sceneLines(sc, span.start, dur, span.timed),
     camera: stage.camera,

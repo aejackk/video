@@ -103,7 +103,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const st = s.timing.start + 0.25;
     const en = Math.max(st + 0.8, s.timing.end - 0.15);
     const txt = clean(s.onScreenText.toUpperCase());
-    lines.push(`Dialogue: 4,${ts(st)},${ts(en)},Sticker,,0,0,0,,{\\pos(540,560)\\fad(60,120)\\frz2\\fscx70\\fscy70\\t(0,120,\\fscx108\\fscy108)\\t(120,200,\\fscx100\\fscy100)}${txt}`);
+    lines.push(`Dialogue: 4,${ts(st)},${ts(en)},Sticker,,0,0,0,,{\\pos(540,250)\\fad(60,120)\\frz2\\fscx70\\fscy70\\t(0,120,\\fscx108\\fscy108)\\t(120,200,\\fscx100\\fscy100)}${txt}`);
   }
 
   // One word at a time.

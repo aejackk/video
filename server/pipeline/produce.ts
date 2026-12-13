@@ -321,10 +321,29 @@ export async function generateClip(projectId: string, sceneId: string, mode: Mod
 
 // ---------------------------------------------------------------- audio
 
+export function findOwnSfx(name: string): string | undefined {
+  const dir = path.join(DATA_DIR, "sfx");
+  if (!fs.existsSync(dir)) return undefined;
+  const files = fs.readdirSync(dir).filter((f) => /\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f));
+  const hit = files.find((f) => f === name) ?? files.find((f) => f.replace(/\.[^.]+$/, "").toLowerCase() === name.toLowerCase());
+  return hit ? path.join(dir, hit) : undefined;
+}
+
 async function generateSceneSfx(projectId: string, sceneId: string): Promise<void> {
   const p = mustGetProject(projectId);
   const scene = sceneOf(p, sceneId);
   const cue = scene.sfx.trim() || (["whip", "slide", "zoom", "wipe"].includes(scene.transitionIn) ? "quick cartoon whoosh transition" : "");
+  // "file:<name>" plays your own sound from data/sfx (any audio extension) instead of generating one.
+  const own = /^file:\s*(.+)$/i.exec(cue);
+  if (own) {
+    const file = findOwnSfx(own[1].trim());
+    if (file) await setSceneAsset(projectId, sceneId, "sfxAudio", { status: "done", path: relData(file), prompt: cue, provider: "file" });
+    else {
+      await setSceneAsset(projectId, sceneId, "sfxAudio", { status: "failed", error: `No sound named "${own[1].trim()}" in data/sfx` });
+      await log(projectId, "warn", `Sound effect ${cue}: no matching file in data/sfx`);
+    }
+    return;
+  }
   if (!cue || getSettings().audio.sfx === "none") {
     await setSceneAsset(projectId, sceneId, "sfxAudio", { status: "idle" }, true);
     return;
@@ -453,7 +472,7 @@ export async function render(projectId: string): Promise<void> {
       for (const s of p.script!.scenes) {
         if (s.sfxAudio.status === "idle" && (s.sfx || s.transitionIn !== "cut")) await generateSceneSfx(projectId, s.id);
       }
-      if (p.music.status !== "done") await generateMusic(projectId);
+      if (p.music.status !== "done" || getSettings().audio.music === "none") await generateMusic(projectId);
       let last = 0;
       const res = await renderProject(mustGetProject(projectId), {
         progress: async (pct, msg) => {

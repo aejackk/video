@@ -120,6 +120,8 @@ export interface StageProp {
   at?: string;
   /** Scene-relative fraction (0-1) when it pops in (e.g. a delivered package). */
   appearAt?: number;
+  /** Wordmark printed on the prop (hang tag, label, sign), e.g. "SAINT LAURENT". */
+  label?: string;
 }
 
 export interface StageBeat {
@@ -153,6 +155,8 @@ export interface Stage {
   camera: StageCamera;
   /** What device screens show: the Litbuy logo/app card, or a neutral screen. */
   screen?: "brand" | "neutral";
+  /** Logo or name on the set's own signs and backdrop (e.g. "Saint Laurent" on the runway wall). */
+  signage?: string;
 }
 
 export type RenderEngine = "ai" | "blender";
@@ -173,6 +177,10 @@ export interface Script {
   musicPrompt: string;
   /** Story structure (3D engine): what happens in the beginning, middle and end. */
   acts?: { beginning: string; middle: string; end: string };
+  /** false = no brand (Litbuy) anywhere: no logo on sets or screens, no end card, pop-ups or corner logo. */
+  branded?: boolean;
+  /** Show the hook title and per-scene name cards (onScreenText) even if the brand kit turns them off. */
+  titleCards?: boolean;
   /** Compliance warnings found by the claim checker. */
   warnings?: string[];
 }

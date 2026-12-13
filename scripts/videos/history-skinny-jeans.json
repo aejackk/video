@@ -2,53 +2,56 @@
   "topic": "Fit breakdown: the history of the skinny black jean",
   "category": "educational",
   "duration": 60,
+  "branded": false,
+  "titleCards": true,
   "cast": [
     "ace",
     "model",
     "rocker",
-    "shopper",
-    "worker"
+    "shopper"
   ],
   "title": "The jeans that changed menswear",
-  "logline": "Ace tells the story of the skinny black jean: the baggy nineties, Hedi Slimane making menswear razor thin at Dior Homme, then Saint Laurent and Celine, the rock bands that spread it, its comeback, and how to wear and get the look today with Litbuy.",
+  "logline": "Ace tells the story of the skinny black jean: the baggy nineties, Hedi Slimane at Dior Homme, Karl Lagerfeld slimming down for the suits, London's indie scene, the mall years, Saint Laurent and Celine, baggy's return and how it's worn today.",
   "acts": {
-    "beginning": "Ace points at his jeans: these changed menswear, and it started in Paris. Rewind to the baggy late nineties.",
-    "middle": "Hedi Slimane flips everything razor thin in Paris, inspired by young rock musicians; a legendary designer slims down to fit the clothes; indie bands spread it; malls make it normal; he doubles down years later; baggy returns.",
-    "end": "Today's stacked version, how to get slim black denim through Litbuy and check it in the QC photos, and a comment prompt: skinny or baggy?"
+    "beginning": "Ace in a Saint Laurent store: these jeans changed menswear. Rewind to baggy.",
+    "middle": "Hedi Slimane at Dior Homme, Lagerfeld, Pete Doherty and the Libertines, the mall years, Saint Laurent's rock uniform, Celine.",
+    "end": "Baggy returns, the stacked version today, and a comment prompt: skinny or baggy?"
   },
   "hookArchetype": "FIT BREAKDOWN: history story",
   "hookText": "THESE CHANGED MENSWEAR",
   "thumbnailText": "SKINNY JEAN HISTORY",
-  "cta": "Sign up to Litbuy with the link in my bio for 40% off shipping.",
-  "caption": "the whole history of skinny black jeans in one minute",
+  "cta": "Skinny or baggy? Comment your side.",
+  "caption": "the whole history of skinny black jeans in one minute. hedi slimane did this",
   "hashtags": [
-    "litbuy",
     "fashionhistory",
+    "hedislimane",
     "skinnyjeans",
-    "allblack",
-    "menswear"
+    "menswear",
+    "allblack"
   ],
-  "musicPrompt": "gritty garage rock inspired beat, driving drums, builds slowly, low-key",
+  "musicPrompt": "gritty garage rock, driving drums",
   "scenes": [
     {
-      "description": "In the store, in front of a rack of hanging skinny jeans and leather jackets, Ace points down at his own black jeans, a pair of skinny black jeans on a stand beside him, then crosses his arms with a knowing look.",
       "act": "beginning",
+      "description": "In a black-walled Saint Laurent flagship, Ace stands by a pair of skinny black jeans with a Saint Laurent tag on a stand, points at them, then crosses his arms.",
       "transitionIn": "cut",
-      "sfx": "record scratch",
+      "sfx": "file:boom",
       "lines": [
         {
           "speaker": "ace",
-          "text": "These jeans changed menswear forever. And it started in Paris.",
+          "text": "These jeans changed menswear forever. And it started with one designer.",
           "emotion": "smug"
         }
       ],
       "stage": {
-        "set": "store",
+        "set": "boutique",
         "timeOfDay": "day",
+        "signage": "Saint Laurent",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
-            "mark": "rack",
+            "mark": "center",
             "emotion": "smug"
           }
         ],
@@ -69,7 +72,7 @@
         ],
         "camera": {
           "shot": "full",
-          "move": "dolly_left",
+          "move": "push_in",
           "subjects": [
             "ace"
           ]
@@ -78,16 +81,17 @@
           {
             "id": "jeans1",
             "type": "jeans_hanging",
-            "at": "left"
+            "at": "left",
+            "label": "Saint Laurent"
           }
         ]
       }
     },
     {
-      "description": "Daytime street: Ace shrugs and mimes huge baggy clothes with his arms, unimpressed.",
       "act": "beginning",
+      "description": "A busy daytime street: Ace shrugs and shakes his head at the baggy era.",
       "transitionIn": "fade",
-      "sfx": "tape rewind",
+      "sfx": "file:swoosh",
       "lines": [
         {
           "speaker": "ace",
@@ -98,6 +102,7 @@
       "stage": {
         "set": "street",
         "timeOfDay": "day",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
@@ -116,8 +121,7 @@
             "actor": "ace",
             "action": "shake_head",
             "t0": 0.55,
-            "t1": 1,
-            "emotion": "unimpressed"
+            "t1": 1
           }
         ],
         "camera": {
@@ -130,30 +134,81 @@
       }
     },
     {
-      "description": "Dark studio backdrop: Ace walks toward camera like a runway model, slow and serious, flashes popping, as he introduces Hedi Slimane. A runway model poses behind him.",
       "act": "middle",
+      "description": "A Dior runway show: packed front rows, photographers flashing; a model in a razor-thin black suit walks the catwalk behind Ace.",
       "transitionIn": "whip",
-      "sfx": "camera flashes",
+      "sfx": "file:boom",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Two thousand, Dior Homme. Hedi Slimane flips it. Razor-thin suits, painted-on black jeans.",
+          "text": "Two thousand. Hedi Slimane takes over Dior Homme.",
           "emotion": "determined"
         }
       ],
       "stage": {
-        "set": "studio",
-        "timeOfDay": "night",
+        "set": "runway",
+        "timeOfDay": "day",
+        "signage": "Dior",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
-            "mark": "back",
+            "mark": "front",
             "emotion": "determined"
           },
           {
             "id": "model",
-            "mark": "left",
+            "mark": "runway_start",
             "emotion": "neutral"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "runway_mid"
+          },
+          {
+            "actor": "ace",
+            "action": "hands_on_hips",
+            "t0": 0.1,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      },
+      "onScreenText": "HEDI SLIMANE · DIOR HOMME"
+    },
+    {
+      "act": "middle",
+      "description": "Ace struts down the Dior catwalk himself toward the photographers.",
+      "transitionIn": "cut",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Razor-thin suits. Painted-on black jeans. Paris lost its mind.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "runway",
+        "timeOfDay": "day",
+        "signage": "Dior",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "runway_mid",
+            "emotion": "excited"
           }
         ],
         "beats": [
@@ -166,28 +221,14 @@
           },
           {
             "actor": "ace",
-            "action": "hands_on_hips",
+            "action": "excited",
             "t0": 0.72,
-            "t1": 1,
-            "emotion": "determined"
-          },
-          {
-            "actor": "model",
-            "action": "hands_on_hips",
-            "t0": 0,
-            "t1": 0.5
-          },
-          {
-            "actor": "model",
-            "action": "turn",
-            "t0": 0.55,
-            "t1": 1,
-            "target": "ace"
+            "t1": 1
           }
         ],
         "camera": {
           "shot": "full",
-          "move": "dolly_left",
+          "move": "follow",
           "subjects": [
             "ace"
           ]
@@ -195,66 +236,21 @@
       }
     },
     {
-      "description": "Night street by the shop fronts: Ace looks around like he's scouting the crowd, then nods.",
       "act": "middle",
+      "description": "In a Paris cafe Ace leans in like he's sharing gossip, then laughs.",
       "transitionIn": "cut",
-      "sfx": "electric guitar sting",
+      "sfx": "file:pop",
       "lines": [
         {
           "speaker": "ace",
-          "text": "His inspiration? Young rock musicians and their scruffy, skinny style.",
-          "emotion": "thinking"
-        }
-      ],
-      "stage": {
-        "set": "street",
-        "timeOfDay": "night",
-        "actors": [
-          {
-            "id": "ace",
-            "mark": "center",
-            "emotion": "thinking"
-          }
-        ],
-        "beats": [
-          {
-            "actor": "ace",
-            "action": "look_around",
-            "t0": 0,
-            "t1": 0.55
-          },
-          {
-            "actor": "ace",
-            "action": "nod",
-            "t0": 0.6,
-            "t1": 1,
-            "emotion": "happy"
-          }
-        ],
-        "camera": {
-          "shot": "medium",
-          "move": "orbit_right",
-          "subjects": [
-            "ace"
-          ]
-        }
-      }
-    },
-    {
-      "description": "In the cafe Ace leans in toward the camera like he's sharing gossip, then laughs.",
-      "act": "middle",
-      "transitionIn": "cut",
-      "sfx": "cartoon gasp",
-      "lines": [
-        {
-          "speaker": "ace",
-          "text": "One legendary designer famously slimmed way down just to fit those clothes.",
+          "text": "Karl Lagerfeld lost over ninety pounds just to fit into those suits.",
           "emotion": "surprised"
         }
       ],
       "stage": {
         "set": "cafe",
         "timeOfDay": "day",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
@@ -284,23 +280,25 @@
             "ace"
           ]
         }
-      }
+      },
+      "onScreenText": "KARL LAGERFELD"
     },
     {
-      "description": "Night street: Ace does a head-banging dance like he's in the crowd at a show. A rocker in a leather jacket rocks out beside him. A fan claps and dances along.",
       "act": "middle",
+      "description": "A packed indie club in London, band on stage under coloured lights: Ace and a rocker in a leather jacket dance in the crowd.",
       "transitionIn": "whip",
-      "sfx": "crowd cheer",
+      "sfx": "file:bass-drop",
       "lines": [
         {
           "speaker": "ace",
-          "text": "By the mid two-thousands, indie bands lived in skinny black jeans. Fans followed.",
+          "text": "Hedi shot London's indie scene. Pete Doherty, the Libertines, all in skinny black.",
           "emotion": "excited"
         }
       ],
       "stage": {
-        "set": "street",
+        "set": "gig",
         "timeOfDay": "night",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
@@ -310,11 +308,6 @@
           {
             "id": "rocker",
             "mark": "left",
-            "emotion": "excited"
-          },
-          {
-            "id": "shopper",
-            "mark": "right",
             "emotion": "excited"
           }
         ],
@@ -329,31 +322,12 @@
             "actor": "ace",
             "action": "jump",
             "t0": 0.72,
-            "t1": 1,
-            "emotion": "excited"
-          },
-          {
-            "actor": "rocker",
-            "action": "dance",
-            "t0": 0,
-            "t1": 0.7
-          },
-          {
-            "actor": "rocker",
-            "action": "jump",
-            "t0": 0.72,
             "t1": 1
           },
           {
-            "actor": "shopper",
-            "action": "clap",
-            "t0": 0,
-            "t1": 0.5
-          },
-          {
-            "actor": "shopper",
+            "actor": "rocker",
             "action": "dance",
-            "t0": 0.5,
+            "t0": 0,
             "t1": 1
           }
         ],
@@ -362,27 +336,28 @@
           "move": "handheld",
           "subjects": [
             "ace",
-            "rocker",
-            "shopper"
+            "rocker"
           ]
         }
-      }
+      },
+      "onScreenText": "PETE DOHERTY · THE LIBERTINES"
     },
     {
-      "description": "In the store Ace walks past the rack full of hanging skinny jeans and leather jackets, shocked at how many there are. A stack of folded black jeans sits on the counter where a shopper browses.",
       "act": "middle",
+      "description": "A high-street store full of skinny jeans on racks and folded on tables; a shopper browses; Ace is shocked how many there are.",
       "transitionIn": "cut",
-      "sfx": "cash-register ding",
+      "sfx": "file:check",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Soon every mall sold them. Skinny became normal.",
+          "text": "Then every mall sold them. Skinny became normal.",
           "emotion": "shocked"
         }
       ],
       "stage": {
         "set": "store",
         "timeOfDay": "day",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
@@ -407,19 +382,12 @@
             "actor": "ace",
             "action": "shocked",
             "t0": 0.5,
-            "t1": 1,
-            "emotion": "shocked"
+            "t1": 1
           },
           {
             "actor": "shopper",
             "action": "look_around",
             "t0": 0,
-            "t1": 0.6
-          },
-          {
-            "actor": "shopper",
-            "action": "nod",
-            "t0": 0.62,
             "t1": 1
           }
         ],
@@ -440,51 +408,46 @@
       }
     },
     {
-      "description": "Dark studio again: Ace stands like a rock star, arms crossed, slow orbit around him. The rocker stands beside him, arms crossed.",
       "act": "middle",
+      "description": "The Saint Laurent show: a rocker in a leather biker jacket and skinny black jeans walks the catwalk while Ace stands proud at the end.",
       "transitionIn": "fade",
-      "sfx": "bass drop",
+      "sfx": "file:boom",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Then Saint Laurent, then Celine. Hedi doubled down. Leather, boots, pure rock.",
+          "text": "Twenty twelve, Hedi takes over Saint Laurent and goes full rock.",
           "emotion": "proud"
         }
       ],
       "stage": {
-        "set": "studio",
+        "set": "runway",
         "timeOfDay": "night",
+        "signage": "Saint Laurent",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
-            "mark": "center",
+            "mark": "front",
             "emotion": "proud"
           },
           {
             "id": "rocker",
-            "mark": "left",
-            "emotion": "proud"
+            "mark": "runway_start",
+            "emotion": "neutral"
           }
         ],
         "beats": [
           {
-            "actor": "ace",
-            "action": "turn",
-            "t0": 0,
-            "t1": 0.35,
-            "target": "front"
-          },
-          {
-            "actor": "ace",
-            "action": "cross_arms",
-            "t0": 0.4,
-            "t1": 1,
-            "emotion": "proud"
-          },
-          {
             "actor": "rocker",
-            "action": "cross_arms",
+            "action": "walk_to",
             "t0": 0,
+            "t1": 1,
+            "target": "runway_mid"
+          },
+          {
+            "actor": "ace",
+            "action": "cross_arms",
+            "t0": 0.1,
             "t1": 1
           }
         ],
@@ -495,13 +458,125 @@
             "ace"
           ]
         }
+      },
+      "onScreenText": "SAINT LAURENT · 2012"
+    },
+    {
+      "act": "middle",
+      "description": "In the Saint Laurent store Ace holds up a black leather biker jacket with a Saint Laurent tag; Saint Laurent chelsea boots on the plinths behind him.",
+      "transitionIn": "cut",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "The uniform. Leather biker jacket, skinny black jeans, chelsea boots.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "boutique",
+        "timeOfDay": "day",
+        "signage": "Saint Laurent",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy",
+            "holding": "jacket1"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 1,
+            "prop": "jacket1"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "jacket1",
+            "type": "leather_jacket",
+            "at": "ace",
+            "label": "Saint Laurent"
+          },
+          {
+            "id": "boots1",
+            "type": "chelsea_boots",
+            "at": "ace",
+            "label": "Saint Laurent"
+          }
+        ]
       }
     },
     {
-      "description": "In his bedroom Ace thinks, shrugs, then raises an eyebrow at the camera.",
       "act": "middle",
+      "description": "A Celine show: a model in slim black walks the catwalk as Ace nods along at the side.",
+      "transitionIn": "whip",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Twenty eighteen, Celine. Same razor-sharp silhouette.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "runway",
+        "timeOfDay": "day",
+        "signage": "Celine",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "left",
+            "emotion": "determined"
+          },
+          {
+            "id": "model",
+            "mark": "runway_start",
+            "emotion": "neutral"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "runway_mid"
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.2,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "dolly_right",
+          "subjects": [
+            "ace"
+          ]
+        }
+      },
+      "onScreenText": "CELINE · 2018"
+    },
+    {
+      "act": "end",
+      "description": "In his bedroom Ace thinks, then shrugs with a smirk.",
       "transitionIn": "cut",
-      "sfx": "record scratch",
+      "sfx": "file:boom",
       "lines": [
         {
           "speaker": "ace",
@@ -512,6 +587,7 @@
       "stage": {
         "set": "bedroom",
         "timeOfDay": "evening",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
@@ -544,20 +620,21 @@
       }
     },
     {
-      "description": "In the store by the mirror Ace holds up a pair of skinny black jeans to show the slim leg and the stacked hem. A pair of black boots stands at his feet.",
       "act": "end",
+      "description": "By the store mirror Ace holds up skinny black jeans to show the slim leg and stacked hem, boots at his feet.",
       "transitionIn": "zoom",
-      "sfx": "cartoon whoosh",
+      "sfx": "file:swoosh",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Today it's evolved. Slim through the leg, extra length, stacked over chunky boots.",
+          "text": "Today it's slim through the leg, extra length, stacked over boots.",
           "emotion": "happy"
         }
       ],
       "stage": {
         "set": "store",
         "timeOfDay": "day",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
@@ -572,8 +649,7 @@
             "action": "show_item",
             "t0": 0,
             "t1": 1,
-            "prop": "jeans1",
-            "emotion": "happy"
+            "prop": "jeans1"
           }
         ],
         "camera": {
@@ -598,138 +674,21 @@
       }
     },
     {
-      "description": "In his bedroom Ace scrolls the Litbuy app on his phone, then gives a thumbs up.",
       "act": "end",
-      "transitionIn": "cut",
-      "sfx": "phone tap",
-      "lines": [
-        {
-          "speaker": "ace",
-          "text": "Want the cut? Find slim black pairs on Litbuy. They buy it for you.",
-          "emotion": "happy"
-        }
-      ],
-      "stage": {
-        "set": "bedroom",
-        "timeOfDay": "evening",
-        "actors": [
-          {
-            "id": "ace",
-            "mark": "center",
-            "emotion": "happy"
-          }
-        ],
-        "beats": [
-          {
-            "actor": "ace",
-            "action": "scroll_phone",
-            "t0": 0,
-            "t1": 0.6
-          },
-          {
-            "actor": "ace",
-            "action": "thumbs_up",
-            "t0": 0.65,
-            "t1": 1,
-            "emotion": "happy"
-          }
-        ],
-        "camera": {
-          "shot": "medium",
-          "move": "push_in",
-          "subjects": [
-            "ace"
-          ]
-        },
-        "screen": "brand"
-      },
-      "brandMoment": "device-popup"
-    },
-    {
-      "description": "At the warehouse QC table under the ring light, Ace leans in over a folded stack of black jeans to inspect the hem, then nods. A warehouse worker in the back gives a thumbs up.",
-      "act": "end",
-      "transitionIn": "whip",
-      "sfx": "camera shutter click",
-      "lines": [
-        {
-          "speaker": "ace",
-          "text": "Before it ships, check the QC photos for the length and the wash.",
-          "emotion": "thinking"
-        }
-      ],
-      "stage": {
-        "set": "qc_station",
-        "timeOfDay": "day",
-        "actors": [
-          {
-            "id": "ace",
-            "mark": "qc_table",
-            "emotion": "thinking"
-          },
-          {
-            "id": "worker",
-            "mark": "shelf",
-            "emotion": "happy"
-          }
-        ],
-        "beats": [
-          {
-            "actor": "ace",
-            "action": "lean_in",
-            "t0": 0,
-            "t1": 0.6
-          },
-          {
-            "actor": "ace",
-            "action": "nod",
-            "t0": 0.65,
-            "t1": 1,
-            "emotion": "happy"
-          },
-          {
-            "actor": "worker",
-            "action": "look_around",
-            "t0": 0,
-            "t1": 0.55
-          },
-          {
-            "actor": "worker",
-            "action": "thumbs_up",
-            "t0": 0.6,
-            "t1": 1
-          }
-        ],
-        "camera": {
-          "shot": "medium",
-          "move": "orbit_right",
-          "subjects": [
-            "ace"
-          ]
-        },
-        "props": [
-          {
-            "id": "stack1",
-            "type": "jeans_folded",
-            "at": "qc_table"
-          }
-        ]
-      }
-    },
-    {
-      "description": "On the studio backdrop Ace points at the viewer, then a cool little wave.",
-      "act": "end",
+      "description": "On the studio backdrop Ace points at the viewer, then waves.",
       "transitionIn": "circle",
-      "sfx": "pop",
+      "sfx": "file:pop",
       "lines": [
         {
           "speaker": "ace",
-          "text": "Comment your era. Sign up to Litbuy with the link in my bio for 40% off shipping.",
+          "text": "Skinny or baggy? Comment your side.",
           "emotion": "happy"
         }
       ],
       "stage": {
         "set": "studio",
         "timeOfDay": "day",
+        "screen": "neutral",
         "actors": [
           {
             "id": "ace",
@@ -759,9 +718,7 @@
             "ace"
           ]
         }
-      },
-      "brandMoment": "logo-reveal",
-      "onScreenText": "Link in bio"
+      }
     }
   ]
 }

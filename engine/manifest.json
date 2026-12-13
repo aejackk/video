@@ -291,6 +291,32 @@
     "floor"
    ]
   },
+  "boutique": {
+   "marks": [
+    "bench",
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "mirror",
+    "plinth",
+    "rack",
+    "right",
+    "table"
+   ],
+   "props": [
+    "mirror",
+    "rack",
+    "table"
+   ],
+   "seats": [
+    "bench"
+   ],
+   "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
   "cafe": {
    "marks": [
     "center",
@@ -339,6 +365,23 @@
     "doorstep",
     "floor",
     "porch"
+   ]
+  },
+  "gig": {
+   "marks": [
+    "bar",
+    "center",
+    "crowd",
+    "entrance",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bar",
+    "floor"
    ]
   },
   "living_room": {
@@ -423,6 +466,25 @@
     "floor",
     "qc_table",
     "scale"
+   ]
+  },
+  "runway": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
    ]
   },
   "store": {
