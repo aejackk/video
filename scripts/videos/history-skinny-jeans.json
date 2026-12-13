@@ -3,7 +3,11 @@
   "category": "educational",
   "duration": 60,
   "cast": [
-    "ace"
+    "ace",
+    "model",
+    "rocker",
+    "shopper",
+    "worker"
   ],
   "title": "The jeans that changed menswear",
   "logline": "Ace tells the story of the skinny black jean: the baggy nineties, Hedi Slimane making menswear razor thin in Paris, the rock bands that spread it, its comeback, and how to wear and get the look today with Litbuy.",
@@ -119,7 +123,7 @@
       }
     },
     {
-      "description": "Dark studio backdrop: Ace walks toward camera like a runway model, slow and serious, flashes popping, as he introduces Hedi Slimane.",
+      "description": "Dark studio backdrop: Ace walks toward camera like a runway model, slow and serious, flashes popping, as he introduces Hedi Slimane. A runway model poses behind him.",
       "act": "middle",
       "transitionIn": "whip",
       "sfx": "camera flashes",
@@ -138,6 +142,11 @@
             "id": "ace",
             "mark": "back",
             "emotion": "determined"
+          },
+          {
+            "id": "model",
+            "mark": "left",
+            "emotion": "neutral"
           }
         ],
         "beats": [
@@ -154,6 +163,19 @@
             "t0": 0.72,
             "t1": 1,
             "emotion": "determined"
+          },
+          {
+            "actor": "model",
+            "action": "hands_on_hips",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "model",
+            "action": "turn",
+            "t0": 0.55,
+            "t1": 1,
+            "target": "ace"
           }
         ],
         "camera": {
@@ -258,7 +280,7 @@
       }
     },
     {
-      "description": "Night street: Ace does a head-banging dance like he's in the crowd at a show.",
+      "description": "Night street: Ace does a head-banging dance like he's in the crowd at a show. A rocker in a leather jacket rocks out beside him. A fan claps and dances along.",
       "act": "middle",
       "transitionIn": "whip",
       "sfx": "crowd cheer",
@@ -277,6 +299,16 @@
             "id": "ace",
             "mark": "center",
             "emotion": "excited"
+          },
+          {
+            "id": "rocker",
+            "mark": "left",
+            "emotion": "excited"
+          },
+          {
+            "id": "shopper",
+            "mark": "right",
+            "emotion": "excited"
           }
         ],
         "beats": [
@@ -292,6 +324,30 @@
             "t0": 0.72,
             "t1": 1,
             "emotion": "excited"
+          },
+          {
+            "actor": "rocker",
+            "action": "dance",
+            "t0": 0,
+            "t1": 0.7
+          },
+          {
+            "actor": "rocker",
+            "action": "jump",
+            "t0": 0.72,
+            "t1": 1
+          },
+          {
+            "actor": "shopper",
+            "action": "clap",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "shopper",
+            "action": "dance",
+            "t0": 0.5,
+            "t1": 1
           }
         ],
         "camera": {
@@ -304,7 +360,7 @@
       }
     },
     {
-      "description": "In the store Ace walks along the clothes rack and points at it, shocked at how many there are.",
+      "description": "In the store Ace walks along the clothes rack and points at it, shocked at how many there are. A shopper browses at the counter.",
       "act": "middle",
       "transitionIn": "cut",
       "sfx": "cash-register ding",
@@ -323,6 +379,11 @@
             "id": "ace",
             "mark": "rack",
             "emotion": "shocked"
+          },
+          {
+            "id": "shopper",
+            "mark": "counter",
+            "emotion": "happy"
           }
         ],
         "beats": [
@@ -339,6 +400,18 @@
             "t0": 0.5,
             "t1": 1,
             "emotion": "shocked"
+          },
+          {
+            "actor": "shopper",
+            "action": "look_around",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "shopper",
+            "action": "nod",
+            "t0": 0.62,
+            "t1": 1
           }
         ],
         "camera": {
@@ -351,7 +424,7 @@
       }
     },
     {
-      "description": "Dark studio again: Ace stands like a rock star, arms crossed, slow orbit around him.",
+      "description": "Dark studio again: Ace stands like a rock star, arms crossed, slow orbit around him. The rocker stands beside him, arms crossed.",
       "act": "middle",
       "transitionIn": "fade",
       "sfx": "bass drop",
@@ -370,6 +443,11 @@
             "id": "ace",
             "mark": "center",
             "emotion": "proud"
+          },
+          {
+            "id": "rocker",
+            "mark": "left",
+            "emotion": "proud"
           }
         ],
         "beats": [
@@ -386,6 +464,12 @@
             "t0": 0.4,
             "t1": 1,
             "emotion": "proud"
+          },
+          {
+            "actor": "rocker",
+            "action": "cross_arms",
+            "t0": 0,
+            "t1": 1
           }
         ],
         "camera": {
@@ -538,7 +622,7 @@
       "brandMoment": "device-popup"
     },
     {
-      "description": "At the warehouse QC table under the ring light, Ace leans in to inspect, then nods.",
+      "description": "At the warehouse QC table under the ring light, Ace leans in to inspect, then nods. A warehouse worker in the back gives a thumbs up.",
       "act": "end",
       "transitionIn": "whip",
       "sfx": "camera shutter click",
@@ -557,6 +641,11 @@
             "id": "ace",
             "mark": "qc_table",
             "emotion": "thinking"
+          },
+          {
+            "id": "worker",
+            "mark": "shelf",
+            "emotion": "happy"
           }
         ],
         "beats": [
@@ -572,6 +661,18 @@
             "t0": 0.65,
             "t1": 1,
             "emotion": "happy"
+          },
+          {
+            "actor": "worker",
+            "action": "look_around",
+            "t0": 0,
+            "t1": 0.55
+          },
+          {
+            "actor": "worker",
+            "action": "thumbs_up",
+            "t0": 0.6,
+            "t1": 1
           }
         ],
         "camera": {

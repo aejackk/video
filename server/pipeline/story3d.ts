@@ -88,7 +88,7 @@ TIME OF DAY: ${m.timeOfDay.join(", ")}
 
 CAST (3D models already exist; outfits are fixed):
 ${cast.map((c) => `- ${c.id}: ${c.name}, ${c.role}. ${c.personality} Wears: ${describeSpec(c)}.`).join("\n")}
-
+${cast.some((c) => c.extra) ? "- BACKGROUND EXTRAS never speak and are never the focus: put them behind or beside the main character to fill a scene (a crowd, a band, a runway, shop or warehouse staff), give them simple beats, and keep camera.subjects on the main character.\n" : ""}
 Staging rules:
 - stage.actors lists every cast member visible in the scene with a starting mark (or seat) from that set. 1-3 actors per scene.
 - Beats are the physical acting, timed as fractions of the scene (t0..t1 between 0 and 1). Give each visible actor 1-4 beats. Speakers should talk/gesture while speaking and REACT when others speak (nod, shocked, laugh, cross_arms...). Leave no one frozen.

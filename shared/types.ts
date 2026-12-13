@@ -301,6 +301,8 @@ export interface Character {
   /** Reference sheet image per style id (path relative to data dir). */
   references: Record<string, string>;
   builtIn?: boolean;
+  /** Background extra: fills a scene (crowd, band, staff), never speaks and is never the focus. */
+  extra?: boolean;
   /** Built-in revision this entry was saved against (see CHARACTER_REV). */
   rev?: number;
   /** 3D model spec for the Blender engine (wardrobe, colours, hair, accessories). */

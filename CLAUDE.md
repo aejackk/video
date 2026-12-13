@@ -57,8 +57,9 @@ It runs new, then storyboard, then render for each file without a review stop, s
 - No real brands, logos or trademarks on products. Products are generic: "chunky sneakers", "folded
   hoodie". The real Litbuy logo is placed by the engine on screens and signs (cards are off by default). Never draw or
   describe it yourself.
-- **Ace is the only character.** Every video stars him alone (cast `["ace"]`) and he says every line in the
-  user's cloned voice; there is no narrator. Write him talking to camera. His outfit is fixed, so he stays consistent.
+- **Ace is the main character** and the only one who speaks: every line is his, in the user's cloned voice; there is
+  no narrator. Write him talking to camera. Background extras (`rocker`, `model`, `shopper`, `worker`) may fill
+  scenes (a crowd, a band, a runway, staff) but never speak and are never the focus. Add them to `cast` when used. His outfit is fixed, so he stays consistent.
 
 ## Other commands
 

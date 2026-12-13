@@ -1,6 +1,6 @@
 # The jeans that changed menswear
 
-**Length:** about 60 seconds · **Character:** Ace (only speaker) · **Format:** history fit breakdown
+**Length:** about 60 seconds · **Main character:** Ace (the only speaker) · **Extras:** a runway model, a rocker, a shopper, a warehouse worker (background only, never speak)
 
 **Story:** Ace tells the story of the skinny black jean: the baggy nineties, Hedi Slimane making menswear razor thin in Paris, the rock bands that spread it, its comeback, and how to wear and get the look today with Litbuy.
 
@@ -15,7 +15,7 @@ ACE: "These jeans changed menswear forever. And it started in Paris."
 ACE: "Late nineties, guys wore everything baggy. Huge jeans, huge tees."
 
 **3. Studio** (middle)  
-*Dark studio backdrop: Ace walks toward camera like a runway model, slow and serious, flashes popping, as he introduces Hedi Slimane.*  
+*Dark studio backdrop: Ace walks toward camera like a runway model, slow and serious, flashes popping, as he introduces Hedi Slimane. A runway model poses behind him.*  
 ACE: "Around two thousand, designer Hedi Slimane flips it. Razor-thin suits, painted-on black jeans."
 
 **4. Street** (middle)  
@@ -27,15 +27,15 @@ ACE: "His inspiration? Young rock musicians. He was obsessed with their scruffy,
 ACE: "One legendary designer famously slimmed way down just to fit those clothes."
 
 **6. Street** (middle)  
-*Night street: Ace does a head-banging dance like he's in the crowd at a show.*  
+*Night street: Ace does a head-banging dance like he's in the crowd at a show. A rocker in a leather jacket rocks out beside him. A fan claps and dances along.*  
 ACE: "By the mid two-thousands, indie bands lived in skinny black jeans. Fans followed."
 
 **7. Store** (middle)  
-*In the store Ace walks along the clothes rack and points at it, shocked at how many there are.*  
+*In the store Ace walks along the clothes rack and points at it, shocked at how many there are. A shopper browses at the counter.*  
 ACE: "Soon every mall sold them. Skinny became normal."
 
 **8. Studio** (middle)  
-*Dark studio again: Ace stands like a rock star, arms crossed, slow orbit around him.*  
+*Dark studio again: Ace stands like a rock star, arms crossed, slow orbit around him. The rocker stands beside him, arms crossed.*  
 ACE: "Years later, at another Paris house, Hedi doubled down. Leather, boots, pure rock."
 
 **9. Bedroom** (middle)  
@@ -51,7 +51,7 @@ ACE: "Today it's evolved. Slim through the leg, extra length, stacked over chunk
 ACE: "Want a pair? Find them on Litbuy. They buy it for you."
 
 **12. Qc Station** (end)  
-*At the warehouse QC table under the ring light, Ace leans in to inspect, then nods.*  
+*At the warehouse QC table under the ring light, Ace leans in to inspect, then nods. A warehouse worker in the back gives a thumbs up.*  
 ACE: "Before it ships, check the QC photos for the length and the wash."
 
 **13. Studio** (end)  
