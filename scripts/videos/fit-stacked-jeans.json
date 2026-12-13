@@ -1,0 +1,317 @@
+{
+  "topic": "Fit breakdown: how to stack your jeans",
+  "category": "entertaining",
+  "duration": 30,
+  "cast": [
+    "ace"
+  ],
+  "title": "Do your jeans actually stack?",
+  "logline": "Ace breaks down his own fit, explaining how to get stacked jeans right, and how he checked the length in Litbuy's QC photos.",
+  "acts": {
+    "beginning": "Ace calls out the viewer: do your jeans actually stack?",
+    "middle": "He explains length, a slim leg and pairing with a chunky boot and hardware.",
+    "end": "He got the pair through Litbuy, checked the QC photos, and tells viewers to save it."
+  },
+  "hookArchetype": "FIT BREAKDOWN: direct question",
+  "hookText": "DO YOUR JEANS STACK?",
+  "thumbnailText": "STACK IT RIGHT",
+  "cta": "Your Litbuy account is free: link in bio.",
+  "caption": "how to actually stack your jeans",
+  "hashtags": [
+    "litbuy",
+    "fitcheck",
+    "stackedjeans",
+    "streetwear",
+    "styletips"
+  ],
+  "musicPrompt": "smooth confident hip hop beat with deep bass",
+  "scenes": [
+    {
+      "description": "In the streetwear store Ace checks himself in the mirror, then turns to the camera with a raised brow.",
+      "act": "beginning",
+      "transitionIn": "cut",
+      "sfx": "record scratch",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Be honest. Do your jeans actually stack?",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "mirror",
+            "emotion": "smug"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "look_around",
+            "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "ace",
+            "action": "turn",
+            "t0": 0.42,
+            "t1": 0.6,
+            "target": "front"
+          },
+          {
+            "actor": "ace",
+            "action": "cross_arms",
+            "t0": 0.62,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Low angle on Ace pointing down at the bunched-up denim over his boots.",
+      "act": "middle",
+      "transitionIn": "whip",
+      "sfx": "cartoon whoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Stacking means extra length bunching right above the boot. That's the whole trick.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.62,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "low_angle",
+          "move": "tilt_down",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Ace turns side-on to the mirror to show the slim leg, then holds up a finger like a rule.",
+      "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Go longer than your normal size, and keep the leg slim so it folds.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "mirror",
+            "emotion": "thinking"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.35,
+            "target": "mirror"
+          },
+          {
+            "actor": "ace",
+            "action": "talk",
+            "t0": 0.38,
+            "t1": 1,
+            "emotion": "determined"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "orbit_left",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Close on Ace tapping his studded belt and lifting a boot, hands on hips at the end.",
+      "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "chain jingle",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Then pair it with a chunky boot and a belt with some hardware.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "rack",
+            "emotion": "proud"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "ace",
+            "action": "hands_on_hips",
+            "t0": 0.55,
+            "t1": 1,
+            "emotion": "proud"
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "dolly_left",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Back in his bedroom Ace scrolls the Litbuy app on his phone and nods at what he sees.",
+      "act": "end",
+      "transitionIn": "zoom",
+      "sfx": "camera shutter click",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "I got these through Litbuy and checked the QC photos for length first.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "evening",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "scroll_phone",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "ace",
+            "action": "thumbs_up",
+            "t0": 0.65,
+            "t1": 1,
+            "emotion": "happy"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "screen": "brand"
+      },
+      "brandMoment": "device-popup"
+    },
+    {
+      "description": "On the studio backdrop Ace does a slow spin to show the full fit, then points at the viewer.",
+      "act": "end",
+      "transitionIn": "circle",
+      "sfx": "pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Save this for your next fit. Litbuy accounts are free, link in bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "studio",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "dance",
+            "t0": 0,
+            "t1": 0.45
+          },
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "static",
+          "subjects": [
+            "ace"
+          ]
+        }
+      },
+      "brandMoment": "logo-reveal",
+      "onScreenText": "Link in bio"
+    }
+  ]
+}

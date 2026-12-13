@@ -1,0 +1,345 @@
+{
+  "topic": "How to order from a Chinese marketplace with Litbuy",
+  "category": "educational",
+  "duration": 30,
+  "cast": [
+    "ace"
+  ],
+  "title": "It only ships in China?",
+  "logline": "Ace finds the perfect hoodie from a shop that only ships in China and walks the viewer through getting it home with Litbuy, step by step.",
+  "acts": {
+    "beginning": "The perfect hoodie, but the shop only ships in China.",
+    "middle": "Ace submits the link, it waits at the warehouse and he checks the QC photos.",
+    "end": "One tracked parcel arrives, he unboxes the hoodie and asks viewers which step they didn't know."
+  },
+  "hookArchetype": "HOW-TO STORY: relatable problem",
+  "hookText": "ONLY SHIPS IN CHINA?",
+  "thumbnailText": "3 STEPS",
+  "cta": "Your Litbuy account is free: link in bio.",
+  "caption": "how i get fits from china in three steps",
+  "hashtags": [
+    "litbuy",
+    "howto",
+    "streetwear",
+    "shoppingfromchina",
+    "haul"
+  ],
+  "musicPrompt": "chill upbeat lofi hip hop with a light bounce",
+  "scenes": [
+    {
+      "description": "In his bedroom Ace finds the hoodie on his phone, grins, then his face drops and he looks at the camera.",
+      "act": "beginning",
+      "transitionIn": "cut",
+      "sfx": "record scratch",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "You found the perfect hoodie. But the shop only ships in China?",
+          "emotion": "confused"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "evening",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "scroll_phone",
+            "t0": 0,
+            "t1": 0.45
+          },
+          {
+            "actor": "ace",
+            "action": "shrug",
+            "t0": 0.5,
+            "t1": 1,
+            "emotion": "confused"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "At the office desk Ace types on the laptop showing the Litbuy screen, then turns to camera with a nod.",
+      "act": "middle",
+      "transitionIn": "whip",
+      "sfx": "keyboard clicks",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Step one. Copy the link and submit it on Litbuy. They buy it for you.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "office",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "chair",
+            "emotion": "determined"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "sit_type",
+            "t0": 0,
+            "t1": 0.7,
+            "target": "chair"
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.72,
+            "t1": 1,
+            "emotion": "happy"
+          }
+        ],
+        "camera": {
+          "shot": "over_shoulder",
+          "move": "dolly_right",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "screen": "brand"
+      },
+      "brandMoment": "device-popup"
+    },
+    {
+      "description": "In the giant warehouse Ace strolls past the shelves and points at his package on the conveyor.",
+      "act": "middle",
+      "transitionIn": "zoom",
+      "sfx": "conveyor belt hum",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Step two. It lands at their warehouse in China and waits for you.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "warehouse",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "shelf",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.5,
+            "target": "center"
+          },
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0.55,
+            "t1": 1,
+            "target": "box1",
+            "emotion": "proud"
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "pan_right",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "box1",
+            "type": "package",
+            "at": "conveyor"
+          }
+        ]
+      }
+    },
+    {
+      "description": "At the QC table under the ring light Ace lifts the folded hoodie and holds it right up to the camera.",
+      "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "camera shutter click",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Now pause and look. QC photos. Check the color and stitching before it ships.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "qc_station",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "qc_table",
+            "emotion": "thinking"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "pick_up",
+            "t0": 0.05,
+            "t1": 0.35,
+            "prop": "hoodie1"
+          },
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0.38,
+            "t1": 1,
+            "prop": "hoodie1",
+            "emotion": "proud"
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "orbit_right",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "hoodie1",
+            "type": "hoodie_folded",
+            "at": "qc_table"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Golden hour at his door: a parcel lands, Ace opens it and pulls the hoodie out, grinning.",
+      "act": "end",
+      "transitionIn": "fade",
+      "sfx": "cardboard thump",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Step three. Combine your stuff into one parcel and track it home.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "doorstep",
+        "timeOfDay": "golden",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "porch",
+            "emotion": "excited"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "open_box",
+            "t0": 0.15,
+            "t1": 0.55,
+            "prop": "parcel1"
+          },
+          {
+            "actor": "ace",
+            "action": "unbox_reveal",
+            "t0": 0.58,
+            "t1": 1,
+            "prop": "hoodie2",
+            "emotion": "excited"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "pull_out",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "parcel1",
+            "type": "package",
+            "at": "porch",
+            "appearAt": 0.05
+          },
+          {
+            "id": "hoodie2",
+            "type": "hoodie_folded",
+            "at": "porch",
+            "appearAt": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "description": "On the studio backdrop Ace points at the viewer, then gives a cool little wave.",
+      "act": "end",
+      "transitionIn": "circle",
+      "sfx": "pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Comment which step you didn't know. Your Litbuy account is free, link in bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "studio",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.5,
+            "emotion": "smug"
+          },
+          {
+            "actor": "ace",
+            "action": "wave",
+            "t0": 0.55,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "ace"
+          ]
+        }
+      },
+      "brandMoment": "logo-reveal",
+      "onScreenText": "Link in bio"
+    }
+  ]
+}

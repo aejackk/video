@@ -15,6 +15,9 @@ studio CLI. Do not call the Anthropic API from the app for scripts, and do not a
    Use only what it lists.
 2. **Write the script** to `scripts/videos/<slug>.json`. Copy the format of `scripts/videos/qc-wrong-color.json`.
    - The story has a beginning, middle and end.
+   - Pick one of the guide's two formats: a **how-to story** (Ace does a Litbuy task step by step) or a **fit
+     breakdown** (Ace explains a piece or outfit, then brings in Litbuy). Talk to the viewer as "you" and keep it
+     interactive (questions, "pause and look", "save this", comment prompts). Examples: `howto-order.json`, `fit-stacked-jeans.json`.
    - The first line is the hook (heard in the first 1–3 s).
    - The last scene has `brandMoment: "logo-reveal"` and a CTA.
    - Stay within the word budget the guide prints (about 2.7 spoken words per second).

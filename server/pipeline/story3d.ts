@@ -126,6 +126,18 @@ ${dialogueRule()}
 - The very first line is the hook (first 1-3 seconds).
 - The story has a real arc: BEGINNING (setup + problem/curiosity), MIDDLE (discovery/attempt/twist with ${brand.name}), END (payoff + CTA). Fill "acts" and tag each scene's act.
 
+## Video formats (pick ONE per video and say which in "hookArchetype")
+Every video is a little story the viewer is part of, never a list of facts read at them.
+1. HOW-TO STORY: the main character walks the viewer through doing something on ${brand.name} (submitting a product, checking QC photos, combining items into one parcel, choosing a shipping line, tracking a parcel) by doing it himself. Each step is its own scene, numbered out loud ("Step one…", "Now step two…"), and we SEE him do it (phone, laptop, warehouse, QC table, doorstep). Start from a relatable problem; end on the payoff (the parcel at the door, the fit on).
+2. FIT BREAKDOWN: he explains a clothing piece or a whole outfit like a stylist talking to a friend: how it should fit, what to pair it with, the detail that makes it (stack, drape, proportions, texture, hardware, colour match), a common mistake to avoid. Show each point on him (show_item, pointing at the piece, a turn for the mirror). Then bring in ${brand.name} naturally as how he got it or how to check it (e.g. checking the QC photos for the colour or the stitching before it ships), using only verified facts.
+Keep it interactive. Talk to the viewer as "you" and use at least TWO of these:
+- a direct question ("Be honest, do you stack your jeans?");
+- a "pause and look" moment;
+- "save this for your next order";
+- a comment prompt ("Comment which step you didn't know");
+- a callback to the hook at the end.
+Style advice is opinion, so keep it general and never claim anything about ${brand.name} beyond the verified facts.
+
 ${engineGuide(castList)}`;
 
 }
