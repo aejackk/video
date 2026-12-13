@@ -155,7 +155,7 @@ export const DEFAULT_BRAND: BrandKit = {
   ],
   referralLink: "",
   handle: "",
-  showCornerLogo: true,
+  showCornerLogo: false,
   showEndCard: false,
   showPopups: false,
   showTitleCards: false,
@@ -166,6 +166,11 @@ export function getBrand(): BrandKit {
   const stored = readJson<Partial<BrandKit>>(BRAND_FILE, {});
   // Brand kits saved before the card switches existed: cards are now off by default.
   if (stored.showPopups === undefined) stored.showEndCard = false;
+  // ...and the corner watermark is off too, unless switched on after that.
+  if (stored.cornerLogoRev === undefined) {
+    stored.showCornerLogo = false;
+    stored.cornerLogoRev = 1;
+  }
   return deepMerge(DEFAULT_BRAND, stored);
 }
 

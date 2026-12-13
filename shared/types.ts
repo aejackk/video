@@ -337,6 +337,8 @@ export interface BrandKit {
   referralLink: string;
   handle: string;
   showCornerLogo: boolean;
+  /** Set once the corner logo default changed to off, so a later opt-in sticks. */
+  cornerLogoRev?: number;
   showEndCard: boolean;
   /** Animated logo pop-up when a character looks at Litbuy. */
   showPopups: boolean;
