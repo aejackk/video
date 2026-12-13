@@ -3,7 +3,6 @@
   "category": "educational",
   "duration": 60,
   "branded": false,
-  "titleCards": true,
   "cast": [
     "ace",
     "model",
@@ -287,7 +286,7 @@
       "act": "middle",
       "description": "A packed indie club in London, band on stage under coloured lights: Ace and a rocker in a leather jacket dance in the crowd.",
       "transitionIn": "whip",
-      "sfx": "file:bass-drop",
+      "sfx": "file:bass-drop-soft",
       "lines": [
         {
           "speaker": "ace",
