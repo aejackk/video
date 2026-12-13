@@ -74,9 +74,22 @@ export const CHARACTER_REV = 2;
 
 export const DEFAULT_CHARACTERS: Character[] = [
   {
+    id: "ace",
+    name: "Ace",
+    role: "Main character",
+    personality: "Calm, cool and quietly hilarious. Low-key confident, always dressed in all black, the one everyone asks about the fit.",
+    appearance:
+      "Ace: tall, lanky; round deep-brown head with dot eyes under long dirty-blonde twists (dark roots) that fall to his brows at the front and past his chin at the sides; fitted black tee with a tonal black print, black leather studded belt with a big silver buckle, silver watch and chunky silver bracelet, black distressed skinny jeans stacked over black suede shearling boots with small silver charms",
+    references: {},
+    builtIn: true,
+    rev: CHARACTER_REV,
+    spec: { skinTone: "#4A2E20", hairStyle: "twists", hairColor: "#C9A46A", browColor: "#2A1A12", top: "tee", topColor: "#141417", topColor2: "#141417", accentColor: "#2A2A30", bottom: "stacked_jeans", bottomColor: "#1B1B20", shoes: "shearling_boots", shoeColor: "#18181B", soleColor: "#222226", accessories: ["studded_belt", "watch", "bracelet"], metal: "silver", bodyType: "lanky", limbColor: "#1D1620" },
+    voice: v("SOYHLrjzK2X1ezoPC6cr", "Harry", 1.0, 0.5, 0.3),
+  },
+  {
     id: "kai",
     name: "Kai",
-    role: "Host / sneakerhead",
+    role: "Best friend / sneakerhead",
     personality: "Hyped, curious, funny, always hunting for fresh fits. Reacts big.",
     appearance:
       "Kai: round pale head with dot eyes, thick dark brows and a messy dark-brown tufted haircut; bean body in a glossy black puffer over a cream tee, layered gold choker and long silver chain, gold and silver rings, gold watch, black crossbody bag, olive camo cargo pants, cream chunky sneakers with orange panels; thin black noodle limbs",

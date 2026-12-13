@@ -24,6 +24,8 @@
   "crossbody",
   "backpack",
   "tote",
+  "belt",
+  "studded_belt",
   "wallet_chain",
   "socks"
  ],
@@ -73,7 +75,8 @@
   "average",
   "stocky",
   "tall",
-  "kid"
+  "kid",
+  "lanky"
  ],
  "bottoms": [
   "sticks",
@@ -82,7 +85,8 @@
   "cargo",
   "joggers",
   "wide_trousers",
-  "shorts"
+  "shorts",
+  "stacked_jeans"
  ],
  "characterDefaults": {
   "accentColor": "#F4F1EA",
@@ -92,6 +96,7 @@
   "bottom": "sticks",
   "bottomColor": "#2E3A59",
   "bottomPattern": "",
+  "browColor": "",
   "eyeStyle": "dot",
   "gearColor": "#1F1F27",
   "glowColor": "#6CF0FF",
@@ -147,6 +152,7 @@
   "slick",
   "mohawk",
   "locs",
+  "twists",
   "bald"
  ],
  "hats": [
@@ -511,7 +517,8 @@
   "hightops",
   "runners",
   "boots",
-  "slides"
+  "slides",
+  "shearling_boots"
  ],
  "shots": [
   "establishing",

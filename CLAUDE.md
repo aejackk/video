@@ -54,7 +54,7 @@ It runs new, then storyboard, then render for each file without a review stop, s
 - No real brands, logos or trademarks on products. Products are generic: "chunky sneakers", "folded
   hoodie". The real Litbuy logo is placed by the engine on screens, signs and the end card. Never draw or
   describe it yourself.
-- Characters come from the library (`kai`, `jax`, `dex`, `zee`, `milo` and the mascots `bo` and `parcel`; all characters are male). Their outfits are
+- Characters come from the library (`ace`, `kai`, `jax`, `dex`, `zee`, `milo` and the mascots `bo` and `parcel`; all characters are male). **Ace is the main character**: lead every video with him unless asked otherwise. Their outfits are
   fixed, so they stay consistent.
 
 ## Other commands

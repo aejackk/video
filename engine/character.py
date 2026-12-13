@@ -27,10 +27,11 @@ INK = "#1D1620"
 
 DEFAULT = {
     "species": "human",          # human | robot | box
-    "bodyType": "average",       # slim | average | stocky | tall | kid
+    "bodyType": "average",       # slim | average | stocky | tall | kid | lanky
     "skinTone": "#F3E3D3",
-    "hairStyle": "messy",        # messy | spiky | buzz | curly | afro | puffs | buns | long | bob | braids | slick | mohawk | locs | bald
+    "hairStyle": "messy",        # messy | spiky | buzz | curly | afro | puffs | buns | long | bob | braids | slick | mohawk | locs | twists | bald
     "hairColor": "#3B2418",
+    "browColor": "",             # defaults to a darker hair colour
     "eyeStyle": "dot",           # dot | round
     "top": "sweater",            # sweater | hoodie | puffer | varsity | denim_jacket | leather_jacket | tee | tracksuit | overshirt | trench | flannel | windbreaker | jersey
     "topPattern": "",            # override fabric: camo | plaid | stripes | denim | leather | knit ...
@@ -43,7 +44,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -77,7 +78,7 @@ PATTERNS = ["camo", "plaid", "stripes", "denim", "leather", "knit", "fleece", "c
 BOLD = {"camo": 0.5, "plaid": 0.45, "stripes": 0.55}
 ACCESSORIES = ["chain", "chain_silver", "chains", "pendant", "sunglasses", "glasses", "goggles", "beanie", "bucket_hat", "cap",
                "cap_back", "durag", "headband", "headphones", "earrings", "stud", "bandana", "scarf", "watch", "rings", "bracelet",
-               "crossbody", "backpack", "tote", "wallet_chain", "socks"]
+               "crossbody", "backpack", "tote", "belt", "studded_belt", "wallet_chain", "socks"]
 OPEN_FRONT = {"puffer", "varsity", "denim_jacket", "leather_jacket", "tracksuit", "overshirt", "trench", "flannel"}
 HATS = {"beanie", "cap", "cap_back", "bucket_hat", "durag"}
 
@@ -88,6 +89,7 @@ BODY = {
     "stocky":  (0.96, 1.18, 1.03, 0.92),
     "tall":    (1.10, 0.97, 0.98, 1.15),
     "kid":     (0.78, 0.92, 1.06, 0.80),
+    "lanky":   (1.12, 0.84, 0.98, 1.22),
 }
 
 
@@ -433,6 +435,21 @@ def _body(ch):
         for sign in (1, -1):
             ch.attach(egg(f"{ch.id}_side{sign}", R * 0.07, H * 0.85, 1.0, (R * 0.97 * sign, 0, cz - H * 0.04), acc, coll=c, outline=0), "chest")
         ring(f"{ch.id}_hem", bottom + 0.05, 1.0, trim, "spine")
+    acc_set = set(s["accessories"])
+    if acc_set & {"belt", "studded_belt"}:
+        # sits on the hem line and follows the body's own profile (no floating hoop)
+        silver = toon("#D9DCE2", metallic=1.0, rough=0.2, name="silver")
+        bz = bottom + 0.045
+        ring(f"{ch.id}_belt", bz, 1.015, toon("#141414", pattern="leather"), "spine", thick=0.017)
+        ch.attach(box(f"{ch.id}_buckle", (0.075, 0.018, 0.05), (0, front(bz) - 0.012, bz), None, mat=silver, bevel=0.012, coll=c, outline=0.003), "spine")
+        ch.attach(box(f"{ch.id}_buckle_in", (0.04, 0.02, 0.022), (0, front(bz) - 0.016, bz), "#141414", bevel=0.006, coll=c, outline=0), "spine")
+        if "studded_belt" in acc_set:
+            for i in range(10):
+                a = (i - 4.5) * 0.24
+                if abs(a) < 0.3:
+                    continue
+                rr = radius(bz) * 1.03
+                ch.attach(sphere(f"{ch.id}_stud{i}", 0.008, (math.sin(a) * rr, -math.cos(a) * rr * 0.84, bz), (1, 1, 1), None, mat=silver, coll=c, outline=0, segs=8), "spine")
     if s.get("layer") == "vest":
         lc = s.get("layerColor") or "#1E1E24"
         vm = toon(lc, pattern="puffer")
@@ -497,6 +514,7 @@ PANTS = {
     "joggers": ("fleece", 0.058, 0.045),
     "wide_trousers": ("canvas", 0.07, 0.085),
     "shorts": ("canvas", 0.068, 0.0),
+    "stacked_jeans": ("denim", 0.052, 0.058),
 }
 
 
@@ -522,6 +540,18 @@ def _legs(ch):
                 ch.attach(capsule(f"{ch.id}_shin_{side}", P["limbR"], shinL, (hx, 0, P["knee"]), ink, coll=c, outline=0), f"shin.{side}")
             else:
                 ch.attach(capsule(f"{ch.id}_pant_l_{side}", r1 * 0.95, shinL - 0.03, (hx, 0, P["knee"]), None, coll=c, r2=r2, outline=0.006, mat=pm), f"shin.{side}")
+                if kind == "stacked_jeans":
+                    # skinny leg that bunches up in stacks over the shoe/boot, with a few rips
+                    sm = toon(shade(col, 0.92), pattern=pat)
+                    for j in range(4):
+                        ch.attach(torus(f"{ch.id}_stack{j}_{side}", r2 * (1.02 + 0.05 * (j % 2)), 0.016, (hx + 0.004 * (j % 2) * sign, 0, P["ankle"] + 0.1 + j * 0.045), mat=sm, coll=c, outline=0), f"shin.{side}")
+                    if s.get("distressed", True):
+                        rip = toon(shade(col, 2.2), name=f"rip_{col}")
+                        for j, (zz, xo) in enumerate(((0.62, -0.3), (0.35, 0.4), (0.85, 0.2))):
+                            z = P["knee"] + (P["hipJ"] - P["knee"]) * zz if j != 1 else P["ankle"] + (P["knee"] - P["ankle"]) * 0.75
+                            bone = f"thigh.{side}" if j != 1 else f"shin.{side}"
+                            rr = r1 if j != 1 else r1 * 0.95
+                            ch.attach(box(f"{ch.id}_rip{j}_{side}", (0.035, 0.004, 0.006), (hx + rr * xo * sign, -rr * 0.97, z), None, mat=rip, bevel=0.002, coll=c, outline=0), bone)
                 if kind in ("baggy_jeans", "joggers"):
                     ch.attach(torus(f"{ch.id}_stack_{side}", r2 * 0.95, 0.018 if kind == "baggy_jeans" else 0.014, (hx, 0, P["ankle"] + 0.05), mat=toon(shade(col, 0.88), pattern=pat), coll=c, outline=0), f"shin.{side}")
         else:
@@ -535,8 +565,8 @@ def _shoe(ch, side, hx):
     kind = s["shoes"]
     k = 0.85 + 0.15 * P["h"]
     main, acc, sole = s["shoeColor"], s["shoeColor2"], s["soleColor"]
-    sole_h = {"chunky": 0.05, "hightops": 0.035, "runners": 0.04, "boots": 0.035, "slides": 0.03}.get(kind, 0.04) * k
-    up_h = {"chunky": 0.075, "hightops": 0.13, "runners": 0.065, "boots": 0.15, "slides": 0.03}.get(kind, 0.07) * k
+    sole_h = {"chunky": 0.05, "hightops": 0.035, "runners": 0.04, "boots": 0.035, "slides": 0.03, "shearling_boots": 0.03}.get(kind, 0.04) * k
+    up_h = {"chunky": 0.075, "hightops": 0.13, "runners": 0.065, "boots": 0.15, "slides": 0.03, "shearling_boots": 0.17}.get(kind, 0.07) * k
     w = 0.115 * k
     L = 0.25 * k
     y0 = -0.045 * k
@@ -548,6 +578,17 @@ def _shoe(ch, side, hx):
     add(box(f"{ch.id}_sole_{side}", (w * 1.08, L * 1.04, sole_h), (hx, y0, sole_h / 2), sole, bevel=0.018, coll=c, outline=0.005))
     if kind == "slides":
         add(box(f"{ch.id}_strap_{side}", (w * 1.02, L * 0.35, up_h), (hx, y0 - L * 0.18, sole_h + up_h / 2), main, bevel=0.012, coll=c, outline=0.004))
+        return
+    if kind == "shearling_boots":
+        # rounded suede boot shaft with a soft toe and a small silver hardware charm on the side
+        sm = toon(main, pattern="fleece", rough=0.9, contrast=0.12)
+        add(capsule(f"{ch.id}_shaft_{side}", w * 0.56, up_h, (hx, y0 + L * 0.12, sole_h + up_h), None, mat=sm, coll=c, r2=w * 0.6, outline=0.006))
+        add(sphere(f"{ch.id}_toe_{side}", w * 0.58, (hx, y0 - L * 0.22, sole_h + 0.035 * k), (1, 1.35, 0.72), None, mat=sm, coll=c, cut_below=-0.3, outline=0.006))
+        silver = toon("#D9DCE2", metallic=1.0, rough=0.2, name="silver")
+        sx = hx + w * 0.6 * (1 if side == "L" else -1)
+        add(box(f"{ch.id}_charm_{side}", (0.006, 0.012, 0.05), (sx, y0 + L * 0.1, sole_h + up_h * 0.55), None, mat=silver, bevel=0.003, coll=c, outline=0))
+        for zz in (0.3, 0.8):
+            add(sphere(f"{ch.id}_charmend{zz}_{side}", 0.009, (sx, y0 + L * 0.1, sole_h + up_h * zz), (1, 1, 1), None, mat=silver, coll=c, outline=0, segs=8))
         return
     um = toon(main, pattern="leather" if kind == "boots" else None, rough=0.45)
     add(box(f"{ch.id}_shoe_{side}", (w, L * 0.92, up_h), (hx, y0 + L * 0.03, sole_h + up_h / 2), None, mat=um, bevel=0.035 * k, coll=c, outline=0.006))
@@ -617,7 +658,7 @@ def _face(ch, glow=None, flat_front=None, bone="head"):
         lid["drop"] = er * 1.25
         ch.attach(lid, bone)
         ch.lids.append(lid)
-    brow_col = glow or (shade(s["hairColor"], 0.8) if s["species"] == "human" else ink)
+    brow_col = glow or ((s.get("browColor") or shade(s["hairColor"], 0.8)) if s["species"] == "human" else ink)
     for sign in (1, -1):
         x = ex * sign * 1.05
         bz = ez + er * 2.4 + R * 0.05
@@ -655,6 +696,62 @@ def _spike(ch, name, d, length, radius, mat, tilt=(0, 0, 0)):
     return t
 
 
+def _twists(ch, hmat, hat):
+    """Long twists falling from the crown: a fringe down to the brows at the front, past the chin at
+    the sides and back. Darker roots, lighter ends. Each twist is a chain of beads that hugs the head."""
+    P, s, c = ch.P, ch.spec, ch.coll
+    R = P["headR"]
+    hc = s["hairColor"]
+    ctr = ch.head_center
+    Rx, Ry, Rz = ch.dims
+    rnd = ch.rnd
+    root = toon(shade(hc, 0.5), rough=0.6)
+    cap = sphere(f"{ch.id}_hair", 1.0, (0, R * 0.03, ctr.z + R * 0.03), (Rx * 1.04, Ry * 1.04, Rz * 1.04), None, mat=root, coll=c, segs=36, cut_below=0.05, outline=0.01)
+    cap.rotation_euler = (-0.35, 0, 0)
+    ch.attach(cap, "head")
+    if hat:
+        return
+    mid = toon(shade(hc, 0.8), rough=0.55)
+    tip = hmat
+    bead = R * 0.07
+    step = bead * 1.05  # overlapping, elongated beads read as a twisted rope, not a bead string
+
+    def outside(p):
+        v = p - ctr
+        q = Vector((v.x / (Rx * 1.08), v.y / (Ry * 1.08), v.z / (Rz * 1.08)))
+        L = q.length
+        return ctr + v * (1.0 / L) if L < 1.0 else p
+
+    n = 0
+    for ph, count in ((0.3, 8), (0.7, 13), (1.05, 16), (1.4, 16)):
+        for j in range(count):
+            th = -math.pi + (j + rnd.uniform(0.2, 0.8)) * (2 * math.pi / count)
+            d = Vector((math.sin(ph) * math.sin(th), -math.sin(ph) * math.cos(th), math.cos(ph)))  # -y = face
+            az = abs(math.degrees(math.atan2(d.x, -d.y)))  # 0 = straight at the camera / face
+            if az < 85 and ph > 1.0:
+                continue  # never grow out of the face
+            if az < 70:
+                end_z = ctr.z + R * rnd.uniform(0.3, 0.38)  # fringe stops at the brows
+            elif az < 100:
+                end_z = ctr.z - R * rnd.uniform(0.35, 0.55)  # sides frame the cheeks
+            else:
+                end_z = ctr.z - R * rnd.uniform(0.8, 1.1)  # back falls past the chin
+            p = outside(ctr + Vector((d.x * Rx, d.y * Ry, d.z * Rz)))
+            out = Vector((d.x, d.y, 0))
+            out = out.normalized() if out.length > 1e-3 else Vector((0, 0, 0))
+            k = 0
+            twist = rnd.uniform(0, math.pi)
+            while p.z > end_z and k < 26:
+                u = k / 14
+                mat = root if k < 2 else (mid if u < 0.5 else tip)
+                o = sphere(f"{ch.id}_tw{n}_{k}", bead * (1 - 0.12 * min(1, u)), p, (1, 0.9, 1.55), None, mat=mat, coll=c, segs=10, outline=0.004 if k % 2 == 0 else 0)
+                o.rotation_euler = (0, 0, twist + k * 0.9)
+                ch.attach(o, "head")
+                p = outside(p + out * step * 0.3 + Vector((0, 0, -step)))
+                k += 1
+            n += 1
+
+
 def _hair(ch):
     P, s, c = ch.P, ch.spec, ch.coll
     style = s["hairStyle"]
@@ -672,6 +769,9 @@ def _hair(ch):
         ch.attach(o, "head")
         return o
 
+    if style == "twists":
+        _twists(ch, hmat, hat)
+        return
     if style == "afro":
         add(sphere(f"{ch.id}_hair", R * 1.32, (0, R * 0.12, hz + R * 0.3), (1.05, 1.0, 0.92), None, mat=toon(hc, pattern="fleece", rough=0.8), coll=c, segs=32))
         return

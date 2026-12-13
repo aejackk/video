@@ -78,7 +78,7 @@ Then:
 
 1. **Brand kit**: upload the official logo (transparent PNG or SVG), set the brand colours, paste your referral link,
    and review the *verified facts*. The writer may only claim what is on that list.
-2. **Characters**: the recurring cast (Kai, Jax, Dex, Zee, Milo, Bo the robot and Parcel the box; all male) wear streetwear
+2. **Characters**: the recurring cast (Ace the main character, Kai, Jax, Dex, Zee, Milo, Bo the robot and Parcel the box; all male) wear streetwear
    (puffers, varsity, leather and denim jackets, cargos, baggy jeans, chunky sneakers, chains, sunglasses…). Edit their
    wardrobe, colours and voice, add new characters, and render 3D previews. **Build Blender asset library** exports
    every rigged character and prop to one `.blend` for Blender's Asset Browser.

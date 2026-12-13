@@ -16,7 +16,7 @@ export function newProject(input: Partial<Project> & Pick<Project, "topic" | "ca
     category: input.category,
     duration: input.duration ?? s.defaults.duration,
     styleId: input.styleId ?? s.defaults.styleId,
-    castIds: input.castIds?.length ? input.castIds : ["kai", "jax", "bo"],
+    castIds: input.castIds?.length ? input.castIds : ["ace", "kai", "bo"],
     narrator: input.narrator ?? s.defaults.narrator,
     extraDirection: input.extraDirection,
     batchId: input.batchId,
