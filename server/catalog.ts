@@ -84,7 +84,7 @@ export const DEFAULT_CHARACTERS: Character[] = [
     builtIn: true,
     rev: CHARACTER_REV,
     spec: { skinTone: "#4A2E20", hairStyle: "twists", hairColor: "#C9A46A", browColor: "#2A1A12", top: "tee", topColor: "#141417", topColor2: "#141417", accentColor: "#2A2A30", bottom: "stacked_jeans", bottomColor: "#1B1B20", shoes: "shearling_boots", shoeColor: "#18181B", soleColor: "#222226", accessories: ["studded_belt", "watch", "bracelet"], metal: "silver", bodyType: "lanky", limbColor: "#1D1620" },
-    voice: v("SOYHLrjzK2X1ezoPC6cr", "Harry", 1.0, 0.5, 0.3),
+    voice: v("2MAQuQhwiBm56sIYy4Qz", "main (cloned)", 1.0, 0.5, 0.3),
   },
   {
     id: "kai",
