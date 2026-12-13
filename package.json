@@ -9,10 +9,10 @@
     "dev:server": "tsx watch server/index.ts",
     "dev:web": "vite",
     "build": "vite build",
-    "start": "NODE_ENV=production tsx server/index.ts",
+    "start": "tsx server/index.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json",
     "test": "tsx --test tests/*.test.ts",
-    "studio": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 tsx cli/studio.ts"
+    "studio": "node cli/launch.mjs"
   },
   "engines": {
     "node": ">=20"
