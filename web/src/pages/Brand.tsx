@@ -100,6 +100,14 @@ export function BrandPage() {
             <textarea rows={8} value={b.facts.join("\n")} onChange={(e) => set({ facts: lines(e.target.value) })} />
           </div>
           <div className="card col">
+            <h2>Official offers</h2>
+            <p className="muted small">
+              Only offers Litbuy actually gives through your link, written exactly as they may be said (e.g. "40% off shipping"), one per line. Scripts may use these
+              and no other discount. Remove an offer the moment it ends.
+            </p>
+            <textarea rows={2} value={(b.offers ?? []).join("\n")} onChange={(e) => set({ offers: lines(e.target.value) })} />
+          </div>
+          <div className="card col">
             <h2>Calls to action</h2>
             <textarea rows={4} value={b.ctaOptions.join("\n")} onChange={(e) => set({ ctaOptions: lines(e.target.value) })} />
             <Field label="Banned phrases (comma separated; flagged by the claim checker and forbidden to the writer)">

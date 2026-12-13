@@ -70,7 +70,7 @@ You write the voiceover AND direct every animated shot. Your output feeds AI ima
 
 ## Verified facts about ${brand.name} (the ONLY product claims you may make)
 ${brand.facts.map((f) => `- ${f}`).join("\n")}
-
+${(brand.offers ?? []).length ? `\n## Official offers (confirmed; you may mention these exact offers, tied to the link in bio, and no others)\n${brand.offers.map((o) => `- ${o}: for people who sign up through the link in bio.`).join("\n")}\n` : ""}
 ## Hard rules (never break)
 - Never invent discounts, prices, percentages, delivery times, guarantees, promo codes, giveaways, rankings or any claim not in the verified facts.
 - Never mention counterfeits, replicas, "reps", dupes, "1:1", or imply products are fakes of designer brands. Never name or depict real brands, logos or trademarks. Products are generic: "chunky retro sneakers", "oversized graphic hoodie", "silver chain".
@@ -219,9 +219,13 @@ export function checkCompliance(script: Script, brand = getBrand()): string[] {
     [/\b(replica|reps|fake|counterfeit|1:1|dupe|knock-?off)\b/i, "references counterfeit goods"],
     [/\b(nike|adidas|jordan|gucci|louis vuitton|balenciaga|supreme|prada|dior|yeezy|chanel|rolex)\b/i, "names a real brand"],
   ];
-  for (const [where, text] of texts) {
-    if (!text) continue;
-    for (const [re, why] of patterns) if (re.test(text)) warnings.push(`${where} ${why}: "${text.trim().slice(0, 90)}"`);
+  const offers = (brand.offers ?? []).map((o) => o.trim()).filter(Boolean);
+  for (const [where, raw] of texts) {
+    if (!raw) continue;
+    // Confirmed offers are allowed verbatim; everything else is still checked.
+    let text = raw;
+    for (const o of offers) text = text.replace(new RegExp(o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), " ");
+    for (const [re, why] of patterns) if (re.test(text)) warnings.push(`${where} ${why}: "${raw.trim().slice(0, 90)}"`);
     for (const phrase of brand.bannedPhrases) {
       if (phrase && text.toLowerCase().includes(phrase.toLowerCase())) warnings.push(`${where} uses banned phrase "${phrase}"`);
     }

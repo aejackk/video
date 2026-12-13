@@ -80,3 +80,13 @@ test("blank scenes start idle", () => {
   assert.equal(s.keyframe.status, "idle");
   assert.equal(s.clip.status, "idle");
 });
+
+test("confirmed offers are allowed verbatim, other discounts are still flagged", () => {
+  const brand = { ...DEFAULT_BRAND, offers: ["40% off shipping"] };
+  const sc = fixtureScript();
+  sc.scenes[0].narration = "Sign up with the link in my bio for 40% off shipping.";
+  assert.deepEqual(checkCompliance(sc, brand), []);
+  sc.scenes[0].narration = "Sign up for 50% off shipping.";
+  assert.ok(checkCompliance(sc, brand).length > 0);
+  assert.ok(checkCompliance({ ...sc, scenes: [{ ...sc.scenes[0], narration: "Get 40% off shipping." }] }, DEFAULT_BRAND).length > 0);
+});

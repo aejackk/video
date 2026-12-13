@@ -331,6 +331,8 @@ export interface BrandKit {
   colors: { primary: string; secondary: string; accent: string; text: string };
   /** Verified facts the script writer may state. Everything else is off-limits. */
   facts: string[];
+  /** Official offers confirmed by the user (e.g. "40% off shipping"): the only discount wording scripts may use. */
+  offers: string[];
   /** Phrases that must never appear. */
   bannedPhrases: string[];
   ctaOptions: string[];

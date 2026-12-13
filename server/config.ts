@@ -146,6 +146,7 @@ export const DEFAULT_BRAND: BrandKit = {
     "Your parcel is shipped internationally to your door and you can track it.",
     "Creating a Litbuy account is free.",
   ],
+  offers: [],
   bannedPhrases: ["replica", "reps", "fake", "counterfeit", "1:1", "dupe", "guaranteed", "free shipping", "% off", "promo code", "cheapest"],
   ctaOptions: [
     "Want to try it yourself? Sign up for Litbuy.",

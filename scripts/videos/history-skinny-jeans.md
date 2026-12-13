@@ -56,10 +56,10 @@ ACE: "Before it ships, check the QC photos for the length and the wash."
 
 **13. Studio** (end)  
 *On the studio backdrop Ace points at the viewer, then a cool little wave.*  
-ACE: "Comment your era, skinny or baggy. Litbuy accounts are free, link in bio."
+ACE: "Comment your era. Sign up with the link in my bio for 40% off shipping."
 
 ## Post
 
 - **Caption:** the whole history of skinny black jeans in one minute
 - **Hashtags:** #litbuy #fashionhistory #skinnyjeans #allblack #menswear
-- **Call to action:** Your Litbuy account is free: link in bio.
+- **Call to action:** Sign up with the link in my bio for 40% off shipping.
