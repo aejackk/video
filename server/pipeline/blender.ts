@@ -338,10 +338,16 @@ export async function renderScene(p: Project, sceneIdx: number, quality: RenderQ
   const video = path.join(dir, `scene_${quality}.mp4`);
   const step = job.frame_step;
   const fps = job.fps;
+  // A concat list instead of a glob pattern: Windows ffmpeg builds have no glob support, and
+  // frames rendered on twos are numbered with gaps, which a %05d sequence would stop at.
+  const pngs = fs.readdirSync(frames).filter((f) => /^frame_\d+\.png$/.test(f)).sort();
+  if (!pngs.length) throw new Error(`No frames were rendered in ${frames}`);
+  const list = path.join(frames, "frames.ffconcat");
+  const dur = (step / fps).toFixed(6);
+  fs.writeFileSync(list, ["ffconcat version 1.0", ...pngs.flatMap((f) => [`file '${f}'`, `duration ${dur}`]), `file '${pngs[pngs.length - 1]}'`].join("\n") + "\n");
   await run("ffmpeg", [
     "-y",
-    "-framerate", String(fps / step),
-    "-pattern_type", "glob", "-i", path.join(frames, "frame_*.png"),
+    "-f", "concat", "-safe", "0", "-i", list,
     "-vf", `fps=${fps},scale=1080:1920:flags=lanczos,format=yuv420p`,
     "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-r", String(fps),
     video,

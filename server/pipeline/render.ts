@@ -136,6 +136,14 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
   const af: string[] = [];
   let v = "[0:v]";
 
+  // Look: lift shadows and mids (highlights stay put) so dark outfits read without washing out the set.
+  const lift = Math.max(0, Math.min(2, settings.look?.brighten ?? 0));
+  if (lift > 0) {
+    const pt = (x: number) => `${x}/${Math.min(0.98, x + 0.08 * lift).toFixed(3)}`;
+    vf.push(`${v}curves=all='0/0 ${pt(0.25)} ${pt(0.6)} 1/1',eq=saturation=${(1 + 0.08 * lift).toFixed(3)}[vlook]`);
+    v = "[vlook]";
+  }
+
   const voiceIdx = idx++;
   args.push("-i", dataPath(p.voice.path!));
 

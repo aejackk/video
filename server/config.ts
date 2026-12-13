@@ -73,6 +73,7 @@ export const DEFAULT_SETTINGS: Settings = {
     duration: 30,
   },
   blender: { path: "", quality: "standard", concurrency: 1, onTwos: false, timeoutMinutes: 240 },
+  look: { brighten: 0 },
   pricing: { imagePerFrame: 0.15, videoPerSecond: 0.112 },
 };
 

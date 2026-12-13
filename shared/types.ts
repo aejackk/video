@@ -376,6 +376,8 @@ export interface Settings {
     /** Max minutes a single Blender job may run. */
     timeoutMinutes: number;
   };
+  /** Final-edit grade. brighten: 0 = as rendered, 1 = shadows and mids lifted (dark outfits read better), up to 2. */
+  look: { brighten: number };
   /** Cost estimates (USD) used for the pre-generation estimate. */
   pricing: { imagePerFrame: number; videoPerSecond: number };
 }
