@@ -127,7 +127,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
   const ass = path.join(work, "captions.ass");
   fs.writeFileSync(
     ass,
-    buildAss({ words: p.voice.words ?? [], scenes: p.script!.scenes, hookText: p.script!.hookText, brand, settings: settings.captions, duration: total }),
+    buildAss({ words: p.voice.words ?? [], scenes: p.script!.scenes, hookText: p.script!.hookText, brand, settings: settings.captions, duration: total, endCardStart: brand.showEndCard ? Math.max(0, total - END_CARD_SECONDS) : undefined }),
   );
 
   const args: string[] = ["-y", "-i", body];
@@ -168,27 +168,29 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
 
   const popups = plan.scenes.filter((s) => s.scene.brandMoment === "device-popup");
   if (popups.length) {
-    const card = await popupCard(brand, path.join(work, "popup.png"));
+    const POP = 2.2;
+    const card = await popupCard(brand, path.join(work, "popup"), POP, FPS);
     popups.forEach((s, k) => {
       const st = s.start + 0.35;
-      const en = Math.min(s.end - 0.1, st + 2.2);
+      const en = Math.min(s.end - 0.1, st + POP);
       if (en - st < 0.6) return;
       const pi = idx++;
-      args.push("-loop", "1", "-t", total.toFixed(2), "-i", card);
-      vf.push(`[${pi}:v]format=rgba,fade=t=in:st=${st.toFixed(2)}:d=0.18:alpha=1,fade=t=out:st=${(en - 0.2).toFixed(2)}:d=0.2:alpha=1[pop${k}]`);
-      vf.push(`${v}[pop${k}]overlay=x=(W-w)/2:y='700-max(0,1-(t-${st.toFixed(2)})/0.22)*120':enable='between(t,${st.toFixed(2)},${en.toFixed(2)})'[vp${k}]`);
+      args.push("-framerate", String(FPS), "-i", card.pattern);
+      // The card's own animation runs from st; its shrink-out is cut short if the scene ends first.
+      vf.push(`[${pi}:v]format=rgba,setpts=PTS-STARTPTS+${st.toFixed(3)}/TB,fade=t=out:st=${(en - 0.15).toFixed(2)}:d=0.15:alpha=1[pop${k}]`);
+      vf.push(`${v}[pop${k}]overlay=x=(W-w)/2:y=400:eof_action=pass:enable='between(t,${st.toFixed(2)},${en.toFixed(2)})'[vp${k}]`);
       v = `[vp${k}]`;
     });
   }
 
   if (brand.showEndCard) {
     const sub = brand.referralLink ? "Link in bio" : brand.handle ? `@${brand.handle.replace(/^@/, "")}` : "Link in bio";
-    const card = await endCard(brand, { cta: brand.endCardText || "Sign up on Litbuy", sub }, path.join(work, "endcard.png"));
+    const card = await endCard(brand, { cta: brand.endCardText || "Sign up on Litbuy", sub }, path.join(work, "endcard"), END_CARD_SECONDS + 0.2, FPS);
     const ei = idx++;
-    args.push("-loop", "1", "-t", total.toFixed(2), "-i", card);
-    vf.push(`${v}drawbox=x=0:y=0:w=iw:h=ih:color=black@0.8:t=fill:enable='gte(t,${endStart.toFixed(2)})'[vdim]`);
-    vf.push(`[${ei}:v]format=rgba,fade=t=in:st=${endStart.toFixed(2)}:d=0.3:alpha=1[ecard]`);
-    vf.push(`[vdim][ecard]overlay=x=0:y='max(0,(1-(t-${endStart.toFixed(2)})/0.3)*160)':enable='gte(t,${endStart.toFixed(2)})'[vend]`);
+    args.push("-framerate", String(FPS), "-i", card.pattern);
+    vf.push(`${v}drawbox=x=0:y=0:w=iw:h=ih:color=black@0.82:t=fill:enable='gte(t,${endStart.toFixed(2)})'[vdim]`);
+    vf.push(`[${ei}:v]format=rgba,setpts=PTS-STARTPTS+${endStart.toFixed(3)}/TB[ecard]`);
+    vf.push(`[vdim][ecard]overlay=x=0:y=0:eof_action=repeat:enable='gte(t,${endStart.toFixed(2)})'[vend]`);
     v = "[vend]";
   }
 

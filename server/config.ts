@@ -64,7 +64,7 @@ export const DEFAULT_SETTINGS: Settings = {
   video: { provider: "fal", falModel: "fal-ai/kling-video/v3/pro/image-to-video", resolution: "1080p" },
   tts: { provider: "elevenlabs", elevenModel: "eleven_v4", openaiModel: "gpt-4o-mini-tts" },
   audio: { music: "elevenlabs", sfx: "elevenlabs", musicVolume: 0.16, sfxVolume: 0.55 },
-  captions: { font: "Inter Black", uppercase: true, wordsPerChunk: 3, position: 0.68 },
+  captions: { font: "Inter Black", uppercase: true, position: 0.68 },
   dialogue: { onlySpeaker: "ace" },
   concurrency: { images: 3, videos: 3 },
   defaults: {

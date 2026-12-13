@@ -253,9 +253,6 @@ export function SettingsPage({ catalog }: { catalog: Catalog }) {
                 <option>Baloo 2</option>
               </select>
             </Field>
-            <Field label="Words per caption">
-              <input type="number" min={1} max={5} value={s.captions.wordsPerChunk} onChange={(e) => set("captions", { wordsPerChunk: +e.target.value })} />
-            </Field>
           </div>
           <Field label={`Vertical position: ${Math.round(s.captions.position * 100)}% from top`} hint="Keep between 55–72% to stay clear of TikTok/Reels UI.">
             <input type="range" min={0.45} max={0.8} step={0.01} value={s.captions.position} onChange={(e) => set("captions", { position: +e.target.value })} />

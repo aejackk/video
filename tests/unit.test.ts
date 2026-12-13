@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildAss, chunkWords } from "../server/pipeline/captions.js";
+import { buildAss, wordWindows } from "../server/pipeline/captions.js";
 import { blankScene, checkCompliance } from "../server/pipeline/script.js";
 import { alignWords, joinNarration, sceneWindows } from "../server/pipeline/timing.js";
 import { estimateAlignment } from "../server/providers/audio.js";
@@ -32,14 +32,12 @@ test("word timings are tagged with scenes and scene windows tile the timeline", 
   }
 });
 
-test("captions never mix scenes in one chunk and respect the word limit", () => {
+test("captions show one word at a time and never overlap", () => {
   const n = joinNarration(["One two three four five", "six seven"]);
   const words = alignWords(n, estimateAlignment(n.text, 4));
-  const chunks = chunkWords(words, 3);
-  for (const c of chunks) {
-    assert.ok(c.words.length <= 3);
-    assert.equal(new Set(c.words.map((w) => w.scene)).size, 1);
-  }
+  const win = wordWindows(words);
+  assert.equal(win.length, words.length);
+  for (let i = 1; i < win.length; i++) assert.ok(win[i - 1].end <= win[i].start + 1e-6, "previous word is gone before the next appears");
 });
 
 test("ASS output contains hook, highlighted words and emphasis colour", () => {

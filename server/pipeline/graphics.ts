@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 import type { BrandKit } from "../../shared/types.js";
 import { dataPath } from "../config.js";
@@ -39,52 +40,206 @@ export async function cornerLogo(brand: BrandKit, dest: string): Promise<string 
 
 const FONT = `font-family="Inter" font-weight="900"`;
 
-/** Pop-up shown when a character looks at Litbuy: white card, black outline, hard offset shadow. */
-export async function popupCard(brand: BrandKit, dest: string): Promise<string> {
-  const W = 780;
-  const H = 260;
-  const logo = (await logoBuffer(brand, 440, 130)) ?? (await wordmark(brand, 440, 130, "#000000"));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    <rect x="34" y="30" width="${W - 54}" height="${H - 50}" rx="40" fill="#000000"/>
-    <rect x="16" y="12" width="${W - 54}" height="${H - 50}" rx="40" fill="#ffffff" stroke="#000000" stroke-width="7"/>
-  </svg>`;
-  await sharp(Buffer.from(svg))
-    .composite([{ input: logo.buf, left: Math.round((W - 54 - logo.w) / 2) + 16, top: Math.round((H - 50 - logo.h) / 2) + 12 }])
-    .png()
-    .toFile(dest);
-  return dest;
+// ---- Animated cards -------------------------------------------------------------------------
+// Cards are drawn as short PNG frame sequences (black & white only) and overlaid by ffmpeg.
+// The logo is only ever scaled uniformly and kept upright: never rotated, stretched or recoloured.
+
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const easeOutBack = (x: number) => {
+  const c1 = 1.9;
+  return 1 + (c1 + 1) * (x - 1) ** 3 + c1 * (x - 1) ** 2;
+};
+const easeOutCubic = (x: number) => 1 - (1 - x) ** 3;
+const f2 = (n: number) => n.toFixed(2);
+
+function starburst(points: number, outer: number, inner: number): string {
+  const pts: string[] = [];
+  for (let i = 0; i < points * 2; i++) {
+    const r = i % 2 ? inner : outer;
+    const a = (Math.PI * i) / points - Math.PI / 2;
+    pts.push(`${f2(Math.cos(a) * r)},${f2(Math.sin(a) * r)}`);
+  }
+  return pts.join(" ");
+}
+
+/** Four-point twinkle star centred on 0,0. */
+function sparkle(r: number): string {
+  const k = r * 0.22;
+  return `M0,${-r} Q${k},${-k} ${r},0 Q${k},${k} 0,${r} Q${-k},${k} ${-r},0 Q${-k},${-k} 0,${-r} Z`;
+}
+
+function rays(count: number, len: number, rot: number, opacity: number): string {
+  const step = 360 / count;
+  const half = step / 4;
+  const wedges = Array.from({ length: count }, (_, i) => {
+    const a0 = ((i * step - half) * Math.PI) / 180;
+    const a1 = ((i * step + half) * Math.PI) / 180;
+    return `<path d="M0,0 L${f2(Math.cos(a0) * len)},${f2(Math.sin(a0) * len)} L${f2(Math.cos(a1) * len)},${f2(Math.sin(a1) * len)} Z"/>`;
+  }).join("");
+  return `<g transform="rotate(${f2(rot)})" fill="#fff" fill-opacity="${f2(opacity)}">${wedges}</g>`;
+}
+
+function halftone(cx: number, cy: number, w: number, h: number, step: number, maxR: number, opacity: number): string {
+  const dots: string[] = [];
+  for (let x = 0; x <= w; x += step)
+    for (let y = 0; y <= h; y += step) {
+      const d = 1 - Math.hypot(x / w, y / h) / Math.SQRT2;
+      const r = maxR * d * d;
+      if (r > 0.8) dots.push(`<circle cx="${cx + (cx > 540 ? -x : x)}" cy="${cy + (cy > 960 ? -y : y)}" r="${f2(r)}"/>`);
+    }
+  return `<g fill="#fff" fill-opacity="${opacity}">${dots.join("")}</g>`;
+}
+
+async function logoImage(brand: BrandKit, maxW: number, maxH: number): Promise<{ href: string; w: number; h: number }> {
+  const logo = (await logoBuffer(brand, maxW, maxH)) ?? (await wordmark(brand, maxW, maxH, "#000000"));
+  return { href: `data:image/png;base64,${logo.buf.toString("base64")}`, w: logo.w, h: logo.h };
+}
+
+async function renderFrames(dir: string, count: number, W: number, H: number, frame: (i: number) => string): Promise<string> {
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const name = (i: number) => path.join(dir, `${String(i).padStart(4, "0")}.png`);
+  for (let i = 0; i < count; i += 6) {
+    await Promise.all(
+      Array.from({ length: Math.min(6, count - i) }, (_, k) =>
+        sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">${frame(i + k)}</svg>`))
+          .png({ compressionLevel: 3 })
+          .toFile(name(i + k)),
+      ),
+    );
+  }
+  return path.join(dir, "%04d.png");
+}
+
+export interface CardFrames {
+  pattern: string;
+  frames: number;
+  width: number;
+  height: number;
+}
+
+export const POPUP_SIZE = { width: 1080, height: 720 };
+
+/**
+ * Brand pop-up (when a character looks at Litbuy): a spinning black starburst, a tilted white
+ * sticker card with a hard shadow, twinkling sparkles and the upright logo. It bounces in, bobs
+ * while it holds, and shrinks away at the end.
+ */
+export async function popupCard(brand: BrandKit, dir: string, seconds: number, fps: number): Promise<CardFrames> {
+  const { width: W, height: H } = POPUP_SIZE;
+  const logo = await logoImage(brand, 420, 120);
+  const cw = Math.max(560, logo.w + 140);
+  const ch = logo.h + 110;
+  const frames = Math.max(1, Math.ceil(seconds * fps));
+  const sparks = [
+    { x: -cw / 2 - 30, y: -ch / 2 - 10, r: 34, ph: 0 },
+    { x: cw / 2 + 20, y: ch / 2 - 10, r: 26, ph: 2.1 },
+    { x: cw / 2 - 40, y: -ch / 2 - 40, r: 20, ph: 4.2 },
+  ];
+  const pattern = await renderFrames(dir, frames, W, H, (i) => {
+    const t = i / fps;
+    const inP = clamp(t / 0.34);
+    const outP = clamp((t - (seconds - 0.24)) / 0.24);
+    const sc = Math.max(0.01, easeOutBack(inP) * (1 - 0.5 * outP * outP));
+    const op = 1 - outP;
+    const bob = Math.sin(t * 4.2) * 6 * inP;
+    const tilt = -4 - 12 * (1 - inP) ** 2 + Math.sin(t * 3.1) * 1.2;
+    const burst = `<g transform="scale(1,0.66)"><g transform="rotate(${f2(t * 45)}) scale(${f2(1 + 0.04 * Math.sin(t * 7))})"><polygon points="${starburst(18, cw * 0.56, cw * 0.44)}" fill="#000" stroke="#fff" stroke-width="7"/></g></g>`;
+    const card = `<g transform="rotate(${f2(tilt)})">
+      <rect x="${-cw / 2 + 16}" y="${-ch / 2 + 18}" width="${cw}" height="${ch}" rx="44" fill="#000"/>
+      <rect x="${-cw / 2}" y="${-ch / 2}" width="${cw}" height="${ch}" rx="44" fill="#fff" stroke="#000" stroke-width="9"/>
+      <rect x="${-cw / 2 + 22}" y="${-ch / 2 + 22}" width="${cw - 44}" height="${ch - 44}" rx="28" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="14 10"/>
+    </g>`;
+    const sp = sparks
+      .map((s) => {
+        const k = Math.max(0, Math.sin(t * 6 + s.ph));
+        return k < 0.05 ? "" : `<g transform="translate(${s.x},${s.y}) rotate(${f2(t * 90)}) scale(${f2(k)})"><path d="${sparkle(s.r)}" fill="#fff" stroke="#000" stroke-width="5"/></g>`;
+      })
+      .join("");
+    const img = `<image x="${-logo.w / 2}" y="${-logo.h / 2}" width="${logo.w}" height="${logo.h}" href="${logo.href}" xlink:href="${logo.href}" preserveAspectRatio="xMidYMid meet"/>`;
+    return `<g opacity="${f2(op)}" transform="translate(${W / 2},${H / 2 + bob}) scale(${f2(sc)})">${burst}${card}${img}${sp}</g>`;
+  });
+  return { pattern, frames, width: W, height: H };
 }
 
 /**
- * End card (black & white): the official logo on a white pill, a big white call to action and a
- * white "link in bio" button with black text. Drawn over the darkened last shot.
+ * End card (black & white), animated over the darkened last shot: slowly turning light rays and
+ * halftone corners; the logo pops in on a white pill; the call to action slides in line by line
+ * (the last line as a tilted black-on-white sticker); a "link in bio" button bounces in, pulses
+ * and sends out ripples while sparkles twinkle around the logo.
  */
-export async function endCard(brand: BrandKit, opts: { cta: string; sub: string }, dest: string): Promise<string> {
+export async function endCard(brand: BrandKit, opts: { cta: string; sub: string }, dir: string, seconds: number, fps: number): Promise<CardFrames> {
   const W = 1080;
   const H = 1920;
-  const logo = (await logoBuffer(brand, 560, 170)) ?? (await wordmark(brand, 560, 170, "#000000"));
+  const logo = await logoImage(brand, 560, 170);
   const pillW = logo.w + 120;
   const pillH = logo.h + 70;
-  const pillY = 560;
+  const pillY = 540;
+  const lcx = W / 2;
+  const lcy = pillY + pillH / 2;
   const ctaLines = wrap(opts.cta.toUpperCase(), 14, 3);
-  const ctaY = pillY + pillH + 170;
-  const ctaSvg = ctaLines
-    .map((l, i) => `<text x="${W / 2}" y="${ctaY + i * 104}" text-anchor="middle" ${FONT} font-size="96" letter-spacing="-1" fill="#ffffff">${escapeXml(l)}</text>`)
-    .join("");
-  const btnY = ctaY + (ctaLines.length - 1) * 104 + 90;
-  const sub = opts.sub.toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    <rect x="${(W - pillW) / 2}" y="${pillY}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="#ffffff"/>
-    <rect x="${W / 2 - 60}" y="${pillY + pillH + 52}" width="120" height="8" rx="4" fill="#ffffff"/>
-    ${ctaSvg}
-    <rect x="${W / 2 - 280}" y="${btnY}" width="560" height="124" rx="62" fill="#ffffff"/>
-    <text x="${W / 2}" y="${btnY + 82}" text-anchor="middle" ${FONT} font-size="54" letter-spacing="2" fill="#000000">${escapeXml(sub)} →</text>
-  </svg>`;
-  await sharp(Buffer.from(svg))
-    .composite([{ input: logo.buf, left: Math.round((W - logo.w) / 2), top: pillY + Math.round((pillH - logo.h) / 2) }])
-    .png()
-    .toFile(dest);
-  return dest;
+  const ctaY = pillY + pillH + 180;
+  const btnY = ctaY + (ctaLines.length - 1) * 112 + 110;
+  const sub = escapeXml(opts.sub.toUpperCase());
+  const frames = Math.max(1, Math.ceil(seconds * fps));
+  const backdrop = halftone(0, 0, 360, 360, 30, 11, 0.16) + halftone(W, H, 360, 360, 30, 11, 0.16);
+  const sparks = [
+    { x: lcx - pillW / 2 - 40, y: lcy - pillH / 2 - 20, r: 30, ph: 0.5 },
+    { x: lcx + pillW / 2 + 36, y: lcy + pillH / 2 - 6, r: 24, ph: 2.6 },
+    { x: lcx + pillW / 2 - 10, y: lcy - pillH / 2 - 50, r: 18, ph: 4.4 },
+  ];
+  const pattern = await renderFrames(dir, frames, W, H, (i) => {
+    const t = i / fps;
+    const parts: string[] = [];
+    parts.push(`<g opacity="${f2(clamp(t / 0.3))}">${backdrop}</g>`);
+    parts.push(`<g transform="translate(${lcx},${lcy})">${rays(18, 1500, t * 18, 0.08 * clamp(t / 0.3))}</g>`);
+    // Logo pill
+    const ls = Math.max(0.01, easeOutBack(clamp(t / 0.36)) * (1 + 0.015 * Math.sin(t * 5) * clamp((t - 0.4) / 0.2)));
+    parts.push(`<g transform="translate(${lcx},${lcy}) scale(${f2(ls)})">
+      <rect x="${-pillW / 2 + 12}" y="${-pillH / 2 + 14}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="#000" stroke="#fff" stroke-width="4"/>
+      <rect x="${-pillW / 2}" y="${-pillH / 2}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="#fff"/>
+      <image x="${-logo.w / 2}" y="${-logo.h / 2}" width="${logo.w}" height="${logo.h}" href="${logo.href}" xlink:href="${logo.href}" preserveAspectRatio="xMidYMid meet"/>
+    </g>`);
+    for (const s of sparks) {
+      const k = Math.max(0, Math.sin(t * 5.5 + s.ph)) * clamp((t - 0.3) / 0.2);
+      if (k > 0.05) parts.push(`<g transform="translate(${f2(s.x)},${f2(s.y)}) rotate(${f2(t * 80)}) scale(${f2(k)})"><path d="${sparkle(s.r)}" fill="#fff"/></g>`);
+    }
+    // Underline bar grows out from the middle
+    const bw = 140 * easeOutCubic(clamp((t - 0.25) / 0.22));
+    if (bw > 1) parts.push(`<rect x="${f2(W / 2 - bw / 2)}" y="${pillY + pillH + 56}" width="${f2(bw)}" height="10" rx="5" fill="#fff"/>`);
+    // CTA lines slide up one by one; the last one is a tilted sticker
+    ctaLines.forEach((l, k) => {
+      const p = easeOutCubic(clamp((t - 0.32 - k * 0.1) / 0.26));
+      if (p <= 0) return;
+      const y = ctaY + k * 112 + (1 - p) * 70;
+      const sticker = ctaLines.length > 1 && k === ctaLines.length - 1;
+      if (sticker) {
+        const bwid = Math.min(1000, l.length * 62 + 80);
+        parts.push(`<g opacity="${f2(p)}" transform="translate(${W / 2},${f2(y - 34)}) rotate(-3)">
+          <rect x="${-bwid / 2}" y="-62" width="${bwid}" height="118" rx="18" fill="#fff"/>
+          <text x="0" y="34" text-anchor="middle" ${FONT} font-size="92" letter-spacing="-1" fill="#000">${escapeXml(l)}</text></g>`);
+      } else {
+        parts.push(`<text opacity="${f2(p)}" x="${W / 2}" y="${f2(y)}" text-anchor="middle" ${FONT} font-size="96" letter-spacing="-1" fill="#fff">${escapeXml(l)}</text>`);
+      }
+    });
+    // Button: bounce in, then pulse with ripples and a nudging arrow
+    const bt = t - 0.7;
+    if (bt > 0) {
+      const bs = easeOutBack(clamp(bt / 0.3)) * (1 + 0.04 * Math.sin((bt * 2 * Math.PI) / 0.8) * clamp((bt - 0.3) / 0.1));
+      const ripple = ((bt % 0.8) / 0.8);
+      const by = btnY + 62;
+      if (bt > 0.3) parts.push(`<rect x="${f2(W / 2 - 280 - ripple * 60)}" y="${f2(by - 62 - ripple * 40)}" width="${f2(560 + ripple * 120)}" height="${f2(124 + ripple * 80)}" rx="${f2(62 + ripple * 40)}" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="${f2(0.7 * (1 - ripple))}"/>`);
+      const nudge = 8 * Math.max(0, Math.sin(bt * 9));
+      parts.push(`<g transform="translate(${W / 2},${by}) scale(${f2(Math.max(0.01, bs))})">
+        <rect x="-268" y="-50" width="560" height="124" rx="62" fill="#000" stroke="#fff" stroke-width="4"/>
+        <rect x="-280" y="-62" width="560" height="124" rx="62" fill="#fff"/>
+        <text x="-24" y="20" text-anchor="middle" ${FONT} font-size="54" letter-spacing="2" fill="#000">${sub}</text>
+        <text x="${f2(196 + nudge)}" y="20" text-anchor="middle" ${FONT} font-size="58" fill="#000">→</text>
+      </g>`);
+    }
+    return parts.join("");
+  });
+  return { pattern, frames, width: W, height: H };
 }
 
 export async function thumbnail(brand: BrandKit, frame: string, text: string, dest: string): Promise<string> {

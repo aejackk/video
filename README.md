@@ -14,7 +14,7 @@ Topic ─▶ Claude: story (beginning/middle/end) + dialogue + staging (sets, ma
       ─▶ you edit the script & staging ─▶ Blender storyboard (draft stills + editable .blend per scene) ─▶ approve
       ─▶ ElevenLabs: every line in its speaker's own voice (char timestamps → lip sync, word timestamps → captions)
       ─▶ Blender (bpy, headless): build set + rigged characters, bake animation, render frames → scene MP4
-      ─▶ SFX + music ─▶ ffmpeg edit (transitions, karaoke captions, logo, end card) ─▶ 1080×1920 MP4 (30 or 60 fps)
+      ─▶ SFX + music ─▶ ffmpeg edit (transitions, one-word-at-a-time captions, animated brand cards) ─▶ 1080×1920 MP4 (30 or 60 fps)
 ```
 
 ## What runs where (honest version)
@@ -158,7 +158,10 @@ video), with a narrator voiceover. Its keys:
   before approving.
 - **The logo is never redrawn or AI-generated.** The official file is only scaled proportionally: on phone, laptop
   and TV screens and on shop signs in the 3D sets (fitted at its true aspect ratio), and in the edit as pop-up cards,
-  a corner watermark, the end card and the thumbnail. With no logo uploaded, screens stay neutral.
+  a corner watermark, the end card and the thumbnail. The pop-up and end cards are animated (starburst, light rays,
+  bounce-in, pulsing button) in black and white; the logo itself is only ever scaled uniformly and kept upright.
+- **Captions** show one word at a time: only the word being said is on screen, popping in with a small bounce.
+  Emphasis words flip to black on a white box. During the end card they move above the logo. With no logo uploaded, screens stay neutral.
 - Character clothing uses abstract shapes only (no real brand logos), and no real people or existing IP are recreated.
 - Batch "auto-run" approves scripts without review, so the UI warns you to check them before posting.
 

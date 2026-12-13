@@ -348,7 +348,7 @@ export interface Settings {
   video: { provider: "fal" | "animatic"; falModel: string; resolution: "720p" | "1080p" };
   tts: { provider: "elevenlabs" | "openai"; elevenModel: string; openaiModel: string };
   audio: { music: "elevenlabs" | "library" | "none"; sfx: "elevenlabs" | "none"; musicVolume: number; sfxVolume: number };
-  captions: { font: string; uppercase: boolean; wordsPerChunk: number; position: number };
+  captions: { font: string; uppercase: boolean; position: number };
   /** Character id that speaks every line (others act, react and never talk). Empty = everyone may talk. */
   dialogue: { onlySpeaker: string };
   concurrency: { images: number; videos: number };

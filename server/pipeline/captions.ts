@@ -31,6 +31,8 @@ export interface CaptionInput {
   brand: BrandKit;
   settings: Settings["captions"];
   duration: number;
+  /** When the end card appears: captions move above its logo from then on. */
+  endCardStart?: number;
 }
 
 export interface Chunk {
@@ -39,34 +41,24 @@ export interface Chunk {
   end: number;
 }
 
-/** Group words into short punchy caption chunks that never cross a scene boundary. */
-export function chunkWords(words: WordTiming[], maxWords: number, maxChars = 18): Chunk[] {
-  const chunks: Chunk[] = [];
-  let cur: WordTiming[] = [];
-  const flush = () => {
-    if (cur.length) chunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
-    cur = [];
-  };
-  for (const w of words) {
-    const len = cur.map((x) => x.word).join(" ").length + w.word.length + 1;
-    if (cur.length && (cur.length >= maxWords || len > maxChars || cur[0].scene !== w.scene)) flush();
-    cur.push(w);
-    if (/[.!?,;:]$/.test(w.word)) flush();
-  }
-  flush();
-  // Close tiny gaps so captions don't flicker between chunks.
-  for (let i = 0; i < chunks.length; i++) {
-    const next = chunks[i + 1];
-    if (next && next.start - chunks[i].end < 0.4) chunks[i].end = next.start;
-    else chunks[i].end += 0.25;
-  }
-  return chunks;
+/**
+ * One caption per spoken word: each word is on screen from when it is said until the next word
+ * starts, so only the word being said is ever visible. Short gaps are bridged so captions don't
+ * flicker; a pause longer than that leaves the screen clear.
+ */
+export function wordWindows(words: WordTiming[], gap = 0.35, tail = 0.18): { word: WordTiming; start: number; end: number }[] {
+  return words.map((w, i) => {
+    const next = words[i + 1];
+    const end = next && next.scene === w.scene && next.start - w.end < gap ? next.start : w.end + tail;
+    return { word: w, start: w.start, end: Math.min(Math.max(end, w.start + 0.08), next ? next.start : Infinity) };
+  });
 }
 
 /**
- * Caption look: black & white only. Bold sans (Inter Black), white text with a heavy black outline.
- * The chunk being spoken shows at reduced opacity and the current word pops to full white, a
- * little larger. Hook title = white on a black bar; on-screen stickers = black on a white bar.
+ * Caption look: black & white only, one word at a time. The word being said pops in big (Inter
+ * Black, white with a heavy black outline) with a quick overshoot bounce and a slight alternating
+ * tilt, then disappears when the next word starts. Emphasis words flip to black on a white box.
+ * Hook title = white on a black bar; on-screen stickers = black on a white bar.
  */
 export function buildAss(input: CaptionInput): string {
   const { settings } = input;
@@ -74,7 +66,6 @@ export function buildAss(input: CaptionInput): string {
   const y = Math.round(1920 * (settings.position || 0.68));
   const white = assColor("#FFFFFF");
   const black = assColor("#000000");
-  const dim = "&H80&"; // inactive words: 50% opaque
 
   const header = `[Script Info]
 ScriptType: v4.00+
@@ -86,8 +77,9 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,${font},88,${white},${white},${black},${assColor("#000000", 0x80)},0,0,0,0,100,100,0,0,1,8,4,5,50,50,0,1
+Style: Cap,${font},112,${white},${white},${black},${assColor("#000000", 0x80)},0,0,0,0,100,100,0,0,1,8,4,5,50,50,0,1
 Style: Hook,${font},80,${white},${white},${black},${assColor("#000000", 0xff)},0,0,0,0,100,100,1,0,3,26,0,5,80,80,0,1
+Style: CapBox,${font},104,${black},${black},${white},${assColor("#000000", 0xff)},0,0,0,0,100,100,0,0,3,22,0,5,50,50,0,1
 Style: Sticker,${font},58,${black},${black},${white},${assColor("#000000", 0xff)},0,0,0,0,100,100,1,0,3,18,0,5,80,80,0,1
 
 [Events]
@@ -99,7 +91,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   if (input.hookText.trim()) {
     const hook = clean(settings.uppercase ? input.hookText.toUpperCase() : input.hookText);
     const end = Math.min(2.4, input.duration);
-    lines.push(`Dialogue: 5,${ts(0.05)},${ts(end)},Hook,,0,0,0,,{\\move(540,300,540,360,0,180)\\fad(80,200)\\fscx92\\fscy92\\t(0,180,\\fscx100\\fscy100)}${wrapHook(hook)}`);
+    lines.push(`Dialogue: 5,${ts(0.05)},${ts(end)},Hook,,0,0,0,,{\\move(540,250,540,360,0,200)\\fad(60,200)\\frz-3\\fscx60\\fscy60\\t(0,140,\\fscx112\\fscy112)\\t(140,240,\\fscx100\\fscy100)}${wrapHook(hook)}`);
   }
 
   // Stickers: short on-screen text in an inverted (black on white) bar.
@@ -108,33 +100,31 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const st = s.timing.start + 0.25;
     const en = Math.max(st + 0.8, s.timing.end - 0.15);
     const txt = clean(s.onScreenText.toUpperCase());
-    lines.push(`Dialogue: 4,${ts(st)},${ts(en)},Sticker,,0,0,0,,{\\pos(540,560)\\fad(60,120)\\fscx85\\fscy85\\t(0,150,\\fscx100\\fscy100)}${txt}`);
+    lines.push(`Dialogue: 4,${ts(st)},${ts(en)},Sticker,,0,0,0,,{\\pos(540,560)\\fad(60,120)\\frz2\\fscx70\\fscy70\\t(0,120,\\fscx108\\fscy108)\\t(120,200,\\fscx100\\fscy100)}${txt}`);
   }
 
-  // Word-by-word captions.
+  // One word at a time.
   const emphasis = new Map<number, Set<string>>();
   input.scenes.forEach((s, i) => emphasis.set(i, new Set(s.emphasis.flatMap((e) => e.split(/\s+/)).map(norm).filter(Boolean))));
-  const chunks = chunkWords(input.words, Math.max(1, settings.wordsPerChunk || 3), 16);
-  for (const c of chunks) {
-    for (let k = 0; k < c.words.length; k++) {
-      const evStart = k === 0 ? c.start : c.words[k].start;
-      const evEnd = k === c.words.length - 1 ? c.end : c.words[k + 1].start;
-      if (evEnd - evStart < 0.02) continue;
-      const parts = c.words.map((w, j) => {
-        let text = clean(w.word.replace(/[.,;:]+$/, ""));
-        if (settings.uppercase) text = text.toUpperCase();
-        const isEmph = emphasis.get(w.scene)?.has(norm(w.word));
-        if (j === k) {
-          const big = isEmph ? 118 : 108;
-          return `{\\1a&H00&\\3a&H00&\\fscx${big}\\fscy${big}\\t(0,100,\\fscx${isEmph ? 110 : 100}\\fscy${isEmph ? 110 : 100})}${text}{\\fscx100\\fscy100}`;
-        }
-        return `{\\1a${dim}\\3a&H30&}${text}`;
-      });
-      // the chunk rises in slightly when it first appears
-      const intro = k === 0 ? `\\move(540,${y + 18},540,${y},0,120)\\fad(60,0)` : `\\pos(540,${y})`;
-      lines.push(`Dialogue: 2,${ts(evStart)},${ts(evEnd)},Cap,,0,0,0,,{${intro}}${parts.join(" ")}`);
-    }
-  }
+  // A word still showing when the end card appears is split so it jumps above the logo.
+  const ec = input.endCardStart;
+  const windows = wordWindows(input.words).flatMap((x) =>
+    ec !== undefined && x.start < ec && x.end > ec + 0.05 ? [{ ...x, end: ec }, { ...x, start: ec }] : [x],
+  );
+  windows.forEach(({ word: w, start, end }, i) => {
+    let text = clean(w.word.replace(/[.,;:"]+$/, "").replace(/^"+/, ""));
+    if (!text) return;
+    if (settings.uppercase) text = text.toUpperCase();
+    const isEmph = emphasis.get(w.scene)?.has(norm(w.word));
+    // Long words are narrowed so they always fit the frame.
+    const fit = Math.min(100, Math.round((11 / Math.max(11, text.length)) * 100));
+    const tilt = isEmph ? (i % 2 ? 3 : -3) : i % 3 === 0 ? -1.5 : i % 3 === 1 ? 1.5 : 0;
+    const pop = isEmph ? 150 : 132;
+    const cy = ec !== undefined && start >= ec - 0.05 ? 400 : y;
+    const fx = `\\pos(540,${cy})\\frz${tilt}\\fscx${Math.round((pop * fit) / 100)}\\fscy${pop}` +
+      `\\t(0,70,\\fscx${Math.round((92 * fit) / 100)}\\fscy92)\\t(70,130,\\fscx${fit}\\fscy100)`;
+    lines.push(`Dialogue: 2,${ts(start)},${ts(end)},${isEmph ? "CapBox" : "Cap"},,0,0,0,,{${fx}}${text}`);
+  });
   return header + lines.join("\n") + "\n";
 }
 
