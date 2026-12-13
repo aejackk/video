@@ -1,0 +1,65 @@
+# The jeans that changed menswear
+
+**Length:** about 60 seconds · **Character:** Ace (only speaker) · **Format:** history fit breakdown
+
+**Story:** Ace tells the story of the skinny black jean: the baggy nineties, Hedi Slimane making menswear razor thin in Paris, the rock bands that spread it, its comeback, and how to wear and get the look today with Litbuy.
+
+## Script
+
+**1. Store** (beginning)  
+*In the store Ace looks down at his own black jeans, then up at the camera with a knowing look.*  
+ACE: "These jeans changed menswear forever. And it started in Paris."
+
+**2. Street** (beginning)  
+*Daytime street: Ace shrugs and mimes huge baggy clothes with his arms, unimpressed.*  
+ACE: "Late nineties, guys wore everything baggy. Huge jeans, huge tees."
+
+**3. Studio** (middle)  
+*Dark studio backdrop: Ace walks toward camera like a runway model, slow and serious, flashes popping, as he introduces Hedi Slimane.*  
+ACE: "Around two thousand, designer Hedi Slimane flips it. Razor-thin suits, painted-on black jeans."
+
+**4. Street** (middle)  
+*Night street by the shop fronts: Ace looks around like he's scouting the crowd, then nods.*  
+ACE: "His inspiration? Young rock musicians. He was obsessed with their scruffy, skinny style."
+
+**5. Cafe** (middle)  
+*In the cafe Ace leans in toward the camera like he's sharing gossip, then laughs.*  
+ACE: "One legendary designer famously slimmed way down just to fit those clothes."
+
+**6. Street** (middle)  
+*Night street: Ace does a head-banging dance like he's in the crowd at a show.*  
+ACE: "By the mid two-thousands, indie bands lived in skinny black jeans. Fans followed."
+
+**7. Store** (middle)  
+*In the store Ace walks along the clothes rack and points at it, shocked at how many there are.*  
+ACE: "Soon every mall sold them. Skinny became normal."
+
+**8. Studio** (middle)  
+*Dark studio again: Ace stands like a rock star, arms crossed, slow orbit around him.*  
+ACE: "Years later, at another Paris house, Hedi doubled down. Leather, boots, pure rock."
+
+**9. Bedroom** (middle)  
+*In his bedroom Ace thinks, shrugs, then raises an eyebrow at the camera.*  
+ACE: "Then baggy came back, and everyone said skinny was dead. Was it though?"
+
+**10. Store** (end)  
+*At the store mirror Ace turns side-on to show the slim leg stacking over his chunky boots.*  
+ACE: "Today it's evolved. Slim through the leg, extra length, stacked over chunky boots."
+
+**11. Bedroom** (end)  
+*In his bedroom Ace scrolls the Litbuy app on his phone, then gives a thumbs up.*  
+ACE: "Want the look? Find slim black denim, submit it on Litbuy, they buy it."
+
+**12. Qc Station** (end)  
+*At the warehouse QC table under the ring light, Ace leans in to inspect, then nods.*  
+ACE: "Before it ships, check the QC photos for the length and the wash."
+
+**13. Studio** (end)  
+*On the studio backdrop Ace points at the viewer, then a cool little wave.*  
+ACE: "Comment your era, skinny or baggy. Litbuy accounts are free, link in bio."
+
+## Post
+
+- **Caption:** the whole history of skinny black jeans in one minute
+- **Hashtags:** #litbuy #fashionhistory #skinnyjeans #allblack #menswear
+- **Call to action:** Your Litbuy account is free: link in bio.
