@@ -1,0 +1,334 @@
+{
+  "topic": "Fit breakdown: the archive look",
+  "category": "entertaining",
+  "duration": 30,
+  "cast": [
+    "ace"
+  ],
+  "title": "Holes on purpose",
+  "logline": "Ace holds up a hoodie full of holes and explains the archive look: worn-in pieces, proportions, hardware, and how he checks the distressing in Litbuy's QC photos.",
+  "acts": {
+    "beginning": "Ace shows a distressed hoodie: the holes are on purpose.",
+    "middle": "He breaks down the archive look: lived-in pieces, proportions and silver hardware, all black.",
+    "end": "He checks the distressing in Litbuy's QC photos and asks viewers for their favourite archive piece."
+  },
+  "hookArchetype": "FIT BREAKDOWN: surprising object",
+  "hookText": "HOLES ON PURPOSE?",
+  "thumbnailText": "ARCHIVE 101",
+  "cta": "Your Litbuy account is free: link in bio.",
+  "caption": "the archive look, explained",
+  "hashtags": [
+    "litbuy",
+    "archivefashion",
+    "allblack",
+    "fitcheck",
+    "streetwear"
+  ],
+  "musicPrompt": "moody dark minimal hip hop beat with soft bells",
+  "scenes": [
+    {
+      "description": "At the store counter Ace picks up a distressed black hoodie and holds it straight up to the camera, deadpan.",
+      "act": "beginning",
+      "transitionIn": "cut",
+      "sfx": "record scratch",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "This hoodie has holes. On purpose. That's archive.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "counter",
+            "emotion": "smug"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "pick_up",
+            "t0": 0,
+            "t1": 0.3,
+            "prop": "hoodie1"
+          },
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0.32,
+            "t1": 1,
+            "prop": "hoodie1",
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "zoom_punch",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "hoodie1",
+            "type": "hoodie_folded",
+            "at": "counter"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Ace strolls along the clothes rack, gesturing at the washed black pieces as he talks.",
+      "act": "middle",
+      "transitionIn": "whip",
+      "sfx": "cartoon whoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Archive style means pieces that look lived in. Washed black, raw edges, distressing.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "rack",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.45,
+            "target": "center"
+          },
+          {
+            "actor": "ace",
+            "action": "talk",
+            "t0": 0.48,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "dolly_right",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "At the mirror Ace turns side-on to show a fitted top and stacked, heavy jeans and boots.",
+      "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "The trick is proportions. Fitted up top, stacked and heavy down low.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "mirror",
+            "emotion": "thinking"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.35,
+            "target": "mirror"
+          },
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0.4,
+            "t1": 1,
+            "emotion": "determined"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "orbit_left",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Close on Ace tapping his studded belt and flashing his silver bracelet and watch, then hands on hips.",
+      "act": "middle",
+      "transitionIn": "cut",
+      "sfx": "chain jingle",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Then add hardware. Silver rings, a studded belt, chunky boots. Keep it all black.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "store",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.55
+          },
+          {
+            "actor": "ace",
+            "action": "hands_on_hips",
+            "t0": 0.6,
+            "t1": 1,
+            "emotion": "proud"
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "tilt_down",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "description": "At the warehouse QC table Ace studies the distressed hoodie under the ring light, then nods.",
+      "act": "end",
+      "transitionIn": "zoom",
+      "sfx": "camera shutter click",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Ordering on Litbuy? Pause on the QC photos and check the distressing.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "qc_station",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "qc_table",
+            "emotion": "thinking"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "pick_up",
+            "t0": 0,
+            "t1": 0.3,
+            "prop": "hoodie2"
+          },
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0.32,
+            "t1": 0.75,
+            "prop": "hoodie2"
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.78,
+            "t1": 1,
+            "emotion": "happy"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "props": [
+          {
+            "id": "hoodie2",
+            "type": "hoodie_folded",
+            "at": "qc_table"
+          }
+        ]
+      }
+    },
+    {
+      "description": "On the studio backdrop Ace does a slow cool turn to show the full black fit, then points at the viewer.",
+      "act": "end",
+      "transitionIn": "circle",
+      "sfx": "pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Comment your favorite archive piece. Your Litbuy account is free, link in bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "studio",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.4,
+            "target": "front"
+          },
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0.45,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "static",
+          "subjects": [
+            "ace"
+          ]
+        }
+      },
+      "brandMoment": "logo-reveal",
+      "onScreenText": "Link in bio"
+    }
+  ]
+}
