@@ -10,11 +10,14 @@
 //   npm run studio -- make <script.json ...> [--quality q]          new + storyboard + render, per file
 //   npm run studio -- list | show <id> | reset <id>
 //   npm run studio -- config [key=value ...]                        e.g. blender.onTwos=true
+//   npm run studio -- brand [logo=<file>] [offer=<text>] [name=<text>] [link=<url>]   brand kit, no dashboard needed
 //
 // Projects live in the same data folder as the dashboard, so they also show up there.
 import fs from "node:fs";
 import type { Category, DurationTarget, Project, RenderQuality, Scene } from "../shared/types.js";
-import { dataPath, getBrand, getCharacters, getSettings, saveSettings } from "../server/config.js";
+import path from "node:path";
+import sharp from "sharp";
+import { DATA_DIR, dataPath, getBrand, getCharacters, getSettings, saveBrand, saveSettings } from "../server/config.js";
 import { manifest } from "../server/engine3d.js";
 import { newProject } from "../server/pipeline/batch.js";
 import { cancel3d, preflight3d, produce3d, renderScene3d, storyboard3d } from "../server/pipeline/produce.js";
@@ -287,6 +290,34 @@ Example: scripts/videos/qc-wrong-color.json`);
       console.log(JSON.stringify({ blender: now.blender, tts: now.tts, audio: now.audio }, null, 2));
       return;
     }
+    case "brand": {
+      // Same as the dashboard's Brand page: logo, confirmed offers, approved names, referral link.
+      for (const kv of pos) {
+        const i = kv.indexOf("=");
+        const key = kv.slice(0, i);
+        const val = kv.slice(i + 1).trim();
+        if (i < 0 || !val) fail(`Use key=value, e.g. brand "offer=40% off shipping" (got ${kv}).`);
+        const b = getBrand();
+        if (key === "logo") {
+          const ext = path.extname(val).toLowerCase();
+          if (![".png", ".svg", ".webp", ".jpg", ".jpeg"].includes(ext)) fail("The logo must be a PNG, SVG, WEBP or JPG file.");
+          if (!fs.existsSync(val)) fail(`No file at ${val}`);
+          const dir = path.join(DATA_DIR, "brand");
+          fs.mkdirSync(dir, { recursive: true });
+          const original = path.join(dir, `logo-main-original${ext}`);
+          fs.copyFileSync(val, original);
+          const png = path.join(dir, `logo-main-${Date.now()}.png`);
+          await sharp(original, { density: 400 }).png().toFile(png);
+          saveBrand({ logoPath: path.relative(DATA_DIR, png).split(path.sep).join("/") });
+        } else if (key === "offer") saveBrand({ offers: [...new Set([...(b.offers ?? []), val])] });
+        else if (key === "name") saveBrand({ approvedNames: [...new Set([...(b.approvedNames ?? []), val])] });
+        else if (key === "link") saveBrand({ referralLink: val });
+        else fail(`Unknown brand setting "${key}". Use logo, offer, name or link.`);
+      }
+      const b = getBrand();
+      console.log(JSON.stringify({ logo: b.logoPath ?? null, offers: b.offers, approvedNames: b.approvedNames ?? [], referralLink: b.referralLink }, null, 2));
+      return;
+    }
     case "reset": {
       const p = mustGetProject(pos[0]);
       resetInterrupted(p, "Reset from the CLI. Run render again to resume (finished frames are kept).");
@@ -297,7 +328,7 @@ Example: scripts/videos/qc-wrong-color.json`);
     case "show":
       return show(mustGetProject(pos[0]));
     default:
-      console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((x) => x.startsWith("//")).slice(0, 14).map((x) => x.slice(3)).join("\n"));
+      console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((x) => x.startsWith("//")).slice(0, 15).map((x) => x.slice(3)).join("\n"));
   }
 }
 
