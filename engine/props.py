@@ -13,7 +13,8 @@ from mathutils import Vector
 
 from common import box, cylinder, image_mat, plane, sphere, toon, torus, cone, capsule
 
-PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "shopping_bag", "phone",
+PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "jeans_hanging", "jeans_folded",
+              "chelsea_boots", "leather_jacket", "shopping_bag", "phone",
               "laptop", "desk", "chair", "office_chair", "stool", "bookshelf", "bed", "sofa", "coffee_table", "rug", "plant",
               "lamp", "floor_lamp", "window", "door", "poster", "sign", "logo_sign", "monitor", "keyboard", "mug", "clothes_rack",
               "shelf_boxes", "pallet", "conveyor", "scale", "ring_light", "camera_tripod", "counter", "mirror", "tv",
@@ -156,7 +157,190 @@ def jacket_hanger(name="jacket", color="#7B2C3A", coll=None):
     body = box(f"{name}_body", (0.38, 0.08, 0.5), (0, 0, 0.32), None, mat=toon(color, pattern="fleece"), bevel=0.05, outline=0.004, coll=coll)
     _own(r, hook, bar, body)
     r["height"] = 0.65
+    r["hook_z"] = 0.62
     return r
+
+
+# Generic clothing: no logos, patches or labels on any of these.
+SILVER = "#D3D6DE"
+
+
+def _silver():
+    return toon(SILVER, metallic=0.9, rough=0.22, name="garment_silver")
+
+
+def _clip_hanger(name, z_bar, width, coll):
+    """Metal hook over a slim bar: the hook's top is at z_bar + 0.085."""
+    metal = toon("#B9BCC4", metallic=0.8, rough=0.3, name="hanger_metal")
+    hook = torus(f"{name}_hook", 0.03, 0.005, (0, 0, z_bar + 0.055), None, mat=metal, rot=(math.pi / 2, 0, 0), coll=coll, outline=0)
+    neck = cylinder(f"{name}_neck", 0.005, 0.03, (0, 0, z_bar + 0.015), None, mat=metal, outline=0, coll=coll)
+    bar = cylinder(f"{name}_bar", 0.007, width, (0, 0, z_bar), None, mat=metal, rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    return [hook, neck, bar]
+
+
+def jeans_hanging(name="jeans", color="#24252C", coll=None):
+    """Skinny jeans clipped by the waistband to a hanger: tapered legs, stacked hems, belt loops, silver button."""
+    r = _root(name, coll)
+    denim = toon(color, pattern="denim", scale=1.4)
+    seam = toon(_shade(color, 1.35), pattern="denim", scale=1.4)
+    parts = _clip_hanger(name, 1.08, 0.4, coll)
+    clip = toon("#2A2A33", metallic=0.5, rough=0.35, name="hanger_clip")
+    for sx in (1, -1):
+        parts.append(box(f"{name}_clip{sx}", (0.034, 0.03, 0.05), (sx * 0.14, 0, 1.045), None, mat=clip, bevel=0.004, outline=0, coll=coll))
+        parts.append(cylinder(f"{name}_wire{sx}", 0.003, 0.03, (sx * 0.14, 0, 1.072), None, mat=clip, outline=0, coll=coll))
+    # waistband + seat
+    parts.append(box(f"{name}_waist", (0.36, 0.13, 0.045), (0, 0, 1.0), None, mat=seam, bevel=0.012, outline=0.003, coll=coll))
+    parts.append(box(f"{name}_seat", (0.35, 0.125, 0.16), (0, 0, 0.9), None, mat=denim, bevel=0.035, outline=0.003, coll=coll))
+    parts.append(sphere(f"{name}_button", 0.013, (0.0, -0.068, 1.0), (1, 0.5, 1), None, mat=_silver(), outline=0, coll=coll))
+    for k, x in enumerate((-0.155, -0.075, 0.075, 0.155)):
+        parts.append(box(f"{name}_loop{k}", (0.016, 0.012, 0.055), (x, -0.066, 1.0), None, mat=seam, bevel=0.003, outline=0, coll=coll))
+    parts.append(box(f"{name}_loopback", (0.016, 0.012, 0.055), (0, 0.066, 1.0), None, mat=seam, bevel=0.003, outline=0, coll=coll))
+    parts.append(box(f"{name}_fly", (0.012, 0.004, 0.12), (0.014, -0.063, 0.91), None, mat=seam, bevel=0.002, outline=0, coll=coll))
+    for sx in (1, -1):
+        pk = box(f"{name}_pocket{sx}", (0.085, 0.004, 0.01), (sx * 0.115, -0.063, 0.935), None, mat=seam, bevel=0.002, outline=0, coll=coll)
+        pk.rotation_euler = (0, sx * 0.65, 0)
+        parts.append(pk)
+        parts.append(sphere(f"{name}_rivet{sx}", 0.006, (sx * 0.15, -0.064, 0.965), (1, 0.5, 1), None, mat=_silver(), outline=0, coll=coll))
+    # tapered legs (wide at the hip, narrow at the ankle), flattened like a hanging pair
+    for sx in (1, -1):
+        leg = cylinder(f"{name}_leg{sx}", 0.041, 0.74, (sx * 0.075, 0, 0.5), None, mat=denim, r2=0.078, outline=0.003, coll=coll)
+        leg.rotation_euler = (0, sx * 0.018, 0)
+        leg.scale = (1, 0.74, 1)
+        parts.append(leg)
+        # the stack: extra length bunching into soft, uneven folds just above the hem
+        hx = sx * 0.068
+        parts.append(cylinder(f"{name}_core{sx}", 0.036, 0.2, (hx, 0, 0.11), None, mat=denim, outline=0, coll=coll))
+        for j in range(6):
+            z = 0.035 + j * 0.026
+            ring = torus(f"{name}_stack{sx}{j}", 0.04 + 0.004 * (j % 2), 0.0115, (hx + 0.004 * ((j % 3) - 1), 0, z), None, mat=seam if j % 2 else denim,
+                         rot=(0.22 * (1 if j % 2 else -1), 0.12 * sx * (1 if j % 3 else -1), 0), coll=coll, outline=0.002, minor_seg=8)
+            ring.scale = (1, 0.78, 1)
+            parts.append(ring)
+        parts.append(cylinder(f"{name}_hem{sx}", 0.043, 0.028, (hx, 0, 0.016), None, mat=seam, outline=0.002, coll=coll))
+    _own(r, *parts)
+    r["height"] = 1.17
+    r["hook_z"] = 1.135
+    return r
+
+
+def jeans_folded(name="jeans_stack", colors=("#24252C", "#1B1C21", "#2C2D35"), coll=None):
+    """A neat stack of folded black jeans; the top pair shows its waistband, button and back pocket."""
+    r = _root(name, coll)
+    parts = []
+    z = 0.0
+    th = 0.046
+    for i, c in enumerate(colors):
+        m = toon(c, pattern="denim", scale=1.4)
+        rz = (-0.05, 0.04, -0.02, 0.03)[i % 4]
+        fold = box(f"{name}_fold{i}", (0.32, 0.24, th), (0.004 * i, 0, z + th / 2), None, mat=m, bevel=0.016, outline=0.003, coll=coll)
+        fold.rotation_euler = (0, 0, rz)
+        edge = cylinder(f"{name}_edge{i}", th / 2, 0.31, (0.004 * i - 0.12 * math.sin(rz), -0.118, z + th / 2), None, mat=m, rot=(0, math.pi / 2, rz), outline=0.003, coll=coll)
+        parts += [fold, edge]
+        z += th
+    top = colors[-1]
+    seam = toon(_shade(top, 1.4), pattern="denim", scale=1.4)
+    parts.append(box(f"{name}_band", (0.3, 0.045, 0.012), (0.008, 0.085, z + 0.004), None, mat=seam, bevel=0.004, outline=0, coll=coll))
+    parts.append(sphere(f"{name}_button", 0.012, (0.11, 0.085, z + 0.012), (1, 1, 0.5), None, mat=_silver(), outline=0, coll=coll))
+    for k, x in enumerate((-0.1, 0.0, 0.07)):
+        parts.append(box(f"{name}_loop{k}", (0.014, 0.05, 0.012), (x, 0.085, z + 0.009), None, mat=seam, bevel=0.003, outline=0, coll=coll))
+    parts.append(box(f"{name}_pocket", (0.1, 0.09, 0.006), (-0.05, -0.01, z + 0.002), None, mat=seam, bevel=0.012, outline=0, coll=coll))
+    _own(r, *parts)
+    r["height"] = z + 0.02
+    return r
+
+
+def chelsea_boots(name="boots", color="#18181D", coll=None):
+    """A pair of plain black chelsea boots: elastic side gores, back pull tabs, stacked heel."""
+    r = _root(name, coll)
+    lea = toon(color, pattern="leather", rough=0.35)
+    sole = toon("#0E0E11", rough=0.6, name="boot_sole")
+    gore = toon("#34343C", pattern="rib", scale=2.0)
+    parts = []
+    for side in (-1, 1):
+        x = side * 0.072
+        parts += [
+            box(f"{name}_sole{side}", (0.094, 0.27, 0.02), (x, -0.005, 0.01), None, mat=sole, bevel=0.008, outline=0.003, coll=coll),
+            box(f"{name}_heel{side}", (0.086, 0.07, 0.03), (x, 0.092, 0.015), None, mat=sole, bevel=0.006, outline=0.003, coll=coll),
+            # one smooth foot shape: a long, low toe blended into the vamp and ankle
+            sphere(f"{name}_foot{side}", 0.05, (x, -0.03, 0.026), (0.92, 2.55, 0.9), None, mat=lea, outline=0.004, coll=coll, cut_below=-0.2),
+        ]
+        shaft = cylinder(f"{name}_shaft{side}", 0.046, 0.13, (x, 0.058, 0.11), None, mat=lea, r2=0.044, outline=0.004, coll=coll, bevel=0.01)
+        shaft.scale = (1, 1.2, 1)
+        parts.append(shaft)
+        parts.append(sphere(f"{name}_ankle{side}", 0.047, (x, 0.04, 0.05), (1, 1.45, 0.9), None, mat=lea, outline=0.004, coll=coll))
+        for g in (-1, 1):
+            parts.append(box(f"{name}_gore{side}{g}", (0.004, 0.032, 0.085), (x + g * 0.0435, 0.058, 0.12), None, mat=gore, bevel=0.004, outline=0, coll=coll))
+        parts.append(cylinder(f"{name}_mouth{side}", 0.038, 0.01, (x, 0.058, 0.172), None, mat=toon("#050506", rough=1.0, rim=False, name="boot_inside"), outline=0, coll=coll))
+        parts.append(box(f"{name}_tab{side}", (0.02, 0.006, 0.035), (x, 0.112, 0.18), None, mat=toon("#26262D", pattern="canvas"), bevel=0.005, outline=0, coll=coll))
+    _own(r, *parts)
+    r["height"] = 0.19
+    return r
+
+
+def leather_jacket(name="leather_jacket", color="#17171C", coll=None):
+    """A black leather jacket on a hanger: wide lapels, off-centre silver zip, zip pockets, belted hem."""
+    r = _root(name, coll)
+    lea = toon(color, pattern="leather", rough=0.3)
+    lap = toon(_shade(color, 1.45), pattern="leather", rough=0.3)
+    wood = toon("#2A2A33", rough=0.4, name="hanger_black")
+    parts = [torus(f"{name}_hook", 0.03, 0.005, (0, 0, 0.735), None, mat=toon("#B9BCC4", metallic=0.8, rough=0.3, name="hanger_metal"), rot=(math.pi / 2, 0, 0), coll=coll, outline=0),
+             cylinder(f"{name}_bar", 0.009, 0.4, (0, 0, 0.67), None, mat=wood, rot=(0, math.pi / 2, 0), outline=0, coll=coll)]
+    # body, sloped shoulders, collar
+    parts.append(box(f"{name}_body", (0.42, 0.11, 0.5), (0, 0, 0.38), None, mat=lea, bevel=0.04, outline=0.004, coll=coll))
+    for s in (-1, 1):
+        sh = box(f"{name}_shoulder{s}", (0.2, 0.11, 0.06), (s * 0.105, 0, 0.635), None, mat=lea, bevel=0.025, outline=0.004, coll=coll)
+        sh.rotation_euler = (0, -s * 0.22, 0)
+        parts.append(sh)
+        sl = capsule(f"{name}_sleeve{s}", 0.05, 0.44, (s * 0.225, 0.005, 0.6), None, rot=(0, -s * 0.09, 0), r2=0.041, outline=0.004, coll=coll, mat=lea)
+        parts.append(sl)
+        parts.append(cylinder(f"{name}_cuff{s}", 0.043, 0.035, (s * 0.268, 0.005, 0.15), None, mat=lap, rot=(0, -s * 0.09, 0), outline=0, coll=coll))
+        parts.append(box(f"{name}_cuffzip{s}", (0.005, 0.004, 0.05), (s * 0.29, -0.03, 0.17), None, mat=_silver(), bevel=0, outline=0, coll=coll))
+        lp = box(f"{name}_lapel{s}", (0.1, 0.014, 0.22), (s * 0.085, -0.058, 0.52), None, mat=lap, bevel=0.012, outline=0.003, coll=coll)
+        lp.rotation_euler = (0, s * 0.38, 0)
+        parts.append(lp)
+        parts.append(sphere(f"{name}_snap{s}", 0.009, (s * 0.135, -0.068, 0.585), (1, 0.5, 1), None, mat=_silver(), outline=0, coll=coll))
+        pz = box(f"{name}_pocket{s}", (0.075, 0.004, 0.007), (s * 0.13, -0.057, 0.27), None, mat=_silver(), bevel=0, outline=0, coll=coll)
+        pz.rotation_euler = (0, s * 0.55, 0)
+        parts.append(pz)
+    parts.append(box(f"{name}_collar", (0.2, 0.1, 0.05), (0, 0.01, 0.655), None, mat=lap, bevel=0.02, outline=0.003, coll=coll))
+    parts.append(box(f"{name}_inner", (0.07, 0.006, 0.12), (0, -0.054, 0.585), "#3A3A42", bevel=0.01, outline=0, coll=coll))
+    # off-centre silver zip with its pull
+    parts.append(box(f"{name}_zip", (0.008, 0.004, 0.4), (0.055, -0.058, 0.32), None, mat=_silver(), bevel=0, outline=0, coll=coll))
+    parts.append(box(f"{name}_pull", (0.016, 0.006, 0.035), (0.055, -0.063, 0.495), None, mat=_silver(), bevel=0.003, outline=0, coll=coll))
+    # belted hem with a plain silver buckle
+    parts.append(box(f"{name}_hem", (0.43, 0.115, 0.045), (0, 0, 0.15), None, mat=lap, bevel=0.015, outline=0.003, coll=coll))
+    parts.append(box(f"{name}_buckle", (0.035, 0.006, 0.03), (-0.15, -0.06, 0.15), None, mat=_silver(), bevel=0.003, outline=0, coll=coll))
+    _own(r, *parts)
+    r["height"] = 0.77
+    r["hook_z"] = 0.735
+    return r
+
+
+HANGING = {"jeans_hanging", "leather_jacket", "jacket_hanger"}
+
+
+def hook_height(root):
+    return float(root.get("hook_z", root.get("height", 0.62) - 0.03))
+
+
+def garment_stand(name, hook_z, coll=None):
+    """Slim chrome valet stand behind a hanging garment, so one that stands on the floor is not floating.
+    The arm passes through the hanger's hook ring."""
+    r = _root(name, coll)
+    metal = toon("#B0B0B8", metallic=0.7, rough=0.3, name="stand_metal")
+    top = hook_z + 0.016
+    back = 0.16
+    _own(r, cylinder(f"{name}_base", 0.17, 0.02, (0, back, 0.01), None, mat=metal, outline=0, coll=coll),
+         cylinder(f"{name}_pole", 0.012, top, (0, back, top / 2), None, mat=metal, outline=0, coll=coll),
+         cylinder(f"{name}_arm", 0.008, back + 0.03, (0, back / 2 - 0.015, top), None, mat=metal, rot=(math.pi / 2, 0, 0), outline=0, coll=coll),
+         sphere(f"{name}_cap", 0.014, (0, -0.045, top), (1, 1, 1), None, mat=metal, outline=0, coll=coll))
+    return r
+
+
+def _shade(hexcol, k):
+    h = hexcol.lstrip("#")
+    rgb = [min(255, int(int(h[i:i + 2], 16) * k + 6)) for i in (0, 2, 4)]
+    return "#%02X%02X%02X" % tuple(rgb)
 
 
 def shopping_bag(name="bag", color="#FF6A13", logo=None, coll=None):
@@ -509,21 +693,35 @@ def mirror(name="mirror", coll=None):
     return r
 
 
+RACK_ITEMS = [  # (builder, colour): mostly black skinny jeans and leather jackets, a few other washes
+    ("jeans", "#24252C"), ("leather", "#17171C"), ("jeans", "#1B1C21"), ("jeans", "#2E4A7A"), ("leather", "#4A2C20"),
+    ("jeans", "#24252C"), ("jeans", "#5A5D66"), ("leather", "#17171C"), ("jeans", "#1B1C21"),
+]
+
+
 def clothes_rack(name="rack", coll=None, seed=5, colors=None):
+    """Chrome rail hung with real garments: skinny jeans on clip hangers and leather jackets."""
     r = _root(name, coll)
     rnd = random.Random(seed)
-    parts = [cylinder(f"{name}_bar", 0.015, 1.4, (0, 0, 1.4), "#B0B0B8", rot=(0, math.pi / 2, 0), outline=0, coll=coll)]
+    bar_z = 1.4
+    parts = [cylinder(f"{name}_bar", 0.015, 1.4, (0, 0, bar_z), "#B0B0B8", rot=(0, math.pi / 2, 0), outline=0, coll=coll)]
     for sx in (1, -1):
         parts.append(cylinder(f"{name}_post{sx}", 0.015, 1.4, (sx * 0.7, 0, 0.7), "#B0B0B8", outline=0, coll=coll))
         parts.append(box(f"{name}_foot{sx}", (0.05, 0.45, 0.03), (sx * 0.7, 0, 0.015), "#B0B0B8", bevel=0.005, outline=0, coll=coll))
-    colors = colors or ["#7B2C3A", "#1E1E24", "#6E8DB5", "#D9C7A0", "#4F7A3A", "#E2552B", "#F1E6D2", "#B9A2F2"]
-    for i in range(9):
-        x = -0.6 + i * 0.15
-        c = rnd.choice(colors)
-        g = box(f"{name}_g{i}", (0.06, 0.4, 0.7), (x, 0, 1.0), None, mat=toon(c, pattern=rnd.choice(["fleece", "denim", "knit", "leather", "canvas"])), bevel=0.03, outline=0, coll=coll)
-        g.rotation_euler = (0, rnd.uniform(-0.06, 0.06), 0)
+    items = list(RACK_ITEMS)
+    rnd.shuffle(items)
+    n = len(items)
+    for i, (kind, col) in enumerate(items):
+        if colors:
+            col = colors[i % len(colors)]
+        g = (jeans_hanging if kind == "jeans" else leather_jacket)(f"{name}_{kind}{i}", col, coll=coll)
+        g["prop"] = False
+        # hook ring sits over the rail; garments turned mostly side-on, like a real rack, so a bit of each front shows
+        g.location = (-0.6 + i * 1.2 / (n - 1), 0, bar_z - g["hook_z"] - 0.004)
+        g.rotation_euler = (0, 0, math.radians(62 + rnd.uniform(-8, 8)))
         parts.append(g)
     _own(r, *parts)
+    r["height"] = 1.45
     return r
 
 
@@ -707,6 +905,10 @@ BUILDERS = {
     "sneaker": lambda n, o, c: sneaker(n, o.get("color", "#F4F1EA"), o.get("accent", "#E2552B"), coll=c),
     "hoodie_folded": lambda n, o, c: hoodie_folded(n, o.get("color", "#5ED3A5"), coll=c),
     "jacket_hanger": lambda n, o, c: jacket_hanger(n, o.get("color", "#7B2C3A"), coll=c),
+    "jeans_hanging": lambda n, o, c: jeans_hanging(n, o.get("color", "#24252C"), coll=c),
+    "jeans_folded": lambda n, o, c: jeans_folded(n, coll=c),
+    "chelsea_boots": lambda n, o, c: chelsea_boots(n, o.get("color", "#18181D"), coll=c),
+    "leather_jacket": lambda n, o, c: leather_jacket(n, o.get("color", "#17171C"), coll=c),
     "shopping_bag": lambda n, o, c: shopping_bag(n, o.get("color", "#FF6A13"), o.get("logo"), coll=c),
     "phone": lambda n, o, c: phone(n, o.get("screen"), coll=c),
     "laptop": lambda n, o, c: laptop(n, o.get("screen"), coll=c),

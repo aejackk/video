@@ -31,7 +31,7 @@
   "musicPrompt": "gritty garage rock inspired beat, driving drums, builds slowly, low-key",
   "scenes": [
     {
-      "description": "In the store Ace looks down at his own black jeans, then up at the camera with a knowing look.",
+      "description": "In the store, in front of a rack of hanging skinny jeans and leather jackets, Ace points down at his own black jeans, a pair of skinny black jeans on a stand beside him, then crosses his arms with a knowing look.",
       "act": "beginning",
       "transitionIn": "cut",
       "sfx": "record scratch",
@@ -48,7 +48,7 @@
         "actors": [
           {
             "id": "ace",
-            "mark": "mirror",
+            "mark": "rack",
             "emotion": "smug"
           }
         ],
@@ -68,12 +68,19 @@
           }
         ],
         "camera": {
-          "shot": "medium",
-          "move": "push_in",
+          "shot": "full",
+          "move": "dolly_left",
           "subjects": [
             "ace"
           ]
-        }
+        },
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "left"
+          }
+        ]
       }
     },
     {
@@ -205,7 +212,7 @@
         "actors": [
           {
             "id": "ace",
-            "mark": "shop",
+            "mark": "center",
             "emotion": "thinking"
           }
         ],
@@ -271,8 +278,8 @@
           }
         ],
         "camera": {
-          "shot": "medium_close",
-          "move": "push_in",
+          "shot": "medium",
+          "move": "static",
           "subjects": [
             "ace"
           ]
@@ -351,16 +358,18 @@
           }
         ],
         "camera": {
-          "shot": "low_angle",
+          "shot": "wide",
           "move": "handheld",
           "subjects": [
-            "ace"
+            "ace",
+            "rocker",
+            "shopper"
           ]
         }
       }
     },
     {
-      "description": "In the store Ace walks along the clothes rack and points at it, shocked at how many there are. A shopper browses at the counter.",
+      "description": "In the store Ace walks past the rack full of hanging skinny jeans and leather jackets, shocked at how many there are. A stack of folded black jeans sits on the counter where a shopper browses.",
       "act": "middle",
       "transitionIn": "cut",
       "sfx": "cash-register ding",
@@ -420,7 +429,14 @@
           "subjects": [
             "ace"
           ]
-        }
+        },
+        "props": [
+          {
+            "id": "stack1",
+            "type": "jeans_folded",
+            "at": "counter"
+          }
+        ]
       }
     },
     {
@@ -519,8 +535,8 @@
           }
         ],
         "camera": {
-          "shot": "close_up",
-          "move": "zoom_punch",
+          "shot": "medium",
+          "move": "static",
           "subjects": [
             "ace"
           ]
@@ -528,7 +544,7 @@
       }
     },
     {
-      "description": "At the store mirror Ace turns side-on to show the slim leg stacking over his chunky boots.",
+      "description": "In the store by the mirror Ace holds up a pair of skinny black jeans to show the slim leg and the stacked hem. A pair of black boots stands at his feet.",
       "act": "end",
       "transitionIn": "zoom",
       "sfx": "cartoon whoosh",
@@ -545,23 +561,19 @@
         "actors": [
           {
             "id": "ace",
-            "mark": "mirror",
-            "emotion": "happy"
+            "mark": "center",
+            "emotion": "happy",
+            "holding": "jeans1"
           }
         ],
         "beats": [
           {
             "actor": "ace",
-            "action": "turn",
+            "action": "show_item",
             "t0": 0,
-            "t1": 0.4,
-            "target": "mirror"
-          },
-          {
-            "actor": "ace",
-            "action": "point",
-            "t0": 0.45,
-            "t1": 1
+            "t1": 1,
+            "prop": "jeans1",
+            "emotion": "happy"
           }
         ],
         "camera": {
@@ -570,7 +582,19 @@
           "subjects": [
             "ace"
           ]
-        }
+        },
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "ace"
+          },
+          {
+            "id": "boots1",
+            "type": "chelsea_boots",
+            "at": "ace"
+          }
+        ]
       }
     },
     {
@@ -611,7 +635,7 @@
           }
         ],
         "camera": {
-          "shot": "medium_close",
+          "shot": "medium",
           "move": "push_in",
           "subjects": [
             "ace"
@@ -622,7 +646,7 @@
       "brandMoment": "device-popup"
     },
     {
-      "description": "At the warehouse QC table under the ring light, Ace leans in to inspect, then nods. A warehouse worker in the back gives a thumbs up.",
+      "description": "At the warehouse QC table under the ring light, Ace leans in over a folded stack of black jeans to inspect the hem, then nods. A warehouse worker in the back gives a thumbs up.",
       "act": "end",
       "transitionIn": "whip",
       "sfx": "camera shutter click",
@@ -681,7 +705,14 @@
           "subjects": [
             "ace"
           ]
-        }
+        },
+        "props": [
+          {
+            "id": "stack1",
+            "type": "jeans_folded",
+            "at": "qc_table"
+          }
+        ]
       }
     },
     {

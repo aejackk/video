@@ -51,7 +51,8 @@ def configure(job):
 # ------------------------------------------------------------------ scene
 
 HAND_PROPS = {"phone": "R", "sneaker": "R", "hoodie_folded": "R", "shopping_bag": "R", "mug": "R", "glass": "R", "shoebox": "R",
-              "package": "R", "package_small": "R", "jacket_hanger": "R"}
+              "package": "R", "package_small": "R", "jacket_hanger": "R", "jeans_hanging": "R", "jeans_folded": "R",
+              "chelsea_boots": "R", "leather_jacket": "R"}
 
 
 def phone_in_hand():
@@ -59,7 +60,13 @@ def phone_in_hand():
     return Matrix.Translation((0.0, 0.035, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Translation((0, 0, -0.06))
 
 
+HOOK_Z = {"jeans_hanging": 1.135, "leather_jacket": 0.735, "jacket_hanger": 0.62}
+
+
 def item_in_hand(kind):
+    if kind in HOOK_Z:
+        # held by the hanger's hook; the garment hangs from the hand back along the forearm
+        return Matrix.Translation((0.0, 0.05, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Translation((0, 0, -HOOK_Z[kind]))
     if kind == "phone":
         return phone_in_hand()
     if kind in ("sneaker", "mug", "glass"):
@@ -137,6 +144,19 @@ def build_scene(job, fps, for_storyboard=False):
         obj.rotation_euler = (0, 0, math.radians(yaw))
         obj["kind"] = kind
         scene_props[pid] = obj
+        # a hanging garment left on the floor (not on a surface, never held) gets a stand to hang from
+        handled = any(b.get("prop") == pid or b.get("target") == pid for b in job.get("beats") or []) or \
+            any(s.get("holding") == pid for s in job.get("actors") or [])
+        if kind in props.HANGING and (at not in surfaces or at == "floor") and not handled:
+            st = props.garment_stand(f"{pid}_stand", props.hook_height(obj), info["collection"])
+            st.location = obj.location.copy()
+            st.rotation_euler = obj.rotation_euler.copy()
+            if p.get("hidden_until") is not None:  # appears together with the garment
+                for o in [st] + list(st.children_recursive):
+                    o.hide_render = True
+                    o.keyframe_insert("hide_render", frame=0)
+                    o.hide_render = False
+                    o.keyframe_insert("hide_render", frame=int(float(p["hidden_until"]) * fps))
         if p.get("hidden_until") is not None:
             for o in [obj] + list(obj.children_recursive):
                 o.hide_render = True
