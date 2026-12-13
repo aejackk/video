@@ -15,6 +15,7 @@ const KEYS: { id: keyof Settings["keys"]; label: string; env: string; what: stri
 export function SettingsPage({ catalog }: { catalog: Catalog }) {
   const { data, setData } = useLoad(() => api.settings());
   const { data: music, setData: setMusic } = useLoad(() => api.music());
+  const { data: chars } = useLoad(() => api.characters());
   const [s, setS] = useState<S>();
   const [keys, setKeys] = useState<Record<string, string>>({});
   const { busy, run } = useAction();
@@ -228,6 +229,18 @@ export function SettingsPage({ catalog }: { catalog: Catalog }) {
           </Field>
           <Field label={`SFX volume: ${Math.round(s.audio.sfxVolume * 100)}%`}>
             <input type="range" min={0} max={1} step={0.05} value={s.audio.sfxVolume} onChange={(e) => set("audio", { sfxVolume: +e.target.value })} />
+          </Field>
+
+          <h2 style={{ marginTop: 8 }}>Dialogue</h2>
+          <Field label="Who talks" hint="With one speaker, every line goes to that character and everyone else only acts.">
+            <select value={s.dialogue.onlySpeaker} onChange={(e) => set("dialogue", { onlySpeaker: e.target.value })}>
+              <option value="">Everyone (any cast member or narrator)</option>
+              {chars?.map((c) => (
+                <option key={c.id} value={c.id}>
+                  Only {c.name}
+                </option>
+              ))}
+            </select>
           </Field>
 
           <h2 style={{ marginTop: 8 }}>Captions</h2>

@@ -73,7 +73,7 @@ test("dialogue lines are laid back to back with lip-sync timings on the shared t
 
 test("3D script schema converts to JSON schema and model output normalises into renderable scenes", async () => {
   const { z } = await import("zod");
-  const { schemas, normalizeStudioScript } = await import("../server/pipeline/story3d.js");
+  const { schemas, normalizeStudioScript, soleSpeaker } = await import("../server/pipeline/story3d.js");
   const js = z.toJSONSchema(schemas()) as { properties: Record<string, unknown> };
   assert.ok(js.properties.scenes && js.properties.acts);
   const out = {
@@ -99,7 +99,12 @@ test("3D script schema converts to JSON schema and model output normalises into 
   const sc = s.scenes[0];
   assert.equal(sc.transitionIn, "cut");
   assert.equal(sc.brandMoment, "none", "no logo pop-up on the hook scene");
-  assert.equal(sc.lines![1].speaker, "narrator", "unknown speakers fall back to the narrator");
+  const only = soleSpeaker()?.id;
+  assert.equal(sc.lines![1].speaker, only ?? "narrator", "unknown speakers go to the sole speaker, or the narrator when everyone may talk");
+  if (only) {
+    assert.equal(sc.lines![0].speaker, only, "with a sole speaker nobody else talks");
+    assert.ok((s.warnings ?? []).some((w) => w.includes("only")), "reassigned lines are flagged");
+  }
   assert.equal(sc.narration, "It shipped? boo");
   assert.equal(sc.stage!.props[0].appearAt, undefined);
   assert.equal(sc.stage!.beats[0].prop, "p1");

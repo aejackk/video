@@ -65,6 +65,7 @@ export const DEFAULT_SETTINGS: Settings = {
   tts: { provider: "elevenlabs", elevenModel: "eleven_v4", openaiModel: "gpt-4o-mini-tts" },
   audio: { music: "elevenlabs", sfx: "elevenlabs", musicVolume: 0.16, sfxVolume: 0.55 },
   captions: { font: "Inter Black", uppercase: true, wordsPerChunk: 3, position: 0.68 },
+  dialogue: { onlySpeaker: "ace" },
   concurrency: { images: 3, videos: 3 },
   defaults: {
     narrator: { provider: "elevenlabs", voiceId: "TX3LPaxmHKxFdv7VOQHJ", voiceName: "Liam", speed: 1.08, stability: 0.4, style: 0.35 },

@@ -349,6 +349,8 @@ export interface Settings {
   tts: { provider: "elevenlabs" | "openai"; elevenModel: string; openaiModel: string };
   audio: { music: "elevenlabs" | "library" | "none"; sfx: "elevenlabs" | "none"; musicVolume: number; sfxVolume: number };
   captions: { font: string; uppercase: boolean; wordsPerChunk: number; position: number };
+  /** Character id that speaks every line (others act, react and never talk). Empty = everyone may talk. */
+  dialogue: { onlySpeaker: string };
   concurrency: { images: number; videos: number };
   defaults: { narrator: NarratorConfig; styleId: string; duration: DurationTarget };
   blender: {

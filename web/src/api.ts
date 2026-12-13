@@ -24,6 +24,8 @@ export interface Catalog {
   openaiVoices: string[];
   durations: DurationTarget[];
   engine: EngineCatalog;
+  /** When set, only this character talks (settings → dialogue). */
+  onlySpeaker: string | null;
 }
 
 export interface EngineCatalog {

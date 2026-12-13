@@ -43,7 +43,7 @@ import {
 } from "./pipeline/produce.js";
 import { publishKit } from "./pipeline/publish.js";
 import { blenderInfo, buildAssetLibrary, renderCharacterPreview, resetBlenderLimiter, specHash } from "./pipeline/blender.js";
-import { blankStudioScene, syncDerivedFields } from "./pipeline/story3d.js";
+import { blankStudioScene, soleSpeaker, syncDerivedFields } from "./pipeline/story3d.js";
 import { characterSpec, manifest, sanitizeStage, SET_DESCRIPTIONS } from "./engine3d.js";
 import { blankScene, scriptWordCount, WORD_BUDGET } from "./pipeline/script.js";
 import { deleteProject, getBatch, listBatches, listProjects, log, mustGetProject, newId, recoverInterrupted, saveProject, updateProject } from "./store.js";
@@ -100,6 +100,7 @@ app.get(
     durations: [15, 30, 45, 60],
     wordBudget: WORD_BUDGET,
     engine: { ...manifest(), setDescriptions: SET_DESCRIPTIONS },
+    onlySpeaker: soleSpeaker()?.id ?? null,
   })),
 );
 
@@ -486,7 +487,9 @@ app.put(
             .filter((l) => l && String(l.text ?? "").trim())
             .map((l) => {
               const keep = prev?.lines?.find((o) => o.text === l.text && o.speaker === l.speaker);
-              return keep ? { ...keep, emotion: l.emotion } : { speaker: String(l.speaker || "narrator"), text: String(l.text).trim(), emotion: l.emotion };
+              const only = soleSpeaker()?.id;
+              const speaker = only ?? String(l.speaker || "narrator");
+              return keep && keep.speaker === speaker ? { ...keep, emotion: l.emotion } : { speaker, text: String(l.text).trim(), emotion: l.emotion };
             });
           syncDerivedFields(merged);
           // A changed plan makes the rendered scene and its storyboard stale.

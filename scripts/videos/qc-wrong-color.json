@@ -3,15 +3,15 @@
   "category": "entertaining",
   "duration": 15,
   "cast": [
-    "kai",
-    "jax"
+    "ace",
+    "kai"
   ],
   "title": "Wrong color?",
-  "logline": "Kai panics that his new hoodie is the wrong color until Jax shows him the QC photos.",
+  "logline": "Kai panics that his new hoodie is the wrong color until Ace shows him the QC photos.",
   "acts": {
     "beginning": "Kai is scared his hoodie will arrive in the wrong color.",
-    "middle": "Jax shows him Litbuy's warehouse QC photos.",
-    "end": "Kai checks the photos, loves the color and ships it."
+    "middle": "Ace shows him Litbuy's warehouse QC photos.",
+    "end": "Kai checks the photos, loves the color, and Ace ships it."
   },
   "hookArchetype": "relatable problem",
   "hookText": "WRONG COLOR??",
@@ -28,14 +28,14 @@
   "musicPrompt": "playful bouncy lofi hip hop beat",
   "scenes": [
     {
-      "description": "Kai scrolls his order on his phone and panics; Jax strolls in.",
+      "description": "Kai scrolls his order on his phone and panics; Ace strolls in.",
       "act": "beginning",
       "sfx": "record scratch",
       "lines": [
         {
-          "speaker": "kai",
-          "text": "Bro... what if my hoodie shows up the wrong color?",
-          "emotion": "worried"
+          "speaker": "ace",
+          "text": "Bro's panicking his hoodie shows up the wrong color.",
+          "emotion": "smug"
         }
       ],
       "stage": {
@@ -48,7 +48,7 @@
             "emotion": "worried"
           },
           {
-            "id": "jax",
+            "id": "ace",
             "mark": "door"
           }
         ],
@@ -67,14 +67,14 @@
             "emotion": "worried"
           },
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "walk_to",
             "t0": 0.2,
             "t1": 0.7,
             "target": "left"
           },
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "cross_arms",
             "t0": 0.72,
             "t1": 1,
@@ -86,19 +86,19 @@
           "move": "push_in",
           "subjects": [
             "kai",
-            "jax"
+            "ace"
           ]
         }
       }
     },
     {
-      "description": "At the warehouse QC table, Jax picks up the folded hoodie and holds it up to the camera.",
+      "description": "At the warehouse QC table, Ace picks up the folded hoodie and holds it up to the camera.",
       "act": "middle",
       "transitionIn": "whip",
       "sfx": "camera shutter click",
       "lines": [
         {
-          "speaker": "jax",
+          "speaker": "ace",
           "text": "Relax. Litbuy takes QC photos at the warehouse, so you check it first.",
           "emotion": "smug"
         }
@@ -108,7 +108,7 @@
         "timeOfDay": "day",
         "actors": [
           {
-            "id": "jax",
+            "id": "ace",
             "mark": "qc_table",
             "emotion": "smug"
           }
@@ -122,20 +122,20 @@
         ],
         "beats": [
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "talk",
             "t0": 0,
             "t1": 0.35
           },
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "pick_up",
             "t0": 0.35,
             "t1": 0.55,
             "prop": "hoodie1"
           },
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "show_item",
             "t0": 0.55,
             "t1": 1,
@@ -147,22 +147,22 @@
           "shot": "medium",
           "move": "orbit_right",
           "subjects": [
-            "jax"
+            "ace"
           ]
         }
       }
     },
     {
-      "description": "Back in the bedroom, Kai checks the photos on his phone and celebrates; Jax gives a thumbs up.",
+      "description": "Back in the bedroom, Kai checks the photos on his phone and celebrates; Ace gives a thumbs up.",
       "act": "end",
       "transitionIn": "zoom",
       "sfx": "cash-register ding",
       "brandMoment": "device-popup",
       "lines": [
         {
-          "speaker": "kai",
-          "text": "Okay, the color is perfect. Ship it!",
-          "emotion": "excited"
+          "speaker": "ace",
+          "text": "Color's perfect. Now we ship it.",
+          "emotion": "happy"
         }
       ],
       "stage": {
@@ -175,7 +175,7 @@
             "emotion": "excited"
           },
           {
-            "id": "jax",
+            "id": "ace",
             "mark": "left",
             "emotion": "happy"
           }
@@ -195,13 +195,13 @@
             "emotion": "excited"
           },
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "nod",
             "t0": 0.1,
             "t1": 0.45
           },
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "thumbs_up",
             "t0": 0.55,
             "t1": 1
@@ -212,13 +212,13 @@
           "move": "pull_out",
           "subjects": [
             "kai",
-            "jax"
+            "ace"
           ]
         }
       }
     },
     {
-      "description": "Both on the brand studio backdrop: Jax waves the CTA while Kai dances.",
+      "description": "Both on the brand studio backdrop: Ace waves the CTA while Kai dances.",
       "act": "end",
       "transitionIn": "circle",
       "sfx": "pop",
@@ -226,7 +226,7 @@
       "onScreenText": "Link in bio",
       "lines": [
         {
-          "speaker": "jax",
+          "speaker": "ace",
           "text": "Making a Litbuy account is free. Link in bio.",
           "emotion": "happy"
         }
@@ -236,7 +236,7 @@
         "timeOfDay": "day",
         "actors": [
           {
-            "id": "jax",
+            "id": "ace",
             "mark": "left",
             "emotion": "happy"
           },
@@ -248,13 +248,13 @@
         ],
         "beats": [
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "wave",
             "t0": 0,
             "t1": 0.5
           },
           {
-            "actor": "jax",
+            "actor": "ace",
             "action": "point",
             "t0": 0.55,
             "t1": 1
@@ -270,7 +270,7 @@
           "shot": "two_shot",
           "move": "static",
           "subjects": [
-            "jax",
+            "ace",
             "kai"
           ]
         }

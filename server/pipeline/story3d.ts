@@ -4,7 +4,7 @@
 import { z } from "zod";
 import type { Character, Scene, Script, Stage } from "../../shared/types.js";
 import { HOOK_ARCHETYPES } from "../catalog.js";
-import { getBrand, getCharacters } from "../config.js";
+import { getBrand, getCharacters, getSettings } from "../config.js";
 import { ACTION_NOTES, describeSpec, manifest, SET_DESCRIPTIONS, sanitizeStage } from "../engine3d.js";
 import { generateJson } from "../providers/llm.js";
 import { blankScene, buildSystemPrompt, checkCompliance, type ScriptRequest, WORD_BUDGET } from "./script.js";
@@ -100,6 +100,20 @@ Staging rules:
 
 /** The writer's full brief: brand rules, dialogue rules and the engine's building blocks. Shared by
  * the API writer and by Claude Code (`npm run studio -- guide`), so both follow the same rules. */
+/** The one character allowed to speak (settings → dialogue), if any. */
+export function soleSpeaker(): Character | null {
+  const id = getSettings().dialogue?.onlySpeaker;
+  return (id && getCharacters().find((c) => c.id === id)) || null;
+}
+
+function dialogueRule(): string {
+  const only = soleSpeaker();
+  if (!only) return "- Characters TALK on camera with their own voices. Mix in-character dialogue with optional short narrator lines (speaker \"narrator\"). At least half the spoken words are character dialogue.";
+  return `- ONLY ${only.name} (speaker "${only.id}") TALKS. Every line, including the hook and the CTA, is his, in his own voice. There is no narrator.
+- Every other character NEVER speaks: they act it out (react, nod, shake_head, laugh, shocked, point, celebrate, thumbs_up...). ${only.name} can talk to them, about them or straight to camera.
+- Put ${only.name} on screen in most scenes. When he is off screen, his line plays as a voice-over.`;
+}
+
 export function studioSystemPrompt(castList: Character[]): string {
   const brand = getBrand();
   return `${buildSystemPrompt(brand)
@@ -107,7 +121,7 @@ export function studioSystemPrompt(castList: Character[]): string {
     .replace(/- Characters never speak on camera[^\n]*\n/, "")}
 
 ## Dialogue (this format has lip-synced characters)
-- Characters TALK on camera with their own voices. Mix in-character dialogue with optional short narrator lines (speaker "narrator"). At least half the spoken words are character dialogue.
+${dialogueRule()}
 - Every line is short (max ~14 words), sounds like real people talking, and fits the character's personality.
 - The very first line is the hook (first 1-3 seconds).
 - The story has a real arc: BEGINNING (setup + problem/curiosity), MIDDLE (discovery/attempt/twist with ${brand.name}), END (payoff + CTA). Fill "acts" and tag each scene's act.
@@ -144,6 +158,7 @@ hashtags: 5-8 relevant lowercase tags without '#'. Include ${brand.name.toLowerC
 export function normalizeStudioScript(out: Out, castIds: string[], fixes?: string[]): Script {
   const valid = new Set([...castIds, ...getCharacters().map((c) => c.id)]);
   let lastSet = "bedroom";
+  const speakerFixes: string[] = [];
   const scenes = out.scenes.map((s, i) => {
     const actorIds = [...new Set(s.stage.actors.map((a) => a.id).filter((id) => valid.has(id)))];
     const raw: Partial<Stage> = {
@@ -156,9 +171,17 @@ export function normalizeStudioScript(out: Out, castIds: string[], fixes?: strin
     const { stage, fixes: f } = sanitizeStage(raw, actorIds, lastSet);
     if (fixes) fixes.push(...f.map((x) => `Scene ${i + 1}: ${x}`));
     lastSet = stage.set;
+    const only = soleSpeaker();
     const lines = s.lines
       .filter((l) => l.text.trim())
-      .map((l) => ({ speaker: l.speaker === "narrator" || valid.has(l.speaker) ? l.speaker : "narrator", text: l.text.trim(), emotion: l.emotion }));
+      .map((l) => {
+        let speaker = l.speaker === "narrator" || valid.has(l.speaker) ? l.speaker : "narrator";
+        if (only && speaker !== only.id) {
+          speakerFixes.push(`Scene ${i + 1}: only ${only.name} talks, so "${l.text.trim().slice(0, 40)}" (${speaker}) was given to ${only.name}. Rewrite it for him or turn it into acting.`);
+          speaker = only.id;
+        }
+        return { speaker, text: l.text.trim(), emotion: l.emotion };
+      });
     return studioScene({
       narration: lines.map((l) => l.text).join(" "),
       estDuration: s.estDuration,
@@ -186,7 +209,7 @@ export function normalizeStudioScript(out: Out, castIds: string[], fixes?: strin
     musicPrompt: out.musicPrompt,
     scenes,
   };
-  script.warnings = checkCompliance(script);
+  script.warnings = [...checkCompliance(script), ...speakerFixes];
   return script;
 }
 

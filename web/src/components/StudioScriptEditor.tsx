@@ -48,7 +48,7 @@ function newScene(cast: string[], set?: string): Scene {
     keyframe: { status: "idle" },
     clip: { status: "idle" },
     sfxAudio: { status: "idle" },
-    lines: [{ speaker: cast[0] ?? "narrator", text: "", emotion: "neutral" }],
+    lines: [{ speaker: cast[0] ?? "narrator", text: "", emotion: "neutral" }], // the server reassigns to the sole speaker if one is set
     stage,
   };
 }
@@ -187,7 +187,7 @@ export function StudioScriptEditor({ project, catalog, onSaved, onApproved }: { 
             <Field label="What happens (story beat)">
               <input value={s.visual} onChange={(e) => setScene(i, { visual: e.target.value })} />
             </Field>
-            <LinesEditor lines={s.lines ?? []} cast={cast} names={names} emotions={catalog.engine.emotions} hook={i === 0} onChange={(lines) => setScene(i, { lines })} />
+            <LinesEditor lines={s.lines ?? []} cast={cast} only={catalog.onlySpeaker} names={names} emotions={catalog.engine.emotions} hook={i === 0} onChange={(lines) => setScene(i, { lines })} />
             <StageEditor stage={s.stage ?? blankStage(cast)} cast={cast} names={names} catalog={catalog} onChange={(stage) => setScene(i, { stage, characters: stage.actors.map((a) => a.id) })} />
             <details>
               <summary>Edit: transition, sound, sticker, logo moment</summary>
@@ -291,8 +291,8 @@ export function StudioScriptEditor({ project, catalog, onSaved, onApproved }: { 
   );
 }
 
-function LinesEditor({ lines, cast, names, emotions, hook, onChange }: { lines: DialogueLine[]; cast: string[]; names: Map<string, string>; emotions: string[]; hook: boolean; onChange: (l: DialogueLine[]) => void }) {
-  const speakers = ["narrator", ...cast];
+function LinesEditor({ lines, cast, only, names, emotions, hook, onChange }: { lines: DialogueLine[]; cast: string[]; only: string | null; names: Map<string, string>; emotions: string[]; hook: boolean; onChange: (l: DialogueLine[]) => void }) {
+  const speakers = only ? [only] : ["narrator", ...cast];
   const setLine = (k: number, patch: Partial<DialogueLine>) => onChange(lines.map((l, j) => (j === k ? { ...l, ...patch } : l)));
   return (
     <Field label={hook ? "Dialogue: the first line is the HOOK (first 1–3 seconds)" : "Dialogue"}>
@@ -318,7 +318,7 @@ function LinesEditor({ lines, cast, names, emotions, hook, onChange }: { lines: 
           </div>
         ))}
         <div>
-          <button className="ghost sm" onClick={() => onChange([...lines, { speaker: lines[lines.length - 1]?.speaker === cast[0] ? (cast[1] ?? cast[0]) : (cast[0] ?? "narrator"), text: "", emotion: "neutral" }])}>
+          <button className="ghost sm" onClick={() => onChange([...lines, { speaker: only ?? (lines[lines.length - 1]?.speaker === cast[0] ? (cast[1] ?? cast[0]) : (cast[0] ?? "narrator")), text: "", emotion: "neutral" }])}>
             + Line
           </button>
         </div>

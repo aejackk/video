@@ -88,7 +88,7 @@ Then:
    box, reveal the item, celebrate, shocked…), and the camera (shot size, move, angle). Check the claim warnings.
 5. **Storyboard**: draft stills of every scene straight from Blender, plus a downloadable `.blend` per scene. Redraw
    any scene after editing, then approve.
-6. **Voices**: each character speaks with their own voice. The narrator voice is used for narrator lines.
+6. **Voices**: by default only Ace talks (setting `dialogue.onlySpeaker`, also under Settings → Dialogue); the others act. Set it to everyone and each character speaks with their own voice, and the narrator voice is used for narrator lines.
 7. **Render 3D scenes**: render everything, or re-render any single scene. Progress shows frames done and the time
    left. Renders can be cancelled.
 8. **Preview & export**: watch, download the MP4 and thumbnail, and copy the TikTok, Reels and Shorts captions (with
