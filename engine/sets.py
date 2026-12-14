@@ -15,10 +15,11 @@ import bpy
 from mathutils import Vector
 
 import props as P
-from common import box, capsule, cylinder, image_mat, plane, sphere, toon, torus
+from common import box, capsule, cone, cylinder, image_mat, plane, sphere, toon, torus
 from look import area_light, lights, TIME_OF_DAY
 
-SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station", "store", "cafe", "office", "studio", "runway", "gig", "boutique", "wild"]
+SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station", "store", "cafe", "office", "studio", "runway", "gig", "boutique", "wild",
+        "archive_store", "dark_runway"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -412,7 +413,8 @@ def office(coll, opts):
 
 def studio(coll, opts):
     """Seamless coloured cyclorama: hooks, reveals, end cards."""
-    color = opts.get("color", "#FF8A4C")
+    n9 = opts.get("rack") == "number_nine_tribal"
+    color = opts.get("color", "#4B5236" if n9 else "#FF8A4C")  # olive drab for the military-camo story
     bm_floor = plane("cyc_floor", 30, 12, (0, 3, 0), mat=toon(color, pattern="paint", contrast=0.12), coll=coll)
     # curved backdrop: a quarter cylinder joining floor and wall
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=3.0, depth=30, location=(0, 6, 3.0), rotation=(0, math.pi / 2, 0))
@@ -427,7 +429,7 @@ def studio(coll, opts):
     plane("cyc_wall", 30, 12, (0, 9, 6), (math.pi / 2, 0, 0), mat=toon(color, pattern="paint", contrast=0.12), coll=coll)
     rnd = random.Random(opts.get("seed", 5))
     for i in range(10):
-        sphere(f"blob{i}", rnd.uniform(0.08, 0.25), (rnd.uniform(-3, 3), rnd.uniform(2, 5), rnd.uniform(0.5, 3.5)), (1, 1, 1), rnd.choice(["#FFD23F", "#F4F1EA", "#2B3A67", "#E2552B"]), outline=0.006, coll=coll)
+        sphere(f"blob{i}", rnd.uniform(0.08, 0.25), (rnd.uniform(-3, 3), rnd.uniform(2, 5), rnd.uniform(0.5, 3.5)), (1, 1, 1), rnd.choice(["#C9B88F", "#141416", "#6B4A28", "#E8E4DA"] if n9 else ["#FFD23F", "#F4F1EA", "#2B3A67", "#E2552B"]), outline=0.006, coll=coll)
     pr = {}
     board = _logo_board(coll, "studio_logo", opts, 1.4, 0.5, (0, 2.6, 2.2))
     if board:
@@ -447,7 +449,7 @@ def studio(coll, opts):
     cylinder("cstand", 0.012, 2.2, (1.7, 1.8, 1.1), "#B0B0B8", outline=0, coll=coll)
     box("flag", (0.6, 0.02, 0.45), (1.45, 1.8, 2.1), "#0E0E10", bevel=0, outline=0, coll=coll)
     _place(P.camera_tripod("studio_cam", coll=coll), -1.4, -2.0, 0, 200)
-    lights(sky="#FFE2C4", ambient=0.5, sun_color="#FFF1DE", sun_energy=2.6, sun_angle=(50, 0, 25), fill=True)
+    lights(sky="#DDE3CC" if n9 else "#FFE2C4", ambient=0.5, sun_color="#FFF1DE", sun_energy=2.6, sun_angle=(50, 0, 25), fill=True)
     area_light("key", (-2.5, -3, 3.5), energy=500, size=3, color="#FFE8D0", rot=(math.radians(55), 0, math.radians(-35)))
     return {
         "marks": {"center": (0, 0, 0), "left": (-0.8, 0, 15), "right": (0.8, 0, -15), "front": (0, -0.8, 0), "entrance": (-3.5, 0, -90), "back": (0, 1.2, 0)},
@@ -462,7 +464,7 @@ SKIN = ["#8D5524", "#C68642", "#E0AC69", "#F1C27D", "#FFDBAC", "#5C3A21", "#A052
 HAIR = ["#1A1410", "#2B1D14", "#4A3020", "#B5894B", "#0E0E10", "#6B4226"]
 
 
-def person(coll, name, x, y, yaw=0.0, seated=False, seed=0, top=None, prop=None, scale=1.0, outfit=None):
+def person(coll, name, x, y, yaw=0.0, seated=False, seed=0, top=None, prop=None, scale=1.0, outfit=None, top_print=None, leg_print=None):
     """Cheap toon background figure (audience, crowd, photographers): never rigged, never speaks."""
     rnd = random.Random(seed)
     skin = rnd.choice(SKIN)
@@ -475,16 +477,19 @@ def person(coll, name, x, y, yaw=0.0, seated=False, seed=0, top=None, prop=None,
     tmat = toon(top, rough=0.12, name=f"gloss_{top}") if outfit == "puffer" else None
     if outfit:
         legs = "#141418"
+    if top_print:
+        tmat = toon(top, pattern="img:" + top_print, rough=0.8, scale=1.6, name=f"print_{top_print}_p")
+    lmat = toon(legs, pattern="img:" + leg_print, rough=0.75, scale=1.6, name=f"print_{leg_print}_p") if leg_print else None
     parts = [capsule(f"{name}_torso", torso_r, 0.34, (0, 0, hip + 0.5), None if tmat else top, mat=tmat, outline=0.006, coll=coll, r2=torso_r * 0.9),
              sphere(f"{name}_head", 0.125, (0, 0, hip + 0.72), (1, 1, 1.05), skin, outline=0.006, coll=coll),
              sphere(f"{name}_hair", 0.132, (0, 0.012, hip + 0.75), (1, 1, 0.9), rnd.choice(HAIR), outline=0, coll=coll, cut_below=-0.1)]
     for sx in (1, -1):
-        parts.append(capsule(f"{name}_arm{sx}", 0.045, 0.4, (sx * 0.19, 0, hip + 0.45), top, rot=(0, -sx * 0.12, 0) if not prop else (-2.0, -sx * 0.25, 0), outline=0.005, coll=coll))
+        parts.append(capsule(f"{name}_arm{sx}", 0.045, 0.4, (sx * 0.19, 0, hip + 0.45), None if top_print else top, mat=tmat if top_print else None, rot=(0, -sx * 0.12, 0) if not prop else (-2.0, -sx * 0.25, 0), outline=0.005, coll=coll))
         if seated:
             parts.append(capsule(f"{name}_thigh{sx}", 0.065, 0.34, (sx * 0.08, 0.05, hip + 0.02), legs, rot=(-math.pi / 2, 0, 0), outline=0.005, coll=coll))
             parts.append(capsule(f"{name}_shin{sx}", 0.055, 0.36, (sx * 0.08, -0.33, hip + 0.02), legs, outline=0.005, coll=coll))
         else:
-            parts.append(capsule(f"{name}_leg{sx}", 0.065, 0.72, (sx * 0.085, 0, hip), legs, outline=0.005, coll=coll, r2=0.055))
+            parts.append(capsule(f"{name}_leg{sx}", 0.065, 0.72, (sx * 0.085, 0, hip), None if lmat else legs, mat=lmat, outline=0.005, coll=coll, r2=0.055))
             parts.append(box(f"{name}_shoe{sx}", (0.09, 0.17, 0.06), (sx * 0.085, -0.03, 0.03), "#111114", bevel=0.02, outline=0.004, coll=coll))
             if outfit:  # black canvas high-tops on white soles
                 parts.append(box(f"{name}_sole{sx}", (0.095, 0.18, 0.022), (sx * 0.085, -0.03, 0.011), "#F2EFE6", bevel=0.008, outline=0.003, coll=coll))
@@ -576,7 +581,9 @@ def runway(coll, opts):
         sx = 1 if i % 2 else -1
         x = sx * (1.25 + (i // 2) * 0.42) + rnd.uniform(-0.06, 0.06)
         person(coll, f"photog{i}", x, -L / 2 + 0.2 - (i // 2 % 2) * 0.4, yaw=180 + sx * 25, seed=500 + i, prop="camera", top="#141418")
-    if opts.get("rack") == "virginia_creeper" or opts.get("show"):
+    if opts.get("rack") == "number_nine_tribal":
+        _runway_show(coll, rnd, L, looks=N9_LOOKS)
+    elif opts.get("rack") == "virginia_creeper" or opts.get("show"):
         _runway_show(coll, rnd, L)
     # lighting truss over the catwalk with spots raking it
     for sx in (1, -1):
@@ -597,13 +604,26 @@ def runway(coll, opts):
     }
 
 
-def _runway_show(coll, rnd, L):
-    """A live show: models in AW02-style looks walk out and back in two lanes, flashes pop, phones are up."""
-    looks = [("puffer", "#0E0E11"), (None, "#6E2230"), ("puffer", "#0E0E11"), (None, "#7A2238"), (None, "#8C7F55"), ("puffer", "#1A1A1D")]
+def _n9(img):
+    return P._logo_img(img)
+
+
+# AW04 tribal heart camo looks: (outfit, top colour, top print, leg print)
+N9_LOOKS = [("plain", "#151517", "n9-tribal-black", None), ("plain", "#C9B88F", "n9-tribal-tan", "n9-tribal-tan"),
+            ("plain", "#151517", None, "n9-tribal-black"), ("plain", "#151517", "n9-tribal-grey", "n9-tribal-black"),
+            ("plain", "#C9B88F", "n9-tribal-tan", None), ("plain", "#3A4030", "n9-tribal-green", "n9-tribal-tan")]
+
+
+def _runway_show(coll, rnd, L, looks=None):
+    """A live show: models walk out and back in two lanes, flashes pop, phones are up."""
+    looks = looks or [("puffer", "#0E0E11"), (None, "#6E2230"), ("puffer", "#0E0E11"), (None, "#7A2238"), (None, "#8C7F55"), ("puffer", "#1A1A1D")]
     top_y, turn_y = L / 2 - 0.4, 2.6  # models stay upstage so the host can own the front of the catwalk
     cycle = 300
-    for i, (out, col) in enumerate(looks):
-        m = person(coll, f"runway_model{i}", 0, top_y, yaw=0, seed=3000 + i, top=col, outfit=out or "plain")
+    for i, look in enumerate(looks):
+        out, col = look[0], look[1]
+        tp, lp = (look[2], look[3]) if len(look) > 2 else (None, None)
+        m = person(coll, f"runway_model{i}", 0, top_y, yaw=0, seed=3000 + i, top=col, outfit=out or "plain",
+                   top_print=_n9(tp) if tp else None, leg_print=_n9(lp) if lp else None)
         off = i * cycle // len(looks)
         for f, y, x, yaw in ((0, top_y, -0.32, 0), (cycle * 0.45, turn_y, -0.32, 0), (cycle * 0.5, turn_y, 0.32, 180), (cycle * 0.95, top_y, 0.32, 180), (cycle, top_y, -0.32, 0)):
             fr = f - off
@@ -729,7 +749,7 @@ def boutique(coll, opts):
     for side, x in (("L", -w / 2 + 0.45), ("R", w / 2 - 0.45)):
         for j, y in enumerate((1.4, -0.2)):
             _place(P.clothes_rack(f"rail{side}{j}", coll=coll, seed=(31 if side == "L" else 37) + j,
-                                  items=P.RACK_VC if opts.get("rack") == "virginia_creeper" else None), x, y, 0, 90)
+                                  items={"virginia_creeper": P.RACK_VC, "number_nine_tribal": P.RACK_N9}.get(opts.get("rack"))), x, y, 0, 90)
         box(f"rail_light{side}", (0.06, 2.4, 0.03), (x + (0.25 if side == "L" else -0.25), 0.6, 2.2), None, mat=toon("#FFF6E8", emission=3.0, name="cove"), bevel=0, outline=0, coll=coll)
     pr["rack"] = bpy.data.objects["railL0"]
     # plinths with boots, a folded denim table, a leather bench
@@ -737,6 +757,8 @@ def boutique(coll, opts):
         box(f"plinth{i}", (0.45, 0.45, ph), (x, y, ph / 2), "#F2F0EB", bevel=0.005, outline=0.003, coll=coll)
         if opts.get("rack") == "virginia_creeper":
             _place(P.hightops(f"plinth_shoes{i}", coll=coll), x, y, ph, 20 - i * 15)
+        elif opts.get("rack") == "number_nine_tribal":
+            _place(P.n9_slipons(f"plinth_shoes{i}", coll=coll), x, y, ph, 20 - i * 15)
         else:
             _place(P.chelsea_boots(f"plinth_boots{i}", coll=coll, label_light=opts.get("sign_light")), x, y, ph, 20 - i * 15)
     pr["table"] = _place(P.table("table", "#141417", coll=coll, w=1.4, d=0.7, h=0.75, round_top=False), 1.2, -0.2)
@@ -763,6 +785,212 @@ def boutique(coll, opts):
         "seats": {"bench": (-1.3, -1.2, 0)}, "props": pr,
         "camera": {"wide": (0.2, -4.2, 1.7), "target": (0, 0.6, 1.1)},
     }
+
+
+
+def _print_mat(img, base="#2A2B30", k=1.0):
+    path = P._logo_img(img)
+    return toon(base, pattern="img:" + path + f"|{k}", rough=0.8, name=f"print_{img}_{k}") if path else toon(base, pattern="fleece")
+
+
+def _folded(coll, name, mat, loc, yaw=0.0, n=1):
+    """A neat stack of folded printed sweats/tees."""
+    for j in range(n):
+        o = box(f"{name}_{j}", (0.32, 0.26, 0.06), (loc[0], loc[1], loc[2] + 0.03 + j * 0.062), None, mat=mat, bevel=0.022, outline=0.003, coll=coll)
+        o.rotation_euler = (0, 0, math.radians(yaw + (j % 2) * 3 - 1))
+
+
+def archive_store(coll, opts):
+    """Small archive boutique (after a real-shop look): whitewashed brick, a black built-in wall unit with
+    warm-lit cubbies and tall hanging niches, a white display table on pale parquet, framed print, recessed spots."""
+    rnd = random.Random(opts.get("seed", 41))
+    w, d, h = 6.4, 6.0, 3.2
+    brick = toon("#E9E4DB", pattern="bricks", scale=1.2, rough=0.85)
+    ext = 5.0
+    D = d + ext
+    yc = d / 2 - D / 2
+    plane("floor", w, D, (0, yc, 0), mat=toon("#DCCBAE", pattern="planks", scale=1.6, rough=0.45), coll=coll)
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=brick, coll=coll)
+    plane("wall_left", D, h, (-w / 2, yc, h / 2), (math.pi / 2, 0, math.pi / 2), mat=toon("#F2EFEA", pattern="paint", contrast=0.1), coll=coll)
+    plane("wall_right", D, h, (w / 2, yc, h / 2), (math.pi / 2, 0, -math.pi / 2), mat=brick, coll=coll)
+    plane("ceiling", w, D, (0, yc, h), (math.pi, 0, 0), mat=toon("#F4F2EE", pattern="plaster"), coll=coll)
+    _LAST_ROOM.clear()
+    _LAST_ROOM.update({"bounds": (-w / 2 + 0.25, w / 2 - 0.25, -d / 2 - 2.5, d / 2 - 0.4, h - 0.2)})
+    box("crown", (w, 0.12, 0.1), (0, d / 2 - 0.06, h - 0.05), "#F4F2EE", bevel=0.01, outline=0, coll=coll)
+    # ---- the black wall unit
+    black = toon("#121214", rough=0.35, name="unit_black")
+    glow = toon("#E8B878", emission=0.55, name="cubby_glow")
+    UW, UH, UD = 4.6, 2.55, 0.5
+    uy = d / 2 - UD / 2 - 0.02
+    box("unit_back", (UW, 0.04, UH), (0, d / 2 - 0.04, UH / 2), None, mat=black, bevel=0, outline=0, coll=coll)
+    box("unit_base", (UW, UD, 0.34), (0, uy, 0.17), None, mat=black, bevel=0.005, outline=0.003, coll=coll)
+    for i in range(4):  # drawers with pulls
+        x = -UW / 2 + (i + 0.5) * UW / 4
+        box(f"drawer{i}", (UW / 4 - 0.04, 0.02, 0.26), (x, uy - UD / 2 - 0.005, 0.17), None, mat=black, bevel=0.004, outline=0.003, coll=coll)
+        box(f"pull{i}", (0.18, 0.02, 0.015), (x, uy - UD / 2 - 0.02, 0.2), None, mat=toon("#B9BCC4", metallic=0.8, rough=0.3, name="pull_metal"), bevel=0.003, outline=0, coll=coll)
+    cols = 5
+    cw = UW / cols
+    xs = [-UW / 2 + (i + 0.5) * cw for i in range(cols)]
+    # verticals
+    for i in range(cols + 1):
+        box(f"unit_v{i}", (0.05, UD, UH - 0.34), (-UW / 2 + i * cw, uy, 0.34 + (UH - 0.34) / 2), None, mat=black, bevel=0.004, outline=0.003, coll=coll)
+    box("unit_top", (UW + 0.06, UD + 0.02, 0.08), (0, uy, UH), None, mat=black, bevel=0.006, outline=0.003, coll=coll)
+    # rows: lower cubbies (0.34-0.9), tall niche (0.9-2.0) in cols 1..3, upper cubbies (2.0-2.5); outer cols get shelves all the way
+    shelves_outer = [0.34, 0.9, 1.45, 2.0, UH - 0.04]
+    shelves_mid = [0.34, 0.9, 2.0, UH - 0.04]
+    items = ["n9hoodie_black", "n9ls_grey", "n9cargo", "n9hoodie_tan", "n9ls_green"]
+    for ci, x in enumerate(xs):
+        zs = shelves_mid if ci in (1, 2, 3) else shelves_outer
+        for zi, z in enumerate(zs[:-1]):
+            top = zs[zi + 1]
+            box(f"shelf{ci}_{zi}", (cw - 0.05, UD, 0.035), (x, uy, z), None, mat=black, bevel=0.003, outline=0, coll=coll)
+            # warm backlight panel + top LED strip in every opening
+            plane(f"backlight{ci}_{zi}", cw - 0.1, top - z - 0.06, (x, d / 2 - 0.065, (z + top) / 2), (math.pi / 2, 0, 0), mat=glow, coll=coll)
+            box(f"led{ci}_{zi}", (cw - 0.1, 0.02, 0.012), (x, uy - UD / 2 + 0.05, top - 0.03), None, mat=toon("#FFE2B0", emission=2.0, name="led_warm"), bevel=0, outline=0, coll=coll)
+            zz = z + 0.02
+            tall = (top - z) > 0.8
+            if tall:  # a hanging piece in each tall niche
+                kind = items[ci % len(items)]
+                rail = cylinder(f"rail{ci}", 0.01, cw - 0.12, (x, uy, top - 0.1), "#B9BCC4", rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+                if kind == "n9cargo":
+                    g = P.n9_cargo(f"niche{ci}", coll=coll)
+                elif kind.startswith("n9hoodie"):
+                    g = P.n9_hoodie(f"niche{ci}", kind.split("_")[1], coll=coll)
+                else:
+                    g = P.n9_longsleeve(f"niche{ci}", kind.split("_")[1], coll=coll)
+                g["prop"] = False
+                g.scale = (0.92, 0.92, 0.92)
+                _place(g, x, uy, top - 0.1 - g["hook_z"] * 0.92, 0)
+                continue
+            # small cubbies: folded camo, slip-ons, caps, a tote, boxes
+            pick = (ci * 3 + zi) % 6
+            if pick == 0:
+                _folded(coll, f"fold{ci}{zi}", _print_mat(["n9-tribal-black", "n9-tribal-tan", "n9-tribal-grey"][ci % 3], k=1.6), (x, uy - 0.02, zz), 0, n=2)
+            elif pick == 1:
+                _place(P.n9_slipons(f"cubby_shoes{ci}{zi}", coll=coll), x, uy - 0.03, zz, 15)
+            elif pick == 2:
+                for j in range(2):
+                    c = sphere(f"cap{ci}{zi}{j}", 0.085, (x - 0.12 + j * 0.24, uy - 0.02, zz), (1, 1.1, 0.6), None, mat=_print_mat("n9-tribal-tan" if j else "n9-tribal-black", k=2.0), outline=0.003, coll=coll)
+                    box(f"brim{ci}{zi}{j}", (0.13, 0.1, 0.012), (x - 0.12 + j * 0.24, uy - 0.13, zz + 0.01), "#151517", bevel=0.01, outline=0.002, coll=coll)
+            elif pick == 3:
+                _place(P.shoebox(f"box{ci}{zi}", "#141416", "#0E0E10", coll=coll), x, uy, zz, 0)
+                _place(P.shoebox(f"box{ci}{zi}b", "#141416", "#0E0E10", coll=coll), x, uy, zz + 0.13, 4)
+            elif pick == 4:
+                _folded(coll, f"fold{ci}{zi}", _print_mat("n9-tribal-green", base="#4A5030", k=1.6), (x, uy - 0.02, zz), 0, n=3)
+            else:
+                _place(P.shopping_bag(f"tote{ci}{zi}", "#EDE9E0", coll=coll), x, uy - 0.02, zz, 0)
+    # ---- framed print on the white wall + the logo on the brick above the unit
+    pr = {}
+    box("frame", (0.04, 0.9, 1.15), (-w / 2 + 0.03, 0.9, 1.7), "#141416", bevel=0.01, outline=0.004, coll=coll)
+    plane("frame_mat", 0.78, 1.02, (-w / 2 + 0.055, 0.9, 1.7), (math.pi / 2, 0, -math.pi / 2), mat=_print_mat("n9-tribal-black", k=1.0), coll=coll)
+    img = opts.get("sign_dark")
+    if img:
+        o = P.image_panel("wall_logo", img, width=1.6, loc=(0, d / 2 - 0.02, UH + 0.32), emission=0.0, coll=coll)
+        pr["sign"] = o
+    # ---- white display table with folded camo and slip-ons, a woven basket
+    tbl = toon("#F4F2EE", rough=0.4, name="table_white")
+    box("disp_table", (1.5, 0.75, 0.78), (1.35, 0.4, 0.39), None, mat=tbl, bevel=0.01, outline=0.004, coll=coll)
+    _folded(coll, "tbl_fold_a", _print_mat("n9-tribal-black", k=1.6), (1.0, 0.4, 0.78), 8, n=3)
+    _folded(coll, "tbl_fold_b", _print_mat("n9-tribal-tan", base="#C9B88F", k=1.6), (1.5, 0.45, 0.78), -6, n=2)
+    _place(P.n9_slipons("tbl_shoes", coll=coll), 1.85, 0.35, 0.78, -25)
+    cylinder("basket", 0.3, 0.32, (-1.9, 1.7, 0.16), None, mat=toon("#3B2E22", pattern="canvas", scale=2.5), r2=0.24, outline=0.004, coll=coll)
+    for j in range(2):
+        sphere(f"basket_cap{j}", 0.1, (-1.95 + j * 0.12, 1.7, 0.36), (1, 1.1, 0.6), None, mat=_print_mat("n9-tribal-black", k=2.0), outline=0.003, coll=coll)
+    _place(P.plant("plant", coll=coll, size=1.3, seed=17), w / 2 - 0.45, d / 2 - 0.45)
+    # recessed downlights + accent spots on the unit
+    for i in range(3):
+        for j in range(2):
+            cylinder(f"downlight{i}{j}", 0.07, 0.01, (-2 + i * 2, -0.6 + j * 1.8, h - 0.005), None, mat=toon("#FFFFFF", emission=6.0, name="downlight"), outline=0, coll=coll)
+    for x in xs:
+        _spot(coll, f"unit_spot{x:.1f}", (x, uy - 1.3, h - 0.1), (x, uy, 1.3), energy=220, color=(1.0, 0.92, 0.8), size_deg=34)
+    _interior_light((55, 0, 160), warmth="#FFF0DC", energy=1.1, tod="day")
+    return {
+        "marks": {"center": (0, -0.9, 0), "rack": (0, 1.9, 0), "table": (1.35, -0.25, 0), "plinth": (0.6, -0.2, 0),
+                  "left": (-1.0, -1.0, 15), "right": (1.0, -1.0, -15), "front": (0, -1.7, 0), "entrance": (-w / 2 + 0.6, -2.2, -90)},
+        "surfaces": {"table": (1.35, 0.4, 0.78), "floor": (0.4, -1.0, 0)},
+        "seats": {}, "props": pr,
+        "camera": {"wide": (0.2, -4.4, 1.7), "target": (0, 0.8, 1.2)},
+    }
+
+
+def dark_runway(coll, opts):
+    """An intimate, pitch-dark show space (mid-2000s Paris): a narrow pale concrete catwalk at floor level,
+    guests packed shoulder to shoulder right along both edges, one hard white spot raking down the runway
+    from high up stage-right, a faint beam in the haze, models walking out of the dark."""
+    rnd = random.Random(opts.get("seed", 13))
+    w, d, h = 12.0, 18.0, 8.0
+    plane("floor", w + 10, d + 10, (0, 0, 0), mat=toon("#0A0A0C", rough=0.9), coll=coll)
+    plane("back_wall", w + 10, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=toon("#050506", rough=1.0), coll=coll)
+    for sx in (1, -1):
+        plane(f"side_wall{sx}", d + 10, h, (sx * (w / 2 + 2), 0, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=toon("#060607", rough=1.0), coll=coll)
+    L = d - 2.0
+    cw = 1.5
+    plane("catwalk", cw, L, (0, 0.5, 0.006), mat=toon("#5E5C59", pattern="concrete", scale=0.8, rough=0.6, name="catwalk_concrete"), coll=coll)
+    for sx in (1, -1):
+        box(f"edge{sx}", (0.03, L, 0.012), (sx * cw / 2, 0.5, 0.006), "#2A2A2C", bevel=0, outline=0, coll=coll)
+    # guests: three tight rows each side, the first row's knees almost on the catwalk
+    k = 0
+    for sx in (1, -1):
+        for row in range(3):
+            x = sx * (cw / 2 + 0.45 + row * 0.62)
+            bh = 0.42 + row * 0.28
+            box(f"bench{sx}{row}", (0.5, L - 1.0, bh), (x, 0.3, bh / 2), "#0E0E10", bevel=0.01, outline=0, coll=coll)
+            y = -L / 2 + 0.8
+            while y < L / 2 - 1.2:
+                person(coll, f"guest{k}", x, y, yaw=-sx * 90, seated=True, seed=rnd.randint(0, 9999),
+                       top=rnd.choice(["#141418", "#1E1E24", "#2B2B33", "#3A3226", "#22262E", "#4A4038"]))
+                bpy.data.objects[f"guest{k}"].location.z = row * 0.28
+                y += rnd.uniform(0.46, 0.6)
+                k += 1
+    pr = {}
+    img = opts.get("sign_light")
+    if img:  # barely-there logo far upstage, lit only by spill
+        pr["sign"] = P.image_panel("far_logo", img, width=1.4, loc=(0, d / 2 - 0.2, 3.2), emission=0.25, coll=coll)
+    if opts.get("rack") == "number_nine_tribal":
+        _runway_show(coll, rnd, L, looks=N9_LOOKS)
+    # the one hard key light, high stage-right, raking down the catwalk toward the audience end
+    key_at = (3.2, L / 2 - 1.0, h - 0.6)
+    _spot(coll, "hard_key", key_at, (0, 0.5, 0.8), energy=2600, color=(0.96, 0.98, 1.0), size_deg=20, blend=0.15)
+    # a second hard spot from the front-right picks out whoever is at the front of the catwalk
+    _spot(coll, "hard_key2", (2.4, -L / 2 - 1.5, h - 1.5), (0, -2.6, 1.0), energy=1800, color=(0.96, 0.98, 1.0), size_deg=16, blend=0.3)
+    lights(sky="#020203", ambient=0.04, sun_color="#AFC0FF", sun_energy=0.12, sun_angle=(60, 0, 20), fill=False)
+    area_light("audience_spill", (0, -L / 2 - 2.5, 2.6), energy=420, size=4, color="#C8CCD8", rot=(math.radians(70), 0, 0))
+    return {
+        "marks": {"center": (0, -1.0, 0), "runway_start": (0, L / 2 - 0.8, 0), "runway_mid": (0, 1.2, 0), "runway_end": (0, -L / 2 + 1.4, 0),
+                  "back": (0, 3.0, 0), "front": (0, -2.6, 0), "left": (-0.35, 0.2, 10), "right": (0.35, 0.2, -10),
+                  "entrance": (0, L / 2 - 0.4, 0), "exit": (0, L / 2 - 0.4, 180)},
+        "surfaces": {"floor": (0.4, -1.0, 0)}, "seats": {}, "props": pr,
+        "camera": {"wide": (0, -L / 2 - 1.0, 1.6), "target": (0, 2.0, 1.2)},
+    }
+
+
+def _beam_mat():
+    """Faint additive light shaft (haze in the spot)."""
+    m = bpy.data.materials.new("beam_haze")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.9, 0.93, 1.0, 1)
+    em.inputs["Strength"].default_value = 0.35
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    add = nt.nodes.new("ShaderNodeAddShader")
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(em.outputs[0], add.inputs[0])
+    nt.links.new(tr.outputs[0], add.inputs[1])
+    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(add.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    m.use_backface_culling = False
+    m.diffuse_color = (0.1, 0.1, 0.12, 0.05)
+    return m
 
 
 
@@ -914,6 +1142,7 @@ BUILD = {
     "bedroom": bedroom, "living_room": living_room, "doorstep": doorstep, "street": street,
     "warehouse": warehouse, "qc_station": lambda c, o: warehouse(c, o, qc=True), "store": store,
     "cafe": cafe, "office": office, "studio": studio, "runway": runway, "gig": gig, "boutique": boutique, "wild": wild,
+    "archive_store": archive_store, "dark_runway": dark_runway,
 }
 
 

@@ -1,0 +1,632 @@
+{
+  "topic": "Fit breakdown: Number (N)ine AW04 'Give Peace a Chance' tribal heart camo",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "ace": {
+      "top": "hoodie",
+      "topColor": "#0E0E10",
+      "topPrint": "n9-tribal-black",
+      "accentColor": "#E8E4DA",
+      "bottom": "sticks",
+      "bottomColor": "#141416",
+      "shoes": "hightops",
+      "shoeColor": "#141416",
+      "shoeColor2": "#141416",
+      "soleColor": "#F2EFE6"
+    }
+  },
+  "cast": [
+    "ace"
+  ],
+  "title": "The camo that was secretly a protest",
+  "logline": "Ace, in a Number (N)ine tribal camo hoodie, reveals what Takahiro Miyashita hid in the AW04 'Give Peace a Chance' camo: hearts, on military clothes, in Number Nine's first Paris show.",
+  "acts": {
+    "beginning": "Number Nine hid something in this camo. Who Miyashita was.",
+    "middle": "Rock-named collections, the Paris debut, Give Peace a Chance, the military pieces, the hidden hearts, the anti-war finale, everything printed.",
+    "end": "The comeback and the originals, comment prompt, then the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "NUMBER NINE'S HIDDEN CAMO",
+  "thumbnailText": "NUMBER (N)INE AW04",
+  "cta": "Want Number Nine tribal? My finds are in my bio.",
+  "caption": "the number (n)ine camo that was secretly a protest. my finds are in my bio",
+  "hashtags": [
+    "numbernine",
+    "archivefashion",
+    "takahiromiyashita",
+    "fashionhistory",
+    "tribalcamo"
+  ],
+  "musicPrompt": "moody grunge rock, slow heavy drums",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "In a small Number Nine archive store, whitewashed brick and a black wall unit with lit cubbies of tribal camo pieces, Ace leans in toward a tan tribal camo hoodie on a stand, then turns to camera.",
+      "transitionIn": "cut",
+      "sfx": "file:boom",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Number Nine hid something in this camo. And most people wearing it have no idea.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "signage": "Number Nine",
+        "dressing": "number_nine_tribal",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [
+          {
+            "id": "hoodie1",
+            "type": "n9_hoodie_tan",
+            "at": "left",
+            "label": "Number Nine"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "lean_in",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "ace",
+            "action": "cross_arms",
+            "t0": 0.55,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "In a cosy bedroom full of records and posters, Ace thinks back, then looks around.",
+      "transitionIn": "fade",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Takahiro Miyashita. A former buyer at Nepenthes in Tokyo who started Number Nine in the nineties.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "evening",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "thinking"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "think",
+            "t0": 0,
+            "t1": 0.55
+          },
+          {
+            "actor": "ace",
+            "action": "look_around",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "dolly_right",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "At a packed rock gig, Ace nods along in the crowd while the band plays.",
+      "transitionIn": "whip",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "He named every collection after rock music. Nirvana, the Beatles, Bob Dylan.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "gig",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "excited"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "ace",
+            "action": "dance",
+            "t0": 0.55,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "handheld",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "On a city street at night, Ace walks toward camera, looking around, on his way to the show.",
+      "transitionIn": "cut",
+      "sfx": "file:riser",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "In two thousand four, he took Number Nine to Paris for the first time.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "street",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "left",
+            "emotion": "determined"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "center"
+          },
+          {
+            "actor": "ace",
+            "action": "look_around",
+            "t0": 0.62,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "follow",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The dark Give Peace a Chance show: a narrow concrete catwalk, guests packed along both edges, one hard white spot raking down from high up, tribal camo models walking out of the dark behind Ace, hands on hips.",
+      "transitionIn": "whip",
+      "sfx": "file:boom",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "And he called that show Give Peace a Chance. After John Lennon's anti-war song.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "dark_runway",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "signage": "Number Nine",
+        "dressing": "number_nine_tribal",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "front",
+            "emotion": "proud"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "hands_on_hips",
+            "t0": 0.05,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "establishing",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Ace walks down the catwalk as models in tribal camo hoodies and cargos pass behind him, then points back at them.",
+      "transitionIn": "cut",
+      "sfx": "file:riser",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "It was full of military clothes. Cargo pants, parkas, bombers, all in a dark tribal camo.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "dark_runway",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "signage": "Number Nine",
+        "dressing": "number_nine_tribal",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "runway_mid",
+            "emotion": "excited"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "front"
+          },
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0.65,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "follow",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Back in the store, Ace holds the grey tribal hoodie right up to camera to show the hearts in the camo.",
+      "transitionIn": "cut",
+      "sfx": "file:pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Now look closer. Inside the camo are hearts. War clothes, covered in love.",
+          "emotion": "love"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "signage": "Number Nine",
+        "dressing": "number_nine_tribal",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "love",
+            "holding": "hoodie2"
+          }
+        ],
+        "props": [
+          {
+            "id": "hoodie2",
+            "type": "n9_hoodie",
+            "at": "ace"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 1,
+            "prop": "hoodie2"
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "At the end of the catwalk, Ace crosses his arms and nods as the finale models walk out.",
+      "transitionIn": "whip",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "And the finale? T-shirts with slogans against the war and the Bush government.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "dark_runway",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "signage": "Number Nine",
+        "dressing": "number_nine_tribal",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "front",
+            "emotion": "determined"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "cross_arms",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.65,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "low_angle",
+          "move": "tilt_up",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "In the store by the display table, with tribal slip-ons on it, Ace holds up the black tribal camo shorts.",
+      "transitionIn": "cut",
+      "sfx": "file:check",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "It went on everything. Hoodies, cargos, shorts, even slip-ons.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "signage": "Number Nine",
+        "dressing": "number_nine_tribal",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "table",
+            "emotion": "happy",
+            "holding": "shorts1"
+          }
+        ],
+        "props": [
+          {
+            "id": "shorts1",
+            "type": "n9_shorts",
+            "at": "ace"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 1,
+            "prop": "shorts1"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_left",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "On the city street in the evening, Ace shrugs, then nods.",
+      "transitionIn": "fade",
+      "sfx": "file:swoosh",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Number Nine brought the pattern back years later. Collectors still chase the oh-four originals.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "street",
+        "timeOfDay": "evening",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "shrug",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "ace",
+            "action": "nod",
+            "t0": 0.55,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "On an olive-green studio backdrop, Ace points straight at the viewer.",
+      "transitionIn": "cut",
+      "sfx": "file:pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Did you ever spot the hearts? Be honest in the comments.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "studio",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "ace",
+            "action": "laugh",
+            "t0": 0.65,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "zoom_punch",
+          "subjects": [
+            "ace"
+          ]
+        },
+        "dressing": "number_nine_tribal"
+      }
+    },
+    {
+      "act": "end",
+      "description": "In the store, Ace holds up the tan tribal camo cargo trousers, then gives a thumbs up.",
+      "transitionIn": "cut",
+      "sfx": "file:pop",
+      "lines": [
+        {
+          "speaker": "ace",
+          "text": "Want Number Nine tribal? My finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "signage": "Number Nine",
+        "dressing": "number_nine_tribal",
+        "actors": [
+          {
+            "id": "ace",
+            "mark": "center",
+            "emotion": "happy",
+            "holding": "cargo1"
+          }
+        ],
+        "props": [
+          {
+            "id": "cargo1",
+            "type": "n9_cargo",
+            "at": "ace"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "ace",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 0.6,
+            "prop": "cargo1"
+          },
+          {
+            "actor": "ace",
+            "action": "thumbs_up",
+            "t0": 0.65,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "ace"
+          ]
+        }
+      }
+    }
+  ]
+}

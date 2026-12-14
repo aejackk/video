@@ -298,12 +298,13 @@ export async function buildSceneJob(p: Project, sceneIdx: number, opts: { mode: 
   const dur = span.duration;
   const castSpecs: Record<string, unknown> = {};
   for (const a of stage.actors) {
-    // per-video wardrobe; a topGraphic name resolves to data/brand/logos/<name>.png
+    // per-video wardrobe; image names (chest graphic, all-over prints) resolve to data/brand/logos/<name>.png
     const w = { ...(p.script!.wardrobe?.[a.id] ?? {}) };
-    if (typeof w.topGraphic === "string") {
-      const g = path.join(DATA_DIR, "brand", "logos", `${w.topGraphic}.png`);
-      if (fs.existsSync(g)) w.topGraphic = g;
-      else delete w.topGraphic;
+    for (const k of ["topGraphic", "topPrint", "bottomPrint"]) {
+      if (typeof w[k] !== "string") continue;
+      const g = path.join(DATA_DIR, "brand", "logos", `${w[k]}.png`);
+      if (fs.existsSync(g)) w[k] = g;
+      else delete w[k];
     }
     castSpecs[a.id] = { ...characterSpec(cast.find((c) => c.id === a.id)), ...w };
   }

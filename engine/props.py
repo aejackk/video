@@ -14,7 +14,8 @@ from mathutils import Vector
 from common import box, cylinder, image_mat, plane, sphere, toon, torus, cone, capsule
 
 PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "jeans_hanging", "jeans_folded",
-              "chelsea_boots", "leather_jacket", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "hightops", "vc_crewneck", "vc_hoodie", "vc_raglan_tee", "shopping_bag", "phone",
+              "chelsea_boots", "leather_jacket", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "hightops", "vc_crewneck", "vc_hoodie", "vc_raglan_tee",
+              "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo", "n9_slipons", "shopping_bag", "phone",
               "laptop", "desk", "chair", "office_chair", "stool", "bookshelf", "bed", "sofa", "coffee_table", "rug", "plant",
               "lamp", "floor_lamp", "window", "door", "poster", "sign", "logo_sign", "monitor", "keyboard", "mug", "clothes_rack",
               "shelf_boxes", "pallet", "conveyor", "scale", "ring_light", "camera_tripod", "counter", "mirror", "tv",
@@ -353,7 +354,8 @@ def leather_jacket(name="leather_jacket", color="#17171C", coll=None, label_dark
     return r
 
 
-HANGING = {"jeans_hanging", "leather_jacket", "jacket_hanger", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "vc_crewneck", "vc_hoodie", "vc_raglan_tee"}
+HANGING = {"jeans_hanging", "leather_jacket", "jacket_hanger", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "vc_crewneck", "vc_hoodie", "vc_raglan_tee",
+           "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo"}
 
 
 def hook_height(root):
@@ -789,11 +791,15 @@ def _vc_print(dark=False):
     return os.path.normpath(p) if os.path.exists(p) else None
 
 
-def _top(name, coll, body_col, sleeve_col, hook, length, sleeve_len, label_dark, label_light, print_w, print_x=0.0, print_dark=False, hood=False, vneck=False, pocket=False):
-    """Shared sweatshirt / hoodie / raglan tee body on a hanger, with the AW02 arch print on the chest."""
+def _top(name, coll, body_col, sleeve_col, hook, length, sleeve_len, label_dark, label_light, print_w, print_x=0.0, print_dark=False, hood=False, vneck=False, pocket=False, allover=None):
+    """Shared sweatshirt / hoodie / raglan tee body on a hanger, with the AW02 arch print on the chest
+    (or, with allover=<image>, an all-over printed fabric and no chest print)."""
     r = _root(name, coll)
-    fab = toon(body_col, pattern="fleece", rough=0.85, name=f"jersey_{body_col}")
-    slv = toon(sleeve_col, pattern="fleece", rough=0.85, name=f"jersey_{sleeve_col}")
+    if allover:
+        fab = slv = toon(body_col, pattern="img:" + allover, rough=0.8, name=f"print_{allover}")
+    else:
+        fab = toon(body_col, pattern="fleece", rough=0.85, name=f"jersey_{body_col}")
+        slv = toon(sleeve_col, pattern="fleece", rough=0.85, name=f"jersey_{sleeve_col}")
     rib = toon(_shade(body_col, 0.82), pattern="fleece", rough=0.9, name=f"rib_{body_col}")
     parts = _hanger(name, hook, 0.42, coll)
     top = hook - 0.08
@@ -817,7 +823,7 @@ def _top(name, coll, body_col, sleeve_col, hook, length, sleeve_len, label_dark,
         parts.append(v)
     if pocket:
         parts.append(box(f"{name}_pocket", (0.3, 0.01, 0.15), (0, -0.054, top - length + 0.14), None, mat=fab, bevel=0.03, outline=0.003, coll=coll))
-    art = _vc_print(print_dark)
+    art = None if allover else _vc_print(print_dark)
     if art:
         parts.append(image_panel(f"{name}_print", art, width=print_w, loc=(print_x, -0.0525, top - 0.1 - print_w * 0.38), emission=0.85, coll=coll))
     _labels(name, parts, coll, label_dark, label_light, (0.22, -0.03, top + 0.02), (0, -0.052, top - 0.035))
@@ -943,6 +949,87 @@ def hightops(name="hightops", color="#141416", coll=None, label_dark=None, label
     return r
 
 
+def _logo_img(name):
+    import os
+    p = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "brand", "logos", name + ".png"))
+    return p if os.path.exists(p) else None
+
+
+N9_PRINT = {"black": ("n9-tribal-black", "#2A2B30", "#0E0E10"), "grey": ("n9-tribal-grey", "#3A3A3E", "#151517"), "tan": ("n9-tribal-tan", "#C8B48C", "#C9B88F"), "green": ("n9-tribal-green", "#8A6A40", "#3A4030")}
+
+
+def n9_hoodie(name="n9_hoodie", colorway="black", coll=None, label_dark=None, label_light=None):
+    """Number (N)ine AW04 tribal heart camo pullover hoodie (grey/black or tan/brown)."""
+    img, base, rib = N9_PRINT.get(colorway, N9_PRINT["black"])
+    return _top(name, coll, rib, rib, 0.76, 0.6, 0.52, label_dark, label_light, 0, hood=True, pocket=True, allover=_logo_img(img))
+
+
+def n9_longsleeve(name="n9_longsleeve", colorway="grey", coll=None, label_dark=None, label_light=None):
+    """Number (N)ine tribal camo long-sleeve tee (grey/black, or the green-brown colourway)."""
+    img, base, rib = N9_PRINT.get(colorway, N9_PRINT["grey"])
+    return _top(name, coll, rib, rib, 0.72, 0.58, 0.5, label_dark, label_light, 0, allover=_logo_img(img))
+
+
+def _n9_trousers(name, coll, img, base, length, cargo, label_dark, label_light):
+    r = _root(name, coll)
+    path = _logo_img(img)
+    fab = toon(base, pattern="img:" + path, rough=0.75, name=f"print_{img}") if path else toon(base, pattern="canvas")
+    band = toon("#1A1A1C" if "black" in img or "grey" in img else "#B8A47C", pattern="fleece", rough=0.9)
+    parts = list(_clip_hanger(name, 1.08, 0.36, coll))
+    parts.append(box(f"{name}_waist", (0.37, 0.11, 0.06), (0, 0, 1.0), None, mat=band if not cargo else fab, bevel=0.02, outline=0.004, coll=coll))
+    parts.append(box(f"{name}_seat", (0.37, 0.11, 0.2), (0, 0, 0.87), None, mat=fab, bevel=0.03, outline=0.004, coll=coll))
+    for sd in (-1, 1):
+        parts.append(cylinder(f"{name}_leg{sd}", 0.078, length, (sd * 0.092, 0, 0.78 - length / 2), None, mat=fab, r2=0.085 if not cargo else 0.07, outline=0.004, coll=coll))
+        if cargo:
+            parts.append(box(f"{name}_cargo{sd}", (0.1, 0.03, 0.12), (sd * 0.13, -0.05, 0.55), None, mat=fab, bevel=0.012, outline=0.003, coll=coll))
+            parts.append(box(f"{name}_flap{sd}", (0.1, 0.034, 0.03), (sd * 0.13, -0.052, 0.62), None, mat=fab, bevel=0.008, outline=0.003, coll=coll))
+            parts.append(box(f"{name}_strap{sd}", (0.05, 0.012, 0.025), (sd * 0.1, -0.075, 0.78 - length + 0.04), "#1A1A1C", bevel=0.004, outline=0, coll=coll))
+        else:
+            parts.append(torus(f"{name}_rawhem{sd}", 0.083, 0.006, (sd * 0.092, 0, 0.78 - length + 0.004), "#1A1A1C", coll=coll, outline=0))
+    if not cargo:
+        for sd in (-1, 1):
+            parts.append(cylinder(f"{name}_cord{sd}", 0.004, 0.1, (sd * 0.03, -0.06, 0.94), "#E8E4DA", outline=0, coll=coll))
+    _labels(name, parts, coll, label_dark, label_light, (0.17, -0.02, 1.08), (-0.1, -0.058, 1.0))
+    _own(r, *parts)
+    r["height"] = 1.17
+    r["hook_z"] = 1.135
+    return r
+
+
+def n9_shorts(name="n9_shorts", coll=None, label_dark=None, label_light=None):
+    """Number (N)ine tribal heart camo sweat shorts: grey/black, raw hems, drawcord."""
+    return _n9_trousers(name, coll, "n9-tribal-black", "#2A2A2E", 0.36, False, label_dark, label_light)
+
+
+def n9_cargo(name="n9_cargo", coll=None, label_dark=None, label_light=None):
+    """Number (N)ine AW04 tribal heart camo cargo trousers: tan/brown/black, bellows pockets, ankle straps."""
+    return _n9_trousers(name, coll, "n9-tribal-tan", "#C8B48C", 0.74, True, label_dark, label_light)
+
+
+def n9_slipons(name="n9_slipons", coll=None, label_dark=None, label_light=None):
+    """A pair of Number (N)ine tribal camo canvas slip-ons: dark print, white rubber sole, black foxing line."""
+    r = _root(name, coll)
+    path = _logo_img("n9-tribal-black")
+    can = toon("#1C1C20", pattern="img:" + path, rough=0.8, scale=2.2, name="print_n9_slipon") if path else toon("#1C1C20", pattern="canvas")
+    white = toon("#EEEAE0", rough=0.5, name="rubber_white")
+    parts = []
+    for sd in (-1, 1):
+        x = sd * 0.075
+        parts.append(box(f"{name}_sole{sd}", (0.1, 0.29, 0.035), (x, 0, 0.0175), None, mat=white, bevel=0.015, outline=0.004, coll=coll))
+        parts.append(box(f"{name}_stripe{sd}", (0.102, 0.292, 0.007), (x, 0, 0.03), "#141416", bevel=0.004, outline=0, coll=coll))
+        parts.append(box(f"{name}_upper{sd}", (0.09, 0.25, 0.06), (x, 0.005, 0.063), None, mat=can, bevel=0.028, outline=0.004, coll=coll))
+        parts.append(sphere(f"{name}_toe{sd}", 0.046, (x, -0.1, 0.045), (1, 1.15, 0.72), None, mat=can, outline=0.004, coll=coll, cut_below=-0.04))
+        parts.append(box(f"{name}_gore{sd}", (0.06, 0.08, 0.008), (x, -0.01, 0.094), "#141416", bevel=0.004, outline=0, coll=coll))
+        parts.append(box(f"{name}_insole{sd}", (0.07, 0.13, 0.006), (x, 0.06, 0.088), "#E8E4DA", bevel=0.003, outline=0, coll=coll))
+    _own(r, *parts)
+    r["height"] = 0.12
+    return r
+
+
+RACK_N9 = [("n9hoodie", "black"), ("n9cargo", None), ("n9ls", "grey"), ("n9hoodie", "tan"), ("n9shorts", None),
+           ("n9ls", "green"), ("n9hoodie", "black"), ("n9cargo", None), ("n9ls", "grey")]
+
+
 RACK_VC = [("puffer", "#0E0E11"), ("crew", "#6E2230"), ("hoodie", "#6B2328"), ("tee", "#7A2238"), ("bomber", "#8C7F55"),
            ("camo", None), ("crew", "#6E2230"), ("bondage", "#16161A"), ("puffer", "#0E0E11")]
 
@@ -968,7 +1055,15 @@ def clothes_rack(name="rack", coll=None, seed=5, colors=None, items=None):
     for i, (kind, col) in enumerate(items):
         if colors:
             col = colors[i % len(colors)]
-        if kind == "camo":
+        if kind == "n9hoodie":
+            g = n9_hoodie(f"{name}_{kind}{i}", col, coll=coll)
+        elif kind == "n9ls":
+            g = n9_longsleeve(f"{name}_{kind}{i}", col, coll=coll)
+        elif kind == "n9cargo":
+            g = n9_cargo(f"{name}_{kind}{i}", coll=coll)
+        elif kind == "n9shorts":
+            g = n9_shorts(f"{name}_{kind}{i}", coll=coll)
+        elif kind == "camo":
             g = camo_sweater(f"{name}_{kind}{i}", coll=coll, seed=seed + i)
         else:
             fn = {"jeans": jeans_hanging, "leather": leather_jacket, "puffer": puffer_jacket, "bomber": bomber_coat, "bondage": bondage_pants,
@@ -1175,6 +1270,13 @@ BUILDERS = {
     "vc_hoodie": lambda n, o, c: vc_hoodie(n, o.get("color", "#6B2328"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "vc_raglan_tee": lambda n, o, c: vc_raglan_tee(n, o.get("color", "#7A2238"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "hightops": lambda n, o, c: hightops(n, o.get("color", "#141416"), coll=c),
+    "n9_hoodie": lambda n, o, c: n9_hoodie(n, "black", coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "n9_hoodie_tan": lambda n, o, c: n9_hoodie(n, "tan", coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "n9_longsleeve": lambda n, o, c: n9_longsleeve(n, "grey", coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "n9_longsleeve_green": lambda n, o, c: n9_longsleeve(n, "green", coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "n9_shorts": lambda n, o, c: n9_shorts(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "n9_cargo": lambda n, o, c: n9_cargo(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    "n9_slipons": lambda n, o, c: n9_slipons(n, coll=c),
     "leather_jacket": lambda n, o, c: leather_jacket(n, o.get("color", "#17171C"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "shopping_bag": lambda n, o, c: shopping_bag(n, o.get("color", "#FF6A13"), o.get("logo"), coll=c),
     "phone": lambda n, o, c: phone(n, o.get("screen"), coll=c),

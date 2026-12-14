@@ -53,7 +53,8 @@ def configure(job):
 HAND_PROPS = {"phone": "R", "sneaker": "R", "hoodie_folded": "R", "shopping_bag": "R", "mug": "R", "glass": "R", "shoebox": "R",
               "package": "R", "package_small": "R", "jacket_hanger": "R", "jeans_hanging": "R", "jeans_folded": "R",
               "chelsea_boots": "R", "leather_jacket": "R", "puffer_jacket": "R", "bomber_coat": "R", "camo_sweater": "R",
-              "bondage_pants": "R", "hightops": "R", "vc_crewneck": "R", "vc_hoodie": "R", "vc_raglan_tee": "R"}
+              "bondage_pants": "R", "hightops": "R", "vc_crewneck": "R", "vc_hoodie": "R", "vc_raglan_tee": "R",
+              "n9_hoodie": "R", "n9_hoodie_tan": "R", "n9_longsleeve": "R", "n9_longsleeve_green": "R", "n9_shorts": "R", "n9_cargo": "R", "n9_slipons": "R"}
 
 
 def phone_in_hand():
@@ -62,7 +63,8 @@ def phone_in_hand():
 
 
 HOOK_Z = {"jeans_hanging": 1.135, "leather_jacket": 0.735, "jacket_hanger": 0.62, "puffer_jacket": 0.86, "bomber_coat": 1.02,
-          "camo_sweater": 0.7, "bondage_pants": 1.135, "vc_crewneck": 0.74, "vc_hoodie": 0.76, "vc_raglan_tee": 0.7}
+          "camo_sweater": 0.7, "bondage_pants": 1.135, "vc_crewneck": 0.74, "vc_hoodie": 0.76, "vc_raglan_tee": 0.7,
+          "n9_hoodie": 0.76, "n9_hoodie_tan": 0.76, "n9_longsleeve": 0.72, "n9_longsleeve_green": 0.72, "n9_shorts": 1.135, "n9_cargo": 1.135}
 
 
 def item_in_hand(kind):

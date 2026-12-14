@@ -96,6 +96,7 @@
   "bottom": "sticks",
   "bottomColor": "#2E3A59",
   "bottomPattern": "",
+  "bottomPrint": "",
   "browColor": "",
   "eyeStyle": "dot",
   "gearColor": "#1F1F27",
@@ -119,7 +120,8 @@
   "topColor": "#4F7A3A",
   "topColor2": "",
   "topGraphic": "",
-  "topPattern": ""
+  "topPattern": "",
+  "topPrint": ""
  },
  "emotions": [
   "neutral",
@@ -234,6 +236,13 @@
   "mirror",
   "monitor",
   "mug",
+  "n9_cargo",
+  "n9_hoodie",
+  "n9_hoodie_tan",
+  "n9_longsleeve",
+  "n9_longsleeve_green",
+  "n9_shorts",
+  "n9_slipons",
   "office_chair",
   "package",
   "package_small",
@@ -264,6 +273,24 @@
   "window"
  ],
  "sets": {
+  "archive_store": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "plinth",
+    "rack",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
   "bedroom": {
    "marks": [
     "bed",
@@ -351,6 +378,25 @@
     "counter",
     "floor",
     "table"
+   ]
+  },
+  "dark_runway": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
    ]
   },
   "doorstep": {

@@ -42,6 +42,8 @@ DEFAULT = {
     "innerColor": "#F4F1EA",     # shirt under open jackets
     "accentColor": "#F4F1EA",
     "topGraphic": "",            # image printed on the chest (absolute path), e.g. a collection graphic
+    "topPrint": "",              # all-over printed fabric for the top (absolute image path), e.g. a camo
+    "bottomPrint": "",           # all-over printed fabric for the trousers
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
@@ -121,6 +123,10 @@ def spec_with_defaults(spec):
 
 def fabric(s, part):
     """(pattern, contrast) for the top or bottom, honouring the pattern override."""
+    if part == "top" and s.get("topPrint"):
+        return "img:" + s["topPrint"] + "|1.6", 0
+    if part != "top" and s.get("bottomPrint"):
+        return "img:" + s["bottomPrint"] + "|1.6", 0
     if part == "top":
         pat = s["topPattern"] or TOPS[s["top"]][0]
     else:
@@ -397,11 +403,11 @@ def _body(ch):
         ch.attach(sphere(f"{ch.id}_graphic", R * 0.28, (0, front(z) + 0.012, z), (1, 0.12, 1), acc, coll=c, outline=0), "chest")
         ch.attach(cone(f"{ch.id}_graphic2", R * 0.16, 0.02, (0, front(z) - 0.004, z), shade(acc, 0.55), rot=(math.pi / 2, 0, 0), coll=c, outline=0), "chest")
     if top == "hoodie":
-        hood = sphere(f"{ch.id}_hood", R * 0.62, (0, R * 0.42, bottom + H - 0.02), (1.15, 0.55, 0.65), None, mat=toon(shade(col, 0.95), pattern="fleece"), coll=c)
+        hood = sphere(f"{ch.id}_hood", R * 0.62, (0, R * 0.42, bottom + H - 0.02), (1.15, 0.55, 0.65), None, mat=toon(col, pattern=pattern) if s.get("topPrint") else toon(shade(col, 0.95), pattern="fleece"), coll=c)
         hood.rotation_euler = (0.6, 0, 0)
         ch.attach(hood, "chest")
         z = bottom + H * 0.3
-        ch.attach(box(f"{ch.id}_pocket", (R * 1.0, 0.03, H * 0.2), (0, front(z) + 0.012, z), None, mat=toon(shade(col, 0.92), pattern="fleece"), bevel=0.03, coll=c, outline=0.004), "spine")
+        ch.attach(box(f"{ch.id}_pocket", (R * 1.0, 0.03, H * 0.2), (0, front(z) + 0.012, z), None, mat=toon(col, pattern=pattern) if s.get("topPrint") else toon(shade(col, 0.92), pattern="fleece"), bevel=0.03, coll=c, outline=0.004), "spine")
         for sign in (1, -1):
             z0 = bottom + H - 0.14
             ch.attach(cylinder(f"{ch.id}_string{sign}", 0.006, 0.13, (0.045 * sign, front(z0) - 0.008, z0), acc, coll=c, outline=0), "chest")

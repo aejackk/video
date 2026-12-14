@@ -57,6 +57,8 @@ export const SET_DESCRIPTIONS: Record<string, string> = {
   studio: "seamless coloured studio backdrop (title cards, character intros, end-card moments)",
   runway: "fashion-show venue: long glossy catwalk with light strips, packed front rows on both sides, photographer pit with flashes at the end, lighting truss, huge backdrop with the signage logo",
   gig: "packed indie-rock club at night: stage with amps, drum kit, mic stands and a band, coloured stage lights, crowd, posters on the walls",
+  archive_store: "small archive boutique: whitewashed brick, black built-in wall unit with warm-lit cubbies and tall hanging niches, white display table, pale parquet, framed print, wall logo (signage); dressing number_nine_tribal fills it with tribal camo pieces",
+  dark_runway: "intimate pitch-dark show space: narrow pale concrete catwalk at floor level, guests packed in three rows right along both edges, one hard white spot raking down from high stage-right with a haze beam; dressing number_nine_tribal sends tribal-camo models down it",
   wild: "overgrown woodland edge: old stone wall and big trees smothered in Virginia creeper (green turning red), ferns, rocks, mossy log, mushrooms, dirt trail, autumn tree line; marks wall/vine, tree, log, trail",
   boutique: "luxury designer flagship: black walls, pale stone floor, rails of leather jackets and skinny jeans, boots on white plinths, folded denim table, mirror, track lights, wall logo (signage)",
 };

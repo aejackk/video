@@ -151,7 +151,34 @@ def toon(color, name=None, emission=0.0, rough=None, shade=0.58, rim=True, patte
             p.inputs["Specular IOR Level"].default_value = 0.35
         except Exception:
             pass
-        if SETTINGS["engine"] != "BLENDER_WORKBENCH" and pattern in ("planks", "tiles", "siding", "bricks"):
+        if pattern and pattern.startswith("img:"):
+            # all-over printed fabric (e.g. a collection's camo): the image repeats over the garment,
+            # box-projected in object space so it follows the piece as it moves
+            import os as _os
+            path, _, k = pattern[4:].partition("|")  # "img:<path>|<scale>"
+            if k:
+                scale *= float(k)
+            if _os.path.exists(path):  # built even for Workbench boards, so the saved .blend renders the print
+                tc = nt.nodes.new("ShaderNodeTexCoord")
+                mp = nt.nodes.new("ShaderNodeMapping")
+                mp.inputs["Scale"].default_value = (1.7 * scale, 1.7 * scale, 1.7 * scale)
+                mp.inputs["Location"].default_value = (0.37, 0.21, 0.13)  # off-centre, so the mirror seam never lands mid-chest
+                tex = nt.nodes.new("ShaderNodeTexImage")
+                tex.image = bpy.data.images.load(path, check_existing=True)
+                tex.projection = "BOX"
+                tex.projection_blend = 0.35
+                tex.extension = "MIRROR"
+                nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+                nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+                hs = nt.nodes.new("ShaderNodeHueSaturation")  # prints read a touch dark, like dyed cotton
+                hs.inputs["Value"].default_value = 0.92
+                nt.links.new(tex.outputs["Color"], hs.inputs["Color"])
+                nt.links.new(hs.outputs["Color"], p.inputs["Base Color"])
+            else:
+                p.inputs["Base Color"].default_value = base
+            fac, bump_k = None, 0
+            pattern = "__done__"
+        elif SETTINGS["engine"] != "BLENDER_WORKBENCH" and pattern in ("planks", "tiles", "siding", "bricks"):
             br = nt.nodes.new("ShaderNodeTexBrick")
             tc = nt.nodes.new("ShaderNodeTexCoord")
             nt.links.new(tc.outputs["Object" if pattern != "siding" else "Object"], br.inputs["Vector"])
