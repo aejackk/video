@@ -1,21 +1,20 @@
 # The camo that was secretly a protest: Number (N)ine tribal (AW04)
 
-12 scenes, about 157 words, roughly 58 seconds. Ace speaks every line to camera, wearing the black tribal camo hoodie, black pants and black high-tops. No cards, straight captions, no Litbuy.
+11 scenes, about 146 words, roughly 62 seconds. Ace speaks every line to camera, wearing the black tribal camo hoodie, black pants and black high-tops. No cards, straight captions, no Litbuy.
 
 | # | Where | What you see | Line | Sound |
 |---|---|---|---|---|
-| 1 | Number Nine archive store | In a small Number Nine archive store, whitewashed brick and a black wall unit with lit cubbies of tribal camo pieces, Ace leans in toward a tan tribal camo hoodie on a stand, then turns to camera. | Number Nine hid something in this camo. And most people wearing it have no idea. | boom |
+| 1 | Number Nine archive store | In a small Number Nine archive store, whitewashed brick and a black wall unit with lit cubbies of tribal camo pieces, Ace leans in toward a tan tribal camo hoodie on a stand, then turns to camera. | Number Nine hid something in this camo. And most people wearing it have no idea. | boom, then the riser building into the cut |
 | 2 | Bedroom | In a cosy bedroom full of records and posters, Ace thinks back, then looks around. | Takahiro Miyashita. A former buyer at Nepenthes in Tokyo who started Number Nine in the nineties. | swoosh |
 | 3 | Rock gig | At a packed rock gig, Ace nods along in the crowd while the band plays. | He named every collection after rock music. Nirvana, the Beatles, Bob Dylan. | swoosh |
-| 4 | City street | On a city street at night, Ace walks toward camera, looking around, on his way to the show. | In two thousand four, he took Number Nine to Paris for the first time. | riser |
+| 4 | City street | On a city street at night, Ace walks toward camera, looking around, on his way to the show. | In two thousand four, he took Number Nine to Paris for the first time. | swoosh |
 | 5 | Give Peace a Chance runway | The dark Give Peace a Chance show: a narrow concrete catwalk, guests packed along both edges, one hard white spot raking down from high up, tribal camo models walking out of the dark behind Ace, hands on hips. | And he called that show Give Peace a Chance. After John Lennon's anti-war song. | boom |
-| 6 | Give Peace a Chance runway | Ace walks down the catwalk as models in tribal camo hoodies and cargos pass behind him, then points back at them. | It was full of military clothes. Cargo pants, parkas, bombers, all in a dark tribal camo. | riser |
+| 6 | Give Peace a Chance runway | Ace walks down the catwalk as models in tribal camo hoodies and cargos pass behind him, then points back at them. | It was full of military clothes. Cargo pants, parkas, bombers, all in a dark tribal camo. | pop |
 | 7 | Number Nine archive store | Back in the store, Ace holds the grey tribal hoodie right up to camera to show the hearts in the camo. | Now look closer. Inside the camo are hearts. War clothes, covered in love. | pop |
 | 8 | Give Peace a Chance runway | At the end of the catwalk, Ace crosses his arms and nods as the finale models walk out. | And the finale? T-shirts with slogans against the war and the Bush government. | swoosh |
-| 9 | Number Nine archive store | In the store by the display table, with tribal slip-ons on it, Ace holds up the black tribal camo shorts. | It went on everything. Hoodies, cargos, shorts, even slip-ons. | check |
+| 9 | Number Nine archive store | In the store by the display table, with tribal slip-ons on it, Ace holds up the black tribal camo shorts. | It went on everything. Hoodies, cargos, shorts, even slip-ons. | check (quieter) |
 | 10 | City street | On the city street in the evening, Ace shrugs, then nods. | Number Nine brought the pattern back years later. Collectors still chase the oh-four originals. | swoosh |
-| 11 | Olive studio | On an olive-green studio backdrop, Ace points straight at the viewer. | Did you ever spot the hearts? Be honest in the comments. | pop |
-| 12 | Number Nine archive store | In the store, Ace holds up the tan tribal camo cargo trousers, then gives a thumbs up. | Want Number Nine tribal? My finds are in my bio. | pop |
+| 11 | Number Nine archive store | In the store, Ace holds up the tan tribal camo cargo trousers, then gives a thumbs up. | Want Number Nine tribal? My finds are in my bio. | pop |
 
 **Caption:** the number (n)ine camo that was secretly a protest. my finds are in my bio
 
@@ -33,7 +32,6 @@ Now look closer. Inside the camo are hearts. War clothes, covered in love.
 And the finale? T-shirts with slogans against the war and the Bush government.
 It went on everything. Hoodies, cargos, shorts, even slip-ons.
 Number Nine brought the pattern back years later. Collectors still chase the oh-four originals.
-Did you ever spot the hearts? Be honest in the comments.
 Want Number Nine tribal? My finds are in my bio.
 
 ## Sources

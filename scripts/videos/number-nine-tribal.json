@@ -45,7 +45,7 @@
       "act": "beginning",
       "description": "In a small Number Nine archive store, whitewashed brick and a black wall unit with lit cubbies of tribal camo pieces, Ace leans in toward a tan tribal camo hoodie on a stand, then turns to camera.",
       "transitionIn": "cut",
-      "sfx": "file:boom",
+      "sfx": "file:boom-riser",
       "lines": [
         {
           "speaker": "ace",
@@ -194,7 +194,7 @@
       "act": "middle",
       "description": "On a city street at night, Ace walks toward camera, looking around, on his way to the show.",
       "transitionIn": "cut",
-      "sfx": "file:riser",
+      "sfx": "file:swoosh",
       "lines": [
         {
           "speaker": "ace",
@@ -283,7 +283,7 @@
       "act": "middle",
       "description": "Ace walks down the catwalk as models in tribal camo hoodies and cargos pass behind him, then points back at them.",
       "transitionIn": "cut",
-      "sfx": "file:riser",
+      "sfx": "file:pop",
       "lines": [
         {
           "speaker": "ace",
@@ -431,7 +431,7 @@
       "act": "middle",
       "description": "In the store by the display table, with tribal slip-ons on it, Ace holds up the black tribal camo shorts.",
       "transitionIn": "cut",
-      "sfx": "file:check",
+      "sfx": "file:check-soft",
       "lines": [
         {
           "speaker": "ace",
@@ -522,53 +522,6 @@
             "ace"
           ]
         }
-      }
-    },
-    {
-      "act": "end",
-      "description": "On an olive-green studio backdrop, Ace points straight at the viewer.",
-      "transitionIn": "cut",
-      "sfx": "file:pop",
-      "lines": [
-        {
-          "speaker": "ace",
-          "text": "Did you ever spot the hearts? Be honest in the comments.",
-          "emotion": "happy"
-        }
-      ],
-      "stage": {
-        "set": "studio",
-        "timeOfDay": "night",
-        "screen": "neutral",
-        "actors": [
-          {
-            "id": "ace",
-            "mark": "center",
-            "emotion": "happy"
-          }
-        ],
-        "beats": [
-          {
-            "actor": "ace",
-            "action": "point",
-            "t0": 0,
-            "t1": 0.6
-          },
-          {
-            "actor": "ace",
-            "action": "laugh",
-            "t0": 0.65,
-            "t1": 1
-          }
-        ],
-        "camera": {
-          "shot": "medium_close",
-          "move": "zoom_punch",
-          "subjects": [
-            "ace"
-          ]
-        },
-        "dressing": "number_nine_tribal"
       }
     },
     {
