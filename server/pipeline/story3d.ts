@@ -35,7 +35,7 @@ export function schemas() {
     actors: z.array(z.object({ id: z.string(), mark: z.string(), emotion: e(m.emotions), holding: z.string().describe("prop id or empty") })),
     props: z.array(z.object({ id: z.string(), type: e(m.props), at: z.string().describe("surface, mark or actor id"), appearAt: z.number().describe("-1 = visible from the start, else fraction 0-1 when it appears"), label: z.string().optional().describe("wordmark on the prop's tag or sign") })),
     beats: z.array(Beat),
-    camera: z.object({ shot: e(m.shots), move: e(m.moves), subjects: z.array(z.string()), target: z.string().describe("prop/mark to frame on for inserts, or empty"), angle: z.enum(["front", "left", "right", "behind"]) }),
+    camera: z.object({ shot: e(m.shots), move: e(m.moves), subjects: z.array(z.string()), target: z.string().describe("prop/mark to frame on for inserts, or empty"), angle: z.enum(["front", "left", "right", "behind"]), aim: z.number().optional().describe("height on the subject to aim at, 0 feet - 1 head top (0.3 = knees)"), frame: z.number().optional().describe("frame height in metres, overrides the shot size") }),
     screen: z.enum(["brand", "neutral"]).describe("brand = phones/laptops/TVs show the Litbuy logo card"),
     signage: z.string().optional().describe("logo/name on the set's own signs and backdrop"),
     dressing: z.string().optional().describe("set dressing variant, e.g. virginia_creeper (boutique rails of puffers, camo knits, bondage trousers)"),

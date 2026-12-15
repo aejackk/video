@@ -215,7 +215,7 @@ async function main(): Promise<void> {
 Scene: description, act (beginning|middle|end), transitionIn, sfx, onScreenText, brandMoment (none|device-popup|logo-reveal),
   lines [{speaker (cast id or "narrator"), text, emotion}],
   stage {set, timeOfDay, screen (brand|neutral), actors [{id, mark, emotion, holding}], props [{id, type, at, appearAt (-1 or 0-1)}],
-         beats [{actor, action, t0, t1, target, prop, emotion}], camera {shot, move, subjects [ids], target, angle (front|left|right|behind)}}.
+         beats [{actor, action, t0, t1, target, prop, emotion}], camera {shot, move, subjects [ids], target, angle (front|left|right|behind), aim (0-1, optional), frame (metres, optional)}}.
 Optional fields may be left out; they get sensible defaults. Valid emotions: ${m.emotions.join(", ")}.
 Example: scripts/videos/qc-wrong-color.json`);
       return;

@@ -144,6 +144,10 @@ export interface StageCamera {
   target?: string;
   angle?: "front" | "left" | "right" | "behind";
   dof?: boolean;
+  /** Height on the subject to aim at, 0 = feet, 1 = top of head (e.g. 0.3 frames the knees). */
+  aim?: number;
+  /** Frame height in metres, overriding the shot size. */
+  frame?: number;
 }
 
 export interface Stage {

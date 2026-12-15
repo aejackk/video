@@ -96,6 +96,7 @@
   "bottom": "sticks",
   "bottomColor": "#2E3A59",
   "bottomPattern": "",
+  "bottomPhoto": "",
   "bottomPrint": "",
   "browColor": "",
   "eyeStyle": "dot",
@@ -267,10 +268,20 @@
   "trash_bin",
   "tree",
   "tv",
+  "uc68_black",
+  "uc68_blue",
+  "uc68_flat_red",
+  "uc68_lineup",
+  "uc68_navy",
+  "uc68_orange",
+  "uc68_red",
+  "uc68_silver",
+  "uc68_yellow",
   "vc_crewneck",
   "vc_hoodie",
   "vc_raglan_tee",
-  "window"
+  "window",
+  "yarn_spool"
  ],
  "sets": {
   "archive_store": {

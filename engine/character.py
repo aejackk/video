@@ -20,7 +20,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-from common import (add_outline, box, capsule, cone, cylinder, link, mesh_from_bm,
+from common import (add_outline, hex_rgb, box, capsule, cone, cylinder, link, mesh_from_bm,
                     parent_to_bone, sphere, toon, torus)
 
 INK = "#1D1620"
@@ -44,6 +44,7 @@ DEFAULT = {
     "topGraphic": "",            # image printed on the chest (absolute path), e.g. a collection graphic
     "topPrint": "",              # all-over printed fabric for the top (absolute image path), e.g. a camo
     "bottomPrint": "",           # all-over printed fabric for the trousers
+    "bottomPhoto": "",           # a cut-out product photo of the trousers (abs path, with a .legs.json crop file next to it)
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
@@ -564,6 +565,69 @@ PANTS = {
 }
 
 
+def _photo_leg_mat(path, side, seg, r, thighL, shinL):
+    """The real pair's photo projected onto one trouser segment: the front shows that leg's rips,
+    sashiko and knee yarn; the back fades to the pair's own denim colour."""
+    import json, os
+    legs = path.replace(".png", "-legs.png")
+    meta_p = path.replace(".png", ".legs.json")
+    if not (os.path.exists(legs) and os.path.exists(meta_p)):
+        return None
+    key = f"photoleg_{os.path.basename(path)}_{side}_{seg}_{r:.3f}_{thighL:.3f}_{shinL:.3f}"
+    if key in bpy.data.materials:
+        return bpy.data.materials[key]
+    M = json.load(open(meta_p))
+    W, H = M["W"], M["H"]
+    x0, x1 = M["imgRight" if side == "L" else "imgLeft"][seg]  # screen right = the photo's right leg
+    # photo rows per segment: the shin's top quarter tucks under the thigh, so its crop starts high
+    # enough that the knee yarn lands in the visible part
+    top, bot = M["thighRows"] if seg == "thigh" else M["shinRows"]
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.85
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+
+    def madd(inp, a, b):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = "MULTIPLY_ADD"
+        nt.links.new(inp, n.inputs[0])
+        n.inputs[1].default_value = a
+        n.inputs[2].default_value = b
+        return n.outputs[0]
+    u = madd(sep.outputs["X"], (x1 - x0) / W, x0 / W)
+    v = madd(sep.outputs["Z"], (bot - top) / H, 1 - bot / H)
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(u, comb.inputs["X"])
+    nt.links.new(v, comb.inputs["Y"])
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(legs, check_existing=True)
+    tex.extension = "EXTEND"
+    tex.interpolation = "Cubic"
+    nt.links.new(comb.outputs[0], tex.inputs["Vector"])
+    # front vs back: object-space normal y (-1 = facing the camera side)
+    nsep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Normal"], nsep.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = 0.05
+    mr.inputs["From Max"].default_value = 0.55
+    nt.links.new(nsep.outputs["Y"], mr.inputs["Value"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    nt.links.new(mr.outputs[0], mix.inputs["Factor"])
+    nt.links.new(tex.outputs["Color"], mix.inputs["A"])
+    mix.inputs["B"].default_value = (*hex_rgb(M.get("back", "#6A7684"))[:3], 1)
+    nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs[0], out.inputs["Surface"])
+    m.diffuse_color = (*hex_rgb(M.get("back", "#6A7684"))[:3], 1)
+    return m
+
+
 def _legs(ch):
     P, s, c = ch.P, ch.spec, ch.coll
     kind = s["bottom"]
@@ -579,14 +643,28 @@ def _legs(ch):
             _, r1, r2 = PANTS[kind]
             pat, contrast = fabric(s, "bottom")
             pm = toon(col, pattern=pat, contrast=contrast)
-            ch.attach(capsule(f"{ch.id}_pant_u_{side}", r1, thighL, (hx, 0, P["hipJ"]), None, coll=c, r2=r1 * 0.95, outline=0.006, mat=pm), f"thigh.{side}")
+            photo = s.get("bottomPhoto")
+            pm_u = (photo and _photo_leg_mat(photo, side, "thigh", r1, thighL, shinL - 0.03)) or pm
+            pm_l = (photo and _photo_leg_mat(photo, side, "shin", r1 * 0.95, thighL, shinL - 0.03)) or pm
+            ch.attach(capsule(f"{ch.id}_pant_u_{side}", r1, thighL, (hx, 0, P["hipJ"]), None, coll=c, r2=r1 * 0.95, outline=0.006, mat=pm_u), f"thigh.{side}")
             if kind == "cargo":
                 ch.attach(box(f"{ch.id}_cargo_{side}", (0.03, 0.08, 0.09), (hx + r1 * 0.95 * sign, 0, (P["hipJ"] + P["knee"]) / 2 - 0.02), None, mat=toon(shade(col, 0.9), pattern="canvas"), bevel=0.012, coll=c, outline=0.003), f"thigh.{side}")
             if kind == "shorts":
                 ch.attach(capsule(f"{ch.id}_shin_{side}", P["limbR"], shinL, (hx, 0, P["knee"]), ink, coll=c, outline=0), f"shin.{side}")
             else:
-                ch.attach(capsule(f"{ch.id}_pant_l_{side}", r1 * 0.95, shinL - 0.03, (hx, 0, P["knee"]), None, coll=c, r2=r2, outline=0.006, mat=pm), f"shin.{side}")
-                if kind == "stacked_jeans":
+                ch.attach(capsule(f"{ch.id}_pant_l_{side}", r1 * 0.95, shinL - 0.03, (hx, 0, P["knee"]), None, coll=c, r2=r2, outline=0.006, mat=pm_l), f"shin.{side}")
+                if photo:  # the 68's one back pocket; a faded ghost outline where the other was
+                    pz = P["hipJ"] - 0.07
+                    if side == "R":
+                        pk = box(f"{ch.id}_bpocket", (r1 * 1.25, 0.008, 0.085), (hx, r1 * 0.93, pz), None, mat=toon("#7C8A99", pattern="denim", scale=2.0, name="pocket_denim"), bevel=0.006, coll=c, outline=0.003)
+                        ch.attach(pk, f"thigh.{side}")
+                        for k, zz in enumerate((pz + 0.03, pz - 0.035)):
+                            ch.attach(box(f"{ch.id}_bpstitch{k}", (r1 * 1.15, 0.003, 0.004), (hx, r1 * 0.93 + 0.006, zz), None, mat=toon("#D9B56E", name="stitch_gold"), bevel=0, coll=c, outline=0), f"thigh.{side}")
+                    else:
+                        gm = toon("#4E5B69", name="ghost_pocket")
+                        for k, (dx, dz, sx_, sz_) in enumerate(((0, 0.045, 1.25, 0.006), (0, -0.045, 1.25, 0.006), (-0.6, 0, 0.006, 0.09), (0.6, 0, 0.006, 0.09))):
+                            ch.attach(box(f"{ch.id}_ghost{k}", (r1 * sx_ if sx_ > 0.1 else 0.006, 0.003, sz_ if sz_ > 0.01 else 0.006), (hx + dx * r1, r1 * 0.95, pz + dz), None, mat=gm, bevel=0, coll=c, outline=0), f"thigh.{side}")
+                if kind == "stacked_jeans" and not photo:
                     # skinny leg that bunches up in stacks over the shoe/boot, with a few rips
                     sm = toon(shade(col, 0.92), pattern=pat)
                     for j in range(4):

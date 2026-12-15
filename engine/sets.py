@@ -414,7 +414,8 @@ def office(coll, opts):
 def studio(coll, opts):
     """Seamless coloured cyclorama: hooks, reveals, end cards."""
     n9 = opts.get("rack") == "number_nine_tribal"
-    color = opts.get("color", "#4B5236" if n9 else "#FF8A4C")  # olive drab for the military-camo story
+    uc = opts.get("rack") == "undercover_68"
+    color = opts.get("color", "#4B5236" if n9 else "#5A1A1C" if uc else "#FF8A4C")  # olive drab for camo, oxblood for the red yarn
     bm_floor = plane("cyc_floor", 30, 12, (0, 3, 0), mat=toon(color, pattern="paint", contrast=0.12), coll=coll)
     # curved backdrop: a quarter cylinder joining floor and wall
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=3.0, depth=30, location=(0, 6, 3.0), rotation=(0, math.pi / 2, 0))
@@ -429,7 +430,7 @@ def studio(coll, opts):
     plane("cyc_wall", 30, 12, (0, 9, 6), (math.pi / 2, 0, 0), mat=toon(color, pattern="paint", contrast=0.12), coll=coll)
     rnd = random.Random(opts.get("seed", 5))
     for i in range(10):
-        sphere(f"blob{i}", rnd.uniform(0.08, 0.25), (rnd.uniform(-3, 3), rnd.uniform(2, 5), rnd.uniform(0.5, 3.5)), (1, 1, 1), rnd.choice(["#C9B88F", "#141416", "#6B4A28", "#E8E4DA"] if n9 else ["#FFD23F", "#F4F1EA", "#2B3A67", "#E2552B"]), outline=0.006, coll=coll)
+        sphere(f"blob{i}", rnd.uniform(0.08, 0.25), (rnd.uniform(-3, 3), rnd.uniform(2, 5), rnd.uniform(0.5, 3.5)), (1, 1, 1), rnd.choice(["#C9B88F", "#141416", "#6B4A28", "#E8E4DA"] if n9 else ["#C8211E", "#2F6FC0", "#E2B422", "#C9CCD2"] if uc else ["#FFD23F", "#F4F1EA", "#2B3A67", "#E2552B"]), outline=0.006, coll=coll)
     pr = {}
     board = _logo_board(coll, "studio_logo", opts, 1.4, 0.5, (0, 2.6, 2.2))
     if board:
@@ -804,6 +805,7 @@ def archive_store(coll, opts):
     """Small archive boutique (after a real-shop look): whitewashed brick, a black built-in wall unit with
     warm-lit cubbies and tall hanging niches, a white display table on pale parquet, framed print, recessed spots."""
     rnd = random.Random(opts.get("seed", 41))
+    uc = opts.get("rack") == "undercover_68"  # Undercover 68 yarn denim instead of Number Nine camo
     w, d, h = 6.4, 6.0, 3.2
     brick = toon("#E9E4DB", pattern="bricks", scale=1.2, rough=0.85)
     ext = 5.0
@@ -852,6 +854,14 @@ def archive_store(coll, opts):
             if tall:  # a hanging piece in each tall niche
                 kind = items[ci % len(items)]
                 rail = cylinder(f"rail{ci}", 0.01, cw - 0.12, (x, uy, top - 0.1), "#B9BCC4", rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+                if uc:  # two pairs of 68s per niche, every yarn colour but the red Dre wears
+                    pair = (("blue", "navy"), ("yellow", "black"), ("orange", "silver"))[(ci - 1) % 3]
+                    for j, colr in enumerate(pair):
+                        g = P.uc68_jeans(f"niche{ci}_{j}", colr, coll=coll)
+                        g["prop"] = False
+                        g.scale = (0.9, 0.9, 0.9)
+                        _place(g, x - 0.2 + j * 0.4, uy - 0.04 * j, top - 0.1 - g["hook_z"] * 0.9, 0)
+                    continue
                 if kind == "n9cargo":
                     g = P.n9_cargo(f"niche{ci}", coll=coll)
                 elif kind.startswith("n9hoodie"):
@@ -864,6 +874,23 @@ def archive_store(coll, opts):
                 continue
             # small cubbies: folded camo, slip-ons, caps, a tote, boxes
             pick = (ci * 3 + zi) % 6
+            if uc:  # folded indigo denim in three washes, yarn balls, boxes
+                if pick in (0, 2, 4):
+                    for j in range(3):
+                        c = ("#2E4560", "#5B7491", "#8EA3B8")[(j + pick) % 3]
+                        o = box(f"fold{ci}{zi}_{j}", (0.34, 0.26, 0.055), (x, uy - 0.02, zz + 0.03 + j * 0.057), None, mat=toon(c, pattern="denim", scale=1.6), bevel=0.02, outline=0.003, coll=coll)
+                        o.rotation_euler = (0, 0, math.radians((j % 2) * 4 - 2))
+                elif pick == 1:
+                    for j, yc_ in enumerate(("#C8211E", "#2F6FC0", "#E2B422", "#1A1A1C", "#E07A1F", "#C9CCD2")):
+                        _place(P.yarn_spool(f"spool{ci}{zi}{j}", yc_, coll=coll), x - 0.3 + (j % 3) * 0.3, uy - 0.08 + (j // 3) * 0.14, zz, j * 40)
+                elif pick == 3:
+                    _place(P.shoebox(f"box{ci}{zi}", "#141416", "#0E0E10", coll=coll), x, uy, zz, 0)
+                    _place(P.shoebox(f"box{ci}{zi}b", "#141416", "#0E0E10", coll=coll), x, uy, zz + 0.13, 4)
+                else:
+                    fl = P.uc68_flat(f"cubby_flat{ci}{zi}", "red", coll=coll)
+                    fl.scale = (0.5, 0.5, 0.5)
+                    _place(fl, x, uy - 0.2, zz, 0)
+                continue
             if pick == 0:
                 _folded(coll, f"fold{ci}{zi}", _print_mat(["n9-tribal-black", "n9-tribal-tan", "n9-tribal-grey"][ci % 3], k=1.6), (x, uy - 0.02, zz), 0, n=2)
             elif pick == 1:
@@ -882,7 +909,11 @@ def archive_store(coll, opts):
     # ---- framed print on the white wall + the logo on the brick above the unit
     pr = {}
     box("frame", (0.04, 0.9, 1.15), (-w / 2 + 0.03, 0.9, 1.7), "#141416", bevel=0.01, outline=0.004, coll=coll)
-    plane("frame_mat", 0.78, 1.02, (-w / 2 + 0.055, 0.9, 1.7), (math.pi / 2, 0, -math.pi / 2), mat=_print_mat("n9-tribal-black", k=1.0), coll=coll)
+    if uc and P._logo_img("uc68-red-legs"):
+        plane("frame_mat", 0.78, 1.02, (-w / 2 + 0.055, 0.9, 1.7), (math.pi / 2, 0, -math.pi / 2), mat=toon("#ECE9E2", rough=0.9), coll=coll)
+        P.image_panel("frame_photo", P._logo_img("uc68-red"), height=0.92, loc=(-w / 2 + 0.06, 0.9, 1.7), rot=(math.pi / 2, 0, -math.pi / 2), emission=0.9, coll=coll)
+    else:
+        plane("frame_mat", 0.78, 1.02, (-w / 2 + 0.055, 0.9, 1.7), (math.pi / 2, 0, -math.pi / 2), mat=_print_mat("n9-tribal-black", k=1.0), coll=coll)
     img = opts.get("sign_dark")
     if img:
         o = P.image_panel("wall_logo", img, width=1.6, loc=(0, d / 2 - 0.02, UH + 0.32), emission=0.0, coll=coll)
@@ -890,12 +921,23 @@ def archive_store(coll, opts):
     # ---- white display table with folded camo and slip-ons, a woven basket
     tbl = toon("#F4F2EE", rough=0.4, name="table_white")
     box("disp_table", (1.5, 0.75, 0.78), (1.35, 0.4, 0.39), None, mat=tbl, bevel=0.01, outline=0.004, coll=coll)
-    _folded(coll, "tbl_fold_a", _print_mat("n9-tribal-black", k=1.6), (1.0, 0.4, 0.78), 8, n=3)
-    _folded(coll, "tbl_fold_b", _print_mat("n9-tribal-tan", base="#C9B88F", k=1.6), (1.5, 0.45, 0.78), -6, n=2)
-    _place(P.n9_slipons("tbl_shoes", coll=coll), 1.85, 0.35, 0.78, -25)
+    if uc:  # yarn balls and a loupe along the back edge; the front stays free for the jeans
+        for j, yc_ in enumerate(("#C8211E", "#2F6FC0", "#E2B422")):
+            _place(P.yarn_spool(f"tbl_spool{j}", yc_, coll=coll), 0.75 + j * 0.13, 0.68, 0.78, j * 50)
+        lm = toon("#1A1A1C", rough=0.3, name="loupe_black")
+        cylinder("loupe", 0.035, 0.05, (1.95, 0.66, 0.805), None, mat=lm, outline=0.002, coll=coll)
+        cylinder("loupe_lens", 0.03, 0.004, (1.95, 0.66, 0.832), None, mat=toon("#CFE3F0", rough=0.05, name="lens_glass"), outline=0, coll=coll)
+    else:
+        _folded(coll, "tbl_fold_a", _print_mat("n9-tribal-black", k=1.6), (1.0, 0.4, 0.78), 8, n=3)
+        _folded(coll, "tbl_fold_b", _print_mat("n9-tribal-tan", base="#C9B88F", k=1.6), (1.5, 0.45, 0.78), -6, n=2)
+        _place(P.n9_slipons("tbl_shoes", coll=coll), 1.85, 0.35, 0.78, -25)
     cylinder("basket", 0.3, 0.32, (-1.9, 1.7, 0.16), None, mat=toon("#3B2E22", pattern="canvas", scale=2.5), r2=0.24, outline=0.004, coll=coll)
     for j in range(2):
-        sphere(f"basket_cap{j}", 0.1, (-1.95 + j * 0.12, 1.7, 0.36), (1, 1.1, 0.6), None, mat=_print_mat("n9-tribal-black", k=2.0), outline=0.003, coll=coll)
+        if uc:
+            o = box(f"basket_denim{j}", (0.3, 0.22, 0.05), (-1.95 + j * 0.05, 1.7, 0.34 + j * 0.05), None, mat=toon(("#2E4560", "#5B7491")[j], pattern="denim", scale=1.6), bevel=0.02, outline=0.003, coll=coll)
+            o.rotation_euler = (0.2, 0, 0.4 * j)
+        else:
+            sphere(f"basket_cap{j}", 0.1, (-1.95 + j * 0.12, 1.7, 0.36), (1, 1.1, 0.6), None, mat=_print_mat("n9-tribal-black", k=2.0), outline=0.003, coll=coll)
     _place(P.plant("plant", coll=coll, size=1.3, seed=17), w / 2 - 0.45, d / 2 - 0.45)
     # recessed downlights + accent spots on the unit
     for i in range(3):

@@ -152,10 +152,10 @@ export async function labelImages(label: string): Promise<{ dark: string; light:
   if (fs.existsSync(own.dark) && fs.existsSync(own.light)) return own;
   const out = { dark: "", light: "" };
   for (const ink of ["dark", "light"] as const) {
-    const dest = path.join(DATA_DIR, "cache", `label-${hashString(label + ink)}.png`);
+    const dest = path.join(DATA_DIR, "cache", `label-${hashString(label + ink + "w2")}.png`);
     if (!fs.existsSync(dest)) {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
-      const w = Math.max(400, label.length * 70);
+      const w = Math.max(400, label.length * 100);
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="160"><text x="50%" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="110" letter-spacing="6" fill="${ink === "dark" ? "#0c0c0c" : "#fafafa"}">${escapeXml(label.toUpperCase())}</text></svg>`;
       await sharp(Buffer.from(svg)).trim({ threshold: 1 }).png().toFile(dest);
     }
@@ -300,7 +300,7 @@ export async function buildSceneJob(p: Project, sceneIdx: number, opts: { mode: 
   for (const a of stage.actors) {
     // per-video wardrobe; image names (chest graphic, all-over prints) resolve to data/brand/logos/<name>.png
     const w = { ...(p.script!.wardrobe?.[a.id] ?? {}) };
-    for (const k of ["topGraphic", "topPrint", "bottomPrint"]) {
+    for (const k of ["topGraphic", "topPrint", "bottomPrint", "bottomPhoto"]) {
       if (typeof w[k] !== "string") continue;
       const g = path.join(DATA_DIR, "brand", "logos", `${w[k]}.png`);
       if (fs.existsSync(g)) w[k] = g;

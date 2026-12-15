@@ -5,13 +5,29 @@
   "branded": false,
   "wardrobe": {
     "dre": {
-      "bottom": "sticks",
-      "bottomColor": "#4A6386"
+      "bottom": "stacked_jeans",
+      "bottomPhoto": "uc68-red",
+      "bottomColor": "#6F7F8E"
+    },
+    "model": {
+      "top": "sweater",
+      "topColor": "#141416",
+      "bottom": "stacked_jeans",
+      "bottomPhoto": "uc68-red",
+      "bottomColor": "#6F7F8E",
+      "shoes": "boots",
+      "shoeColor": "#151517"
+    },
+    "rocker": {
+      "bottom": "stacked_jeans",
+      "bottomPrint": "uc-scab-patchwork",
+      "bottomColor": "#4D5F74"
     }
   },
   "cast": [
     "dre",
-    "model"
+    "model",
+    "rocker"
   ],
   "title": "The red line that means Undercover",
   "logline": "Dre breaks down Undercover's 68 jeans: Jun Takahashi's red yarn knee line, sashiko repairs, the missing back pocket and the Patti Smith lightning bolt and every yarn colour since, from the Scab debut to AW04.",
@@ -36,7 +52,7 @@
   "scenes": [
     {
       "act": "beginning",
-      "description": "Inside a cramped Undercover archive shop: whitewashed brick, black built-in wall unit with warm-lit cubbies of folded distressed denim, worn jeans hanging in tall niches. Dre holds up a pair of washed blue slim jeans with a thick red yarn line across the knee, taps the line, then looks straight down the lens.",
+      "description": "Inside a cramped Undercover archive shop (whitewashed brick, black wall unit with warm-lit cubbies of folded indigo denim, 68s in every yarn colour hanging in the niches), Dre stands wearing the red-yarn 68s, points at the camera, then crosses his arms.",
       "transitionIn": "cut",
       "sfx": "file:boom-riser",
       "onScreenText": "UNDERCOVER'S RED LINE",
@@ -56,42 +72,38 @@
           {
             "id": "dre",
             "mark": "center",
-            "emotion": "smug",
-            "holding": "jeans1"
+            "emotion": "smug"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "show_item",
+            "action": "point",
             "t0": 0,
             "t1": 0.55,
-            "prop": "jeans1"
+            "target": "camera",
+            "emotion": "smug"
           },
           {
             "actor": "dre",
-            "action": "point",
-            "t0": 0.55,
+            "action": "cross_arms",
+            "t0": 0.6,
             "t1": 1,
-            "target": "jeans1",
             "emotion": "smug"
           }
         ],
         "camera": {
-          "shot": "medium_close",
+          "shot": "medium",
           "move": "push_in",
           "subjects": [
             "dre"
-          ]
+          ],
+          "aim": 0.5,
+          "frame": 2.0
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     },
     {
@@ -116,15 +128,14 @@
           {
             "id": "dre",
             "mark": "bed",
-            "emotion": "excited",
-            "holding": "jeans2"
+            "emotion": "excited"
           }
         ],
         "props": [
           {
             "id": "jeans2",
-            "type": "jeans_folded",
-            "at": "dre"
+            "type": "uc68_flat_red",
+            "at": "bed"
           },
           {
             "id": "stack1",
@@ -227,11 +238,11 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "front",
+            "mark": "right",
             "emotion": "surprised"
           },
           {
-            "id": "model",
+            "id": "rocker",
             "mark": "runway_start",
             "emotion": "neutral"
           }
@@ -247,16 +258,16 @@
           {
             "actor": "dre",
             "action": "point",
-            "t0": 0.4,
+            "t0": 0.45,
             "t1": 1,
-            "target": "model"
+            "target": "rocker"
           },
           {
-            "actor": "model",
+            "actor": "rocker",
             "action": "walk_to",
             "t0": 0,
             "t1": 1,
-            "target": "runway_end"
+            "target": "center"
           }
         ],
         "camera": {
@@ -264,8 +275,9 @@
           "move": "pan_left",
           "subjects": [
             "dre",
-            "model"
-          ]
+            "rocker"
+          ],
+          "angle": "left"
         },
         "signage": "Undercover"
       }
@@ -291,12 +303,12 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "front",
+            "mark": "right",
             "emotion": "shocked"
           },
           {
-            "id": "model",
-            "mark": "runway_mid",
+            "id": "rocker",
+            "mark": "center",
             "emotion": "neutral"
           }
         ],
@@ -315,7 +327,7 @@
             "t1": 1
           },
           {
-            "actor": "model",
+            "actor": "rocker",
             "action": "turn",
             "t0": 0,
             "t1": 0.6,
@@ -326,9 +338,11 @@
           "shot": "medium",
           "move": "push_in",
           "subjects": [
-            "dre",
-            "model"
-          ]
+            "rocker"
+          ],
+          "aim": 0.2,
+          "frame": 0.9,
+          "angle": "left"
         },
         "signage": "Undercover"
       }
@@ -354,7 +368,7 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "front",
+            "mark": "right",
             "emotion": "determined"
           },
           {
@@ -367,8 +381,14 @@
         "beats": [
           {
             "actor": "dre",
-            "action": "point",
+            "action": "look_around",
             "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.45,
             "t1": 1,
             "target": "model"
           },
@@ -377,7 +397,7 @@
             "action": "walk_to",
             "t0": 0,
             "t1": 1,
-            "target": "runway_end"
+            "target": "center"
           }
         ],
         "camera": {
@@ -386,7 +406,8 @@
           "subjects": [
             "dre",
             "model"
-          ]
+          ],
+          "angle": "front"
         }
       }
     },
@@ -412,24 +433,18 @@
           {
             "id": "dre",
             "mark": "table",
-            "emotion": "proud",
-            "holding": "jeans1"
+            "emotion": "proud"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "show_item",
+            "action": "point",
             "t0": 0,
             "t1": 1,
-            "prop": "jeans1"
+            "target": "camera",
+            "emotion": "proud"
           }
         ],
         "camera": {
@@ -437,9 +452,13 @@
           "move": "push_in",
           "subjects": [
             "dre"
-          ]
+          ],
+          "aim": 0.17,
+          "frame": 0.75,
+          "angle": "front"
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     },
     {
@@ -464,45 +483,35 @@
           {
             "id": "dre",
             "mark": "table",
-            "emotion": "happy",
-            "holding": "jeans1"
+            "emotion": "happy"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "show_item",
-            "t0": 0,
-            "t1": 0.6,
-            "prop": "jeans1"
-          },
-          {
-            "actor": "dre",
             "action": "nod",
-            "t0": 0.6,
+            "t0": 0,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "insert",
+          "shot": "close_up",
           "move": "orbit_left",
           "subjects": [
             "dre"
-          ]
+          ],
+          "aim": 0.17,
+          "frame": 0.75,
+          "angle": "left"
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     },
     {
       "act": "middle",
-      "description": "Dre flips the jeans to show the back: one back pocket, and a pale ghost outline where the other used to be. He shrugs like it's obvious.",
+      "description": "From behind: Dre's red-yarn 68s show one stitched back pocket and only a faded ghost outline where the other used to be. He shrugs over his shoulder.",
       "transitionIn": "whip",
       "sfx": "pop",
       "onScreenText": "ONE POCKET",
@@ -522,41 +531,38 @@
           {
             "id": "dre",
             "mark": "table",
-            "emotion": "smug",
-            "holding": "jeans1"
+            "emotion": "smug"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "show_item",
+            "action": "turn",
             "t0": 0,
-            "t1": 0.6,
-            "prop": "jeans1"
+            "t1": 0.35,
+            "target": "rack"
           },
           {
             "actor": "dre",
             "action": "shrug",
-            "t0": 0.6,
+            "t0": 0.5,
             "t1": 1,
             "emotion": "smug"
           }
         ],
         "camera": {
           "shot": "medium",
-          "move": "orbit_right",
+          "move": "push_in",
           "subjects": [
             "dre"
-          ]
+          ],
+          "aim": 0.42,
+          "frame": 1.2,
+          "angle": "front"
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     },
     {
@@ -581,40 +587,30 @@
           {
             "id": "dre",
             "mark": "rack",
-            "emotion": "love",
-            "holding": "jeans1"
+            "emotion": "love"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "point",
-            "t0": 0,
-            "t1": 0.5,
-            "target": "jeans1"
-          },
-          {
-            "actor": "dre",
             "action": "thumbs_up",
-            "t0": 0.5,
+            "t0": 0.4,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "medium_close",
+          "shot": "close_up",
           "move": "zoom_punch",
           "subjects": [
             "dre"
-          ]
+          ],
+          "aim": 0.17,
+          "frame": 0.75,
+          "angle": "right"
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     },
     {
@@ -638,16 +634,15 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "desk",
-            "emotion": "thinking",
-            "holding": "jeans2"
+            "mark": "center",
+            "emotion": "thinking"
           }
         ],
         "props": [
           {
             "id": "jeans2",
-            "type": "jeans_folded",
-            "at": "dre"
+            "type": "uc68_flat_red",
+            "at": "desk"
           }
         ],
         "beats": [
@@ -670,7 +665,8 @@
           "move": "static",
           "subjects": [
             "dre"
-          ]
+          ],
+          "angle": "front"
         }
       }
     },
@@ -699,7 +695,13 @@
             "emotion": "happy"
           }
         ],
-        "props": [],
+        "props": [
+          {
+            "id": "win1",
+            "type": "uc68_red",
+            "at": "shop"
+          }
+        ],
         "beats": [
           {
             "actor": "dre",
@@ -713,7 +715,7 @@
             "action": "point",
             "t0": 0.55,
             "t1": 1,
-            "target": "shop"
+            "target": "win1"
           }
         ],
         "camera": {
@@ -747,17 +749,10 @@
           {
             "id": "dre",
             "mark": "rack",
-            "emotion": "excited",
-            "holding": "jeans1"
+            "emotion": "excited"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
@@ -771,7 +766,7 @@
             "action": "point",
             "t0": 0.7,
             "t1": 1,
-            "target": "jeans1"
+            "target": "rack"
           }
         ],
         "camera": {
@@ -779,9 +774,11 @@
           "move": "dolly_right",
           "subjects": [
             "dre"
-          ]
+          ],
+          "angle": "front"
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     },
     {
@@ -805,25 +802,23 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "table",
-            "emotion": "proud",
-            "holding": "jeans1"
+            "mark": "left",
+            "emotion": "proud"
           }
         ],
         "props": [
           {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
+            "id": "lineup",
+            "type": "uc68_lineup",
+            "at": "table"
           }
         ],
         "beats": [
           {
             "actor": "dre",
-            "action": "show_item",
+            "action": "talk",
             "t0": 0,
-            "t1": 1,
-            "prop": "jeans1"
+            "t1": 1
           }
         ],
         "camera": {
@@ -831,9 +826,12 @@
           "move": "crane_up",
           "subjects": [
             "dre"
-          ]
+          ],
+          "target": "lineup",
+          "frame": 1.45
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     },
     {
@@ -858,39 +856,27 @@
           {
             "id": "dre",
             "mark": "center",
-            "emotion": "determined",
-            "holding": "jeans1"
+            "emotion": "determined"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "show_item",
-            "t0": 0,
-            "t1": 0.5,
-            "prop": "jeans1"
-          },
-          {
-            "actor": "dre",
             "action": "talk",
-            "t0": 0.5,
+            "t0": 0,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "medium",
+          "shot": "full",
           "move": "push_in",
           "subjects": [
             "dre"
-          ]
-        }
+          ],
+          "aim": 0.45
+        },
+        "dressing": "undercover_68"
       }
     },
     {
@@ -965,41 +951,29 @@
           {
             "id": "dre",
             "mark": "rack",
-            "emotion": "happy",
-            "holding": "jeans1"
+            "emotion": "happy"
           }
         ],
-        "props": [
-          {
-            "id": "jeans1",
-            "type": "jeans_hanging",
-            "at": "dre"
-          }
-        ],
+        "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "show_item",
-            "t0": 0,
-            "t1": 0.6,
-            "prop": "jeans1"
-          },
-          {
-            "actor": "dre",
             "action": "point",
-            "t0": 0.6,
+            "t0": 0.4,
             "t1": 1,
             "target": "camera"
           }
         ],
         "camera": {
-          "shot": "medium",
+          "shot": "full",
           "move": "pull_out",
           "subjects": [
             "dre"
-          ]
+          ],
+          "aim": 0.5
         },
-        "signage": "Undercover"
+        "signage": "Undercover",
+        "dressing": "undercover_68"
       }
     }
   ]

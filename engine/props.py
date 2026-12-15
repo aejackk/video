@@ -6,6 +6,7 @@ Screens, posters and signs take image paths prepared by the server (UI screens, 
 images are mapped at their true aspect ratio and never stretched.
 """
 import math
+import os
 import random
 
 import bpy
@@ -15,7 +16,7 @@ from common import box, cylinder, image_mat, plane, sphere, toon, torus, cone, c
 
 PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "jeans_hanging", "jeans_folded",
               "chelsea_boots", "leather_jacket", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "hightops", "vc_crewneck", "vc_hoodie", "vc_raglan_tee",
-              "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo", "n9_slipons", "shopping_bag", "phone",
+              "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo", "n9_slipons", "uc68_red", "uc68_blue", "uc68_navy", "uc68_yellow", "uc68_black", "uc68_orange", "uc68_silver", "uc68_flat_red", "uc68_lineup", "yarn_spool", "shopping_bag", "phone",
               "laptop", "desk", "chair", "office_chair", "stool", "bookshelf", "bed", "sofa", "coffee_table", "rug", "plant",
               "lamp", "floor_lamp", "window", "door", "poster", "sign", "logo_sign", "monitor", "keyboard", "mug", "clothes_rack",
               "shelf_boxes", "pallet", "conveyor", "scale", "ring_light", "camera_tripod", "counter", "mirror", "tv",
@@ -355,7 +356,8 @@ def leather_jacket(name="leather_jacket", color="#17171C", coll=None, label_dark
 
 
 HANGING = {"jeans_hanging", "leather_jacket", "jacket_hanger", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "vc_crewneck", "vc_hoodie", "vc_raglan_tee",
-           "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo"}
+           "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo",
+           "uc68_red", "uc68_blue", "uc68_navy", "uc68_yellow", "uc68_black", "uc68_orange", "uc68_silver"}
 
 
 def hook_height(root):
@@ -955,6 +957,143 @@ def _logo_img(name):
     return p if os.path.exists(p) else None
 
 
+# ---------------------------------------------------------------- Undercover 68 (photo-textured)
+UC68_COLORS = ["red", "blue", "navy", "yellow", "black", "orange", "silver"]
+
+
+def _photo_cloth_mat(path, name):
+    """Lit fabric material from a cut-out product photo (colour + alpha), so every rip, sashiko
+    stitch and the knee yarn come straight from the real piece."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(path, check_existing=True)
+    tex.interpolation = "Cubic"
+    tex.extension = "CLIP"
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.85
+    try:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.2
+    except Exception:
+        pass
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+    nt.links.new(bsdf.outputs[0], out.inputs["Surface"])
+    try:
+        m.surface_render_method = "DITHERED"
+    except Exception:
+        m.blend_method = "HASHED"
+    m.use_backface_culling = False
+    m.diffuse_color = (0.45, 0.52, 0.6, 1)  # Workbench boards: a denim blue
+    return m
+
+
+def _photo_card(name, path, height, coll, bulge=0.025):
+    """A gently curved double-sided card cut to the photo's silhouette (alpha), base at z=0."""
+    import bmesh
+    from common import mesh_from_bm, link
+    iw, ih = _image_size(path)
+    width = height * iw / ih
+    nx, nz = 14, 36
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    for side in (-1, 1):  # -1 = front (faces -y), +1 = back (mirrored photo)
+        grid = []
+        for k in range(nz + 1):
+            row = []
+            for i in range(nx + 1):
+                u = i / nx
+                x = (u - 0.5) * width
+                legs = abs(math.sin(u * math.pi * 2))  # two rounded legs
+                y = side * 0.004 - bulge * (0.55 + 0.45 * legs) * (1 if side < 0 else -0.6)
+                row.append(bm.verts.new((x, y, k / nz * height)))
+            grid.append(row)
+        for k in range(nz):
+            for i in range(nx):
+                vs = [grid[k][i], grid[k][i + 1], grid[k + 1][i + 1], grid[k + 1][i]]
+                if side > 0:
+                    vs = vs[::-1]
+                f = bm.faces.new(vs)
+                for lp in f.loops:
+                    co = lp.vert.co
+                    uu = co.x / width + 0.5
+                    lp[uv].uv = (uu if side < 0 else 1 - uu, co.z / height)
+    obj = mesh_from_bm(bm, name)
+    link(obj, coll)
+    obj.data.materials.append(_photo_cloth_mat(path, "photo_" + os.path.basename(path)))
+    return obj, width
+
+
+def uc68_jeans(name="uc68", color="red", coll=None, label_dark=None, label_light=None):
+    """Undercover 68 jeans on a clip hanger: the real photographed pair (rips, sashiko, lightning bolt,
+    knee yarn in the given colour) on a curved double-sided card."""
+    r = _root(name, coll)
+    path = _logo_img(f"uc68-{color}")
+    parts = _clip_hanger(name, 1.08, 0.4, coll)
+    clip = toon("#2A2A33", metallic=0.5, rough=0.35, name="hanger_clip")
+    for sx in (1, -1):
+        parts.append(box(f"{name}_clip{sx}", (0.034, 0.03, 0.05), (sx * 0.14, 0, 1.045), None, mat=clip, bevel=0.004, outline=0, coll=coll))
+    if path:
+        card, _ = _photo_card(f"{name}_card", path, 1.04, coll)
+        card.location.z = 0.0
+        parts.append(card)
+    if label_dark:
+        parts += hang_tag(f"{name}_tag", label_dark, (0.17, -0.02, 1.08), coll)
+    _own(r, *parts)
+    r["height"] = 1.17
+    r["hook_z"] = 1.135
+    return r
+
+
+def uc68_flat(name="uc68_flat", color="red", coll=None, label_dark=None, label_light=None):
+    """One pair of 68s laid flat (on a table or the floor), waistband away from camera."""
+    r = _root(name, coll)
+    path = _logo_img(f"uc68-{color}")
+    if path:
+        card, _ = _photo_card(f"{name}_card", path, 0.92, coll, bulge=0.01)
+        card.rotation_euler = (-math.pi / 2, 0, 0)
+        card.location = (0, -0.46, 0.012)
+        _own(r, card)
+    r["height"] = 0.03
+    return r
+
+
+def uc68_lineup(name="uc68_lineup", coll=None, label_dark=None, label_light=None):
+    """All seven yarn colours laid side by side, knees lined up: red, blue, navy, yellow, black, orange, silver."""
+    r = _root(name, coll)
+    parts = []
+    gap = 0.165  # two rows (4 + 3) so the whole set fits a vertical frame
+    for i, c in enumerate(UC68_COLORS):
+        path = _logo_img(f"uc68-{c}")
+        if not path:
+            continue
+        row, col = (0, i) if i < 4 else (1, i - 4)
+        n = 4 if row == 0 else 3
+        card, _ = _photo_card(f"{name}_{c}", path, 0.36, coll, bulge=0.005)
+        card.rotation_euler = (-math.pi / 2, 0, 0)
+        card.location = ((col - (n - 1) / 2) * gap, 0.01 - row * 0.37, 0.01 + 0.002 * i)
+        parts.append(card)
+    _own(r, *parts)
+    r["height"] = 0.03
+    return r
+
+
+def yarn_spool(name="yarn_spool", color="#C8211E", coll=None):
+    """A wound ball of chunky yarn with a loose tail."""
+    r = _root(name, coll)
+    m = toon(color, pattern="knit", rough=0.95, scale=3.0, name=f"yarn_{color}")
+    ball = sphere(f"{name}_ball", 0.045, (0, 0, 0.045), (1, 1, 0.95), None, mat=m, outline=0.003, coll=coll)
+    tail = cylinder(f"{name}_tail", 0.004, 0.16, (0.06, -0.02, 0.004), None, mat=m, rot=(0, math.pi / 2, 0.3), outline=0, coll=coll)
+    _own(r, ball, tail)
+    r["height"] = 0.09
+    return r
+
+
 N9_PRINT = {"black": ("n9-tribal-black", "#2A2B30", "#0E0E10"), "grey": ("n9-tribal-grey", "#3A3A3E", "#151517"), "tan": ("n9-tribal-tan", "#C8B48C", "#C9B88F"), "green": ("n9-tribal-green", "#8A6A40", "#3A4030")}
 
 
@@ -1275,6 +1414,10 @@ BUILDERS = {
     "n9_longsleeve": lambda n, o, c: n9_longsleeve(n, "grey", coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "n9_longsleeve_green": lambda n, o, c: n9_longsleeve(n, "green", coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "n9_shorts": lambda n, o, c: n9_shorts(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
+    **{f"uc68_{col}": (lambda col: lambda n, o, c: uc68_jeans(n, col, coll=c, label_dark=o.get("label_dark")))(col) for col in UC68_COLORS},
+    "uc68_flat_red": lambda n, o, c: uc68_flat(n, "red", coll=c),
+    "uc68_lineup": lambda n, o, c: uc68_lineup(n, coll=c),
+    "yarn_spool": lambda n, o, c: yarn_spool(n, coll=c),
     "n9_cargo": lambda n, o, c: n9_cargo(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "n9_slipons": lambda n, o, c: n9_slipons(n, coll=c),
     "leather_jacket": lambda n, o, c: leather_jacket(n, o.get("color", "#17171C"), coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),

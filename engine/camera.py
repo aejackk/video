@@ -74,8 +74,8 @@ def plan_shot(spec, actors, set_info, duration, fps, focus_points=None, seed=0):
     focus_points = focus_points or {}
     ftarget = spec.get("target")
     fp = focus_points.get(ftarget) if ftarget else None
-    aim_h = FRAMING[shot][1]
-    frame_h = FRAMING[shot][0]
+    aim_h = float(spec["aim"]) if isinstance(spec.get("aim"), (int, float)) else FRAMING[shot][1]
+    frame_h = float(spec["frame"]) if isinstance(spec.get("frame"), (int, float)) else FRAMING[shot][0]
     fov = vfov(lens)
 
     floor_acts = ("open_box", "pick_up", "put_down")
@@ -95,7 +95,7 @@ def plan_shot(spec, actors, set_info, duration, fps, focus_points=None, seed=0):
         return ease(hits / 9)
 
     def center_at(t):
-        if shot in ("insert", "pov") and fp is not None:
+        if shot in ("insert", "pov", "top_down") and fp is not None:
             return Vector(fp)
         if not subs:
             st = set_info.get("camera", {}).get("target", (0, 0, 1))
