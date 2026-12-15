@@ -1,0 +1,895 @@
+{
+  "topic": "Fit breakdown: Undercover 68 yarn denim (AW04)",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "bottom": "sticks",
+      "bottomColor": "#4A6386"
+    }
+  },
+  "cast": [
+    "dre",
+    "model"
+  ],
+  "title": "The red line that means Undercover",
+  "logline": "Dre breaks down Undercover's 68 jeans: Jun Takahashi's red yarn knee line, sashiko repairs, the missing back pocket and the Patti Smith lightning bolt, from the Scab debut to AW04.",
+  "acts": {
+    "beginning": "The red line on the knee. Who Jun Takahashi is and what his denim is about.",
+    "middle": "Scab in Paris, AW04, then every detail of the 68: red yarn, sashiko, one pocket, the lightning bolt, the name, later colours.",
+    "end": "Pause-and-check list, comment prompt, then the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "THE RED LINE",
+  "thumbnailText": "UNDERCOVER 68s",
+  "cta": "Want Undercover sixty-eights? My finds are in my bio.",
+  "caption": "the red line that means undercover. my finds are in my bio",
+  "hashtags": [
+    "undercover",
+    "juntakahashi",
+    "archivefashion",
+    "denim",
+    "fashionhistory"
+  ],
+  "musicPrompt": "gritty lo-fi punk, fuzzy bass, steady drums",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "Inside a cramped Undercover archive shop: whitewashed brick, black built-in wall unit with warm-lit cubbies of folded distressed denim, worn jeans hanging in tall niches. Dre holds up a pair of washed blue slim jeans with a thick red yarn line across the knee, taps the line, then looks straight down the lens.",
+      "transitionIn": "cut",
+      "sfx": "file:boom-riser",
+      "onScreenText": "THE RED LINE",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "See this red line on the knee? It's not random.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 0.55,
+            "prop": "jeans1"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.55,
+            "t1": 1,
+            "target": "jeans1",
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Dre's bedroom at golden hour: band posters, a stack of folded denim on the desk, a pair of distressed jeans thrown over the chair. He drops onto the bed, jeans across his lap.",
+      "transitionIn": "whip",
+      "sfx": "swoosh",
+      "onScreenText": "UNDERCOVER, 1990",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Tokyo, nineteen ninety. Jun Takahashi starts Undercover.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "golden",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "bed",
+            "emotion": "excited",
+            "holding": "jeans2"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans2",
+            "type": "jeans_folded",
+            "at": "dre"
+          },
+          {
+            "id": "stack1",
+            "type": "jeans_folded",
+            "at": "desk"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "sit",
+            "t0": 0,
+            "t1": 0.4,
+            "target": "bed"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.4,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "dolly_right",
+          "subjects": [
+            "dre"
+          ]
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Night street, shop windows glowing, Dre walks toward camera past a window full of shredded, re-stitched jeans, counting points on his fingers.",
+      "transitionIn": "circle",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "His thing? Slim cuts, wrecked on purpose, then fixed back up.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "street",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "left",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "follow",
+          "subjects": [
+            "dre"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Big Paris show space: glossy catwalk, flashing photographer pit, a model in patchwork jeans walks while Dre watches from the front row edge.",
+      "transitionIn": "whip",
+      "sfx": "swoosh",
+      "onScreenText": "SCAB · SS03",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Twenty oh three, his first Paris show. It's called Scab.",
+          "emotion": "surprised"
+        }
+      ],
+      "stage": {
+        "set": "runway",
+        "timeOfDay": "evening",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "front",
+            "emotion": "surprised"
+          },
+          {
+            "id": "model",
+            "mark": "runway_start",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "look_around",
+            "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.4,
+            "t1": 1,
+            "target": "model"
+          },
+          {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "runway_end"
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "pan_left",
+          "subjects": [
+            "dre",
+            "model"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Close on the model's jeans on the runway: patches layered and hand-stitched over the denim like scabs; Dre leans in, wincing then grinning.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The denim's covered in patchwork, like scabs healing over a wound.",
+          "emotion": "shocked"
+        }
+      ],
+      "stage": {
+        "set": "runway",
+        "timeOfDay": "evening",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "front",
+            "emotion": "shocked"
+          },
+          {
+            "id": "model",
+            "mark": "runway_mid",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "lean_in",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "laugh",
+            "t0": 0.5,
+            "t1": 1
+          },
+          {
+            "actor": "model",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "camera"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre",
+            "model"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Pitch-dark show space, one hard white spot; a model walks the narrow concrete catwalk in slim washed jeans, Dre crouched at the edge, pointing at the knees.",
+      "transitionIn": "fade",
+      "sfx": "boom",
+      "onScreenText": "AW04",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then fall twenty oh four. Part Parasitic, Part Stuffed. Watch the knees.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "dark_runway",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "front",
+            "emotion": "determined"
+          },
+          {
+            "id": "model",
+            "mark": "runway_start",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0,
+            "t1": 1,
+            "target": "model"
+          },
+          {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "runway_end"
+          }
+        ],
+        "camera": {
+          "shot": "low_angle",
+          "move": "tilt_down",
+          "subjects": [
+            "dre",
+            "model"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Back in the archive shop at the white display table, extreme close-up of the knee: a thick red yarn line stitched straight across worn blue denim. Dre traces it with one finger.",
+      "transitionIn": "zoom",
+      "sfx": "swoosh",
+      "onScreenText": "THE 68",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "A thick line of red yarn, right across the knee. That's the sixty-eight.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "proud",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 1,
+            "prop": "jeans1"
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Insert on a horizontal tear above the knee, closed with rows of small white running stitches in a grid; Dre's hand turns the jeans under the warm cubby light.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "SASHIKO",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Every tear gets mended with sashiko, Japanese hand stitching.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "happy",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 0.6,
+            "prop": "jeans1"
+          },
+          {
+            "actor": "dre",
+            "action": "nod",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "insert",
+          "move": "orbit_left",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre flips the jeans to show the back: one back pocket, and a pale ghost outline where the other used to be. He shrugs like it's obvious.",
+      "transitionIn": "whip",
+      "sfx": "pop",
+      "onScreenText": "ONE POCKET",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Flip them around. One back pocket? Gone. On purpose.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "smug",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 0.6,
+            "prop": "jeans1"
+          },
+          {
+            "actor": "dre",
+            "action": "shrug",
+            "t0": 0.6,
+            "t1": 1,
+            "emotion": "smug"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Close on a small embroidered lightning bolt on the denim; Dre taps it twice and grins.",
+      "transitionIn": "cut",
+      "sfx": "pop",
+      "onScreenText": "⚡",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "And this little lightning bolt? A nod to Patti Smith.",
+          "emotion": "love"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "rack",
+            "emotion": "love",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.5,
+            "target": "jeans1"
+          },
+          {
+            "actor": "dre",
+            "action": "thumbs_up",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "zoom_punch",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Bedroom, Dre sitting on the desk chair spinning a pair of folded jeans in his hands, eyebrows up.",
+      "transitionIn": "whip",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Why sixty-eight? That was the original price tag.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "bedroom",
+        "timeOfDay": "golden",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "desk",
+            "emotion": "thinking",
+            "holding": "jeans2"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans2",
+            "type": "jeans_folded",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "think",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "shrug",
+            "t0": 0.5,
+            "t1": 1,
+            "emotion": "happy"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ]
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Street by day, Dre walking past a shop window lined with jeans whose knee lines are blue, green and white instead of red.",
+      "transitionIn": "circle",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Later pairs swapped the red for other colours. Same idea, new yarn.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "street",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "right",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.55,
+            "target": "shop"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.55,
+            "t1": 1,
+            "target": "shop"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "dolly_left",
+          "subjects": [
+            "dre"
+          ]
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Studio on a deep oxblood backdrop, Dre centered holding the jeans out flat, counting the three tells on his fingers.",
+      "transitionIn": "zoom",
+      "sfx": "check-soft",
+      "onScreenText": "YARN · SASHIKO · 1 POCKET",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Pause and check yours: yarn on the knee, sashiko, one back pocket.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "determined",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 0.5,
+            "prop": "jeans1"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ]
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Night street under a lamp, Dre points straight at the viewer, then cups his ear.",
+      "transitionIn": "whip",
+      "sfx": "swoosh",
+      "onScreenText": "RED OR NOT?",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Be honest. Would you rock red yarn, or another colour? Comment it.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "street",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "camera"
+          },
+          {
+            "actor": "dre",
+            "action": "lean_in",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "handheld",
+          "subjects": [
+            "dre"
+          ]
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Back in the archive shop, Dre lifts the 68s off a hanging niche, holds them up, then points down to the bio.",
+      "transitionIn": "fade",
+      "sfx": "pop",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want Undercover sixty-eights? My finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "rack",
+            "emotion": "happy",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 0.6,
+            "prop": "jeans1"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1,
+            "target": "camera"
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    }
+  ]
+}
