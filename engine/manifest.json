@@ -302,6 +302,24 @@
     "table"
    ]
   },
+  "atelier": {
+   "marks": [
+    "center",
+    "desk",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "desk",
+    "floor",
+    "table"
+   ]
+  },
   "bedroom": {
    "marks": [
     "bed",
@@ -553,6 +571,26 @@
     "floor"
    ]
   },
+  "scab_hall": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "host",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
   "store": {
    "marks": [
     "behind_counter",
@@ -607,6 +645,43 @@
     "front",
     "left",
     "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "stuffed_runway": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "host",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "ura_harajuku": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "left",
+    "right",
+    "shop"
    ],
    "props": [],
    "seats": [],
