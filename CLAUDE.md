@@ -60,7 +60,7 @@ It runs new, then storyboard, then render for each file without a review stop, s
 - **Ace is the main character** and the only one who speaks: every line is his, in the user's cloned voice; there is
   no narrator. Write him talking to camera. Background extras (`rocker`, `model`, `shopper`, `worker`) may fill
   scenes (a crowd, a band, a runway, staff) but never speak and are never the focus. Add them to `cast` when used. His outfit is fixed, so he stays consistent.
-  **Dre** (dreads, olive overshirt, his own ElevenLabs voice) is an alternate lead: put `"dre"` in `cast` instead of
+  **Dre** (dreads, olive overshirt, the cloned voice shifted 1.5 semitones deeper) is an alternate lead: put `"dre"` in `cast` instead of
   `"ace"` and Dre becomes the only speaker for that video. Never put both leads in one video.
 
 ## Other commands

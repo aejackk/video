@@ -22,7 +22,7 @@ export function voiceFor(p: Project, speaker: string): NarratorConfig {
 
 function lineHash(text: string, v: NarratorConfig): string {
   const s = getSettings();
-  return hashString(JSON.stringify([text, v.provider, v.voiceId, v.speed, v.stability, v.style, s.tts.elevenModel, s.tts.openaiModel]));
+  return hashString(JSON.stringify([text, v.provider, v.voiceId, v.speed, v.stability, v.style, v.pitch ?? 0, v.shiftFormants ?? false, s.tts.elevenModel, s.tts.openaiModel]));
 }
 
 export function dialogueHash(p: Project): string {

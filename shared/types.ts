@@ -205,6 +205,10 @@ export interface NarratorConfig {
   /** 0-1, lower = more expressive. ElevenLabs only. */
   stability?: number;
   style?: number;
+  /** Pitch shift in semitones applied after recording (e.g. -1.5 = a bit deeper); timing is kept. */
+  pitch?: number;
+  /** With pitch: also shift the formants (the voice's "size"), so it reads as a different person. */
+  shiftFormants?: boolean;
 }
 
 export interface VoiceTrack extends GeneratedAsset {

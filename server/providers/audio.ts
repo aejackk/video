@@ -2,7 +2,7 @@ import fs from "node:fs";
 import OpenAI from "openai";
 import type { NarratorConfig } from "../../shared/types.js";
 import { getSettings } from "../config.js";
-import { fetchBinary, fetchJson, probeDuration, ProviderError, withRetry } from "../util.js";
+import { fetchBinary, fetchJson, probeDuration, ProviderError, run, withRetry } from "../util.js";
 
 const EL = "https://api.elevenlabs.io";
 
@@ -29,8 +29,17 @@ export interface TtsResult {
 }
 
 export async function synthesize(text: string, narrator: NarratorConfig, dest: string): Promise<TtsResult> {
-  if (narrator.provider === "openai") return openaiTts(text, narrator, dest);
-  return elevenTts(text, narrator, dest);
+  const r = narrator.provider === "openai" ? await openaiTts(text, narrator, dest) : await elevenTts(text, narrator, dest);
+  if (narrator.pitch) await pitchShift(dest, narrator.pitch, !!narrator.shiftFormants);
+  return r;
+}
+
+/** Shift a recording's pitch in place without changing its length, so word timings still line up. */
+async function pitchShift(file: string, semitones: number, formants: boolean): Promise<void> {
+  const tmp = file.replace(/(\.[^.]+)$/, ".pitch$1");
+  const ratio = Math.pow(2, semitones / 12).toFixed(5);
+  await run("ffmpeg", ["-y", "-v", "error", "-i", file, "-af", `rubberband=pitch=${ratio}:formant=${formants ? "shifted" : "preserved"}:transients=smooth`, "-b:a", "192k", tmp]);
+  fs.renameSync(tmp, file);
 }
 
 async function elevenTts(text: string, n: NarratorConfig, dest: string): Promise<TtsResult> {
