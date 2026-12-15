@@ -64,7 +64,7 @@
       "act": "beginning",
       "description": "Inside a cramped Undercover archive shop (whitewashed brick, black wall unit with warm-lit cubbies of folded indigo denim, 68s in every yarn colour hanging in the niches), Dre stands wearing the red-yarn 68s, points at the camera, then crosses his arms.",
       "transitionIn": "cut",
-      "sfx": "file:riser",
+      "sfx": "file:riser-soft",
       "onScreenText": "UNDERCOVER'S RED LINE",
       "brandMoment": "none",
       "lines": [
