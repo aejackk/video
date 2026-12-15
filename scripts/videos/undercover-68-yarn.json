@@ -7,7 +7,12 @@
     "dre": {
       "bottom": "stacked_jeans",
       "bottomPhoto": "uc68-red",
-      "bottomColor": "#6F7F8E"
+      "bottomColor": "#6F7F8E",
+      "top": "sweater",
+      "topPattern": "fleece",
+      "topColor": "#121214",
+      "topColor2": "#121214",
+      "accentColor": "#1C1C1F"
     },
     "model": {
       "top": "sweater",
