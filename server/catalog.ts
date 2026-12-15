@@ -97,7 +97,7 @@ export const DEFAULT_CHARACTERS: Character[] = [
     builtIn: true,
     rev: CHARACTER_REV,
     spec: { skinTone: "#7A4A2C", hairStyle: "dreads", hairColor: "#2B1C14", browColor: "#1E140E", top: "overshirt", topColor: "#55603D", innerColor: "#EFE7D6", accentColor: "#EFE7D6", bottom: "baggy_jeans", bottomColor: "#2F3A4E", shoes: "chunky", shoeColor: "#EDE5D3", shoeColor2: "#7A5232", soleColor: "#F4EFE4", accessories: ["chain", "rings"], metal: "gold", bodyType: "average" },
-    voice: v("bQxW1c7YCr6VQgQhw8KX", "Dre voice (chill)", 0.9, 0.65, 0.12),
+    voice: v("bQxW1c7YCr6VQgQhw8KX", "Dre voice", 1.0, 0.35, 0.55),
   },
   // Background extras: they fill scenes (crowds, a band, a runway, staff) but never speak and are never the focus.
   {
