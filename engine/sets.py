@@ -1321,13 +1321,13 @@ def stuffed_runway(coll, opts):
     yarn, folding chairs, warm overhead spots; models in black riders and red-yarn denim waiting."""
     rnd = random.Random(opts.get("seed", 404))
     w, d, h = 12.0, 20.0, 6.5
-    plane("floor", w, d, (0, 0, 0), mat=toon("#6E6B66", pattern="concrete", scale=0.7, rough=0.7, name="raw_concrete"), coll=coll)
-    plane("ceiling", w, d, (0, 0, h), (math.pi, 0, 0), mat=toon("#3A3936", name="raw_ceiling"), coll=coll)
+    plane("floor", w, d + 16, (0, -8, 0), mat=toon("#6E6B66", pattern="concrete", scale=0.7, rough=0.7, name="raw_concrete"), coll=coll)
+    plane("ceiling", w, d + 16, (0, -8, h), (math.pi, 0, 0), mat=toon("#3A3936", name="raw_ceiling"), coll=coll)
     wall = toon("#B9B4AA", pattern="plaster", contrast=0.25, rough=0.9, name="raw_wall")
     plane("back_wall", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=wall, coll=coll)
-    plane("front_wall", w, h, (0, -d / 2, h / 2), (-math.pi / 2, 0, 0), mat=wall, coll=coll)
+    plane("front_wall", w, h, (0, -d / 2 - 8, h / 2), (-math.pi / 2, 0, 0), mat=wall, coll=coll)  # far back: push-ins start behind the audience end
     for sx in (1, -1):
-        plane(f"wall{sx}", d, h, (sx * w / 2, 0, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
+        plane(f"wall{sx}", d + 16, h, (sx * w / 2, -8, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
         for i in range(5):
             cylinder(f"col{sx}{i}", 0.12, h, (sx * (w / 2 - 0.3), -8 + i * 4, h / 2), "#4A4A4E", outline=0.004, coll=coll)
         cylinder(f"duct{sx}", 0.3, d, (sx * 3.5, 0, h - 0.5), "#8A8C90", rot=(math.pi / 2, 0, 0), outline=0.004, coll=coll)
