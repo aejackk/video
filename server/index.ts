@@ -487,7 +487,7 @@ app.put(
             .filter((l) => l && String(l.text ?? "").trim())
             .map((l) => {
               const keep = prev?.lines?.find((o) => o.text === l.text && o.speaker === l.speaker);
-              const only = soleSpeaker()?.id;
+              const only = soleSpeaker(x.castIds)?.id;
               const speaker = only ?? String(l.speaker || "narrator");
               return keep && keep.speaker === speaker ? { ...keep, emotion: l.emotion } : { speaker, text: String(l.text).trim(), emotion: l.emotion };
             });

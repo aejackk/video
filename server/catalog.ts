@@ -86,6 +86,19 @@ export const DEFAULT_CHARACTERS: Character[] = [
     spec: { skinTone: "#4A2E20", hairStyle: "twists", hairColor: "#C9A46A", browColor: "#2A1A12", top: "tee", topColor: "#141417", topColor2: "#141417", accentColor: "#2A2A30", bottom: "stacked_jeans", bottomColor: "#1B1B20", shoes: "shearling_boots", shoeColor: "#18181B", soleColor: "#222226", accessories: ["studded_belt", "watch", "bracelet"], metal: "silver", bodyType: "lanky", limbColor: "#1D1620" },
     voice: v("2MAQuQhwiBm56sIYy4Qz", "main (cloned)", 1.0, 0.5, 0.3),
   },
+  {
+    id: "dre",
+    name: "Dre",
+    role: "Main character (alternate lead)",
+    personality: "Warm, upbeat and a little extra. Talks fast when he's hyped, loves olive, cream and gold, the friend who always knows where a piece came from.",
+    appearance:
+      "Dre: average build; round medium-brown head with dot eyes; thick dark-brown shoulder-length dreads swept back off his face, with a few gold cuffs; olive corduroy overshirt open over a cream tee, gold chain and rings, loose dark-wash baggy jeans, cream chunky sneakers with brown accents",
+    references: {},
+    builtIn: true,
+    rev: CHARACTER_REV,
+    spec: { skinTone: "#7A4A2C", hairStyle: "dreads", hairColor: "#2B1C14", browColor: "#1E140E", top: "overshirt", topColor: "#55603D", innerColor: "#EFE7D6", accentColor: "#EFE7D6", bottom: "baggy_jeans", bottomColor: "#2F3A4E", shoes: "chunky", shoeColor: "#EDE5D3", shoeColor2: "#7A5232", soleColor: "#F4EFE4", accessories: ["chain", "rings"], metal: "gold", bodyType: "average" },
+    voice: v("iP95p4xoKVk53GoZ742B", "Chris", 1.05, 0.45, 0.35),
+  },
   // Background extras: they fill scenes (crowds, a band, a runway, staff) but never speak and are never the focus.
   {
     id: "rocker",

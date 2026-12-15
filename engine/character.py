@@ -29,7 +29,7 @@ DEFAULT = {
     "species": "human",          # human | robot | box
     "bodyType": "average",       # slim | average | stocky | tall | kid | lanky
     "skinTone": "#F3E3D3",
-    "hairStyle": "messy",        # messy | spiky | buzz | curly | afro | puffs | buns | long | bob | braids | slick | mohawk | locs | twists | bald
+    "hairStyle": "messy",        # messy | spiky | buzz | curly | afro | puffs | buns | long | bob | braids | slick | mohawk | locs | twists | dreads | bald
     "hairColor": "#3B2418",
     "browColor": "",             # defaults to a darker hair colour
     "eyeStyle": "dot",           # dot | round
@@ -798,6 +798,70 @@ def _twists(ch, hmat, hat):
             n += 1
 
 
+def _dreads(ch, hmat, hat):
+    """Thick shoulder-length dreads: swept back off the face from a clean hairline, falling past the
+    jaw at the sides and onto the shoulders at the back. A few metal cuffs catch the light."""
+    P, s, c = ch.P, ch.spec, ch.coll
+    R = P["headR"]
+    hc = s["hairColor"]
+    ctr = ch.head_center
+    Rx, Ry, Rz = ch.dims
+    rnd = ch.rnd
+    root = toon(shade(hc, 0.75), rough=0.7)
+    cap = sphere(f"{ch.id}_hair", 1.0, (0, R * 0.04, ctr.z + R * 0.03), (Rx * 1.05, Ry * 1.05, Rz * 1.05), None, mat=root, coll=c, segs=36, cut_below=0.12, outline=0.01)
+    cap.rotation_euler = (-0.5, 0, 0)
+    ch.attach(cap, "head")
+    if hat:
+        return
+    tip = toon(s["accentColor"], rough=0.6) if s.get("dyed") else hmat
+    cuff = metal_mat(s)
+    bead = R * 0.095
+    step = bead * 1.1
+
+    def outside(p):
+        v = p - ctr
+        q = Vector((v.x / (Rx * 1.1), v.y / (Ry * 1.1), v.z / (Rz * 1.1)))
+        L = q.length
+        return ctr + v * (1.0 / L) if L < 1.0 else p
+
+    n = 0
+    for ph, count in ((0.35, 7), (0.75, 11), (1.1, 13), (1.45, 13)):
+        for j in range(count):
+            th = -math.pi + (j + rnd.uniform(0.25, 0.75)) * (2 * math.pi / count)
+            d = Vector((math.sin(ph) * math.sin(th), -math.sin(ph) * math.cos(th), math.cos(ph)))  # -y = face
+            az = abs(math.degrees(math.atan2(d.x, -d.y)))  # 0 = the face
+            if az < 95 and ph > 1.0:
+                continue  # clean hairline: nothing grows from the forehead or cheeks
+            if az < 60:
+                end_z = ctr.z - R * rnd.uniform(0.5, 0.7)
+                out = Vector((math.copysign(0.35, d.x if abs(d.x) > 1e-3 else rnd.uniform(-1, 1)), 1.0, 0)).normalized()  # swept back
+            else:
+                out = Vector((d.x, d.y, 0))
+                out = out.normalized() if out.length > 1e-3 else Vector((0, 1, 0))
+                end_z = ctr.z - R * (rnd.uniform(1.0, 1.25) if az < 120 else rnd.uniform(1.45, 1.8))
+            p = outside(ctr + Vector((d.x * Rx, d.y * Ry, d.z * Rz)))
+            k = 0
+            cuff_at = rnd.choice((-1, -1, -1, 5, 7)) if az > 70 else -1
+            front = az < 60
+            while p.z > end_z and k < 44:
+                drop = p.z - end_z
+                mat = root if k < 2 else (tip if drop < R * 0.35 else hmat)
+                o = sphere(f"{ch.id}_dr{n}_{k}", bead, p, (1, 0.95, 1.9), None, mat=mat, coll=c, segs=10, outline=0.005 if k % 3 == 0 else 0)
+                if front:
+                    o.rotation_euler = (-1.1, 0, 0)  # lying back over the scalp
+                ch.attach(o, "head")
+                if k == cuff_at:
+                    ring = cylinder(f"{ch.id}_cuff{n}", bead * 1.15, bead * 1.1, p, None, mat=cuff, coll=c, outline=0)
+                    ch.attach(ring, "head")
+                if front and p.y < ctr.y + R * 0.25:
+                    p = outside(p + out * step * 0.95 + Vector((0, 0, -step * 0.2)))  # swept back over the top first
+                else:
+                    front = False
+                    p = outside(p + out * step * (0.5 if k < 4 else 0.1) + Vector((0, 0, -step * 1.3)))
+                k += 1
+            n += 1
+
+
 def _hair(ch):
     P, s, c = ch.P, ch.spec, ch.coll
     style = s["hairStyle"]
@@ -817,6 +881,9 @@ def _hair(ch):
 
     if style == "twists":
         _twists(ch, hmat, hat)
+        return
+    if style == "dreads":
+        _dreads(ch, hmat, hat)
         return
     if style == "afro":
         add(sphere(f"{ch.id}_hair", R * 1.32, (0, R * 0.12, hz + R * 0.3), (1.05, 1.0, 0.92), None, mat=toon(hc, pattern="fleece", rough=0.8), coll=c, segs=32))
