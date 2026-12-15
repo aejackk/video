@@ -14,17 +14,17 @@
     "model"
   ],
   "title": "The red line that means Undercover",
-  "logline": "Dre breaks down Undercover's 68 jeans: Jun Takahashi's red yarn knee line, sashiko repairs, the missing back pocket and the Patti Smith lightning bolt, from the Scab debut to AW04.",
+  "logline": "Dre breaks down Undercover's 68 jeans: Jun Takahashi's red yarn knee line, sashiko repairs, the missing back pocket and the Patti Smith lightning bolt and every yarn colour since, from the Scab debut to AW04.",
   "acts": {
     "beginning": "The red line on the knee. Who Jun Takahashi is and what his denim is about.",
     "middle": "Scab in Paris, AW04, then every detail of the 68: red yarn, sashiko, one pocket, the lightning bolt, the name, later colours.",
     "end": "Pause-and-check list, comment prompt, then the bio line."
   },
   "hookArchetype": "FIT BREAKDOWN: history story",
-  "hookText": "THE RED LINE",
+  "hookText": "UNDERCOVER'S RED LINE",
   "thumbnailText": "UNDERCOVER 68s",
   "cta": "Want Undercover sixty-eights? My finds are in my bio.",
-  "caption": "the red line that means undercover. my finds are in my bio",
+  "caption": "undercover's red line, and every colour it came in. my finds are in my bio",
   "hashtags": [
     "undercover",
     "juntakahashi",
@@ -39,12 +39,12 @@
       "description": "Inside a cramped Undercover archive shop: whitewashed brick, black built-in wall unit with warm-lit cubbies of folded distressed denim, worn jeans hanging in tall niches. Dre holds up a pair of washed blue slim jeans with a thick red yarn line across the knee, taps the line, then looks straight down the lens.",
       "transitionIn": "cut",
       "sfx": "file:boom-riser",
-      "onScreenText": "THE RED LINE",
+      "onScreenText": "UNDERCOVER'S RED LINE",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "See this red line on the knee? It's not random.",
+          "text": "This red line on the knee? That's Undercover. And it's not random.",
           "emotion": "smug"
         }
       ],
@@ -280,7 +280,7 @@
       "lines": [
         {
           "speaker": "dre",
-          "text": "The denim's covered in patchwork, like scabs healing over a wound.",
+          "text": "Patchwork everywhere, like scabs healing over.",
           "emotion": "shocked"
         }
       ],
@@ -676,15 +676,15 @@
     },
     {
       "act": "middle",
-      "description": "Street by day, Dre walking past a shop window lined with jeans whose knee lines are blue, green and white instead of red.",
+      "description": "Street by day: a shop window with a row of 68s on forms. The first pair has the red knee line; the rest are covered with cloth, teasing more colours. Dre walks up and taps the glass at the red pair.",
       "transitionIn": "circle",
       "sfx": "swoosh",
-      "onScreenText": "",
+      "onScreenText": "RED = THE ORIGINAL",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "Later pairs swapped the red for other colours. Same idea, new yarn.",
+          "text": "Red's the original. But over the years, the yarn changed colour.",
           "emotion": "happy"
         }
       ],
@@ -723,6 +723,117 @@
             "dre"
           ]
         }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Archive shop, the tall niches: a row of hanging 68s, each with its knee line in a different yarn: blue, navy, yellow, black, orange, and a glinting silver. Dre walks down the row tapping each knee as he names it; the camera dollies with him.",
+      "transitionIn": "whip",
+      "sfx": "swoosh",
+      "onScreenText": "BLUE · NAVY · YELLOW · BLACK · ORANGE · SILVER",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Blue. Navy. Yellow. Black. Orange. Even silver.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "rack",
+            "emotion": "excited",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.7,
+            "target": "right"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.7,
+            "t1": 1,
+            "target": "jeans1"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "dolly_right",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Archive table, top-down: six 68s laid side by side, knees lined up, red, blue, navy, yellow, black, orange and silver yarn in a neat row. Dre's hand sweeps across all of them.",
+      "transitionIn": "cut",
+      "sfx": "pop",
+      "onScreenText": "SAME LINE, ANY COLOUR",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Different colour, same line. That's still a sixty-eight.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "archive_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "proud",
+            "holding": "jeans1"
+          }
+        ],
+        "props": [
+          {
+            "id": "jeans1",
+            "type": "jeans_hanging",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0,
+            "t1": 1,
+            "prop": "jeans1"
+          }
+        ],
+        "camera": {
+          "shot": "top_down",
+          "move": "crane_up",
+          "subjects": [
+            "dre"
+          ]
+        },
+        "signage": "Undercover"
       }
     },
     {
@@ -787,12 +898,12 @@
       "description": "Night street under a lamp, Dre points straight at the viewer, then cups his ear.",
       "transitionIn": "whip",
       "sfx": "swoosh",
-      "onScreenText": "RED OR NOT?",
+      "onScreenText": "WHICH COLOUR?",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "Be honest. Would you rock red yarn, or another colour? Comment it.",
+          "text": "Which colour are you rocking? Red, yellow, silver? Comment it.",
           "emotion": "excited"
         }
       ],

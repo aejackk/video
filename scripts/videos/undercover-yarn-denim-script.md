@@ -1,7 +1,7 @@
 # The red line that means Undercover: Undercover 68 yarn denim
 
-- **Length:** 60 seconds (155 words, about 57 s spoken).
-- **Scenes:** 15. Dre speaks every line to camera.
+- **Length:** about 61 seconds (164 words).
+- **Scenes:** 17. Dre speaks every line to camera.
 - **Script file:** `scripts/videos/undercover-68-yarn.json`. It passes `check` with no warnings.
 
 ## The jeans everything is built around: Undercover 68
@@ -20,25 +20,27 @@ These details show up in every close-up, so they're the "character sheet" for th
 
 | # | Set | Background details | What Dre does | Line | On screen |
 |---|---|---|---|---|---|
-| 1 | **Undercover archive shop**, day | Whitewashed brick, scuffed pale parquet, a black built-in wall unit with warm-lit cubbies. The cubbies hold tight stacks of folded indigo denim in three washes, with selvedge edges showing. Tall niches hold hanging jeans covered in rips, patches and yarn lines. A framed black-and-white punk gig photo, a small "Undercover" wordmark on the wall, warm downlights and dust in the light. | Holds the 68s up to camera and taps the red line. Smug look down the lens. | See this red line on the knee? It's not random. | THE RED LINE |
+| 1 | **Undercover archive shop**, day | Whitewashed brick, scuffed pale parquet, a black built-in wall unit with warm-lit cubbies. The cubbies hold tight stacks of folded indigo denim in three washes, with selvedge edges showing. Tall niches hold hanging jeans covered in rips, patches and yarn lines. A framed black-and-white punk gig photo, a small "Undercover" wordmark on the wall, warm downlights and dust in the light. | Holds the 68s up to camera and taps the red line. Smug look down the lens. | This red line on the knee? That's Undercover. And it's not random. | UNDERCOVER'S RED LINE |
 | 2 | **Bedroom**, golden hour | Warm walls covered in gig flyers and band posters. A desk with a tidy stack of folded jeans and a sewing kit tin with spools of red and white thread. Distressed jeans over the chair, a rug with a frayed edge, low sun through the window. | Drops onto the bed with jeans across his lap, talking. | Tokyo, nineteen ninety. Jun Takahashi starts Undercover. | UNDERCOVER, 1990 |
 | 3 | **Street**, night | Wet pavement reflecting shop lights, a lit window full of shredded and re-stitched jeans on forms, street lamps and trees. | Walks toward camera, counting on his fingers. | His thing? Slim cuts, wrecked on purpose, then fixed back up. | |
 | 4 | **Paris runway** (Scab, SS03), evening | A long glossy catwalk with light strips, packed front rows, a photographer pit firing flashes, a lighting truss, and a big backdrop with the wordmark. A model walks in patchwork jeans with a knit top. | Front-row edge: looks around, then points at the model. | Twenty oh three, his first Paris show. It's called Scab. | SCAB · SS03 |
-| 5 | **Paris runway**, closer | Close on the model's jeans: patches of different denim washes and knit layered over each other and hand-stitched, edges raised like healing skin. | Leans in, winces, then laughs. | The denim's covered in patchwork, like scabs healing over a wound. | |
+| 5 | **Paris runway**, closer | Close on the model's jeans: patches of different denim washes and knit layered over each other and hand-stitched, edges raised like healing skin. | Leans in, winces, then laughs. | Patchwork everywhere, like scabs healing over. | |
 | 6 | **Dark runway** (AW04), night | Pitch-black venue, a narrow pale concrete catwalk at floor level, guests packed tight in rows, one hard white spot raking down from high up. A model walks in slim washed jeans; the red knee line catches the spot. | Crouched at the edge, pointing at the knees. Low-angle shot. | Then fall twenty oh four. Part Parasitic, Part Stuffed. Watch the knees. | AW04 |
 | 7 | **Archive shop**, at the white display table | Shallow focus on the cubby glow behind. The table holds a pair of folded 68s with the red line on top, a magnifying loupe and a spool of red yarn. | Extreme close-up of the knee: Dre traces the red yarn with one finger. | A thick line of red yarn, right across the knee. That's the sixty-eight. | THE 68 |
 | 8 | **Archive shop**, insert | Under warm cubby light: the grid of white sashiko stitches over a horizontal tear, frayed threads catching light. | His hand turns the jeans slowly, then he nods. | Every tear gets mended with sashiko, Japanese hand stitching. | SASHIKO |
 | 9 | **Archive shop** | The camera orbits to the back: one stitched pocket, and the ghost outline with needle holes where the other was. | Flips the jeans, then a smug shrug. | Flip them around. One back pocket? Gone. On purpose. | ONE POCKET |
 | 10 | **Archive shop**, by the hanging niches | Close on the small embroidered lightning bolt. Behind it, a niche of hanging jeans in a row. | Taps the bolt, then thumbs up. | And this little lightning bolt? A nod to Patti Smith. | ⚡ |
 | 11 | **Bedroom**, golden | The desk with the thread tin open and red yarn trailing out, and a cork board pinned with denim swatches. | At the desk, thinking, then shrugs with a grin. | Why sixty-eight? That was the original price tag. | |
-| 12 | **Street**, day | A shop window of 68s on forms with knee lines in blue, green and white instead of red. Bright day, trees and a bench. | Walks to the window and points at it. | Later pairs swapped the red for other colours. Same idea, new yarn. | |
-| 13 | **Studio**, deep oxblood backdrop | Seamless dark red backdrop with soft floor shadow. The colour echoes the yarn. | Holds the jeans out flat, counting the three tells. | Pause and check yours: yarn on the knee, sashiko, one back pocket. | YARN · SASHIKO · 1 POCKET |
-| 14 | **Street**, night | A lamp pool on wet pavement, with the glowing jeans window behind. | Points at the viewer, then leans in. | Be honest. Would you rock red yarn, or another colour? Comment it. | RED OR NOT? |
-| 15 | **Archive shop** | The full shop again: cubbies glowing, niches full, the wordmark on the wall. | Lifts the 68s off a niche, holds them up, then points down to the bio. | Want Undercover sixty-eights? My finds are in my bio. | |
+| 12 | **Street**, day | A shop window with a row of 68s on forms. The first pair shows the red knee line; the rest are draped in cloth, teasing more colours. Bright day, trees and a bench. | Walks up and taps the glass at the red pair. | Red's the original. But over the years, the yarn changed colour. | RED = THE ORIGINAL |
+| 13 | **Archive shop**, the tall niches | A row of hanging 68s, each with a different knee line: cobalt blue, deep navy, mustard yellow, black, burnt orange, and a metallic silver that glints under the cubby lights. The washes vary a little, from bright mid-blue to darker indigo. | Walks down the row tapping each knee as he names it; the camera dollies with him. | Blue. Navy. Yellow. Black. Orange. Even silver. | BLUE · NAVY · YELLOW · BLACK · ORANGE · SILVER |
+| 14 | **Archive shop**, top-down on the white table | Seven 68s laid side by side with the knees lined up: red, blue, navy, yellow, black, orange and silver yarn in one neat row, with the loupe and yarn spools at the edge. | His hand sweeps across all of them. | Different colour, same line. That's still a sixty-eight. | SAME LINE, ANY COLOUR |
+| 15 | **Studio**, deep oxblood backdrop | Seamless dark red backdrop with soft floor shadow. The colour echoes the yarn. | Holds the jeans out flat, counting the three tells. | Pause and check yours: yarn on the knee, sashiko, one back pocket. | YARN · SASHIKO · 1 POCKET |
+| 16 | **Street**, night | A lamp pool on wet pavement, with the glowing jeans window behind. | Points at the viewer, then leans in. | Which colour are you rocking? Red, yellow, silver? Comment it. | WHICH COLOUR? |
+| 17 | **Archive shop** | The full shop again: cubbies glowing, niches full, the wordmark on the wall. | Lifts the 68s off a niche, holds them up, then points down to the bio. | Want Undercover sixty-eights? My finds are in my bio. | |
 
 **Dre's outfit:** his olive overshirt, cream tee and gold chain, with his jeans swapped for slim mid-blue washed jeans so they match the story.
 
-**Caption:** the red line that means undercover. my finds are in my bio
+**Caption:** undercover's red line, and every colour it came in. my finds are in my bio
 
 **Hashtags:** #undercover #juntakahashi #archivefashion #denim #fashionhistory
 
@@ -70,26 +72,28 @@ The engine doesn't have these yet. Right now the script uses plain jeans props a
    - a punk gig photo.
    (It currently has the Number Nine tribal dressing.)
 4. **Bedroom extras:** the thread tin with red and white spools, a denim-swatch cork board, gig flyers, jeans over the chair.
-5. **Street windows** with jeans on forms, one set with red knee lines and one with blue, green and white.
+5. **The yarn colour set:** 68s in all seven knee colours (red, blue, navy, yellow, black, orange, metallic silver), hanging in the niches, laid out on the table and in the street window.
 6. **An oxblood studio backdrop.**
 7. **An AW04 look for the dark-runway models:** slim washed jeans with the red knee line.
 
 ## Voice-over only
 
-See this red line on the knee? It's not random.
+This red line on the knee? That's Undercover. And it's not random.
 Tokyo, nineteen ninety. Jun Takahashi starts Undercover.
 His thing? Slim cuts, wrecked on purpose, then fixed back up.
 Twenty oh three, his first Paris show. It's called Scab.
-The denim's covered in patchwork, like scabs healing over a wound.
+Patchwork everywhere, like scabs healing over.
 Then fall twenty oh four. Part Parasitic, Part Stuffed. Watch the knees.
 A thick line of red yarn, right across the knee. That's the sixty-eight.
 Every tear gets mended with sashiko, Japanese hand stitching.
 Flip them around. One back pocket? Gone. On purpose.
 And this little lightning bolt? A nod to Patti Smith.
 Why sixty-eight? That was the original price tag.
-Later pairs swapped the red for other colours. Same idea, new yarn.
+Red's the original. But over the years, the yarn changed colour.
+Blue. Navy. Yellow. Black. Orange. Even silver.
+Different colour, same line. That's still a sixty-eight.
 Pause and check yours: yarn on the knee, sashiko, one back pocket.
-Be honest. Would you rock red yarn, or another colour? Comment it.
+Which colour are you rocking? Red, yellow, silver? Comment it.
 Want Undercover sixty-eights? My finds are in my bio.
 
 ## Notes on the facts
@@ -97,9 +101,12 @@ Want Undercover sixty-eights? My finds are in my bio.
 - **The name:** Truss Archive says the 68s are named after their original price. Its "68 dollars" figure is the only detail I couldn't confirm, so the line just says "original price tag".
 - **Not sourced:**
   - how the yarn is attached (sewn, as the script describes it, is a guess);
-  - which exact colours later pairs used (blue, green and white are stand-ins in the street window);
   - which pocket is missing;
   - where the bolt sits.
+- **The yarn colours:**
+  - Truss Archive says red came first and was later replaced with other colours.
+  - Blue, navy, yellow, black, orange and silver all come from resale listing titles: for example "SS10 Yellow Yarn", "SS2010 Silver Yarn", "SS10 Navy Yarn" and an AW04 "Blue Yarn" pair. Sellers name them, not Undercover, so treat the exact seasons as unconfirmed. That's why the script names the colours but no seasons.
+  - I found no grey version.
 - **The Scab denim:** the two sources describe it differently. Truss calls it denim with patchwork; Third Looks says the pair it reviewed has knit panels. The script says "patchwork", which both support.
 - **The look of the jeans:** if you have photos of real 68s, send them and I'll match the yarn, wash and bolt to them, the way I did with the Number Nine pieces.
 
@@ -107,3 +114,6 @@ Want Undercover sixty-eights? My finds are in my bio.
 
 - Truss Archive, Your Guide to Undercover Jeans: https://trussarchive.com/editorials/your-guide-to-undercover-jeans
 - Third Looks, Coveted: Undercover Scab jeans: https://www.thirdlooks.com/2012/07/coveted-undercover-scab-jeans
+- Grailed, Undercover 68 Yarn Denim (resale listings, colour names): https://www.grailed.com/designers/undercover/browse/68-yarn-denim
+- Groupie, Undercover 68 "Blue Yarn" jeans: https://groupie.store/products/68-blue-thread-jeans
+- Faust Archive, AW04 Red Yarn 68 Jeans: https://faustarchive.com/products/aw04-red-yarn-68-jeans
