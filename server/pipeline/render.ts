@@ -155,11 +155,22 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
     args.push("-stream_loop", "-1", "-i", dataPath(p.music.path));
   }
 
-  const sfx: { idx: number; at: number }[] = [];
+  const sfx: { idx: number; at: number; skip: number }[] = [];
   for (const s of plan.scenes) {
     if (s.scene.sfxAudio.status === "done" && s.scene.sfxAudio.path) {
-      sfx.push({ idx: idx++, at: s.start + 0.12 });
-      args.push("-i", dataPath(s.scene.sfxAudio.path));
+      const file = dataPath(s.scene.sfxAudio.path);
+      let at = s.start + 0.12;
+      let skip = 0;
+      // a riser builds INTO the next cut: it ends just before the scene ends (its head is trimmed if it is longer than the scene)
+      if (/riser/i.test(path.basename(file))) {
+        const len = await probeDuration(file).catch(() => 0);
+        if (len > 0) {
+          at = s.end - 0.06 - len;
+          if (at < s.start) { skip = s.start - at; at = s.start; }
+        }
+      }
+      sfx.push({ idx: idx++, at, skip });
+      args.push("-i", file);
     }
   }
 
@@ -222,7 +233,7 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
     af.push("[vkey]anullsink");
   }
   sfx.forEach((s, k) => {
-    af.push(`[${s.idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${settings.audio.sfxVolume},adelay=${Math.round(s.at * 1000)}:all=1[sfx${k}]`);
+    af.push(`[${s.idx}:a]${s.skip > 0 ? `atrim=start=${s.skip.toFixed(3)},asetpts=PTS-STARTPTS,` : ""}aresample=48000,aformat=channel_layouts=stereo,volume=${settings.audio.sfxVolume},adelay=${Math.round(s.at * 1000)}:all=1[sfx${k}]`);
     mixIns.push(`[sfx${k}]`);
   });
   af.push(`${mixIns.join("")}amix=inputs=${mixIns.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]`);

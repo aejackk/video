@@ -64,7 +64,7 @@
       "act": "beginning",
       "description": "Inside a cramped Undercover archive shop (whitewashed brick, black wall unit with warm-lit cubbies of folded indigo denim, 68s in every yarn colour hanging in the niches), Dre stands wearing the red-yarn 68s, points at the camera, then crosses his arms.",
       "transitionIn": "cut",
-      "sfx": "file:boom-riser",
+      "sfx": "file:riser",
       "onScreenText": "UNDERCOVER'S RED LINE",
       "brandMoment": "none",
       "lines": [
@@ -120,7 +120,7 @@
       "act": "beginning",
       "description": "Jun Takahashi's cramped early-90s Tokyo workroom: punk flyers over the plaster, a cutting table covered in denim pieces and pattern paper, an industrial sewing machine, a thread rack in every yarn colour, bare bulbs. Dre walks up to the table where a red-yarn pair is laid out.",
       "transitionIn": "whip",
-      "sfx": "swoosh",
+      "sfx": "file:swoosh",
       "onScreenText": "UNDERCOVER, 1990",
       "brandMoment": "none",
       "lines": [
@@ -177,7 +177,7 @@
       "act": "beginning",
       "description": "A narrow Ura-Harajuku backstreet at night: tiny glowing shops, stickered walls, red lanterns, vending machines, sagging cables. Dre walks up the lane toward the camera.",
       "transitionIn": "circle",
-      "sfx": "swoosh",
+      "sfx": "none",
       "onScreenText": "",
       "brandMoment": "none",
       "lines": [
@@ -228,7 +228,7 @@
       "act": "middle",
       "description": "Paris, the Scab show at the Union Centrale des Arts Decoratifs: a long limestone hall with arched night windows and dim chandeliers, guests packed on benches along a black runway. A model in black-and-white scab patchwork with a bead veil walks out; more looks wait at the top. Dre points from the front row.",
       "transitionIn": "whip",
-      "sfx": "swoosh",
+      "sfx": "file:swoosh",
       "onScreenText": "SCAB · SS03",
       "brandMoment": "none",
       "lines": [
@@ -292,7 +292,7 @@
       "act": "middle",
       "description": "Push in on the Scab look: patches of black and white hand-stitched on, red, blue, yellow and white threads trailing off the scabs.",
       "transitionIn": "cut",
-      "sfx": "swoosh",
+      "sfx": "none",
       "onScreenText": "",
       "brandMoment": "none",
       "lines": [
@@ -344,7 +344,7 @@
       "act": "middle",
       "description": "Fall 2004, but beautiful... part parasitic, part stuffed: a raw grey hall, a grey-felt runway edged in red yarn, felted plush creatures crawling along the runway and perched on the ducts. A model in red-yarn 68s walks out while Dre points; more models wait with creatures on their shoulders.",
       "transitionIn": "fade",
-      "sfx": "boom",
+      "sfx": "file:swoosh",
       "onScreenText": "AW04",
       "brandMoment": "none",
       "lines": [
@@ -407,7 +407,7 @@
       "act": "middle",
       "description": "Back in the archive shop at the white display table, extreme close-up of the knee: a thick red yarn line stitched straight across worn blue denim. Dre traces it with one finger.",
       "transitionIn": "zoom",
-      "sfx": "swoosh",
+      "sfx": "none",
       "onScreenText": "THE 68",
       "brandMoment": "none",
       "lines": [
@@ -457,7 +457,7 @@
       "act": "middle",
       "description": "Insert on a horizontal tear above the knee, closed with rows of small white running stitches in a grid; Dre's hand turns the jeans under the warm cubby light.",
       "transitionIn": "cut",
-      "sfx": "swoosh",
+      "sfx": "none",
       "onScreenText": "SASHIKO",
       "brandMoment": "none",
       "lines": [
@@ -505,7 +505,7 @@
       "act": "middle",
       "description": "From behind: Dre's red-yarn 68s show one stitched back pocket and only a faded ghost outline where the other used to be. He shrugs over his shoulder.",
       "transitionIn": "whip",
-      "sfx": "pop",
+      "sfx": "none",
       "onScreenText": "ONE POCKET",
       "brandMoment": "none",
       "lines": [
@@ -561,7 +561,7 @@
       "act": "middle",
       "description": "Close on a small embroidered lightning bolt on the denim; Dre taps it twice and grins.",
       "transitionIn": "cut",
-      "sfx": "pop",
+      "sfx": "none",
       "onScreenText": "⚡",
       "brandMoment": "none",
       "lines": [
@@ -609,7 +609,7 @@
       "act": "middle",
       "description": "Bedroom, Dre sitting on the desk chair spinning a pair of folded jeans in his hands, eyebrows up.",
       "transitionIn": "whip",
-      "sfx": "swoosh",
+      "sfx": "none",
       "onScreenText": "",
       "brandMoment": "none",
       "lines": [
@@ -666,7 +666,7 @@
       "act": "middle",
       "description": "Back on the Harajuku lane at dusk: a shop window hangs 68s in red, blue and yellow yarn. Dre walks up and points at them.",
       "transitionIn": "circle",
-      "sfx": "swoosh",
+      "sfx": "file:swoosh",
       "onScreenText": "RED = THE ORIGINAL",
       "brandMoment": "none",
       "lines": [
@@ -718,7 +718,7 @@
       "act": "middle",
       "description": "Archive shop, the tall niches: a row of hanging 68s, each with its knee line in a different yarn: blue, navy, yellow, black, orange, and a glinting silver. Dre walks down the row tapping each knee as he names it; the camera dollies with him.",
       "transitionIn": "whip",
-      "sfx": "swoosh",
+      "sfx": "none",
       "onScreenText": "BLUE · NAVY · YELLOW · BLACK · ORANGE · SILVER",
       "brandMoment": "none",
       "lines": [
@@ -772,7 +772,7 @@
       "act": "middle",
       "description": "Archive table, top-down: six 68s laid side by side, knees lined up, red, blue, navy, yellow, black, orange and silver yarn in a neat row. Dre's hand sweeps across all of them.",
       "transitionIn": "cut",
-      "sfx": "pop",
+      "sfx": "none",
       "onScreenText": "SAME LINE, ANY COLOUR",
       "brandMoment": "none",
       "lines": [
@@ -825,7 +825,7 @@
       "act": "end",
       "description": "Studio on a deep oxblood backdrop, Dre centered holding the jeans out flat, counting the three tells on his fingers.",
       "transitionIn": "zoom",
-      "sfx": "check-soft",
+      "sfx": "none",
       "onScreenText": "YARN · SASHIKO · 1 POCKET",
       "brandMoment": "none",
       "lines": [
@@ -868,59 +868,9 @@
     },
     {
       "act": "end",
-      "description": "Night street under a lamp, Dre points straight at the viewer, then cups his ear.",
-      "transitionIn": "whip",
-      "sfx": "swoosh",
-      "onScreenText": "WHICH COLOUR?",
-      "brandMoment": "none",
-      "lines": [
-        {
-          "speaker": "dre",
-          "text": "Which colour are you rocking? Red, yellow, silver? Comment it.",
-          "emotion": "excited"
-        }
-      ],
-      "stage": {
-        "set": "ura_harajuku",
-        "timeOfDay": "night",
-        "screen": "neutral",
-        "actors": [
-          {
-            "id": "dre",
-            "mark": "center",
-            "emotion": "excited"
-          }
-        ],
-        "props": [],
-        "beats": [
-          {
-            "actor": "dre",
-            "action": "point",
-            "t0": 0,
-            "t1": 0.6,
-            "target": "camera"
-          },
-          {
-            "actor": "dre",
-            "action": "lean_in",
-            "t0": 0.6,
-            "t1": 1
-          }
-        ],
-        "camera": {
-          "shot": "medium_close",
-          "move": "handheld",
-          "subjects": [
-            "dre"
-          ]
-        }
-      }
-    },
-    {
-      "act": "end",
       "description": "Back in the archive shop, Dre lifts the 68s off a hanging niche, holds them up, then points down to the bio.",
       "transitionIn": "fade",
-      "sfx": "pop",
+      "sfx": "none",
       "onScreenText": "",
       "brandMoment": "logo-reveal",
       "lines": [
