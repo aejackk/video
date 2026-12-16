@@ -44,7 +44,7 @@
     "end": "How to wear them, what to check on an archive pair, the pause checklist, the bio line."
   },
   "hookArchetype": "FIT BREAKDOWN: history story",
-  "hookText": "DIOR HOMME GLITTER",
+  "hookText": "DIOR HOMME GLITTER JEANS",
   "thumbnailText": "DIOR HOMME GLITTER",
   "cta": "Want Dior Homme glitter jeans? My finds are in my bio.",
   "caption": "dior homme ss06 glitter jeans. the world was a mess but his hair was perfect. my finds are in my bio",
@@ -62,12 +62,12 @@
       "description": "Backstage at the show, under the bulb-ringed mirror: a hard light from straight above hits Dre's glitter jeans and every flake flashes, the mesh grid showing over the sparkle. The camera starts tight on the knees and pulls back to Dre grinning.",
       "transitionIn": "cut",
       "sfx": "file:riser-soft",
-      "onScreenText": "DIOR HOMME SS06",
+      "onScreenText": "",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "Glitter jeans. Dior Homme. Not a joke.",
+          "text": "Dior Homme jeans. Covered in glitter. Here's why.",
           "emotion": "smug"
         }
       ],
@@ -115,12 +115,12 @@
       "description": "A black-and-white photo studio: white cyc under softboxes, a black wall pinned with contact sheets and grainy prints of skinny musicians, a light table of negatives. Dre walks in and points at the prints.",
       "transitionIn": "whip",
       "sfx": "file:swoosh",
-      "onScreenText": "HEDI SLIMANE",
+      "onScreenText": "",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "Hedi Slimane, at Dior Homme. He made the whole world go skinny.",
+          "text": "Hedi Slimane ran Dior Homme. He made the whole world go skinny.",
           "emotion": "excited"
         }
       ],
@@ -163,7 +163,107 @@
     },
     {
       "act": "beginning",
-      "description": "An East London pub back room on a gig night: oxblood walls, fairy lights, posters everywhere, a skinny-jeans band on the low stage under red and blue lights, a packed crowd. Dre squeezes up through the crowd.",
+      "description": "Backstage by the rail of razor-thin black suits with skinny ties: Dre pulls one out and holds it against himself, eyebrows up.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Karl Lagerfeld lost forty kilos just to fit into his suits.",
+          "emotion": "shocked"
+        }
+      ],
+      "stage": {
+        "set": "ds_backstage",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "shocked"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "shocked",
+            "t0": 0,
+            "t1": 0.35
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.35,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "The photo studio's framed prints and contact sheets behind him: Dre counts it off on his fingers, impressed.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "David Bowie handed him a CFDA award. First menswear designer to win it.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "ds_photo_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.7
+          },
+          {
+            "actor": "dre",
+            "action": "clap",
+            "t0": 0.7,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "The East London pub gig: the band thrashes on the low stage under red and blue light while Dre squeezes up through the packed crowd.",
       "transitionIn": "whip",
       "sfx": "file:swoosh",
       "onScreenText": "",
@@ -171,7 +271,7 @@
       "lines": [
         {
           "speaker": "dre",
-          "text": "His muse? London kids. Pete Doherty, skinny bands, messy hair.",
+          "text": "His muse? London rock kids. The Libertines played gigs in custom Dior Homme.",
           "emotion": "excited"
         }
       ],
@@ -214,10 +314,60 @@
     },
     {
       "act": "beginning",
+      "description": "Studio light table glowing with negatives and a loupe; contact sheets of skinny musicians on the wall behind. Dre leans over it.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "He even shot a whole photo book on Pete Doherty.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ds_photo_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "lean_in",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "beginning",
       "description": "Same gig, closer: the band thrashes behind him as Dre runs a hand through his hair.",
       "transitionIn": "cut",
       "sfx": "none",
-      "onScreenText": "THE WORLD WAS A MESS...",
+      "onScreenText": "",
       "brandMoment": "none",
       "lines": [
         {
@@ -267,12 +417,12 @@
       "description": "Back at the bulb mirror: combs, hairspray cans and pomade on the counter, Polaroids of the looks on the glass. Dre smirks at the camera.",
       "transitionIn": "cut",
       "sfx": "none",
-      "onScreenText": "...BUT HIS HAIR WAS PERFECT",
+      "onScreenText": "",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "...but his hair was perfect. Named after a Rakes song.",
+          "text": "...but his hair was perfect. That's a Rakes song title.",
           "emotion": "smug"
         }
       ],
@@ -322,7 +472,7 @@
       "lines": [
         {
           "speaker": "dre",
-          "text": "Porkpie hats. Skinny suspenders. Suits cut like razors.",
+          "text": "Red suspenders. Porkpie hats. Suits cut like razors.",
           "emotion": "excited"
         }
       ],
@@ -427,12 +577,12 @@
       "description": "Studio, extreme close-up on Dre's thigh under the softbox: glitter flakes under the fine mesh grid.",
       "transitionIn": "zoom",
       "sfx": "none",
-      "onScreenText": "GLITTER UNDER MESH",
+      "onScreenText": "",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "Look close. The glitter sits under a thin mesh. That holds it on.",
+          "text": "Look close. The glitter sits under a thin mesh. That's what holds it on.",
           "emotion": "excited"
         }
       ],
@@ -479,12 +629,12 @@
       "description": "Studio, full shot against the white cyc: the camera tilts from the low waist down the long legs to the stack over his black boots.",
       "transitionIn": "cut",
       "sfx": "none",
-      "onScreenText": "LOW RISE / LONG / STACKED",
+      "onScreenText": "",
       "brandMoment": "none",
       "lines": [
         {
           "speaker": "dre",
-          "text": "Low rise. Super long. Skinny all the way down, so they stack.",
+          "text": "Size twenty-nine, thirty-four inch leg, tiny hem. They're built to stack.",
           "emotion": "proud"
         }
       ],
@@ -535,7 +685,7 @@
       "lines": [
         {
           "speaker": "dre",
-          "text": "How you wear them? Everything else plain. White tee, black leather.",
+          "text": "How do you wear them? Everything else plain. White tee, black leather.",
           "emotion": "happy"
         }
       ],
@@ -573,56 +723,6 @@
             "dre"
           ],
           "angle": "front"
-        }
-      }
-    },
-    {
-      "act": "end",
-      "description": "Same street, medium shot under a lamp post: Dre shakes his head at the idea of more shine.",
-      "transitionIn": "cut",
-      "sfx": "none",
-      "onScreenText": "",
-      "brandMoment": "none",
-      "lines": [
-        {
-          "speaker": "dre",
-          "text": "Don't add more shine. The jeans are the whole outfit.",
-          "emotion": "unimpressed"
-        }
-      ],
-      "stage": {
-        "set": "ds_paris_night",
-        "timeOfDay": "night",
-        "screen": "neutral",
-        "actors": [
-          {
-            "id": "dre",
-            "mark": "right",
-            "emotion": "unimpressed"
-          }
-        ],
-        "props": [],
-        "beats": [
-          {
-            "actor": "dre",
-            "action": "shake_head",
-            "t0": 0,
-            "t1": 0.45
-          },
-          {
-            "actor": "dre",
-            "action": "talk",
-            "t0": 0.45,
-            "t1": 1
-          }
-        ],
-        "camera": {
-          "shot": "medium",
-          "move": "static",
-          "subjects": [
-            "dre"
-          ],
-          "angle": "left"
         }
       }
     },
@@ -675,57 +775,6 @@
           "angle": "right",
           "aim": 0.3,
           "frame": 0.9
-        }
-      }
-    },
-    {
-      "act": "end",
-      "description": "The studio again: Dre stands centre against the wall of contact sheets, counting it off.",
-      "transitionIn": "cut",
-      "sfx": "none",
-      "onScreenText": "MESH / STACK / LOW RISE",
-      "brandMoment": "none",
-      "lines": [
-        {
-          "speaker": "dre",
-          "text": "Pause and look: mesh, stack, low rise. That's the real cut.",
-          "emotion": "proud"
-        }
-      ],
-      "stage": {
-        "set": "ds_photo_studio",
-        "timeOfDay": "day",
-        "screen": "neutral",
-        "actors": [
-          {
-            "id": "dre",
-            "mark": "center",
-            "emotion": "proud"
-          }
-        ],
-        "props": [],
-        "beats": [
-          {
-            "actor": "dre",
-            "action": "talk",
-            "t0": 0,
-            "t1": 0.8
-          },
-          {
-            "actor": "dre",
-            "action": "thumbs_up",
-            "t0": 0.8,
-            "t1": 1
-          }
-        ],
-        "camera": {
-          "shot": "full",
-          "move": "push_in",
-          "subjects": [
-            "dre"
-          ],
-          "angle": "left",
-          "aim": 0.45
         }
       }
     },
