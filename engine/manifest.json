@@ -202,7 +202,8 @@
   "knit",
   "fleece",
   "cord",
-  "canvas"
+  "canvas",
+  "glitter"
  ],
  "props": [
   "bed",
@@ -428,6 +429,27 @@
     "floor"
    ]
   },
+  "dior_ss06": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "host",
+    "lane2",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
   "doorstep": {
    "marks": [
     "center",
@@ -449,6 +471,79 @@
     "doorstep",
     "floor",
     "porch"
+   ]
+  },
+  "ds_backstage": {
+   "marks": [
+    "board",
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "mirror",
+    "rail",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "counter",
+    "floor"
+   ]
+  },
+  "ds_paris_night": {
+   "marks": [
+    "back",
+    "cafe",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "left",
+    "rail",
+    "right",
+    "window"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "ds_photo_studio": {
+   "marks": [
+    "center",
+    "cyc",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "table",
+    "wall"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
+  "ds_pub_gig": {
+   "marks": [
+    "bar",
+    "center",
+    "crowd",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "stage"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bar",
+    "floor"
    ]
   },
   "gig": {

@@ -562,3 +562,96 @@ def smooth_series(xs, sigma):
             tot += wj
         out.append(acc / tot)
     return out
+
+
+def glitter_mat(color="#2B3448", flake="#8E949E", density=0.3, scale=300.0, name=None):
+    """Glitter-coated denim under a fine mesh (the SS06 glitter jeans): a dark denim base, a field of
+    tiny mirror flakes each tilted its own way (so they flash one by one as the leg or the light
+    moves), and a faint mesh grid holding them on. Workbench gets the flat colour."""
+    key = name or f"glitter_{color}_{flake}_{density}_{scale}"
+    if key in _mats:
+        return _mats[key]
+    base = hex_rgb(color)
+    m = bpy.data.materials.new(key)
+    m.diffuse_color = _scale(base, 1.25)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    # built for every engine (Workbench boards use diffuse_color), so the saved .blend renders the glitter
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    # --- denim base
+    den = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    den.inputs["Roughness"].default_value = 0.7
+    fac, _ = _pattern(nt, "denim", 1.0)
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = _scale(base, 0.7)
+    ramp.color_ramp.elements[1].color = _scale(base, 1.25)
+    nt.links.new(fac, ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], den.inputs["Base Color"])
+    # --- flakes: one Voronoi cell per flake; its random colour tilts the flake and decides if it is one
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = scale
+    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(vor.outputs["Color"], sep.inputs["Color"])
+    is_flake = nt.nodes.new("ShaderNodeMath")
+    is_flake.operation = "GREATER_THAN"
+    is_flake.inputs[1].default_value = 1.0 - density
+    nt.links.new(sep.outputs["Red"], is_flake.inputs[0])
+    tilt = nt.nodes.new("ShaderNodeVectorMath")
+    tilt.operation = "SUBTRACT"
+    tilt.inputs[1].default_value = (0.5, 0.5, 0.5)
+    nt.links.new(vor.outputs["Color"], tilt.inputs[0])
+    sc = nt.nodes.new("ShaderNodeVectorMath")
+    sc.operation = "SCALE"
+    sc.inputs["Scale"].default_value = 1.6
+    nt.links.new(tilt.outputs[0], sc.inputs[0])
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    addn = nt.nodes.new("ShaderNodeVectorMath")
+    addn.operation = "ADD"
+    nt.links.new(geo.outputs["Normal"], addn.inputs[0])
+    nt.links.new(sc.outputs[0], addn.inputs[1])
+    nrm = nt.nodes.new("ShaderNodeVectorMath")
+    nrm.operation = "NORMALIZE"
+    nt.links.new(addn.outputs[0], nrm.inputs[0])
+    fl = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    fcol = hex_rgb(flake)
+    hue = nt.nodes.new("ShaderNodeMix")  # flakes vary a little: silver, a touch of blue and gold
+    hue.data_type = "RGBA"
+    hue.inputs["A"].default_value = fcol
+    hue.inputs["B"].default_value = (0.85, 0.8, 0.62, 1)
+    nt.links.new(sep.outputs["Green"], hue.inputs["Factor"])
+    nt.links.new(hue.outputs["Result"], fl.inputs["Base Color"])
+    fl.inputs["Metallic"].default_value = 1.0
+    fl.inputs["Roughness"].default_value = 0.08
+    nt.links.new(nrm.outputs[0], fl.inputs["Normal"])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(is_flake.outputs[0], mix.inputs[0])
+    nt.links.new(den.outputs[0], mix.inputs[1])
+    nt.links.new(fl.outputs[0], mix.inputs[2])
+    # --- the mesh layer: a faint dark square grid over everything
+    grid = nt.nodes.new("ShaderNodeTexBrick")
+    grid.inputs["Scale"].default_value = scale * 0.18
+    grid.inputs["Mortar Size"].default_value = 0.06
+    grid.offset = 0.0
+    grid.squash = 1.0
+    grid.inputs["Brick Width"].default_value = 0.5
+    grid.inputs["Row Height"].default_value = 0.5
+    grid.inputs["Color1"].default_value = (0, 0, 0, 1)
+    grid.inputs["Color2"].default_value = (0, 0, 0, 1)
+    grid.inputs["Mortar"].default_value = (1, 1, 1, 1)
+    nt.links.new(tc.outputs["Object"], grid.inputs["Vector"])
+    mesh = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    mesh.inputs["Color"].default_value = _scale(base, 0.45)
+    gk = nt.nodes.new("ShaderNodeMath")
+    gk.operation = "MULTIPLY"
+    gk.inputs[1].default_value = 0.35
+    nt.links.new(grid.outputs["Fac"], gk.inputs[0])
+    mix2 = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(gk.outputs[0], mix2.inputs[0])
+    nt.links.new(mix.outputs[0], mix2.inputs[1])
+    nt.links.new(mesh.outputs[0], mix2.inputs[2])
+    nt.links.new(mix2.outputs[0], out.inputs["Surface"])
+    _mats[key] = m
+    return m

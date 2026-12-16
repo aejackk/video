@@ -20,7 +20,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-from common import (add_outline, hex_rgb, box, capsule, cone, cylinder, link, mesh_from_bm,
+from common import (glitter_mat, add_outline, hex_rgb, box, capsule, cone, cylinder, link, mesh_from_bm,
                     parent_to_bone, sphere, toon, torus)
 
 INK = "#1D1620"
@@ -78,7 +78,7 @@ TOPS = {
     "windbreaker": ("canvas", True),
     "jersey": ("canvas", False),
 }
-PATTERNS = ["camo", "plaid", "stripes", "denim", "leather", "knit", "fleece", "cord", "canvas"]
+PATTERNS = ["camo", "plaid", "stripes", "denim", "leather", "knit", "fleece", "cord", "canvas", "glitter"]
 BOLD = {"camo": 0.5, "plaid": 0.45, "stripes": 0.55}
 ACCESSORIES = ["chain", "chain_silver", "chains", "pendant", "sunglasses", "glasses", "goggles", "beanie", "bucket_hat", "cap",
                "cap_back", "durag", "headband", "headphones", "earrings", "stud", "bandana", "scarf", "watch", "rings", "bracelet",
@@ -642,7 +642,7 @@ def _legs(ch):
         if kind in PANTS:
             _, r1, r2 = PANTS[kind]
             pat, contrast = fabric(s, "bottom")
-            pm = toon(col, pattern=pat, contrast=contrast)
+            pm = glitter_mat(col) if pat == "glitter" else toon(col, pattern=pat, contrast=contrast)
             photo = s.get("bottomPhoto")
             pm_u = (photo and _photo_leg_mat(photo, side, "thigh", r1, thighL, shinL - 0.03)) or pm
             pm_l = (photo and _photo_leg_mat(photo, side, "shin", r1 * 0.95, thighL, shinL - 0.03)) or pm
@@ -666,7 +666,7 @@ def _legs(ch):
                             ch.attach(box(f"{ch.id}_ghost{k}", (r1 * sx_ if sx_ > 0.1 else 0.006, 0.003, sz_ if sz_ > 0.01 else 0.006), (hx + dx * r1, r1 * 0.95, pz + dz), None, mat=gm, bevel=0, coll=c, outline=0), f"thigh.{side}")
                 if kind == "stacked_jeans" and not photo:
                     # skinny leg that bunches up in stacks over the shoe/boot, with a few rips
-                    sm = toon(shade(col, 0.92), pattern=pat)
+                    sm = glitter_mat(col) if pat == "glitter" else toon(shade(col, 0.92), pattern=pat)
                     for j in range(4):
                         ch.attach(torus(f"{ch.id}_stack{j}_{side}", r2 * (1.02 + 0.05 * (j % 2)), 0.016, (hx + 0.004 * (j % 2) * sign, 0, P["ankle"] + 0.1 + j * 0.045), mat=sm, coll=c, outline=0), f"shin.{side}")
                     if s.get("distressed", True):

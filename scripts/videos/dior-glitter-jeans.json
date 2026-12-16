@@ -1,0 +1,784 @@
+{
+  "topic": "Fit breakdown: Dior Homme SS06 glitter jeans (Hedi Slimane)",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomPattern": "glitter",
+      "bottomColor": "#232B3C",
+      "shoes": "boots",
+      "shoeColor": "#0E0E10"
+    },
+    "model": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomPattern": "glitter",
+      "bottomColor": "#232B3C",
+      "shoes": "boots",
+      "shoeColor": "#0E0E10"
+    },
+    "rocker": {
+      "top": "overshirt",
+      "topColor": "#C21F26",
+      "bottom": "stacked_jeans",
+      "bottomColor": "#121214",
+      "shoes": "boots",
+      "shoeColor": "#0E0E10"
+    }
+  },
+  "cast": [
+    "dre",
+    "model",
+    "rocker"
+  ],
+  "title": "Dior Homme made glitter jeans",
+  "logline": "Dre breaks down Hedi Slimane's Dior Homme SS06 glitter jeans: the London indie muse, the show named after a Rakes song, the mesh-held glitter, the cut and how to wear them.",
+  "acts": {
+    "beginning": "Glitter jeans from Dior. Who Hedi Slimane was and the London scene he dressed.",
+    "middle": "The SS06 show and its name, the looks, the glitter jeans walking out, the mesh and the cut.",
+    "end": "How to wear them, what to check on an archive pair, the pause checklist, the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "DIOR HOMME GLITTER",
+  "thumbnailText": "DIOR HOMME GLITTER",
+  "cta": "Want Dior Homme glitter jeans? My finds are in my bio.",
+  "caption": "dior homme ss06 glitter jeans. the world was a mess but his hair was perfect. my finds are in my bio",
+  "hashtags": [
+    "diorhomme",
+    "hedislimane",
+    "archivefashion",
+    "denim",
+    "fashionhistory"
+  ],
+  "musicPrompt": "scrappy mid-2000s London indie rock, jangly guitars, fast hi-hats",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "Backstage at the show, under the bulb-ringed mirror: a hard light from straight above hits Dre's glitter jeans and every flake flashes, the mesh grid showing over the sparkle. The camera starts tight on the knees and pulls back to Dre grinning.",
+      "transitionIn": "cut",
+      "sfx": "file:riser-soft",
+      "onScreenText": "DIOR HOMME SS06",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Glitter jeans. Dior Homme. Not a joke.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ds_backstage",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "idle",
+            "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "dre",
+            "action": "hands_on_hips",
+            "t0": 0.4,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.2,
+          "frame": 0.8
+        },
+        "dressing": "glitter_hero"
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "A black-and-white photo studio: white cyc under softboxes, a black wall pinned with contact sheets and grainy prints of skinny musicians, a light table of negatives. Dre walks in and points at the prints.",
+      "transitionIn": "whip",
+      "sfx": "file:swoosh",
+      "onScreenText": "HEDI SLIMANE",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Hedi Slimane, at Dior Homme. He made the whole world go skinny.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ds_photo_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.5,
+            "target": "wall"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "dolly_left",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "right"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "An East London pub back room on a gig night: oxblood walls, fairy lights, posters everywhere, a skinny-jeans band on the low stage under red and blue lights, a packed crowd. Dre squeezes up through the crowd.",
+      "transitionIn": "whip",
+      "sfx": "file:swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "His muse? London kids. Pete Doherty, skinny bands, messy hair.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ds_pub_gig",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "front",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.4,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.4,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "handheld",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Same gig, closer: the band thrashes behind him as Dre runs a hand through his hair.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "THE WORLD WAS A MESS...",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Spring twenty oh six. The show's called: the world was a mess...",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "ds_pub_gig",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "think",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "right"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Back at the bulb mirror: combs, hairspray cans and pomade on the counter, Polaroids of the looks on the glass. Dre smirks at the camera.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "...BUT HIS HAIR WAS PERFECT",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "...but his hair was perfect. Named after a Rakes song.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ds_backstage",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.7
+          },
+          {
+            "actor": "dre",
+            "action": "cross_arms",
+            "t0": 0.7,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The real SS06 show: a pitch-black hall, no catwalk, a wide pale polished-concrete floor mirroring pools from small round spots overhead, guests on dark low tiers lined with thin white light, a hazy panel wall with one bright opening. A model in a red shirt, skinny tie and black suit steps out and walks the lane while Dre points.",
+      "transitionIn": "whip",
+      "sfx": "file:swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Porkpie hats. Skinny suspenders. Suits cut like razors.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "dior_ss06",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "excited"
+          },
+          {
+            "id": "rocker",
+            "mark": "runway_start",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "rocker",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.1,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre",
+            "rocker"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Low angle from the polished floor: a model in the glitter jeans and a black leather jacket walks straight at the camera through the pools of light, the jeans flashing.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then these walk out. Covered in glitter. Glam rock, straight up.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "dior_ss06",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "model",
+            "mark": "runway_start",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "runway_end"
+          }
+        ],
+        "camera": {
+          "shot": "low_angle",
+          "move": "tilt_down",
+          "subjects": [
+            "model"
+          ],
+          "angle": "front",
+          "aim": 0.4,
+          "frame": 2.4
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Studio, extreme close-up on Dre's thigh under the softbox: glitter flakes under the fine mesh grid.",
+      "transitionIn": "zoom",
+      "sfx": "none",
+      "onScreenText": "GLITTER UNDER MESH",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Look close. The glitter sits under a thin mesh. That holds it on.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ds_photo_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.2,
+          "frame": 0.6
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Studio, full shot against the white cyc: the camera tilts from the low waist down the long legs to the stack over his black boots.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "LOW RISE / LONG / STACKED",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Low rise. Super long. Skinny all the way down, so they stack.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "ds_photo_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "cyc",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.4,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "tilt_down",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.4
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "A Paris street at night: cream Haussmann facades with iron balconies and zinc roofs, a café with a red awning and rattan chairs, wet cobbles mirroring the lamps. Dre walks toward the camera.",
+      "transitionIn": "whip",
+      "sfx": "file:swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "How you wear them? Everything else plain. White tee, black leather.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ds_paris_night",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "back",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.7,
+            "target": "front"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.7,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "follow",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Same street, medium shot under a lamp post: Dre shakes his head at the idea of more shine.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Don't add more shine. The jeans are the whole outfit.",
+          "emotion": "unimpressed"
+        }
+      ],
+      "stage": {
+        "set": "ds_paris_night",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "right",
+            "emotion": "unimpressed"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "shake_head",
+            "t0": 0,
+            "t1": 0.45
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.45,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Backstage again, close on the knees: Dre turns side-on and checks where the glitter wears first.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Buying a pair? Check the knees and seat. Glitter wears off there first.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "ds_backstage",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.4,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "orbit_left",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "right",
+          "aim": 0.3,
+          "frame": 0.9
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "The studio again: Dre stands centre against the wall of contact sheets, counting it off.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "MESH / STACK / LOW RISE",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Pause and look: mesh, stack, low rise. That's the real cut.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "ds_photo_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.8
+          },
+          {
+            "actor": "dre",
+            "action": "thumbs_up",
+            "t0": 0.8,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left",
+          "aim": 0.45
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Paris street, by the café: Dre leans on the railing as a lamp glints off his jeans, then points at the camera.",
+      "transitionIn": "fade",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want Dior Homme glitter jeans? My finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ds_paris_night",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.5
+        }
+      }
+    }
+  ]
+}
