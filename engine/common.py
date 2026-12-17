@@ -655,3 +655,110 @@ def glitter_mat(color="#2B3448", flake="#8E949E", density=0.3, scale=300.0, name
     nt.links.new(mix2.outputs[0], out.inputs["Surface"])
     _mats[key] = m
     return m
+
+
+def clawmark_mat(color="#4A73AE", paint="#0C0C0E", scale=1.0, amount=0.7, wax=False, name=None):
+    """Dior Homme SS03 clawmark jeans: classic blue distressed denim painted over in matte black,
+    the blue (and the white frayed weft) showing through in groups of 3-4 parallel diagonal
+    scratches, like claw marks. wax=True gives the later glossy waxed black finish."""
+    key = name or f"claw_{color}_{paint}_{scale}_{amount}_{wax}"
+    if key in _mats:
+        return _mats[key]
+    m = bpy.data.materials.new(key)
+    m.diffuse_color = hex_rgb(paint)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    L = nt.links.new
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    # --- the blue denim underneath, washed lighter where it was distressed
+    den = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    den.inputs["Roughness"].default_value = 0.75
+    fac, _ = _pattern(nt, "denim", 1.0)
+    base = hex_rgb(color)
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = _scale(base, 1.0)
+    ramp.color_ramp.elements[1].color = (0.78, 0.84, 0.92, 1)  # white frayed weft
+    ramp.color_ramp.elements[0].position = 0.72
+    ramp.color_ramp.elements[1].position = 1.0
+    L(fac, ramp.inputs["Fac"])
+    L(ramp.outputs["Color"], den.inputs["Base Color"])
+    # --- the black paint on top
+    pb = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    pc = hex_rgb(paint)
+    pb.inputs["Base Color"].default_value = pc
+    pb.inputs["Roughness"].default_value = 0.18 if wax else 0.9
+    if wax:
+        pb.inputs["Coat Weight"].default_value = 0.6
+    ptex = nt.nodes.new("ShaderNodeTexNoise")  # brush texture in the paint
+    ptex.inputs["Scale"].default_value = 90 * scale
+    L(tc.outputs["Object"], ptex.inputs["Vector"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.12
+    L(ptex.outputs["Fac"], bump.inputs["Height"])
+    L(bump.outputs["Normal"], pb.inputs["Normal"])
+    # --- claw scratches: thin parallel diagonal bands, kept only inside scattered claw patches
+    oi = nt.nodes.new("ShaderNodeObjectInfo")  # every leg / stack ring gets its own scratches
+    off = nt.nodes.new("ShaderNodeVectorMath")
+    off.operation = "MULTIPLY_ADD"
+    off.inputs[1].default_value = (0, 0, 0)
+    L(tc.outputs["Object"], off.inputs[0])
+    rv = nt.nodes.new("ShaderNodeCombineXYZ")
+    L(oi.outputs["Random"], rv.inputs["X"])
+    L(oi.outputs["Random"], rv.inputs["Z"])
+    sc7 = nt.nodes.new("ShaderNodeVectorMath")
+    sc7.operation = "SCALE"
+    sc7.inputs["Scale"].default_value = 37.0
+    L(rv.outputs[0], sc7.inputs[0])
+    off.operation = "ADD"
+    L(sc7.outputs[0], off.inputs[1])
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Rotation"].default_value = (0.0, 0.55, 0.35)
+    L(off.outputs[0], mp.inputs["Vector"])
+    wave = nt.nodes.new("ShaderNodeTexWave")
+    wave.wave_type = "BANDS"
+    wave.bands_direction = "X"
+    wave.wave_profile = "SIN"
+    wave.inputs["Scale"].default_value = 26 * scale
+    wave.inputs["Distortion"].default_value = 1.2
+    wave.inputs["Detail"].default_value = 1.0
+    L(mp.outputs["Vector"], wave.inputs["Vector"])
+    band = nt.nodes.new("ShaderNodeMath")
+    band.operation = "GREATER_THAN"
+    band.inputs[1].default_value = 0.8
+    L(wave.outputs["Fac"], band.inputs[0])
+    sq = nt.nodes.new("ShaderNodeMapping")  # patches stretched along the scratch direction
+    sq.inputs["Scale"].default_value = (2.5, 1.0, 0.45)
+    L(mp.outputs["Vector"], sq.inputs["Vector"])
+    patch = nt.nodes.new("ShaderNodeTexNoise")
+    patch.inputs["Scale"].default_value = 7 * scale
+    patch.inputs["Detail"].default_value = 3.0
+    L(sq.outputs["Vector"], patch.inputs["Vector"])
+    inpatch = nt.nodes.new("ShaderNodeMath")
+    inpatch.operation = "GREATER_THAN"
+    inpatch.inputs[1].default_value = 0.62 - 0.12 * amount
+    L(patch.outputs["Fac"], inpatch.inputs[0])
+    claw = nt.nodes.new("ShaderNodeMath")
+    claw.operation = "MULTIPLY"
+    L(band.outputs[0], claw.inputs[0])
+    L(inpatch.outputs[0], claw.inputs[1])
+    # rough edges: fine noise nibbles the scratch outlines
+    fn = nt.nodes.new("ShaderNodeTexNoise")
+    fn.inputs["Scale"].default_value = 260 * scale
+    L(tc.outputs["Object"], fn.inputs["Vector"])
+    edge = nt.nodes.new("ShaderNodeMath")
+    edge.operation = "GREATER_THAN"
+    edge.inputs[1].default_value = 0.38
+    L(fn.outputs["Fac"], edge.inputs[0])
+    keep = nt.nodes.new("ShaderNodeMath")
+    keep.operation = "MULTIPLY"
+    L(claw.outputs[0], keep.inputs[0])
+    L(edge.outputs[0], keep.inputs[1])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    L(keep.outputs[0], mix.inputs[0])
+    L(pb.outputs[0], mix.inputs[1])
+    L(den.outputs[0], mix.inputs[2])
+    L(mix.outputs[0], out.inputs["Surface"])
+    _mats[key] = m
+    return m

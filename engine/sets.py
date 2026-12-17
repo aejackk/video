@@ -20,7 +20,8 @@ from look import area_light, lights, TIME_OF_DAY
 
 SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station", "store", "cafe", "office", "studio", "runway", "gig", "boutique", "wild",
         "archive_store", "dark_runway", "scab_hall", "stuffed_runway", "ura_harajuku", "atelier",
-        "dior_ss06", "ds_backstage", "ds_pub_gig", "ds_photo_studio", "ds_paris_night"]
+        "dior_ss06", "ds_backstage", "ds_pub_gig", "ds_photo_studio", "ds_paris_night",
+        "ch_ss03", "ch_paint_shop", "ch_record_store", "ch_metro", "ch_archive_shop"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -2096,6 +2097,579 @@ def ds_paris_night(coll, opts):
     }
 
 
+
+# ------------------------------------------------------------------ Dior Homme SS03 clawmark jeans
+
+CL_PAIRS = ["blackclaw", "blackwax", "bluewax", "blueclaw", "grey"]
+
+
+def _cl(name):
+    return P._logo_img(name)
+
+
+def _glass_mat():
+    key = "ch_glass"
+    if key in bpy.data.materials:
+        return bpy.data.materials[key]
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    b = m.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Base Color"].default_value = (0.9, 0.96, 1.0, 1)
+    b.inputs["Roughness"].default_value = 0.02
+    b.inputs["Alpha"].default_value = 0.12
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        m.blend_method = "BLEND"
+    m.diffuse_color = (0.85, 0.92, 0.95, 0.2)
+    return m
+
+
+def _jeans_card(coll, name, pair, h, loc, rot=(0, 0, 0)):
+    """One of the real pairs (cut-out photo) as a hanging/lying card."""
+    p = _cl(f"cl-{pair}")
+    if not p:
+        return None
+    c, _ = P._photo_card(name, p, h, coll)
+    c.location = loc
+    c.rotation_euler = rot
+    return c
+
+
+def _ch_model(coll, name, x, y, yaw, look, seed):
+    """SS03 'Follow Me' looks from the footage: slim black jackets over white shirts, long black
+    scarves draped to the thigh, skinny black ties, dark sunglasses, a red jacket, a grey satin suit,
+    a black leather jacket, a sleeveless black waistcoat."""
+    tops = {"jacket": "#121214", "red": "#8E1E22", "satin": "#8A8C90", "leather": "#0D0D0F", "vest": "#141416", "shirt": "#EEECE6"}
+    top = next((tops[k] for k in tops if k in look), "#121214")
+    root = person(coll, name, x, y, yaw=yaw, seed=seed, top=top, outfit=None)
+    parts = []
+    hip = 0.84
+    if "satin" in look:
+        for o in root.children:
+            if "_torso" in o.name or "_arm" in o.name or "_leg" in o.name:
+                o.data.materials.clear()
+                o.data.materials.append(toon("#8A8C90", metallic=0.55, rough=0.22, name="ch_satin"))
+    if "vest" in look or "shirt" in look:
+        for o in root.children:
+            if "_arm" in o.name:
+                o.data.materials.clear()
+                o.data.materials.append(toon("#EEECE6", name="ch_shirt"))
+    if "jacket" in look or "vest" in look or "red" in look:  # white shirt showing at the open front
+        parts.append(box(f"{name}_shirtfront", (0.09, 0.01, 0.3), (0, -0.148, hip + 0.5), "#F2F0EA", bevel=0, outline=0, coll=coll))
+    if "tie" in look:
+        parts.append(box(f"{name}_tie", (0.026, 0.01, 0.3), (0, -0.155, hip + 0.48), "#0B0B0C", bevel=0, outline=0, coll=coll))
+    if "scarf" in look:  # long thin black scarf round the neck, both ends hanging to the thigh
+        sm = toon("#0A0A0B", rough=0.7, name="ch_scarf")
+        parts.append(torus(f"{name}_scarfring", 0.1, 0.025, (0, 0, hip + 0.66), mat=sm, coll=coll, outline=0))
+        for sx, ln in ((1, 0.62), (-1, 0.48)):
+            parts.append(box(f"{name}_scarf{sx}", (0.06, 0.02, ln), (sx * 0.05, -0.158, hip + 0.64 - ln / 2), None, mat=sm, bevel=0.004, outline=0.002, coll=coll, rot=(0, sx * 0.05, 0)))
+    if "shades" in look:
+        sh = toon("#050506", rough=0.1, metallic=0.4, name="ch_shades")
+        for sx in (1, -1):
+            parts.append(box(f"{name}_lens{sx}", (0.07, 0.01, 0.035), (sx * 0.045, -0.12, hip + 0.74), None, mat=sh, bevel=0.006, outline=0, coll=coll))
+        parts.append(box(f"{name}_bridge", (0.03, 0.01, 0.008), (0, -0.122, hip + 0.75), None, mat=sh, bevel=0, outline=0, coll=coll))
+    for o in parts:
+        o.parent = root
+    return root
+
+
+CH_LOOKS = [("jacket", "scarf", "shades"), ("shirt", "tie"), ("red", "jacket"), ("satin",), ("leather",), ("vest", "scarf"),
+            ("jacket", "tie"), ("jacket", "scarf"), ("shirt", "tie", "shades")]
+
+
+def ch_ss03(coll, opts):
+    """Dior Homme SS03 'Follow Me' (Paris, 2002), built from the AP show footage: a long dark hall;
+    a pale grey floor crossed by thin dark channels holding rows of tiny white lights that run across
+    it in stepped chevrons (all you see when the show opens in the dark); a plain pale grey back wall
+    the models walk out from; guests on low benches right at floor level along both sides; a
+    lighting truss of par cans overhead. rack 'lights_down' = the dark opening (only the floor
+    lights glowing); otherwise the lights are up."""
+    rnd = random.Random(opts.get("seed", 2003))
+    dark = opts.get("rack") == "lights_down"
+    w, d, h = 14.0, 30.0, 8.0
+    black = toon("#0A0A0C", rough=0.9, name="ch_black")
+    floor = toon("#BFC2C6", pattern="concrete", scale=0.6, rough=0.45, contrast=0.08, name="ch_ss03_floor")
+    plane("floor", w, d + 16, (0, -8, 0), mat=floor, coll=coll)
+    plane("ceiling", w, d + 16, (0, -8, h), (math.pi, 0, 0), mat=black, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 16, h, (sx * w / 2, -8, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=toon("#2A2B2F", pattern="plaster", contrast=0.1, name="ch_side"), coll=coll)
+    plane("front_wall", w, h, (0, -d / 2 - 16, h / 2), (-math.pi / 2, 0, 0), mat=black, coll=coll)
+    by = d / 2
+    plane("back_wall", w, h, (0, by, h / 2), (math.pi / 2, 0, 0), mat=toon("#B4B7BC", pattern="plaster", contrast=0.06, name="ch_backwall"), coll=coll)
+    for sx in (1, -1):  # the walk-out gaps at either end of the back wall, dark behind
+        box(f"exit{sx}", (1.4, 0.05, 3.2), (sx * 4.2, by - 0.03, 1.6), None, mat=black, bevel=0, outline=0, coll=coll)
+    # the floor channels: thin dark grooves in stepped chevrons, each studded with tiny white lights
+    led = toon("#FFFFFF", emission=9.0 if dark else 3.0, name="ch_led")
+    groove = toon("#2C2E33", name="ch_groove")
+    for r in range(12):
+        y0 = -d / 2 + 3 + r * 2.1
+        step = rnd.choice([0.5, 0.7, 0.9])
+        pts = [(-4.2, y0), (-1.6, y0 + step), (0.0, y0 + step), (1.6, y0 + step * 2), (4.2, y0 + step * 2)] if r % 2 else \
+              [(-4.2, y0 + step * 2), (-1.6, y0 + step), (0.0, y0 + step), (1.6, y0), (4.2, y0)]
+        for i in range(len(pts) - 1):
+            (x0, ya), (x1, yb) = pts[i], pts[i + 1]
+            L = math.hypot(x1 - x0, yb - ya)
+            ang = math.atan2(yb - ya, x1 - x0)
+            box(f"groove{r}_{i}", (L, 0.035, 0.004), ((x0 + x1) / 2, (ya + yb) / 2, 0.002), None, mat=groove, bevel=0, outline=0, coll=coll, rot=(0, 0, ang))
+            n = max(2, int(L / 0.16))
+            for k in range(n):
+                t = (k + 0.5) / n
+                box(f"led{r}_{i}_{k}", (0.05, 0.022, 0.006), (x0 + (x1 - x0) * t, ya + (yb - ya) * t, 0.004), None, mat=led, bevel=0, outline=0, coll=coll, rot=(0, 0, ang))
+    # lighting truss overhead: two chords with zig-zag bracing, par cans hanging off it
+    tm = toon("#5A5C60", metallic=0.8, rough=0.35, name="ch_truss")
+    lensm = toon("#FFF6E8", emission=0.2 if dark else 7.0, name="ch_parlens")
+    for tx in (-2.6, 2.6):
+        for dz in (0, 0.4):
+            cylinder(f"chord{tx}{dz}", 0.025, d, (tx, 0, h - 1.2 + dz), None, rot=(math.pi / 2, 0, 0), mat=tm, outline=0, coll=coll, verts=8)
+        for k in range(int(d / 0.5)):
+            yy = -d / 2 + k * 0.5
+            cylinder(f"brace{tx}{k}", 0.012, 0.47, (tx, yy + 0.25, h - 1.0), None, rot=(0.9 if k % 2 else -0.9, 0, 0), mat=tm, outline=0, coll=coll, verts=6)
+        for k in range(9):
+            yy = -d / 2 + 2 + k * 3.3
+            cylinder(f"par{tx}{k}", 0.11, 0.3, (tx, yy, h - 1.45), "#0C0C0E", rot=(0.35, 0, 0), outline=0, coll=coll)
+            cylinder(f"parlens{tx}{k}", 0.09, 0.01, (tx, yy - 0.05, h - 1.6), None, mat=lensm, rot=(0.35, 0, 0), outline=0, coll=coll)
+            if not dark:
+                _spot(coll, f"parspot{tx}{k}", (tx, yy, h - 1.6), (tx * 0.4, yy + 1.0, 0), energy=520, color=(1.0, 0.97, 0.92), size_deg=40, blend=0.5)
+    # guests on low benches at floor level, two rows each side, right at the edge of the walk
+    k = 0
+    for sx in (1, -1):
+        for row in range(2):
+            x = sx * (4.7 + row * 0.75)
+            box(f"bench{sx}{row}", (0.45, d - 5, 0.42), (x, -0.5, 0.21), "#141416", bevel=0.01, outline=0.002, coll=coll)
+            y = -d / 2 + 3.0
+            while y < d / 2 - 3.5:
+                person(coll, f"guest{k}", x, y, yaw=-sx * 90, seated=True, seed=rnd.randint(0, 9999),
+                       top=rnd.choice(["#0E0E10", "#16161A", "#26262C", "#E9E6DE", "#3A3A44", "#0E0E10"]),
+                       prop="camera" if (row == 0 and rnd.random() < 0.08) else None)
+                y += rnd.uniform(0.52, 0.66)
+                k += 1
+    # photographers banked at the camera end
+    for i in range(9):
+        person(coll, f"photog{i}", -3.0 + i * 0.75, -d / 2 + 0.8 + (i % 2) * 0.4, yaw=0, seed=7100 + i, top="#141416", prop="camera")
+    # models: walking down, and one waiting at the back wall
+    for i, (mx, my, yaw) in enumerate([(-1.1, by - 6.0, 0), (1.1, by - 2.6, 180), (4.2, by - 0.9, 20)]):
+        _ch_model(coll, f"look{i}", mx, my, yaw, CH_LOOKS[(i + int(opts.get("seed", 0))) % len(CH_LOOKS)], 900 + i)
+    if dark:
+        lights(sky="#010102", ambient=0.035, sun_color="#9FB0FF", sun_energy=0.05, sun_angle=(60, 0, 20), fill=False)
+        area_light("led_glow", (0, -2, 0.6), energy=120, size=8, color="#DDE6FF", rot=(math.pi, 0, 0))
+        area_light("dim_front", (0, -d / 2 - 1.0, 2.6), energy=320, size=5, color="#C8D2FF", rot=(math.radians(75), 0, 0))
+    else:
+        lights(sky="#0C0C0E", ambient=0.2, sun_color="#FFF4E6", sun_energy=0.5, sun_angle=(55, 0, 20), fill=False)
+        area_light("wall_wash", (0, by - 4.0, 6.5), energy=2600, size=10, color="#F2F2EE", rot=(math.radians(55), 0, 0))
+        area_light("front_soft", (0, -d / 2 - 1.0, 3.2), energy=1100, size=7, color="#FFF2E2", rot=(math.radians(72), 0, 0))
+    return {
+        "marks": {"center": (0, -1.0, 0), "runway_start": (-1.1, by - 2.0, 0), "runway_mid": (-1.1, 2.0, 0), "runway_end": (-1.1, -7.0, 0),
+                  "lane2": (1.1, 3.0, 0), "back": (0, 4.0, 0), "front": (0, -4.0, 0), "host": (1.7, -5.4, -12), "left": (-2.2, -2.0, 0),
+                  "right": (2.2, -2.0, 0), "entrance": (-1.1, by - 0.8, 0), "exit": (1.1, by - 0.8, 180)},
+        "surfaces": {"floor": (0.4, -1.0, 0)}, "seats": {}, "props": {},
+        "camera": {"wide": (0, -d / 2 + 1.5, 1.7), "target": (0, 4.0, 1.3)},
+    }
+
+
+def ch_paint_shop(coll, opts):
+    """A denim finishing workshop where the clawmarks get made: whitewashed brick, a concrete floor
+    caked in black and blue splatter, fluorescent tubes, a long work table with a pair laid out,
+    tins of black paint and wax with drips down the sides, brushes in jars, wire brushes and
+    sandpaper blocks (the 'claws'), rags, a spray gun; a pinboard of sketches and swatches; a drying
+    line of the real pairs on pegs; shelving of tins; a stained sink; a worker in an apron.
+    rack 'jeans_hero' adds a hard light from above on the centre mark."""
+    rnd = random.Random(opts.get("seed", 33))
+    w, d, h = 8.0, 7.0, 3.6
+    plane("floor", w, d + 4, (0, -2, 0), mat=toon("#6E6C68", pattern="concrete", scale=0.8, rough=0.8, contrast=0.25, name="ps_floor"), coll=coll)
+    wall = toon("#DCD8CF", pattern="bricks", contrast=0.18, name="ps_brick")
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=wall, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=toon("#3A3A3C", name="ps_ceil"), coll=coll)
+    for k in range(5):  # exposed ceiling pipes
+        cylinder(f"pipe{k}", 0.05, d + 4, (-3 + k * 1.5, -2, h - 0.15), "#6E6E70", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=10)
+    for k in range(140):  # splatter all over the floor
+        c = rnd.choice(["#0C0C0E", "#0C0C0E", "#0C0C0E", "#33507E", "#E9E6DE"])
+        cylinder(f"splat{k}", rnd.uniform(0.015, 0.09), 0.002, (rnd.uniform(-3.6, 3.6), rnd.uniform(-3.5, 3.2), 0.001), c, outline=0, coll=coll, verts=10)
+    box("dropcloth", (3.6, 2.2, 0.006), (0, 1.6, 0.003), None, mat=toon("#D9CFBC", pattern="canvas", rough=0.9, name="ps_cloth"), bevel=0, outline=0, coll=coll)
+    tube = toon("#F4FAFF", emission=6.0, name="ps_tube")
+    for k, (tx, ty) in enumerate(((-1.6, 1.4), (1.6, 1.4), (-1.6, -1.0), (1.6, -1.0))):
+        box(f"trough{k}", (0.22, 1.3, 0.08), (tx, ty, h - 0.35), "#B9BCBE", bevel=0.01, outline=0.002, coll=coll)
+        for j in (-1, 1):
+            cylinder(f"tube{k}{j}", 0.018, 1.2, (tx + j * 0.05, ty, h - 0.4), None, mat=tube, rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=8)
+            cylinder(f"chain{k}{j}", 0.004, 0.3, (tx, ty + j * 0.55, h - 0.16), "#555555", outline=0, coll=coll, verts=4)
+    # long work table with a pair laid out flat and the tools of the job
+    ty = 1.6
+    box("table_top", (3.2, 1.1, 0.06), (0, ty, 0.9), "#8A6A48", bevel=0.01, outline=0.003, coll=coll)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            box(f"tleg{sx}{sy}", (0.06, 0.06, 0.87), (sx * 1.5, ty + sy * 0.48, 0.435), "#3A3A3C", bevel=0.005, outline=0.002, coll=coll)
+    box("table_shelf", (3.0, 1.0, 0.03), (0, ty, 0.25), "#6E5236", bevel=0.005, outline=0.002, coll=coll)
+    _jeans_card(coll, "table_pair", "blackclaw", 0.95, (-0.35, ty + 0.05, 0.935), (-math.pi / 2, 0, math.pi / 2 + 0.1))
+    tinm = toon("#AEB2B6", metallic=0.8, rough=0.35, name="ps_tin")
+    for k in range(5):  # paint and wax tins, lids off, drips down the sides
+        x, y = 0.55 + k * 0.2, ty + 0.3 - (k % 2) * 0.25
+        cylinder(f"tin{k}", 0.075, 0.14, (x, y, 1.0), None, mat=tinm, outline=0.002, coll=coll)
+        cylinder(f"tinpaint{k}", 0.068, 0.005, (x, y, 1.07), None, mat=toon("#33507E" if k == 3 else "#060607", rough=0.2 if k == 1 else 0.9, name=f"ps_paint{k}"), outline=0, coll=coll)
+        for j in range(3):
+            box(f"drip{k}{j}", (0.012, 0.004, rnd.uniform(0.04, 0.11)), (x + 0.075 * math.cos(j * 2.1), y + 0.075 * math.sin(j * 2.1), 1.02), "#060607", bevel=0, outline=0, coll=coll)
+    for k in range(3):  # brush jars
+        jx, jy = 1.35, ty - 0.35 + k * 0.18
+        cylinder(f"jar{k}", 0.05, 0.14, (jx, jy, 1.0), None, mat=_glass_mat(), outline=0.002, coll=coll)
+        for j in range(3):
+            cylinder(f"brushh{k}{j}", 0.008, 0.26, (jx + rnd.uniform(-0.02, 0.02), jy + rnd.uniform(-0.02, 0.02), 1.12), "#B07A44", rot=(rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25), 0), outline=0, coll=coll, verts=6)
+    for k in range(4):  # wire brushes and sandpaper blocks: the claws
+        bx, r = -1.3 + k * 0.28, rnd.uniform(-0.4, 0.4)
+        box(f"wbrush{k}", (0.22, 0.05, 0.03), (bx, ty - 0.38, 0.96), "#7A4E2A", bevel=0.008, outline=0.002, coll=coll, rot=(0, 0, r))
+        box(f"wbristle{k}", (0.14, 0.045, 0.02), (bx, ty - 0.38, 0.94), "#9DA2A6", bevel=0, outline=0, coll=coll, rot=(0, 0, r))
+    for k in range(3):
+        box(f"sandblock{k}", (0.12, 0.07, 0.04), (-1.4 + k * 0.15, ty + 0.4, 0.95), "#C9A66B", bevel=0.006, outline=0.002, coll=coll)
+        box(f"rag{k}", (0.25, 0.2, 0.03), (0.9 + k * 0.3, ty - 0.2, 0.94), rnd.choice(["#E0D8C8", "#3A3A3C", "#BFB6A4"]), bevel=0.02, outline=0.002, coll=coll, rot=(0, 0, rnd.uniform(-1, 1)))
+    box("spraygun_body", (0.06, 0.18, 0.08), (-0.9, ty + 0.35, 0.98), "#2F5E9E", bevel=0.02, outline=0.002, coll=coll)
+    cylinder("spraygun_cup", 0.05, 0.12, (-0.9, ty + 0.38, 1.08), "#C9CCD0", outline=0.002, coll=coll)
+    # pinboard: sketches, swatches, pins
+    box("pinboard", (2.6, 0.04, 1.3), (-1.4, d / 2 - 0.03, 1.85), "#A07A4E", bevel=0.005, outline=0.003, coll=coll)
+    for k in range(4):
+        img = _cl(f"ch-sketch{k}")
+        if img:
+            P.image_panel(f"sketch{k}", img, height=0.5, loc=(-2.4 + k * 0.6, d / 2 - 0.06, 2.1 - (k % 2) * 0.12), emission=0.08, coll=coll)
+    for k in range(8):
+        box(f"swatch{k}", (0.13, 0.008, 0.13), (-2.5 + k * 0.29, d / 2 - 0.06, 1.42), rnd.choice(["#0C0C0E", "#33507E", "#1C2433", "#4A5A72"]), bevel=0, outline=0.002, coll=coll)
+    for k in range(10):
+        sphere(f"pin{k}", 0.012, (-2.6 + k * 0.26, d / 2 - 0.07, 2.36 - (k % 3) * 0.4), (1, 1, 1), rnd.choice(["#C21F26", "#2F5E9E", "#E8C43A"]), outline=0, segs=8, coll=coll)
+    # drying line of the real pairs on pegs (right side)
+    cylinder("dryline", 0.006, 3.4, (2.6, 0.6, 2.35), "#DDDDDD", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=6)
+    for k, pair in enumerate(["blackwax", "bluewax", "blueclaw", "grey"]):
+        y = -0.7 + k * 0.85
+        _jeans_card(coll, f"dry{k}", pair, 1.1, (2.6, y, 1.22), (0, 0, -math.pi / 2 + 0.1))
+        for j in (-1, 1):
+            box(f"peg{k}{j}", (0.02, 0.012, 0.07), (2.6, y + j * 0.15, 2.33), "#C9A66B", bevel=0.004, outline=0, coll=coll)
+    # shelving of tins and wax blocks (left wall)
+    for r in range(4):
+        z = 0.4 + r * 0.6
+        box(f"shelf{r}", (0.4, 2.4, 0.03), (-w / 2 + 0.25, 0.4, z), "#6E6E70", bevel=0.004, outline=0.002, coll=coll)
+        for k in range(7):
+            y = -0.6 + k * 0.32
+            if rnd.random() < 0.8:
+                c = rnd.choice(["#AEB2B6", "#AEB2B6", "#2F5E9E", "#0C0C0E"])
+                cylinder(f"stin{r}{k}", 0.09, 0.18, (-w / 2 + 0.25, y, z + 0.105), None, mat=toon(c, metallic=0.6 if c == "#AEB2B6" else 0.0, rough=0.4, name=f"ps_stin{c}"), outline=0.002, coll=coll)
+                box(f"label{r}{k}", (0.005, 0.12, 0.06), (-w / 2 + 0.345, y, z + 0.1), rnd.choice(["#F2EFE6", "#E8C43A", "#C21F26"]), bevel=0, outline=0, coll=coll)
+    for sy in (-1, 1):
+        box(f"shelfpost{sy}", (0.04, 0.04, 2.4), (-w / 2 + 0.25, 0.4 + sy * 1.2, 1.2), "#4A4A4C", bevel=0, outline=0.002, coll=coll)
+    box("sink", (0.9, 0.5, 0.35), (2.7, d / 2 - 0.3, 0.75), "#D8D8D2", bevel=0.03, outline=0.003, coll=coll)
+    box("sink_stain", (0.6, 0.3, 0.01), (2.7, d / 2 - 0.3, 0.93), "#1C2433", bevel=0, outline=0, coll=coll)
+    cylinder("tap", 0.015, 0.25, (2.7, d / 2 - 0.1, 1.05), "#B9BCBE", rot=(0.6, 0, 0), outline=0, coll=coll)
+    cylinder("bucket", 0.16, 0.32, (1.8, d / 2 - 0.4, 0.16), "#2F5E9E", r2=0.19, outline=0.003, coll=coll)
+    cylinder("fan", 0.3, 0.08, (2.7, d / 2 - 0.05, 2.7), "#9DA2A6", rot=(math.pi / 2, 0, 0), outline=0.003, coll=coll)
+    box("stool", (0.35, 0.35, 0.05), (-0.8, 0.6, 0.65), "#3A3A3C", bevel=0.01, outline=0.002, coll=coll)
+    cylinder("stool_leg", 0.025, 0.62, (-0.8, 0.6, 0.31), "#6E6E70", outline=0, coll=coll)
+    wk = person(coll, "worker", 1.0, ty + 0.75, yaw=180, seed=411, top="#2B2B30")
+    box("apron", (0.26, 0.01, 0.6), (0, -0.16, 1.09), "#5A4632", bevel=0, outline=0, coll=coll).parent = wk
+    lights(sky="#B8C0C8", ambient=0.22, sun_color="#F4FAFF", sun_energy=0.4, sun_angle=(60, 0, 30), fill=False)
+    area_light("tubes", (0, 0.2, h - 0.5), energy=420, size=4.5, color="#EEF6FF")
+    area_light("front_soft", (0.4, -3.0, 2.1), energy=500, size=3.5, color="#FFF4E6", rot=(math.radians(70), 0, 0))
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_top", (0.3, -0.9, 3.2), (0, -0.4, 0.4), energy=3600, color=(1.0, 0.98, 0.95), size_deg=30, blend=0.25)
+        _spot(coll, "hero_side", (-1.8, -1.6, 1.2), (0, -0.4, 0.5), energy=800, color=(0.92, 0.96, 1.0), size_deg=22, blend=0.3)
+    return {
+        "marks": {"center": (0, -0.4, 0), "table": (0.2, ty - 0.85, 0), "board": (-1.4, d / 2 - 1.1, 180), "rack": (1.7, 0.2, -70),
+                  "left": (-0.9, -0.6, 10), "right": (0.9, -0.6, -10), "front": (0, -1.5, 0), "entrance": (-2.0, -3.5, 0)},
+        "surfaces": {"table": (0.4, ty - 0.2, 0.93), "floor": (0.3, -0.5, 0)},
+        "seats": {}, "props": {},
+        "camera": {"wide": (0.2, -4.2, 1.6), "target": (0, 1.2, 1.2)},
+    }
+
+
+def ch_record_store(coll, opts):
+    """A narrow Paris record shop in 2002-03: floor-to-ceiling wooden racks packed with CD spines,
+    wooden browse bins with covers facing up, a vinyl crate, a listening station with headphones on
+    hooks and silver CD players, a counter with a till, flyers and a CRT, a poster wall, warm track
+    spots, a shop window to the street behind."""
+    rnd = random.Random(opts.get("seed", 77))
+    w, d, h = 6.0, 9.0, 3.2
+    plane("floor", w, d + 4, (0, -2, 0), mat=toon("#6E4A30", pattern="planks", rough=0.6, name="rs_floor"), coll=coll)
+    wall = toon("#2A2420", pattern="plaster", contrast=0.15, name="rs_wall")
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=wall, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=toon("#1C1814", name="rs_ceil"), coll=coll)
+    wood = toon("#8A5E36", pattern="wood", rough=0.55, name="rs_wood")
+    spine_cols = ["#C21F26", "#F2EFE6", "#141416", "#2F5E9E", "#E8C43A", "#6E3A8E", "#2E8A6E", "#E07A2A", "#9DA2A6", "#F28AB0"]
+    for sx in (1, -1):  # CD racks along both side walls, packed spines
+        x = sx * (w / 2 - 0.18)
+        box(f"rackback{sx}", (0.04, d - 1.5, 2.6), (sx * (w / 2 - 0.02), 0.5, 1.4), None, mat=wood, bevel=0, outline=0.002, coll=coll)
+        for r in range(9):
+            z = 0.2 + r * 0.29
+            box(f"rshelf{sx}{r}", (0.32, d - 1.5, 0.02), (x, 0.5, z), None, mat=wood, bevel=0, outline=0.002, coll=coll)
+            y, j = -d / 2 + 1.3, 0
+            while y < d / 2 - 0.4:
+                n = rnd.randint(6, 14)
+                box(f"cds{sx}{r}_{j}", (0.14, n * 0.011, 0.142), (x - sx * 0.04, y + n * 0.0055, z + 0.081), rnd.choice(spine_cols), bevel=0, outline=0.001, coll=coll)
+                y += n * 0.011 + 0.004
+                j += 1
+        for k in range(8):
+            box(f"rpost{sx}{k}", (0.33, 0.03, 2.6), (x, -d / 2 + 1.25 + k * 1.05, 1.4), None, mat=wood, bevel=0, outline=0.002, coll=coll)
+    for b, by_ in enumerate((-1.6, 0.6, 2.6)):  # open browse bins: rows of CD cases standing up, divider cards
+        for sx in (1, -1):
+            bx = sx * 0.6
+            box(f"binfloor{b}{sx}", (0.9, 1.4, 0.04), (bx, by_, 0.76), None, mat=wood, bevel=0, outline=0.002, coll=coll)
+            for side, (ox, oy, sz) in enumerate(((0, -0.7, (0.92, 0.03, 0.22)), (0, 0.7, (0.92, 0.03, 0.22)), (-0.46, 0, (0.03, 1.4, 0.22)), (0.46, 0, (0.03, 1.4, 0.22)))):
+                box(f"binwall{b}{sx}{side}", sz, (bx + ox, by_ + oy, 0.87), None, mat=wood, bevel=0.004, outline=0.002, coll=coll)
+            for sy in (1, -1):
+                for lx_ in (1, -1):
+                    box(f"binleg{b}{sx}{sy}{lx_}", (0.05, 0.05, 0.75), (bx + 0.42 * lx_, by_ + sy * 0.65, 0.375), None, mat=wood, bevel=0, outline=0.002, coll=coll)
+            for col in range(3):
+                cxx = bx - 0.3 + col * 0.3
+                for row in range(10):
+                    yy = by_ - 0.6 + row * 0.12
+                    box(f"case{b}{sx}{col}{row}", (0.142, 0.012, 0.125), (cxx, yy, 0.84), rnd.choice(spine_cols), bevel=0, outline=0.001, coll=coll, rot=(-0.35, 0, 0))
+                img = _cl(f"ch-cd{(b * 3 + col + (sx > 0) * 4) % 8}")
+                if img:
+                    P.image_panel(f"bincd{b}{sx}{col}", img, width=0.14, loc=(cxx, by_ - 0.615, 0.845), rot=(math.pi / 2 - 0.35, 0, 0), emission=0.15, coll=coll)
+            box(f"divider{b}{sx}", (0.28, 0.004, 0.17), (bx - 0.3, by_ - 0.05, 0.9), rnd.choice(["#E8C43A", "#F2EFE6", "#C21F26"]), bevel=0, outline=0.001, coll=coll, rot=(-0.35, 0, 0))
+    box("crate", (0.6, 0.45, 0.35), (-2.0, -2.8, 0.175), "#B08A5A", bevel=0.01, outline=0.003, coll=coll)
+    for k in range(6):
+        img = _cl(f"ch-cd{k}")
+        if img:
+            P.image_panel(f"lp{k}", img, width=0.31, loc=(-2.0, -2.95 + k * 0.05, 0.34), rot=(math.radians(80 - k * 4), 0, 0), emission=0.1, coll=coll)
+    lx, ly = 1.6, d / 2 - 0.5  # listening station
+    box("listen_counter", (2.0, 0.5, 0.06), (lx, ly, 1.05), None, mat=wood, bevel=0.01, outline=0.003, coll=coll)
+    box("listen_body", (2.0, 0.45, 1.02), (lx, ly + 0.02, 0.51), "#141416", bevel=0.01, outline=0.003, coll=coll)
+    silver = toon("#C9CCD0", metallic=0.8, rough=0.3, name="rs_silver")
+    ledm = toon("#7CF0A8", emission=3.0, name="rs_led")
+    for k in range(3):
+        px = lx - 0.65 + k * 0.65
+        box(f"player{k}", (0.42, 0.28, 0.07), (px, ly, 1.12), None, mat=silver, bevel=0.01, outline=0.002, coll=coll)
+        box(f"playerled{k}", (0.12, 0.005, 0.02), (px + 0.08, ly - 0.141, 1.12), None, mat=ledm, bevel=0, outline=0, coll=coll)
+        cylinder(f"hook{k}", 0.008, 0.12, (px, d / 2 - 0.06, 1.7), "#9DA2A6", rot=(math.pi / 2, 0, 0), outline=0, coll=coll)
+        torus(f"hp_band{k}", 0.09, 0.012, (px, d / 2 - 0.12, 1.62), "#141416", rot=(math.pi / 2, 0, 0), coll=coll, outline=0)
+        for sx in (1, -1):
+            cylinder(f"hp_cup{k}{sx}", 0.045, 0.04, (px + sx * 0.09, d / 2 - 0.12, 1.55), "#1E1E22", rot=(0, math.pi / 2, 0), outline=0.002, coll=coll)
+        img = _cl(f"ch-cd{k + 3}")
+        if img:
+            P.image_panel(f"nowplaying{k}", img, width=0.22, loc=(px, d / 2 - 0.03, 2.05), emission=0.3, coll=coll)
+    cx, cy = -1.7, d / 2 - 0.8  # counter with till, flyers, a CRT
+    box("counter", (1.8, 0.7, 1.0), (cx, cy, 0.5), "#1E1E22", bevel=0.01, outline=0.003, coll=coll)
+    box("counter_top", (1.9, 0.78, 0.05), (cx, cy, 1.02), None, mat=wood, bevel=0.01, outline=0.003, coll=coll)
+    box("till", (0.4, 0.35, 0.18), (cx - 0.4, cy, 1.14), "#2A2A2E", bevel=0.02, outline=0.002, coll=coll)
+    box("crt", (0.42, 0.4, 0.36), (cx + 0.4, cy + 0.1, 1.23), "#D8D4C8", bevel=0.03, outline=0.003, coll=coll)
+    box("crt_screen", (0.3, 0.005, 0.24), (cx + 0.4, cy - 0.105, 1.25), None, mat=toon("#5A8AC0", emission=1.5, name="rs_crt"), bevel=0, outline=0, coll=coll)
+    for k in range(6):
+        box(f"flyer{k}", (0.15, 0.21, 0.003), (cx - 0.05 + rnd.uniform(-0.05, 0.05), cy - 0.2, 1.05 + k * 0.004), rnd.choice(spine_cols), bevel=0, outline=0, coll=coll, rot=(0, 0, rnd.uniform(-0.3, 0.3)))
+    person(coll, "clerk", cx, cy + 0.6, yaw=180, seed=512, top="#141416")
+    for k in range(4):
+        img = _cl(f"ch-poster{k}")
+        if img:
+            P.image_panel(f"poster{k}", img, height=0.75, loc=(-2.2 + k * 0.6, d / 2 - 0.03, 2.6), emission=0.15, coll=coll)
+    box("window_glow", (4.0, 0.02, 2.0), (0, -d / 2 - 1.5, 1.5), None, mat=toon("#9FC0E8", emission=1.4, name="rs_window"), bevel=0, outline=0, coll=coll)
+    for k in range(3):
+        person(coll, f"browser{k}", (1.3 if k % 2 else -1.3), -2.2 + k * 2.0, yaw=rnd.choice([80, -80, 180]), seed=520 + k,
+               top=rnd.choice(["#141416", "#2B3A67", "#5A3626", "#E9E6DE"]))
+    box("track_rail", (0.05, d - 2, 0.04), (0, 0.5, h - 0.04), "#141416", bevel=0, outline=0, coll=coll)
+    for k in range(6):
+        yy = -2.8 + k * 1.3
+        cylinder(f"track_can{k}", 0.06, 0.15, (0, yy, h - 0.12), "#141416", outline=0, coll=coll)
+        _spot(coll, f"track{k}", (0, yy, h - 0.2), ((-1.8 if k % 2 else 1.8), yy, 1.0), energy=260, color=(1.0, 0.86, 0.66), size_deg=45, blend=0.6)
+    lights(sky="#1A1612", ambient=0.3, sun_color="#FFE2C0", sun_energy=0.4, sun_angle=(55, 0, 30), fill=False)
+    area_light("warm_fill", (0, -0.5, h - 0.3), energy=420, size=4, color="#FFD8A8")
+    area_light("front_soft", (0.4, -4.0, 2.0), energy=520, size=3, color="#FFE6CC", rot=(math.radians(70), 0, 0))
+    return {
+        "marks": {"center": (0, -2.9, 0), "listening": (lx - 0.3, ly - 0.8, 0), "bins": (0, -2.9, 0), "counter": (cx + 0.2, cy - 0.85, 0),
+                  "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -2.0, 0), "entrance": (0, -3.8, 0)},
+        "surfaces": {"counter": (cx, cy - 0.2, 1.05), "floor": (0.3, -0.5, 0)},
+        "seats": {}, "props": {},
+        "camera": {"wide": (0.2, -5.0, 1.6), "target": (0, 2.0, 1.3)},
+    }
+
+
+def ch_metro(coll, opts):
+    """A Paris Metro platform (Alma-Marceau, the stop for avenue Montaigne): a barrel vault of white
+    bevelled tiles, a light band down the crown, blue enamel station plaques, big framed billboards
+    on the far wall, a row of individual shell seats on a tiled bench, a see-through litter bag on its
+    green ring, a line map, the platform edge stone, the track pit with rails and sleepers, and a blue
+    and white train standing at the far side. People waiting."""
+    rnd = random.Random(opts.get("seed", 1900))
+    L, R = 34.0, 4.6
+    tile = toon("#F1EFE8", pattern="tiles", rough=0.18, contrast=0.12, scale=0.6, name="mt_tile")
+    cx = -1.6  # vault centre x: platform on +x, track and far wall on -x
+    n = 18
+    for i in range(n + 1):
+        a0, a1 = math.pi * i / (n + 1), math.pi * (i + 1) / (n + 1)
+        x0, z0 = cx + R * math.cos(a0), 1.2 + R * math.sin(a0) * 0.85
+        x1, z1 = cx + R * math.cos(a1), 1.2 + R * math.sin(a1) * 0.85
+        wdt = math.hypot(x1 - x0, z1 - z0)
+        ang = math.atan2(z1 - z0, x1 - x0)
+        plane(f"vault{i}", wdt + 0.02, L, ((x0 + x1) / 2, -4, (z0 + z1) / 2), (math.pi, -ang, 0), mat=tile, coll=coll)
+    plane("wallv_p", L, 1.3, (cx + R, -4, 0.6), (math.pi / 2, 0, -math.pi / 2), mat=tile, coll=coll)
+    plane("wallv_f", L, 2.4, (cx - R, -4, 0.1), (math.pi / 2, 0, math.pi / 2), mat=tile, coll=coll)
+    plane("endwall", 2 * R, 7, (cx, L / 2 - 4, 2.5), (math.pi / 2, 0, 0), mat=tile, coll=coll)
+    plane("endwall2", 2 * R, 7, (cx, -L / 2 - 4, 2.5), (-math.pi / 2, 0, 0), mat=tile, coll=coll)
+    band = toon("#FFF9EC", emission=5.0, name="mt_band")
+    ztop = 1.2 + R * 0.85
+    box("lightband", (0.5, L - 2, 0.06), (cx, -4, ztop - 0.12), None, mat=band, bevel=0, outline=0, coll=coll)
+    for sx in (1, -1):
+        box(f"bandhousing{sx}", (0.06, L - 2, 0.15), (cx + sx * 0.28, -4, ztop - 0.14), "#2E5A8E", bevel=0, outline=0, coll=coll)
+    # platform (x 0.4..3.0) with an edge stone; the track pit beyond
+    plane("platform", 2.6, L, (1.7, -4, 0), mat=toon("#8F8C86", pattern="concrete", scale=0.7, rough=0.6, name="mt_platform"), coll=coll)
+    box("edgestone", (0.3, L, 0.06), (0.55, -4, -0.02), "#D7D2C4", bevel=0.01, outline=0.002, coll=coll)
+    box("pitwall", (0.05, L, 1.0), (0.4, -4, -0.5), "#3A3A3C", bevel=0, outline=0, coll=coll)
+    plane("pitfloor", 6.0, L, (-2.6, -4, -1.0), mat=toon("#2A2826", pattern="concrete", scale=1.5, rough=0.9, name="mt_ballast"), coll=coll)
+    railm = toon("#8E9196", metallic=0.9, rough=0.3, name="mt_rail")
+    for rx in (-0.7, -2.1):
+        box(f"rail{rx}", (0.07, L, 0.12), (rx, -4, -0.88), None, mat=railm, bevel=0, outline=0, coll=coll)
+    for k in range(int(L / 0.7)):
+        box(f"sleeper{k}", (2.2, 0.2, 0.08), (-1.4, -L / 2 - 4 + k * 0.7, -0.96), "#4A3A2C", bevel=0, outline=0, coll=coll)
+    # the train standing at the far side: white with a blue band, lit windows, blue doors
+    tx = -1.4
+    body = toon("#F2F1EC", rough=0.35, name="mt_train_white")
+    blue = toon("#2E5A8E", rough=0.35, name="mt_train_blue")
+    win = toon("#1C2A36", rough=0.05, metallic=0.3, name="mt_window")
+    lit = toon("#FFF2D6", emission=1.2, name="mt_window_lit")
+    box("train_body", (2.4, 15, 2.4), (tx, 6.5, 0.5), None, mat=body, bevel=0.12, outline=0.004, coll=coll)
+    box("train_stripe", (2.42, 15, 0.45), (tx, 6.5, -0.4), None, mat=blue, bevel=0.05, outline=0, coll=coll)
+    for k in range(9):
+        y = -0.4 + k * 1.6
+        box(f"twin{k}", (0.02, 0.9, 0.7), (tx + 1.21, y, 0.95), None, mat=lit, bevel=0.02, outline=0.002, coll=coll)
+        if k % 3 == 1:
+            box(f"tdoor{k}", (0.02, 0.6, 1.75), (tx + 1.215, y + 0.8, 0.35), None, mat=blue, bevel=0.02, outline=0.002, coll=coll)
+            box(f"tdoorwin{k}", (0.02, 0.4, 0.5), (tx + 1.225, y + 0.8, 0.9), None, mat=win, bevel=0.02, outline=0, coll=coll)
+    box("train_cab", (2.3, 0.1, 2.2), (tx, -1.05, 0.5), None, mat=blue, bevel=0.1, outline=0.004, coll=coll)
+    hl = toon("#FFF6E0", emission=6.0, name="mt_headlight")
+    for sx in (1, -1):
+        sphere(f"headlight{sx}", 0.09, (tx + sx * 0.7, -1.11, 0.1), (1, 0.4, 1), None, mat=hl, outline=0, segs=12, coll=coll)
+    box("cabwin", (1.6, 0.02, 0.7), (tx, -1.11, 1.0), None, mat=win, bevel=0.03, outline=0.002, coll=coll)
+    # far wall: billboards in dark frames with station plaques between
+    fx = cx - R + 0.03
+    st = _cl("ch-station")
+    for k in range(4):
+        y = -14 + k * 6.5
+        img = _cl(f"ch-ad{k % 3}")
+        box(f"adframe{k}", (0.05, 4.2, 2.9), (fx + 0.02, y, 2.0), "#3A2E26", bevel=0.02, outline=0.003, coll=coll)
+        if img:
+            P.image_panel(f"ad{k}", img, width=4.0, loc=(fx + 0.06, y, 2.0), rot=(math.pi / 2, 0, -math.pi / 2), emission=0.4, coll=coll)
+        if st:
+            P.image_panel(f"plaque_far{k}", st, width=1.8, loc=(fx + 0.06, y + 3.25, 2.3), rot=(math.pi / 2, 0, -math.pi / 2), emission=0.35, coll=coll)
+    # platform wall: plaques, a line map, a timetable display, a litter ring
+    wx = cx + R - 0.03
+    for k in range(3):
+        if st:
+            P.image_panel(f"plaque{k}", st, width=1.6, loc=(wx - 0.05, -9 + k * 7, 2.3), rot=(math.pi / 2, 0, math.pi / 2), emission=0.35, coll=coll)
+    box("mapframe", (0.04, 1.2, 0.9), (wx - 0.03, -2.5, 1.6), "#2E5A8E", bevel=0.01, outline=0.003, coll=coll)
+    box("mapface", (0.01, 1.1, 0.8), (wx - 0.06, -2.5, 1.6), "#F2F1EC", bevel=0, outline=0, coll=coll)
+    for k in range(6):
+        box(f"mapline{k}", (0.005, rnd.uniform(0.5, 1.0), 0.015), (wx - 0.07, -2.5 + rnd.uniform(-0.2, 0.2), 1.3 + k * 0.1), rnd.choice(["#C21F26", "#2E8A6E", "#E8C43A", "#6E3A8E", "#2F5E9E", "#E07A2A"]), bevel=0, outline=0, coll=coll, rot=(rnd.uniform(-0.4, 0.4), 0, 0))
+    box("timetable", (0.15, 0.9, 0.3), (1.2, -3.0, 2.6), "#141416", bevel=0.01, outline=0.003, coll=coll)
+    om = toon("#FFB030", emission=4.0, name="mt_orange")
+    for k in range(2):
+        box(f"tt_text{k}", (0.005, 0.6, 0.05), (1.12, -3.0, 2.66 - k * 0.11), None, mat=om, bevel=0, outline=0, coll=coll)
+    cylinder("tt_pole", 0.02, 0.6, (1.2, -3.0, 3.0), "#3A3A3C", outline=0, coll=coll)
+    torus("litter_ring", 0.17, 0.012, (wx - 0.3, 1.5, 0.95), "#2E8A6E", coll=coll, outline=0)
+    cylinder("litter_bag", 0.16, 0.6, (wx - 0.3, 1.5, 0.64), None, mat=toon("#CFE7D8", rough=0.2, name="mt_bag"), r2=0.12, outline=0.002, coll=coll)
+    cylinder("litter_post", 0.02, 0.95, (wx - 0.1, 1.5, 0.48), "#2E8A6E", outline=0, coll=coll)
+    # tiled bench with a row of individual shell seats
+    box("bench_base", (0.45, 4.0, 0.42), (wx - 0.3, 4.5, 0.21), None, mat=tile, bevel=0.02, outline=0.003, coll=coll)
+    seat_cols = ["#D2452A", "#E8C43A", "#2E8A6E", "#2F5E9E", "#D2452A"]
+    for k in range(5):
+        y = 2.9 + k * 0.8
+        box(f"seat{k}", (0.42, 0.45, 0.06), (wx - 0.32, y, 0.46), seat_cols[k], bevel=0.03, outline=0.003, coll=coll)
+        box(f"seatback{k}", (0.06, 0.45, 0.4), (wx - 0.12, y, 0.68), seat_cols[k], bevel=0.03, outline=0.003, coll=coll, rot=(0, 0.15, 0))
+    for i, (px, py, yaw) in enumerate(((2.0, 6.0, -90), (1.4, -6.0, -110), (2.5, -10.0, 180), (1.6, 10.5, -70))):
+        person(coll, f"commuter{i}", px, py, yaw=yaw, seed=930 + i, top=rnd.choice(["#2B2B33", "#5A3626", "#141416", "#7B2C3A", "#E9E6DE"]),
+               prop="phone_up" if i == 1 else None)
+    person(coll, "sitter", wx - 0.35, 4.1, yaw=-90, seated=True, seed=944, top="#2B3A67")
+    lights(sky="#E6E2D8", ambient=0.4, sun_color="#FFF4E0", sun_energy=0.5, sun_angle=(60, 0, 20), fill=False)
+    area_light("crown", (cx + 1.5, -2.0, 4.2), energy=1100, size=6, color="#FFF2DC")
+    area_light("front_soft", (1.8, -7.0, 2.0), energy=650, size=3.5, color="#FFF0DE", rot=(math.radians(72), 0, 0))
+    return {
+        "marks": {"center": (1.8, -1.0, 0), "seats": (1.7, 3.4, 0), "edge": (1.15, 0.6, 20), "plaque": (1.9, -0.2, 0),
+                  "left": (1.2, -1.2, 10), "right": (2.5, -1.2, -10), "front": (1.8, -2.5, 0), "entrance": (1.8, -6.0, 0)},
+        "surfaces": {"floor": (1.8, -0.5, 0)}, "seats": {"bench": (wx - 0.32, 3.7, -90)}, "props": {},
+        "camera": {"wide": (1.9, -6.5, 1.6), "target": (0.4, 3.0, 1.3)},
+    }
+
+
+def ch_archive_shop(coll, opts):
+    """An archive resale shop for Hedi-era pieces: white walls, polished concrete, black steel rails
+    of hanging jeans (the real pairs) and slim jackets, a glass display case with folded pairs, the
+    inside care tag laid out next to a magnifier lamp, sunglasses on a tray, boots on a white plinth,
+    framed black-and-white runway prints, a long mirror, a fitting-room curtain, a bench and a rug,
+    track lights."""
+    rnd = random.Random(opts.get("seed", 88))
+    w, d, h = 7.0, 7.0, 3.3
+    plane("floor", w, d + 4, (0, -2, 0), mat=toon("#9A9894", pattern="concrete", scale=0.6, rough=0.25, contrast=0.1, name="as_floor"), coll=coll)
+    wall = toon("#EEEDE8", pattern="plaster", contrast=0.05, name="as_wall")
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=wall, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=toon("#F4F3EE", name="as_ceil"), coll=coll)
+    steel = toon("#141416", metallic=0.6, rough=0.35, name="as_steel")
+    ry = d / 2 - 0.35
+    cylinder("rail_back", 0.018, 4.6, (0, ry, 2.0), None, mat=steel, rot=(0, math.pi / 2, 0), outline=0.002, coll=coll)
+    for sx in (1, -1):
+        cylinder(f"rail_bracket{sx}", 0.015, 0.35, (sx * 2.2, ry + 0.17, 2.0), None, mat=steel, rot=(math.pi / 2, 0, 0), outline=0, coll=coll)
+    x = -2.1
+    for k in range(9):
+        if k % 3 == 2:
+            box(f"jacket{k}", (0.42, 0.08, 0.72), (x + 0.2, ry, 1.6), rnd.choice(["#121214", "#1A1A1E", "#8A8C90"]), bevel=0.03, outline=0.003, coll=coll)
+        else:
+            _jeans_card(coll, f"hang{k}", CL_PAIRS[k % 5], 1.15, (x + 0.22, ry, 0.8))
+        cylinder(f"hanger{k}", 0.006, 0.12, (x + 0.22, ry, 1.96), None, mat=steel, outline=0, coll=coll)
+        x += 0.5
+    cylinder("rail_side", 0.018, 3.0, (-w / 2 + 0.4, 0.2, 1.9), None, mat=steel, rot=(math.pi / 2, 0, 0), outline=0.002, coll=coll)
+    for sy in (-1, 1):
+        cylinder(f"rail_side_leg{sy}", 0.015, 1.9, (-w / 2 + 0.4, 0.2 + sy * 1.5, 0.95), None, mat=steel, outline=0, coll=coll)
+    for k in range(5):
+        _jeans_card(coll, f"side{k}", CL_PAIRS[(k + 2) % 5], 1.1, (-w / 2 + 0.4, -1.0 + k * 0.6, 0.75), (0, 0, math.pi / 2))
+    cx, cy = 1.5, 0.9  # glass display case
+    box("case_base", (1.6, 0.7, 0.85), (cx, cy, 0.425), "#F2F1EC", bevel=0.01, outline=0.003, coll=coll)
+    box("case_glass", (1.6, 0.7, 0.35), (cx, cy, 1.03), None, mat=_glass_mat(), bevel=0, outline=0.002, coll=coll)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            box(f"case_edge{sx}{sy}", (0.015, 0.015, 0.35), (cx + sx * 0.8, cy + sy * 0.35, 1.03), None, mat=steel, bevel=0, outline=0, coll=coll)
+    for k, pair in enumerate(["blackwax", "bluewax"]):
+        _jeans_card(coll, f"folded{k}", pair, 0.5, (cx - 0.45 + k * 0.55, cy - 0.12, 0.87), (-math.pi / 2, 0, 0))
+    tag = _cl("ch-tag")
+    if tag:
+        P.image_panel("caretag", tag, height=0.2, loc=(cx + 0.55, cy - 0.05, 0.86), rot=(0, 0, 0.2), emission=0.25, coll=coll)
+    cylinder("mag_base", 0.08, 0.03, (cx + 0.6, cy + 0.25, 1.22), None, mat=steel, outline=0.002, coll=coll)
+    cylinder("mag_arm", 0.01, 0.45, (cx + 0.6, cy + 0.18, 1.42), None, mat=steel, rot=(0.6, 0, 0), outline=0, coll=coll)
+    torus("mag_ring", 0.09, 0.012, (cx + 0.6, cy - 0.02, 1.6), None, mat=steel, rot=(0.9, 0, 0), coll=coll, outline=0)
+    cylinder("mag_lens", 0.085, 0.006, (cx + 0.6, cy - 0.02, 1.6), None, mat=_glass_mat(), rot=(0.9, 0, 0), outline=0, coll=coll)
+    box("sg_tray", (0.6, 0.2, 0.015), (cx - 0.37, cy + 0.2, 1.21), "#E9E6DE", bevel=0, outline=0.002, coll=coll)
+    for k in range(3):
+        box(f"sg{k}", (0.14, 0.05, 0.03), (cx - 0.55 + k * 0.18, cy + 0.2, 1.23), "#050506", bevel=0.01, outline=0.001, coll=coll)
+    box("plinth", (0.5, 1.6, 0.4), (w / 2 - 0.4, -0.6, 0.2), "#F4F3EE", bevel=0.01, outline=0.003, coll=coll)
+    for k in range(3):
+        y = -1.15 + k * 0.55
+        box(f"boot{k}", (0.11, 0.28, 0.08), (w / 2 - 0.4, y, 0.44), "#0B0B0C", bevel=0.03, outline=0.003, coll=coll)
+        box(f"bootshaft{k}", (0.1, 0.12, 0.2), (w / 2 - 0.4, y + 0.07, 0.58), "#0B0B0C", bevel=0.03, outline=0.003, coll=coll)
+    for k in range(3):
+        img = _cl(f"ds-print{k}")
+        fy = 0.45 + k * 0.75
+        box(f"frame{k}", (0.04, 0.62, 0.82), (w / 2 - 0.03, fy, 2.1), "#0B0B0C", bevel=0.005, outline=0.002, coll=coll)
+        if img:
+            P.image_panel(f"print{k}", img, height=0.7, loc=(w / 2 - 0.06, fy, 2.1), rot=(math.pi / 2, 0, math.pi / 2), emission=0.12, coll=coll)
+    box("mirror", (0.04, 0.8, 1.9), (-w / 2 + 0.05, 2.4, 1.05), None, mat=toon("#B8C6D0", metallic=1.0, rough=0.03, name="as_mirror"), bevel=0, outline=0.003, coll=coll)
+    for k in range(7):
+        box(f"curtain{k}", (0.09, 0.03, 2.2), (2.3 + k * 0.1, d / 2 - 0.15, 1.1), "#4A4A50", bevel=0.02, outline=0, coll=coll, rot=(0, 0, 0.3 * (k % 2)))
+    box("bench", (1.2, 0.4, 0.06), (-1.2, -0.3, 0.45), "#B08A5A", bevel=0.01, outline=0.002, coll=coll)
+    for sx in (1, -1):
+        box(f"bench_leg{sx}", (0.05, 0.35, 0.42), (-1.2 + sx * 0.52, -0.3, 0.21), None, mat=steel, bevel=0, outline=0, coll=coll)
+    box("rug", (2.4, 1.6, 0.01), (0, -0.6, 0.005), None, mat=toon("#3A3A40", pattern="knit", scale=2.0, name="as_rug"), bevel=0, outline=0, coll=coll)
+    person(coll, "owner", 2.4, 2.2, yaw=200, seed=661, top="#141416")
+    for k in range(6):
+        tx_, ty_ = -2.0 + (k % 3) * 2.0, -0.6 + (k // 3) * 2.2
+        cylinder(f"tcan{k}", 0.06, 0.16, (tx_, ty_, h - 0.12), "#141416", outline=0, coll=coll)
+        _spot(coll, f"tspot{k}", (tx_, ty_, h - 0.2), (tx_ * 0.6, ty_ + 1.2, 0.8), energy=380, color=(1.0, 0.95, 0.88), size_deg=45, blend=0.6)
+    lights(sky="#E8E6E0", ambient=0.45, sun_color="#FFF6EA", sun_energy=0.6, sun_angle=(60, 0, 30), fill=False)
+    area_light("front_soft", (0.4, -3.6, 2.2), energy=550, size=3.5, color="#FFF2E2", rot=(math.radians(70), 0, 0))
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_top", (0.3, -0.9, 3.1), (0, -0.4, 0.4), energy=3000, color=(1.0, 0.98, 0.95), size_deg=30, blend=0.3)
+    return {
+        "marks": {"center": (0, -0.6, 0), "case": (cx - 0.1, cy - 0.85, 0), "rail": (-0.6, ry - 1.0, 180), "mirror": (-w / 2 + 1.0, 2.0, 90),
+                  "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (-1.5, -3.6, 0)},
+        "surfaces": {"case": (cx, cy, 1.21), "floor": (0.3, -0.5, 0)},
+        "seats": {"bench": (-1.2, -0.3, 0)}, "props": {},
+        "camera": {"wide": (0.2, -4.4, 1.6), "target": (0, 1.4, 1.2)},
+    }
+
+
 BUILD = {
     "bedroom": bedroom, "living_room": living_room, "doorstep": doorstep, "street": street,
     "warehouse": warehouse, "qc_station": lambda c, o: warehouse(c, o, qc=True), "store": store,
@@ -2103,6 +2677,7 @@ BUILD = {
     "archive_store": archive_store, "dark_runway": dark_runway,
     "scab_hall": scab_hall, "stuffed_runway": stuffed_runway, "ura_harajuku": ura_harajuku, "atelier": atelier,
     "dior_ss06": dior_ss06, "ds_backstage": ds_backstage, "ds_pub_gig": ds_pub_gig, "ds_photo_studio": ds_photo_studio, "ds_paris_night": ds_paris_night,
+    "ch_ss03": ch_ss03, "ch_paint_shop": ch_paint_shop, "ch_record_store": ch_record_store, "ch_metro": ch_metro, "ch_archive_shop": ch_archive_shop,
 }
 
 

@@ -203,7 +203,8 @@
   "fleece",
   "cord",
   "canvas",
-  "glitter"
+  "glitter",
+  "clawmark"
  ],
  "props": [
   "bed",
@@ -408,6 +409,102 @@
     "counter",
     "floor",
     "table"
+   ]
+  },
+  "ch_archive_shop": {
+   "marks": [
+    "case",
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "mirror",
+    "rail",
+    "right"
+   ],
+   "props": [],
+   "seats": [
+    "bench"
+   ],
+   "surfaces": [
+    "case",
+    "floor"
+   ]
+  },
+  "ch_metro": {
+   "marks": [
+    "center",
+    "edge",
+    "entrance",
+    "front",
+    "left",
+    "plaque",
+    "right",
+    "seats"
+   ],
+   "props": [],
+   "seats": [
+    "bench"
+   ],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "ch_paint_shop": {
+   "marks": [
+    "board",
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "rack",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
+  "ch_record_store": {
+   "marks": [
+    "bins",
+    "center",
+    "counter",
+    "entrance",
+    "front",
+    "left",
+    "listening",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "counter",
+    "floor"
+   ]
+  },
+  "ch_ss03": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "host",
+    "lane2",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
    ]
   },
   "dark_runway": {

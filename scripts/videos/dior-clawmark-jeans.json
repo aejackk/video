@@ -1,0 +1,734 @@
+{
+  "topic": "Fit breakdown: Dior Homme SS03 clawmark jeans (Hedi Slimane)",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomColor": "#2A2C30",
+      "bottomPhoto": "cl-blackclaw",
+      "shoes": "boots",
+      "shoeColor": "#0E0E10"
+    },
+    "model": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomColor": "#2A2C30",
+      "bottomPhoto": "cl-blackwax",
+      "shoes": "boots",
+      "shoeColor": "#0E0E10"
+    }
+  },
+  "cast": [
+    "dre",
+    "model"
+  ],
+  "title": "Dior Homme clawmark jeans",
+  "logline": "Dre breaks down Hedi Slimane's Dior Homme clawmark jeans: blue denim scratched and coated black, the SS03 'Follow Me' show that opened in the dark, the B6N0 colour code and what to check on an archive pair.",
+  "acts": {
+    "beginning": "What clawmark jeans are and where they came from: Slimane's first Dior Homme denim, spring 2003.",
+    "middle": "The Follow Me show in the dark, the looks, Lagerfeld backstage, the tag code, the waxed versions.",
+    "end": "What to check, how to wear them, the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "DIOR HOMME CLAWMARK JEANS",
+  "thumbnailText": "DIOR HOMME CLAWMARK",
+  "cta": "Want Dior Homme clawmark jeans? My finds are in my bio.",
+  "caption": "dior homme ss03 clawmark jeans. hedi slimane's first jeans for dior homme. my finds are in my bio",
+  "hashtags": [
+    "diorhomme",
+    "hedislimane",
+    "archivefashion",
+    "denim",
+    "fashionhistory"
+  ],
+  "musicPrompt": "minimal early-2000s Paris electro, dark pulsing synths, crisp drum machine",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "The denim workshop: a hard light from straight above hits Dre's black clawmark jeans and every white scratch across the hips and knees pops. The camera starts tight on the legs and pulls back to Dre, smug.",
+      "transitionIn": "cut",
+      "sfx": "file:riser-soft",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Dior Homme painted black over their own jeans. On purpose.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ch_paint_shop",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "idle",
+            "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "dre",
+            "action": "hands_on_hips",
+            "t0": 0.4,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.2,
+          "frame": 0.8
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "At the paint-spattered work table, tins of black paint and wire brushes beside him, Dre gestures at the pair laid out flat.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "These are the clawmark jeans. Blue denim, scratched up, then coated black.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ch_paint_shop",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Close on the jeans under the hard light: the claw-like streaks fanning across the hips and down to the knees.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The scratches show through on the hips and knees. Like something clawed them.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "ch_paint_shop",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left",
+          "aim": 0.25,
+          "frame": 0.6
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "A 2003 Paris record shop: racks of CD spines floor to ceiling, browse bins, posters. Dre in the aisle.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Spring 2003. Hedi Slimane's first ever jeans for Dior Homme.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "ch_record_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "At the listening station, headphones on hooks and silver CD players glowing, Dre nods along.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The show was called Follow Me. The soundtrack was by Readymade FC.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ch_record_store",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "listening",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.7
+          },
+          {
+            "actor": "dre",
+            "action": "nod",
+            "t0": 0.7,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium_close",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The SS03 show hall in the dark: only rows of tiny white floor lights glowing across it in stepped chevrons, guests in silhouette. Dre at the front, hushed.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "And it opened in the dark. Just rows of tiny white lights on the floor.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "ch_ss03",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        },
+        "dressing": "lights_down"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Lights up on the pale grey floor: a model in a slim black jacket and clawmark jeans walks straight down past the guests on their low benches.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then the lights came up. Skinny ties, black jackets, long black scarves.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ch_ss03",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "excited"
+          },
+          {
+            "id": "model",
+            "mark": "runway_start",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "runway_end"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "low_angle",
+          "move": "tilt_down",
+          "subjects": [
+            "model"
+          ],
+          "angle": "front",
+          "aim": 0.4,
+          "frame": 2.4
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre at the edge of the runway, truss lights above, eyebrows up.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Even Karl Lagerfeld came backstage after the show.",
+          "emotion": "shocked"
+        }
+      ],
+      "stage": {
+        "set": "ch_ss03",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "shocked"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "shocked",
+            "t0": 0,
+            "t1": 0.35
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.35,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "right"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "A Paris Metro platform, white bevelled tiles and a blue station plaque: Dre leans in to the camera like he's sharing a secret.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Now the nerd part. Check the tag. The colour code says B six, N zero.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ch_metro",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "lean_in",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "On the platform with the blue and white train standing behind him, Dre counts it off.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "B six means blue. N zero means noir, black. Blue jeans, painted black.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "ch_metro",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "plaque",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "right"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "An archive resale shop: rails of the real pairs, a glass case with folded waxed jeans and the care tag under a magnifier. Dre beside the case.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "You'll also see waxed black pairs from later seasons. Shiny, not matte.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ch_archive_shop",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "case",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Close on Dre's knees and hems under the shop lights.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Buying a pair? Check the knees and the hem. That's where paint cracks first.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "ch_archive_shop",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "determined"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "tilt_down",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.3,
+          "frame": 0.8
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "end",
+      "description": "Back on the Metro platform by the shell seats, Dre shows off the full fit.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Wear them with a plain white shirt and a skinny black tie. Very 2003.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ch_metro",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "seats",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.7
+          },
+          {
+            "actor": "dre",
+            "action": "hands_on_hips",
+            "t0": 0.7,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Full fit on the platform, the train behind him; the camera pulls back as he signs off.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want Dior Homme clawmark jeans? My finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ch_metro",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    }
+  ]
+}
