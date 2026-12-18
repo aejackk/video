@@ -358,6 +358,24 @@
     "floor"
    ]
   },
+  "bg_garden": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "gravel",
+    "lantern",
+    "left",
+    "right",
+    "web"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "basin",
+    "floor"
+   ]
+  },
   "boutique": {
    "marks": [
     "bench",
@@ -861,6 +879,67 @@
    "props": [],
    "seats": [],
    "surfaces": [
+    "floor"
+   ]
+  },
+  "uc_embroidery": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "machine",
+    "right",
+    "table",
+    "threads"
+   ],
+   "props": [],
+   "seats": [
+    "stool"
+   ],
+   "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
+  "uc_guru_runway": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "host",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "uc_tokyo_shop": {
+   "marks": [
+    "case",
+    "center",
+    "counter",
+    "entrance",
+    "front",
+    "left",
+    "rail",
+    "right"
+   ],
+   "props": [],
+   "seats": [
+    "stool"
+   ],
+   "surfaces": [
+    "case",
+    "counter",
     "floor"
    ]
   },

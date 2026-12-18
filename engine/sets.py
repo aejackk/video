@@ -21,7 +21,7 @@ from look import area_light, lights, TIME_OF_DAY
 SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station", "store", "cafe", "office", "studio", "runway", "gig", "boutique", "wild",
         "archive_store", "dark_runway", "scab_hall", "stuffed_runway", "ura_harajuku", "atelier",
         "dior_ss06", "ds_backstage", "ds_pub_gig", "ds_photo_studio", "ds_paris_night",
-        "ch_ss03", "ch_paint_shop", "ch_record_store", "ch_metro", "ch_archive_shop"]
+        "ch_ss03", "ch_paint_shop", "ch_record_store", "ch_metro", "ch_archive_shop", "bg_garden", "uc_embroidery", "uc_guru_runway", "uc_tokyo_shop"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -2670,6 +2670,680 @@ def ch_archive_shop(coll, opts):
     }
 
 
+# ========================================================================= Undercover bug jeans video sets
+
+def _seg(coll, name, p, q, r, mat):
+    """Thin rod from p to q (silk threads, twigs, bamboo ties)."""
+    p, q = Vector(p), Vector(q)
+    dv = q - p
+    o = cylinder(name, r, max(dv.length, 1e-4), tuple((p + q) / 2), None, mat=mat, outline=0, coll=coll, verts=5)
+    o.rotation_euler = dv.to_track_quat("Z", "Y").to_euler()
+    return o
+
+
+def _web(coll, name, c, r, rnd, yaw=0.0, spokes=14, rings=9, tilt=0.0):
+    """An orb spider web in a vertical plane (facing -Y, turned by yaw): radial spokes and a spiral of
+    capture silk, with a dew-bead sheen; plus a spider sitting at the hub."""
+    silk = toon("#E8ECF2", emission=0.35, rough=0.2, name="bg_silk")
+    cx, cy, cz = c
+    def P(rr, a):
+        x, z = rr * math.cos(a), rr * math.sin(a)
+        return (cx + x * math.cos(yaw), cy + x * math.sin(yaw) + z * tilt, cz + z)
+    angs = [2 * math.pi * i / spokes + rnd.uniform(-0.08, 0.08) for i in range(spokes)]
+    for i, a in enumerate(angs):
+        _seg(coll, f"{name}_spoke{i}", P(0.02, a), P(r * rnd.uniform(0.92, 1.05), a), 0.0022, silk)
+    steps = spokes * rings
+    prev = None
+    for k in range(steps):  # spiral capture thread
+        a = angs[k % spokes] + 2 * math.pi * (k // spokes)
+        rr = r * (0.12 + 0.86 * k / steps)
+        pt = P(rr, a)
+        if prev:
+            _seg(coll, f"{name}_spiral{k}", prev, pt, 0.0016, silk)
+        prev = pt
+    for k in range(18):  # dew beads
+        a, rr = rnd.uniform(0, 6.28), rnd.uniform(0.2, 0.95) * r
+        sphere(f"{name}_dew{k}", 0.006, P(rr, a), (1, 1, 1), None, mat=toon("#FFFFFF", emission=1.5, name="bg_dew"), outline=0, coll=coll, segs=6)
+    _bug(coll, f"{name}_spider", "spider", (cx, cy - 0.01, cz), 1.6, yaw)
+
+
+def _bug(coll, name, kind, loc, s=1.0, yaw=0.0, wall=False):
+    """Little cartoon insects: ant, fly, spider, beetle. s=1 is about a 4 cm bug (slightly oversized so it reads)."""
+    blk = toon("#0E0E10", rough=0.35, name="bg_bugblack")
+    x, y, z = loc
+    root = bpy.data.objects.new(name, None)
+    coll.objects.link(root)
+    root.location = loc
+    root.rotation_euler = (math.pi / 2 if wall else 0, 0, yaw)
+    def part(o):
+        o.parent = root
+        o.location = Vector(o.location) - Vector(loc)
+        return o
+    leg = toon("#151517", name="bg_bugleg")
+    if kind == "ant":
+        for k, (dy, r) in enumerate(((-0.018, 0.009), (0, 0.006), (0.015, 0.008))):
+            part(sphere(f"{name}_b{k}", r * s, (x, y + dy * s, z + 0.008 * s), (0.85, 1.2, 0.8), None, mat=blk, outline=0, coll=coll, segs=8))
+        for k in range(3):
+            for sx in (-1, 1):
+                part(_seg(coll, f"{name}_l{k}{sx}", (x, y + (k - 1) * 0.005 * s, z + 0.008 * s), (x + sx * 0.016 * s, y + (k - 1) * 0.012 * s, z), 0.0012 * s, leg))
+    elif kind == "fly":
+        part(sphere(f"{name}_b", 0.008 * s, (x, y, z), (0.9, 1.4, 0.9), None, mat=blk, outline=0, coll=coll, segs=8))
+        part(sphere(f"{name}_h", 0.0065 * s, (x, y + 0.012 * s, z), (1, 1, 1), None, mat=toon("#8E1F1A", name="bg_flyeye"), outline=0, coll=coll, segs=8))
+        wing = toon("#C9D3DE", emission=0.2, rough=0.1, name="bg_wing")
+        for sx in (-1, 1):
+            w = part(sphere(f"{name}_w{sx}", 0.011 * s, (x + sx * 0.011 * s, y - 0.004 * s, z + 0.006 * s), (1, 0.45, 0.08), None, mat=wing, outline=0, coll=coll, segs=8))
+            w.rotation_euler = (0, sx * 0.25, sx * 0.4)
+    elif kind == "spider":
+        part(sphere(f"{name}_ab", 0.012 * s, (x, y, z - 0.008 * s), (1, 0.8, 1.2), None, mat=blk, outline=0, coll=coll, segs=10))
+        part(sphere(f"{name}_ce", 0.007 * s, (x, y, z + 0.007 * s), (1, 0.8, 1), None, mat=blk, outline=0, coll=coll, segs=8))
+        part(sphere(f"{name}_mark", 0.004 * s, (x, y - 0.0105 * s, z - 0.008 * s), (1, 0.3, 1.6), None, mat=toon("#B0261E", name="bg_spmark"), outline=0, coll=coll, segs=6))
+        for k in range(4):
+            for sx in (-1, 1):
+                a = math.radians(-50 + k * 33)
+                knee = (x + sx * 0.02 * s * math.cos(a), y, z + 0.007 * s + 0.02 * s * math.sin(a) + 0.008 * s)
+                foot = (x + sx * 0.034 * s * math.cos(a), y, z + 0.007 * s + 0.034 * s * math.sin(a) - 0.01 * s)
+                part(_seg(coll, f"{name}_l{k}{sx}a", (x, y, z + 0.007 * s), knee, 0.0013 * s, leg))
+                part(_seg(coll, f"{name}_l{k}{sx}b", knee, foot, 0.0011 * s, leg))
+    elif kind == "beetle":
+        shell = toon("#1D3A2A", metallic=0.6, rough=0.25, name="bg_beetle")
+        part(sphere(f"{name}_b", 0.016 * s, (x, y, z + 0.008 * s), (0.8, 1.15, 0.6), None, mat=shell, outline=0.001, coll=coll, segs=12))
+        part(sphere(f"{name}_h", 0.007 * s, (x, y + 0.02 * s, z + 0.006 * s), (1, 0.8, 0.7), None, mat=blk, outline=0, coll=coll, segs=8))
+        for k in range(3):
+            for sx in (-1, 1):
+                part(_seg(coll, f"{name}_l{k}{sx}", (x, y + (k - 1) * 0.008 * s, z + 0.005 * s), (x + sx * 0.02 * s, y + (k - 1) * 0.014 * s, z), 0.0013 * s, leg))
+    return root
+
+
+def bg_garden(coll, opts):
+    """A Japanese temple garden at dusk, crawling with bugs (for the AW06 'Guru Guru' bug denim):
+    a raked white-gravel sea with circular 'guru guru' ripples swirling round moss-capped rocks, a stepping-stone
+    path with an ant trail across it, a big dewy orb web strung between bamboo posts with its spider, a second web
+    in the maple, flies over the stone water basin, beetles on the rocks; a lit stone lantern, a stone basin with
+    a bamboo spout, moss mounds, ferns and hostas, red and green Japanese maples, a clipped pine, a woven bamboo
+    fence, and a temple veranda with glowing paper screens and a dark tiled eave behind."""
+    rnd = random.Random(opts.get("seed", 66))
+    lights(sky="#5E6B8E", ambient=0.42, sun_color="#FFB98A", sun_energy=1.4, sun_angle=(78, 0, -150), fill=False)
+    # sky band behind everything: dusk violet down to a warm horizon
+    for k, (c, z, hgt) in enumerate((("#3A3F66", 14, 12), ("#6E5E86", 7, 3), ("#C98A7A", 4.6, 2.2))):
+        plane(f"bg_sky{k}", 60, hgt, (0, 16, z), (math.pi / 2, 0, 0), mat=toon(c, emission=0.9, name=f"bg_sky{k}"), coll=coll)
+    moss = toon("#3A5424", pattern="fleece", scale=1.6, rough=0.95, contrast=0.45, name="bg_moss")
+    plane("ground", 40, 40, (0, 0, 0), mat=moss, coll=coll)
+    # raked gravel sea with straight rake lines, and concentric 'guru guru' rings around the rock islands
+    gravel = toon("#B9B5AA", pattern="concrete", scale=6.0, rough=0.95, contrast=0.4, name="bg_gravel")
+    gx, gy, gw, gd = 0.6, 0.9, 6.0, 3.2
+    box("gravel", (gw, gd, 0.04), (gx, gy, 0.02), None, mat=gravel, bevel=0, outline=0, coll=coll)
+    ridge = toon("#A8A398", rough=0.95, name="bg_ridge")
+    islands = ((1.9, 1.3, 0.55), (-1.4, 1.7, 0.42))
+    for k in range(16):  # straight raked lines, broken where the rings are
+        yv = gy - gd / 2 + 0.1 + k * 0.2
+        xs = [gx - gw / 2 + 0.05]
+        cuts = sorted([(ix - (r + 0.62) * math.sqrt(max(0, 1 - ((yv - iy) / (r + 0.62)) ** 2)), ix + (r + 0.62) * math.sqrt(max(0, 1 - ((yv - iy) / (r + 0.62)) ** 2))) for ix, iy, r in islands if abs(yv - iy) < r + 0.62])
+        segs, x0 = [], gx - gw / 2 + 0.05
+        for a, b in cuts:
+            segs.append((x0, a)); x0 = b
+        segs.append((x0, gx + gw / 2 - 0.05))
+        for j, (a, b) in enumerate(segs):
+            if b - a > 0.05:
+                cylinder(f"rake{k}_{j}", 0.018, b - a, ((a + b) / 2, yv, 0.04), None, mat=ridge, rot=(0, math.pi / 2, 0), outline=0, coll=coll, verts=6)
+    for i, (ix, iy, r) in enumerate(islands):
+        for j in range(5):
+            torus(f"ring{i}_{j}", r + 0.08 + j * 0.12, 0.018, (ix, iy, 0.04), None, mat=ridge, outline=0, coll=coll, major_seg=48, minor_seg=6)
+        stone = toon(rnd.choice(("#6E6B66", "#7E7A72")), pattern="concrete", scale=1.5, rough=0.9, name=f"bg_rock{i}")
+        sphere(f"island{i}", r, (ix, iy, 0.12), (1.15, 0.9, 0.75), None, mat=stone, outline=0.006, coll=coll)
+        sphere(f"island{i}b", r * 0.55, (ix + r * 0.7, iy - 0.1, 0.06), (1.2, 1, 0.6), None, mat=stone, outline=0.005, coll=coll)
+        sphere(f"islandmoss{i}", r * 0.75, (ix - 0.05, iy, r * 0.62), (1.2, 1, 0.35), None, mat=moss, outline=0, coll=coll)
+    # stepping-stone path out of the gravel toward camera, with an ant trail marching across it
+    stone_m = [toon(c, pattern="concrete", scale=1.2, rough=0.9, name=f"bg_step{k}") for k, c in enumerate(("#8C8880", "#7A766E", "#9A958B"))]
+    path = [(-0.9, -0.2), (-0.45, -0.75), (-0.95, -1.3), (-0.5, -1.85), (-0.9, -2.45), (-0.4, -3.0)]
+    for k, (x, y) in enumerate(path):
+        cylinder(f"step{k}", rnd.uniform(0.26, 0.32), 0.07, (x, y, 0.035), None, mat=stone_m[k % 3], outline=0.004, coll=coll, verts=9, bevel=0.02)
+    for k in range(34):  # the ant trail: a wavy line across the stones and moss
+        t = k / 33
+        ax = -2.8 + t * 3.6
+        ay = -1.45 + 0.25 * math.sin(t * 7.0) + t * 0.2
+        on = any(math.hypot(ax - x, ay - y) < 0.3 for x, y in path)
+        _bug(coll, f"ant{k}", "ant", (ax, ay, 0.072 if on else 0.012), 1.4, math.atan2(0.25 * 7 * math.cos(t * 7) / 3.6 + 0.05, 1) - math.pi / 2 + rnd.uniform(-0.3, 0.3))
+    # a crumb the ants are carrying off, and their nest mound
+    sphere("ant_nest", 0.16, (-2.9, -1.5, 0.0), (1.4, 1.2, 0.4), "#7A5E3E", outline=0.003, coll=coll)
+    cylinder("nest_hole", 0.03, 0.02, (-2.9, -1.5, 0.06), "#1A120C", outline=0, coll=coll)
+    # bamboo posts with the big orb web between them, front left of the path
+    bam = toon("#B8A25E", rough=0.5, name="bg_bamboo")
+    node = toon("#8A7638", name="bg_bnode")
+    for k, (x, y) in enumerate(((-1.85, -0.75), (-0.85, -0.8))):
+        cylinder(f"wpost{k}", 0.035, 2.1, (x, y, 1.05), None, mat=bam, outline=0.003, coll=coll)
+        for j in range(5):
+            cylinder(f"wpost{k}n{j}", 0.039, 0.025, (x, y, 0.35 + j * 0.4), None, mat=node, outline=0, coll=coll)
+    _web(coll, "web_big", (-1.35, -0.78, 1.4), 0.45, rnd)
+    for k, (p, q) in enumerate((((-1.82, -0.76, 1.8), (-1.62, -0.77, 1.7)), ((-0.88, -0.8, 1.85), (-1.08, -0.79, 1.72)), ((-1.35, -0.78, 0.95), (-1.35, -0.78, 0.15)))):
+        _seg(coll, f"web_big_anchor{k}", p, q, 0.0018, toon("#E8ECF2", emission=0.35, name="bg_silk"))
+    # woven bamboo fence along the back and the right side
+    for k in range(48):
+        x = -4.4 + k * 0.185
+        cylinder(f"fence{k}", 0.04, 1.45 + 0.05 * (k % 2), (x, 2.75, 0.73), None, mat=bam, outline=0.002, coll=coll, verts=8)
+    for j in (0.35, 0.8, 1.25):
+        cylinder(f"fencerail{j}", 0.03, 8.9, (0, 2.69, j), "#5A4A2A", rot=(0, math.pi / 2, 0), outline=0, coll=coll, verts=8)
+        for k in range(24):
+            torus(f"tie{j}_{k}", 0.045, 0.008, (-4.2 + k * 0.37, 2.68, j), "#2A1E12", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=8, minor_seg=4)
+    # temple veranda behind the fence: dark posts, raised wooden deck, glowing paper screens, tiled eave
+    wood = toon("#4A3424", pattern="wood", scale=2.0, rough=0.7, name="bg_wood")
+    box("engawa", (9.0, 1.4, 0.5), (0, 3.6, 0.55), None, mat=wood, bevel=0.01, outline=0.003, coll=coll)
+    shoji_glow = toon("#FFE2B0", emission=2.2, name="bg_shoji")
+    for k in range(8):
+        x = -3.9 + k * 1.1
+        plane(f"shoji{k}", 1.0, 1.9, (x, 4.25, 1.75), (math.pi / 2, 0, 0), mat=shoji_glow, coll=coll)
+        for j in range(1, 4):  # kumiko lattice
+            box(f"kv{k}_{j}", (0.02, 0.02, 1.9), (x - 0.5 + j * 0.25, 4.22, 1.75), "#2A1E14", bevel=0, outline=0, coll=coll)
+        for j in range(1, 6):
+            box(f"kh{k}_{j}", (1.0, 0.02, 0.02), (x, 4.22, 0.8 + j * 0.32), "#2A1E14", bevel=0, outline=0, coll=coll)
+        box(f"vpost{k}", (0.12, 0.12, 2.6), (x - 0.55, 4.0, 1.6), None, mat=wood, bevel=0.01, outline=0.003, coll=coll)
+    tile = toon("#2C2F36", pattern="bricks", scale=2.0, rough=0.5, name="bg_tile")
+    eave = box("eave", (10, 1.8, 0.12), (0, 3.7, 3.05), None, mat=tile, bevel=0.02, outline=0.004, coll=coll)
+    eave.rotation_euler = (math.radians(-14), 0, 0)
+    for k in range(40):
+        cylinder(f"tileedge{k}", 0.05, 0.1, (-4.9 + k * 0.25, 2.85, 2.86), "#22252B", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=10)
+    box("beam", (10, 0.2, 0.2), (0, 2.95, 2.78), None, mat=wood, bevel=0.01, outline=0.003, coll=coll)
+    # stone lantern (lit) on the right
+    lx, ly = 1.45, 0.05
+    lan = toon("#8E8A80", pattern="concrete", scale=1.5, rough=0.9, name="bg_lantern")
+    cylinder("lan_base", 0.22, 0.12, (lx, ly, 0.06), None, mat=lan, outline=0.003, coll=coll, verts=6)
+    cylinder("lan_post", 0.08, 0.55, (lx, ly, 0.39), None, mat=lan, outline=0.003, coll=coll, verts=8)
+    cylinder("lan_plat", 0.2, 0.08, (lx, ly, 0.7), None, mat=lan, outline=0.003, coll=coll, verts=6)
+    box("lan_box", (0.26, 0.26, 0.26), (lx, ly, 0.87), None, mat=lan, bevel=0.01, outline=0.003, coll=coll)
+    plane("lan_window", 0.13, 0.13, (lx, ly - 0.132, 0.87), (math.pi / 2, 0, 0), mat=toon("#FFC870", emission=5.0, name="bg_flame"), coll=coll)
+    cone("lan_roof", 0.32, 0.2, (lx, ly, 1.1), None, coll=coll, mat=lan)
+    sphere("lan_jewel", 0.05, (lx, ly, 1.24), (1, 1, 1.3), None, mat=lan, outline=0.002, coll=coll)
+    lt = bpy.data.lights.new("lan_light", "POINT"); lt.energy = 40; lt.color = (1.0, 0.72, 0.4); lt.shadow_soft_size = 0.05
+    lo = bpy.data.objects.new("lan_light", lt); coll.objects.link(lo); lo.location = (lx, ly - 0.05, 0.87)
+    # stone water basin with a bamboo spout, flies hovering over it
+    bx, by = 1.35, -1.75
+    sphere("basin", 0.3, (bx, by, 0.2), (1, 1, 0.75), None, mat=lan, outline=0.004, coll=coll)
+    cylinder("basin_water", 0.2, 0.01, (bx, by, 0.4), None, mat=toon("#2A3A4A", metallic=0.4, rough=0.05, name="bg_water"), outline=0, coll=coll)
+    _seg(coll, "spout", (bx + 0.7, by + 0.2, 0.8), (bx + 0.12, by + 0.02, 0.6), 0.03, bam)
+    cylinder("spout_post", 0.04, 0.8, (bx + 0.72, by + 0.2, 0.4), None, mat=bam, outline=0.002, coll=coll)
+    for k in range(6):
+        _bug(coll, f"fly{k}", "fly", (bx + rnd.uniform(-0.35, 0.35), by + rnd.uniform(-0.3, 0.3), 0.6 + rnd.uniform(0, 0.4)), 1.5, rnd.uniform(0, 6.28))
+    # Japanese maples (red and green), a clipped pine, second web in the maple
+    for i, (x, y, col, h) in enumerate(((-2.0, 1.9, ("#A8281E", "#C9452A", "#8E1F1A"), 3.0), (2.2, 2.0, ("#5C8F2F", "#7AA83A", "#B8452A"), 2.8))):
+        for k in range(4):  # forked trunk
+            p = (x, y, 0)
+            q = (x + rnd.uniform(-0.5, 0.5), y + rnd.uniform(-0.2, 0.3), h * rnd.uniform(0.55, 0.75))
+            _seg(coll, f"maple{i}_t{k}", p, q, 0.06 - k * 0.008, toon("#3A2A22", rough=0.8, name="bg_bark"))
+        for k in range(22):
+            sphere(f"maple{i}_c{k}", rnd.uniform(0.28, 0.48), (x + rnd.uniform(-1.1, 1.1), y + rnd.uniform(-0.5, 0.6), h * rnd.uniform(0.6, 1.0)), (1.3, 1.1, 0.55), None,
+                   mat=toon(rnd.choice(col), pattern="fleece", scale=0.6, rough=0.85, name=f"bg_maple{i}{k % 3}"), outline=0.002, coll=coll)
+    _web(coll, "web_maple", (-1.5, 1.5, 1.75), 0.3, rnd, yaw=0.2)
+    px, py = -0.4, 2.2
+    _seg(coll, "pine_trunk", (px, py, 0), (px + 0.35, py, 1.9), 0.08, toon("#4A3424", rough=0.85, name="bg_pinebark"))
+    for k, (dx, z, r) in enumerate(((-0.5, 0.9, 0.55), (0.6, 1.3, 0.5), (0.0, 1.75, 0.45), (0.5, 2.05, 0.35))):
+        sphere(f"pine_pad{k}", r, (px + dx, py, z), (1.5, 1.0, 0.35), None, mat=toon("#2E4A2A", pattern="fleece", scale=0.8, rough=0.9, name="bg_pine"), outline=0.003, coll=coll)
+    # moss mounds, ferns, hostas, small rocks, fallen maple leaves, beetles on the rocks
+    for k in range(10):
+        x = rnd.choice((-1, 1)) * rnd.uniform(1.0, 2.6)
+        y = rnd.uniform(-3.2, 0.2)
+        sphere(f"mossmound{k}", rnd.uniform(0.25, 0.5), (x, y, 0.0), (1.4, 1.2, 0.45), None, mat=moss, outline=0.003, coll=coll)
+    for k in range(9):
+        x, y = rnd.choice((-1, 1)) * rnd.uniform(1.0, 2.4), rnd.uniform(-3.0, 0.4)
+        for f in range(7):
+            fr = box(f"fern{k}_{f}", (0.05, 0.4, 0.01), (x, y, 0.18), None, mat=toon("#4E8B3A", rough=0.8, name="bg_fern"), bevel=0.004, outline=0, coll=coll)
+            fr.rotation_euler = (0.75, 0, f * math.pi * 2 / 7)
+    for k in range(6):
+        x, y = rnd.choice((-1, 1)) * rnd.uniform(0.9, 2.2), rnd.uniform(-2.8, -0.4)
+        for f in range(6):
+            lf = sphere(f"hosta{k}_{f}", 0.14, (x + 0.12 * math.cos(f), y + 0.12 * math.sin(f), 0.12), (0.55, 1.2, 0.12), None,
+                        mat=toon("#6E9A4A", rough=0.6, name="bg_hosta"), outline=0.002, coll=coll)
+            lf.rotation_euler = (0.5, 0, f + math.pi / 2)
+    rocks = []
+    for k in range(12):
+        x, y = rnd.uniform(-3.8, 3.8), rnd.uniform(-3.2, 0.3)
+        if abs(x + 0.7) < 0.6:
+            continue
+        r = rnd.uniform(0.1, 0.25)
+        sphere(f"rock{k}", r, (x, y, 0.04), (1.3, 1, 0.7), None, mat=stone_m[k % 3], outline=0.004, coll=coll)
+        rocks.append((x, y, r))
+    for k, (x, y, r) in enumerate(rocks[:5]):
+        _bug(coll, f"beetle{k}", "beetle", (x, y, 0.04 + r * 0.7), 1.8, rnd.uniform(0, 6.28))
+    leaf_m = [toon(c, rough=0.7, name=f"bg_fallen{k}") for k, c in enumerate(("#B8261E", "#D9452A", "#8E1F1A"))]
+    for k in range(120):
+        plane(f"fallen{k}", 0.06, 0.05, (rnd.uniform(-3.8, 3.8), rnd.uniform(-3.2, 0.6), 0.045 + k * 0.00002), (0, 0, rnd.uniform(0, 6.28)), mat=leaf_m[k % 3], coll=coll)
+    # dusk lighting: cool sky fill, warm key from the screens and lantern, soft front
+    area_light("shoji_spill", (0, 3.0, 1.6), energy=900, size=8, color="#FFC890", rot=(math.radians(-80), 0, 0))
+    area_light("front_soft", (0.6, -4.2, 2.4), energy=480, size=4, color="#DDE4FF", rot=(math.radians(68), 0, 0))
+    area_light("rim_warm", (2.5, 1.5, 2.5), energy=350, size=2, color="#FFB070", rot=(math.radians(-60), 0, math.radians(40)))
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_top", (0.4, -2.4, 1.6), (0.1, -1.2, 0.45), energy=700, color=(1.0, 0.95, 0.88), size_deg=32, blend=0.35)
+    return {
+        "marks": {"center": (0.1, -1.2, 0), "web": (-0.5, -1.5, 20), "lantern": (0.8, -0.9, -20), "gravel": (0.3, -0.5, 0),
+                  "left": (-0.9, -1.3, 10), "right": (0.8, -1.3, -10), "front": (0, -2.0, 0), "entrance": (-0.4, -3.6, 0)},
+        "surfaces": {"basin": (bx, by, 0.42), "floor": (0.3, -1.0, 0)},
+        "seats": {}, "props": {},
+        "camera": {"wide": (0.2, -4.8, 1.6), "target": (0, 1.0, 1.0)},
+    }
+
+
+def _planks(coll, pre, w, yr, seam, rnd):
+    """Floorboards: thin dark seams between boards, with staggered butt joints."""
+    sm = toon(seam, name=f"{pre}_seam")
+    y = yr[0]
+    k = 0
+    while y < yr[1]:
+        box(f"{pre}_seam{k}", (w, 0.008, 0.002), (0, y, 0.001), None, mat=sm, bevel=0, outline=0, coll=coll)
+        x = -w / 2 + rnd.uniform(0.2, 1.6)
+        while x < w / 2:
+            box(f"{pre}_butt{k}_{x:.2f}", (0.008, 0.16, 0.002), (x, y + 0.08, 0.001), None, mat=sm, bevel=0, outline=0, coll=coll)
+            x += rnd.uniform(1.2, 2.2)
+        y += 0.16
+        k += 1
+
+
+def _uc_card(coll, name, pair, h, loc, rot=(0, 0, 0)):
+    """One of the real Undercover bug pairs (cut-out photo) as a hanging/lying card."""
+    p = _cl(f"uc-bug{pair}")
+    if not p:
+        return None
+    c, _ = P._photo_card(name, p, h, coll)
+    c.location = loc
+    c.rotation_euler = rot
+    return c
+
+
+def _cone_spool(coll, name, loc, col, h=0.16):
+    """Industrial thread cone: paper core with the thread wound on it."""
+    x, y, z = loc
+    cylinder(f"{name}_core", 0.018, h + 0.02, (x, y, z + (h + 0.02) / 2), "#D8C9A8", outline=0, coll=coll, verts=8)
+    cylinder(f"{name}_thread", 0.05, h, (x, y, z + h / 2), None, mat=toon(col, pattern="knit", scale=6, rough=0.6, name=f"uc_thr_{col}"), r2=0.03, outline=0.002, coll=coll, verts=14)
+
+
+def uc_embroidery(coll, opts):
+    """A small Tokyo denim embroidery workshop: grey-green plaster walls, worn wood floor, fluorescent
+    tubes; a long multi-head embroidery machine against the back wall (four heads with needle bars and
+    presser feet, a thread tree of black, grey and brown cones on top, a glowing control screen, hoops
+    clamped on denim), a wall of thread cones on a pegboard; a cutting table with one of the real bug
+    pairs laid flat, embroidery hoops, pattern sheets of fly/ant/spider drawings, scissors, a tape
+    measure, chalk and loose spools; a pinboard of bug patterns; a single-needle machine with its lamp;
+    rolls of indigo denim on a shelf; frosted windows; an embroiderer at the machine.
+    rack 'jeans_hero' adds a hard light from above on the centre mark."""
+    rnd = random.Random(opts.get("seed", 606))
+    w, d, h = 8.0, 7.0, 3.2
+    plane("floor", w, d + 4, (0, -2, 0), mat=toon("#6A5442", pattern="concrete", scale=0.5, rough=0.75, contrast=0.15, name="ue_floor"), coll=coll)
+    _planks(coll, "ue", w, (-6.0, d / 2), "#4A3A2C", rnd)
+    wall = toon("#A9B0A2", pattern="plaster", contrast=0.15, name="ue_wall")
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=wall, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=toon("#D8D8D2", name="ue_ceil"), coll=coll)
+    box("skirting", (w, 0.03, 0.12), (0, d / 2 - 0.015, 0.06), "#5A4636", bevel=0, outline=0, coll=coll)
+    tube = toon("#F4FAFF", emission=6.0, name="ue_tube")
+    for k, (tx, ty) in enumerate(((-1.6, 1.6), (1.6, 1.6), (-1.6, -0.8), (1.6, -0.8))):
+        box(f"trough{k}", (0.2, 1.3, 0.07), (tx, ty, h - 0.04), "#C9CCCE", bevel=0.01, outline=0.002, coll=coll)
+        for j in (-1, 1):
+            cylinder(f"tube{k}{j}", 0.017, 1.2, (tx + j * 0.045, ty, h - 0.09), None, mat=tube, rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=8)
+    # frosted windows high on the left wall
+    for k in range(3):
+        plane(f"window{k}", 1.0, 0.8, (-w / 2 + 0.02, -1.5 + k * 1.4, 2.2), (math.pi / 2, 0, math.pi / 2), mat=toon("#E6EEF2", emission=1.6, name="ue_frost"), coll=coll)
+        box(f"wframe{k}", (0.04, 1.06, 0.86), (-w / 2 + 0.03, -1.5 + k * 1.4, 2.2), "#3A3A3C", bevel=0, outline=0.002, coll=coll)
+        box(f"wbar{k}", (0.05, 0.03, 0.8), (-w / 2 + 0.04, -1.5 + k * 1.4, 2.2), "#3A3A3C", bevel=0, outline=0, coll=coll)
+    # ---- the multi-head embroidery machine along the back wall
+    my = d / 2 - 0.65
+    body = toon("#DCDCD4", rough=0.4, name="ue_machine")
+    green = toon("#3E6E5A", rough=0.45, name="ue_machine_green")
+    box("emb_table", (4.2, 1.0, 0.06), (0, my - 0.15, 0.92), None, mat=body, bevel=0.01, outline=0.003, coll=coll)
+    box("emb_base", (4.2, 0.9, 0.86), (0, my - 0.1, 0.45), None, mat=green, bevel=0.02, outline=0.003, coll=coll)
+    box("emb_beam", (4.2, 0.4, 0.42), (0, my + 0.15, 1.55), None, mat=body, bevel=0.02, outline=0.003, coll=coll)
+    for k in range(4):
+        hx = -1.5 + k * 1.0
+        box(f"emb_head{k}", (0.32, 0.5, 0.42), (hx, my - 0.1, 1.45), None, mat=green, bevel=0.03, outline=0.003, coll=coll)
+        for j in range(6):  # the needle bars across the front
+            cylinder(f"emb_bar{k}_{j}", 0.008, 0.22, (hx - 0.1 + j * 0.04, my - 0.36, 1.2), "#B8BCC0", outline=0, coll=coll, verts=6)
+        cylinder(f"emb_foot{k}", 0.02, 0.05, (hx, my - 0.36, 1.03), "#8A8E92", outline=0, coll=coll, verts=8)
+        torus(f"emb_hoop{k}", 0.17, 0.012, (hx, my - 0.33, 0.965), "#2A2A2C", outline=0, coll=coll, major_seg=24, minor_seg=6)
+        plane(f"emb_denim{k}", 0.6, 0.5, (hx, my - 0.3, 0.955), mat=toon("#26324A", pattern="denim", scale=2.0, name="ue_denim"), coll=coll)
+        if k in (1, 2):  # a half-stitched fly in the hoop
+            _bug(coll, f"emb_fly{k}", "fly", (hx, my - 0.33, 0.962), 2.0, 0.0)
+        for j in range(6):  # thread tree on top: a cone per needle
+            _cone_spool(coll, f"emb_cone{k}_{j}", (hx - 0.25 + j * 0.1, my + 0.2, 1.76), rnd.choice(["#0E0E10", "#0E0E10", "#4A4C50", "#5A4030", "#8A8C90", "#2A2C30"]))
+        for j in range(6):
+            _seg(coll, f"emb_threadline{k}_{j}", (hx - 0.25 + j * 0.1, my + 0.2, 1.95), (hx - 0.1 + j * 0.04, my - 0.33, 1.35), 0.0015, toon("#2A2A2C", name="ue_line"))
+    box("emb_panel", (0.5, 0.06, 0.32), (1.75, my - 0.42, 1.3), "#2A2A2C", bevel=0.01, outline=0.002, coll=coll)
+    plane("emb_screen", 0.38, 0.22, (1.75, my - 0.455, 1.32), (math.pi / 2, 0, 0), mat=toon("#7EE0C0", emission=2.5, name="ue_screen"), coll=coll)
+    for j in range(4):
+        cylinder(f"emb_btn{j}", 0.014, 0.01, (1.6 + j * 0.1, my - 0.455, 1.18), ["#C9302A", "#3A9A4A", "#E0C03A", "#2A2A2C"][j], rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=8)
+    # ---- pegboard wall of thread cones (right wall)
+    box("pegboard", (0.04, 2.6, 1.6), (w / 2 - 0.03, 1.0, 1.7), "#B89A70", bevel=0, outline=0.002, coll=coll)
+    cols = ["#0E0E10", "#2A2C30", "#4A4C50", "#6A6C70", "#8A8C90", "#B0B2B6", "#5A4030", "#7A5A3A", "#2E3E5E", "#3E5A3A", "#8E2A26", "#C9C0A8"]
+    for r in range(5):
+        for k in range(10):
+            _cone_spool(coll, f"wallcone{r}_{k}", (w / 2 - 0.12, -0.15 + k * 0.25, 1.0 + r * 0.3), cols[(r * 3 + k) % len(cols)], h=0.13)
+    # ---- shelf of denim rolls (left wall)
+    for z in (0.5, 1.2):
+        box(f"rollshelf{z}", (0.6, 2.4, 0.04), (-w / 2 + 0.32, 1.4, z), "#6E5236", bevel=0.005, outline=0.002, coll=coll)
+    for k in range(6):
+        cylinder(f"roll{k}", 0.13, 0.55, (-w / 2 + 0.32, 0.45 + (k % 3) * 0.8, 0.65 + (k // 3) * 0.7), None,
+                 mat=toon(["#1E2A44", "#2B3A5C", "#141A2A"][k % 3], pattern="denim", scale=2.5, name=f"ue_roll{k % 3}"), rot=(0, math.pi / 2, 0), outline=0.003, coll=coll)
+    # ---- pinboard of bug patterns (back wall, left of the machine)
+    box("pinboard", (1.3, 0.04, 1.0), (-3.1, d / 2 - 0.03, 1.9), "#A07A4E", bevel=0.005, outline=0.003, coll=coll)
+    for k in range(4):
+        img = _cl(f"uc-pattern{k}")
+        if img:
+            P.image_panel(f"pin_sheet{k}", img, height=0.42, loc=(-3.4 + (k % 2) * 0.6, d / 2 - 0.055, 2.15 - (k // 2) * 0.48), rot=(math.pi / 2, 0, rnd.uniform(-0.05, 0.05)), emission=0.15, coll=coll)
+        sphere(f"pin{k}", 0.012, (-3.4 + (k % 2) * 0.6, d / 2 - 0.07, 2.35 - (k // 2) * 0.48), (1, 1, 1), "#C9302A", outline=0, coll=coll, segs=6)
+    # ---- cutting table: a real pair laid out flat, hoops, patterns, tools
+    ty = 0.55
+    tx = -1.25
+    box("table_top", (1.9, 1.1, 0.05), (tx, ty, 0.88), "#C9B48E", bevel=0.008, outline=0.003, coll=coll)
+    box("table_mat", (1.7, 0.95, 0.006), (tx, ty, 0.908), "#3E6E5A", bevel=0, outline=0, coll=coll)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            box(f"tleg{sx}{sy}", (0.06, 0.06, 0.86), (tx + sx * 0.88, ty + sy * 0.48, 0.43), "#3A3A3C", bevel=0.005, outline=0.002, coll=coll)
+    _uc_card(coll, "table_pair", "dark", 0.95, (tx - 0.25, ty + 0.03, 0.94), (-math.pi / 2, 0, math.pi / 2 + 0.08))
+    for k in range(2):
+        img = _cl(f"uc-pattern{k + 2}")
+        if img:
+            P.image_panel(f"table_sheet{k}", img, height=0.36, loc=(tx + 0.5 + k * 0.12, ty + 0.15 - k * 0.2, 0.913 + k * 0.002), rot=(0, 0, 0.2 - k * 0.4), emission=0.1, coll=coll)
+    torus("hoop_big", 0.13, 0.012, (tx + 0.65, ty - 0.32, 0.925), "#B08A5A", outline=0, coll=coll, major_seg=24, minor_seg=6)
+    torus("hoop_small", 0.09, 0.01, (tx + 0.35, ty - 0.38, 0.922), "#B08A5A", outline=0, coll=coll, major_seg=24, minor_seg=6)
+    for sx in (1, -1):  # scissors
+        box(f"scissor_blade{sx}", (0.18, 0.015, 0.006), (tx + 0.1, ty - 0.42, 0.915), "#B8BCC0", bevel=0, outline=0, coll=coll, rot=(0, 0, 0.35 + sx * 0.12))
+        torus(f"scissor_ring{sx}", 0.025, 0.007, (tx + 0.0, ty - 0.45 + sx * 0.03, 0.915), "#1A1A1C", outline=0, coll=coll, major_seg=12, minor_seg=4)
+    torus("tape", 0.06, 0.02, (tx - 0.75, ty - 0.35, 0.925), "#E0C03A", outline=0.002, coll=coll, major_seg=16, minor_seg=6)
+    box("chalk", (0.06, 0.04, 0.008), (tx - 0.6, ty + 0.4, 0.914), "#E8E4DA", bevel=0.003, outline=0, coll=coll)
+    for k in range(5):
+        cylinder(f"spool{k}", 0.025, 0.05, (tx + 0.75 - k * 0.07, ty + 0.42, 0.935), ["#0E0E10", "#4A4C50", "#5A4030", "#8A8C90", "#0E0E10"][k], outline=0.002, coll=coll, verts=10)
+    # ---- single-needle machine on its own table with a gooseneck lamp (right)
+    sx_, sy_ = 2.4, 0.6
+    box("sm_table", (1.2, 0.6, 0.05), (sx_, sy_, 0.75), "#8A6A48", bevel=0.005, outline=0.002, coll=coll)
+    box("sm_legs", (1.1, 0.5, 0.72), (sx_, sy_, 0.37), "#3A3A3C", bevel=0.01, outline=0.002, coll=coll)
+    box("sm_base", (0.5, 0.2, 0.1), (sx_, sy_, 0.83), "#1E1E20", bevel=0.02, outline=0.002, coll=coll)
+    box("sm_pillar", (0.1, 0.18, 0.3), (sx_ + 0.2, sy_, 1.0), "#1E1E20", bevel=0.02, outline=0.002, coll=coll)
+    box("sm_arm", (0.48, 0.16, 0.1), (sx_, sy_, 1.13), "#1E1E20", bevel=0.03, outline=0.002, coll=coll)
+    box("sm_head", (0.08, 0.15, 0.22), (sx_ - 0.22, sy_, 1.02), "#1E1E20", bevel=0.02, outline=0.002, coll=coll)
+    cylinder("sm_wheel", 0.08, 0.04, (sx_ + 0.27, sy_, 1.08), "#6E6E70", rot=(0, math.pi / 2, 0), outline=0.002, coll=coll)
+    _seg(coll, "lamp_arm", (sx_ - 0.5, sy_ + 0.2, 0.78), (sx_ - 0.35, sy_ + 0.05, 1.25), 0.012, toon("#2A2A2C", name="ue_lamp"))
+    cone("lamp_shade", 0.08, 0.12, (sx_ - 0.3, sy_, 1.22), "#2A2A2C", rot=(math.pi, 0, 0), coll=coll)
+    lt = bpy.data.lights.new("sm_lamp", "SPOT"); lt.energy = 60; lt.color = (1.0, 0.85, 0.65); lt.spot_size = math.radians(70)
+    lo = bpy.data.objects.new("sm_lamp", lt); coll.objects.link(lo); lo.location = (sx_ - 0.3, sy_, 1.15)
+    box("stool", (0.35, 0.35, 0.05), (sx_ - 0.1, sy_ - 0.55, 0.5), "#6E5236", bevel=0.01, outline=0.002, coll=coll)
+    cylinder("stool_leg", 0.03, 0.48, (sx_ - 0.1, sy_ - 0.55, 0.24), "#3A3A3C", outline=0, coll=coll)
+    # scraps of denim and thread ends on the floor, a bin of offcuts, the embroiderer
+    for k in range(40):
+        plane(f"scrap{k}", rnd.uniform(0.04, 0.14), rnd.uniform(0.03, 0.09), (rnd.uniform(-3.5, 3.5), rnd.uniform(-2.5, 2.8), 0.002 + k * 0.00002), (0, 0, rnd.uniform(0, 6.28)),
+              mat=toon(rnd.choice(["#26324A", "#1E2A44", "#3A4A6A", "#0E0E10"]), name=f"ue_scrap{k % 4}"), coll=coll)
+    cylinder("bin", 0.22, 0.45, (3.4, -0.6, 0.225), "#3E4248", outline=0.003, coll=coll)
+    for k in range(6):
+        sphere(f"bin_scrap{k}", 0.08, (3.4 + rnd.uniform(-0.1, 0.1), -0.6 + rnd.uniform(-0.1, 0.1), 0.45), (1.3, 1, 0.5), rnd.choice(["#26324A", "#3A4A6A"]), outline=0, coll=coll)
+    person(coll, "embroiderer", 1.05, my - 1.05, yaw=180, seed=4402, top="#2A2C30")
+    box("apron", (0.32, 0.02, 0.5), (1.05, my - 0.9, 1.1), "#3E6E5A", bevel=0.01, outline=0.002, coll=coll)
+    lights(sky="#E6EAEE", ambient=0.3, sun_color="#F4F8FF", sun_energy=0.5, sun_angle=(60, 0, 30), fill=False)
+    area_light("tubes", (0, 0.4, h - 0.2), energy=520, size=4, color="#F4F8FF", rot=(0, 0, 0))
+    area_light("front_soft", (0.3, -3.8, 2.0), energy=420, size=3.5, color="#FFF2E2", rot=(math.radians(72), 0, 0))
+    area_light("window_fill", (-w / 2 + 0.3, 0, 2.2), energy=260, size=3, color="#DDE8F4", rot=(0, math.radians(-80), 0))
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_top", (0.4, -2.2, 1.6), (0.0, -0.6, 0.45), energy=700, color=(1.0, 0.97, 0.92), size_deg=32, blend=0.35)
+    return {
+        "marks": {"center": (0, -0.6, 0), "machine": (-0.6, my - 1.15, 0), "table": (tx + 0.3, ty - 0.95, 0), "threads": (w / 2 - 1.0, 0.2, -70),
+                  "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (-1.5, -3.6, 0)},
+        "surfaces": {"table": (tx + 0.4, ty, 0.91), "floor": (0.3, -0.5, 0)},
+        "seats": {"stool": (sx_ - 0.1, sy_ - 0.55, 0)}, "props": {},
+        "camera": {"wide": (0.2, -4.4, 1.6), "target": (0, 1.4, 1.1)},
+    }
+
+
+def _hood_model(coll, name, x, y, yaw, seed, look):
+    """An AW06 look as in the firstVIEW runway photos: the whole head wrapped in a padded hood (cream,
+    grey or taupe) twisted up into a topknot, tiny eye slits, studs and a short chain across the face;
+    cream shaggy fur coats with wide cream trousers, or grey layered knits and long grey coats with a
+    knitted scarf wound round the neck, slim trousers tucked into boots."""
+    pal = {"cream": ("#E3D8C0", "#D9CDB4"), "grey": ("#7E7C78", "#6A6864"), "taupe": ("#A89A84", "#968A76"), "white": ("#EEE8DA", "#E2DACA")}
+    top, legc = pal[look[0]]
+    root = person(coll, name, x, y, yaw=yaw, seed=seed, top=top)
+    hip = 0.84
+    for o in root.children:
+        if o.name.endswith("_hair"):
+            o.hide_render = True
+            o.hide_viewport = True
+        if "_leg" in o.name:
+            o.data.materials.clear()
+            o.data.materials.append(toon(legc, pattern="canvas", rough=0.85, name=f"uc_trouser_{look[0]}"))
+    hm = toon(pal[look[0]][0] if look[1] != "dark" else "#3A3836", pattern="knit", scale=2.0, rough=0.9, name=f"uc_wrap_{look[0]}_{look[1]}")
+    parts = [sphere(f"{name}_hood", 0.15, (0, 0.005, hip + 0.73), (1, 1.05, 1.15), None, mat=hm, outline=0.004, coll=coll)]
+    for k in range(4):  # wrapping bands round the head
+        parts.append(torus(f"{name}_wrap{k}", 0.148 - abs(k - 1.5) * 0.012, 0.014, (0, 0.005, hip + 0.66 + k * 0.05), None, mat=hm, rot=(0.12 * (k % 2), 0, 0), outline=0.002, coll=coll, major_seg=20, minor_seg=6))
+    parts.append(sphere(f"{name}_knot", 0.065, (0, 0.03, hip + 0.92), (1, 1, 1.2), None, mat=hm, outline=0.003, coll=coll))
+    parts.append(torus(f"{name}_knotband", 0.05, 0.014, (0, 0.03, hip + 0.88), None, mat=hm, outline=0, coll=coll, major_seg=14, minor_seg=5))
+    parts.append(cylinder(f"{name}_hoodneck", 0.1, 0.12, (0, 0, hip + 0.6), None, mat=hm, outline=0.003, coll=coll))
+    slit = toon("#0A0A0A", name="uc_slit")
+    for sx in (1, -1):
+        parts.append(box(f"{name}_slit{sx}", (0.04, 0.01, 0.008), (sx * 0.045, -0.155, hip + 0.76), None, mat=slit, bevel=0, outline=0, coll=coll))
+    steel = toon("#C9CCD0", metallic=0.9, rough=0.25, name="uc_steel")
+    for k in range(7):  # studs round the face
+        a = -1.2 + k * 0.4
+        parts.append(sphere(f"{name}_stud{k}", 0.009, (0.13 * math.sin(a), -0.13 * math.cos(a) - 0.02, hip + 0.82 - 0.02 * abs(k - 3)), (1, 1, 1), None, mat=steel, outline=0, coll=coll, segs=6))
+    for k in range(9):  # a short chain swagged across the lower face
+        t = k / 8
+        parts.append(torus(f"{name}_chain{k}", 0.011, 0.003, (-0.11 + 0.22 * t, -0.16, hip + 0.69 - 0.035 * math.sin(t * math.pi)), None,
+                           mat=steel, rot=(math.pi / 2 * (k % 2), 0, 0), outline=0, coll=coll, major_seg=8, minor_seg=4))
+    if "fur" in look:  # big shaggy coat
+        fur = toon(pal[look[0]][1], pattern="fleece", scale=4.0, rough=1.0, contrast=0.45, name=f"uc_fur_{look[0]}")
+        frnd = random.Random(seed)
+        parts.append(sphere(f"{name}_furbody", 0.24, (0, 0, hip + 0.38), (1, 0.8, 1.25), None, mat=fur, outline=0.003, coll=coll))
+        for k in range(46):  # shaggy clumps hanging every which way
+            a = frnd.uniform(0, 2 * math.pi)
+            z = frnd.uniform(0.08, 0.62)
+            r = 0.22 * (0.8 + 0.25 * math.sin(z * 4))
+            cl = sphere(f"{name}_fur{k}", frnd.uniform(0.05, 0.09), (r * math.cos(a), r * 0.8 * math.sin(a), hip + z), (0.8, 0.8, frnd.uniform(1.3, 2.0)), None, mat=fur, outline=0, coll=coll, segs=8)
+            cl.rotation_euler = (frnd.uniform(-0.4, 0.4), frnd.uniform(-0.4, 0.4), 0)
+            parts.append(cl)
+    if "coat" in look:  # long coat to the shin
+        cm = toon(top, pattern="canvas", rough=0.85, name=f"uc_coat_{look[0]}")
+        parts.append(cone(f"{name}_coat", 0.21, 0.75, (0, 0, hip + 0.05), None, coll=coll, mat=cm))
+    if "scarf" in look:
+        sm = toon("#5A5854" if look[0] != "cream" else "#CFC4AC", pattern="knit", scale=3.0, rough=0.95, name=f"uc_scarf_{look[0]}")
+        for k in range(3):
+            parts.append(torus(f"{name}_scarf{k}", 0.12 - k * 0.01, 0.035, (0, 0, hip + 0.6 - k * 0.05), None, mat=sm, rot=(0.25 * (k - 1), 0, 0), outline=0.002, coll=coll, major_seg=16, minor_seg=6))
+        parts.append(box(f"{name}_scarfend", (0.08, 0.04, 0.45), (0.06, -0.16, hip + 0.35), None, mat=sm, bevel=0.02, outline=0.002, coll=coll, rot=(0, 0.15, 0)))
+    if "wide" in look:  # wide cream trousers
+        tm = toon(legc, pattern="canvas", rough=0.85, name=f"uc_wide_{look[0]}")
+        for sx in (1, -1):
+            parts.append(cone(f"{name}_wide{sx}", 0.1, 0.8, (sx * 0.09, 0, 0.42), None, coll=coll, mat=tm))
+    for o in parts:
+        o.parent = root
+    return root
+
+
+UC_LOOKS = [("cream", "x", "fur", "wide"), ("grey", "x", "scarf"), ("grey", "x", "coat", "scarf"), ("cream", "x", "fur", "wide"),
+            ("taupe", "x", "coat"), ("white", "x", "fur", "wide"), ("grey", "dark", "coat", "scarf")]
+
+
+def uc_guru_runway(coll, opts):
+    """Undercover AW06 at La Cigale, Paris (27 Feb 2006), as the firstVIEW runway photos show it: the
+    theatre blacked out; the models walk at floor level on old dark wooden stage boards, worn and
+    dusty, through broken, dappled pools of hard white light; the audience sits right at the edge of
+    the walk on rows of chairs, in the dark, dressed in black; photographers bank up at the end.
+    Faceless models in wrapped, studded, chained hoods; cream shaggy furs, wide cream trousers,
+    grey layered knits and long grey coats. rack 'lights_down' drops it to a single pool of light."""
+    rnd = random.Random(opts.get("seed", 2006))
+    dark = opts.get("rack") == "lights_down"
+    w, d, h = 16.0, 26.0, 9.0
+    black = toon("#050506", rough=0.95, name="ug_black")
+    boards = toon("#2A2420", pattern="concrete", scale=0.8, rough=0.65, contrast=0.25, name="ug_boards")
+    plane("floor", w, d + 16, (0, -8, 0), mat=boards, coll=coll)
+    seam = toon("#120F0D", name="ug_seam")
+    # old stage boards running along the walk, with butt joints
+    for i in range(int(w / 0.14)):
+        x = -w / 2 + i * 0.14
+        box(f"ug_board{i}", (0.008, d + 16, 0.002), (x, -8, 0.001), None, mat=seam, bevel=0, outline=0, coll=coll)
+        yy = -d / 2 - 8 + rnd.uniform(0, 2.5)
+        while yy < d / 2:
+            box(f"ug_butt{i}_{yy:.1f}", (0.14, 0.008, 0.002), (x + 0.07, yy, 0.001), None, mat=seam, bevel=0, outline=0, coll=coll)
+            yy += rnd.uniform(1.8, 3.2)
+    dust = [toon(c, rough=0.9, name=f"ug_dust{j}") for j, c in enumerate(("#3E3832", "#48413A", "#362F2A"))]
+    for i in range(160):  # dusty, scuffed patches and tape marks on the boards
+        sphere(f"ug_scuff{i}", rnd.uniform(0.05, 0.35), (rnd.uniform(-2.2, 2.2), rnd.uniform(-d / 2, d / 2 - 1), 0.0), (rnd.uniform(1, 2.5), 1, 0.004), None, mat=dust[i % 3], outline=0, coll=coll, segs=8)
+    for i in range(10):
+        box(f"ug_tape{i}", (0.12, 0.025, 0.002), (rnd.choice((-1.3, 1.3)), -d / 2 + 2 + i * 2.2, 0.002), "#8E8A80", bevel=0, outline=0, coll=coll, rot=(0, 0, rnd.uniform(-0.3, 0.3)))
+    plane("ceiling", w, d + 16, (0, -8, h), (math.pi, 0, 0), mat=black, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 16, h, (sx * w / 2, -8, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=black, coll=coll)
+    plane("front_wall", w, h, (0, -d / 2 - 16, h / 2), (-math.pi / 2, 0, 0), mat=black, coll=coll)
+    by = d / 2
+    plane("back_wall", w, h, (0, by, h / 2), (math.pi / 2, 0, 0), mat=black, coll=coll)
+    # black drapes upstage, hanging in folds
+    for i in range(40):
+        box(f"ug_drape{i}", (0.42, 0.12, h), (-8 + i * 0.4, by - 0.3 - 0.06 * (i % 2), h / 2), "#0B0B0C", bevel=0.05, outline=0, coll=coll)
+    # audience on rows of chairs right at the edge of the walk, in the dark
+    chair = toon("#0E0E10", name="ug_chair")
+    k = 0
+    for sx in (1, -1):
+        for row in range(3):
+            x = sx * (1.75 + row * 0.75)
+            yy = -d / 2 + 3.2
+            while yy < d / 2 - 3.5:
+                box(f"ug_seat{k}", (0.42, 0.42, 0.04), (x, yy, 0.45), None, mat=chair, bevel=0.005, outline=0, coll=coll)
+                box(f"ug_back{k}", (0.04, 0.42, 0.42), (x + sx * 0.2, yy, 0.68), None, mat=chair, bevel=0.005, outline=0, coll=coll)
+                if rnd.random() < 0.92:
+                    person(coll, f"guest{k}", x, yy, yaw=-sx * 90, seated=True, seed=rnd.randint(0, 9999),
+                           top=rnd.choice(["#0E0E10", "#16161A", "#1E1E24", "#2A2A30", "#0E0E10", "#3A3630", "#D9D2C2"]),
+                           prop="camera" if (row == 0 and rnd.random() < 0.05) else None)
+                yy += 0.5
+                k += 1
+    for i in range(12):  # photographers' riser at the end
+        person(coll, f"photog{i}", -3.0 + i * 0.55, -d / 2 + 0.8 + (i % 3) * 0.35, yaw=0, seed=8100 + i, top="#141416", prop="camera")
+        p = bpy.data.objects[f"photog{i}"]
+        p.location.z = (i % 3) * 0.25
+    box("ug_riser", (7.0, 1.4, 0.5), (0, -d / 2 + 1.1, 0.0), "#0B0B0C", bevel=0, outline=0, coll=coll)
+    # the models walking the boards
+    for i, (mx, my, yaw) in enumerate([(-0.35, by - 8.0, 0), (0.4, by - 3.5, 180), (0.0, by - 1.6, 0), (-0.3, -3.3, -10)]):
+        _hood_model(coll, f"look{i}", mx, my, yaw, 990 + i, UC_LOOKS[(i + int(opts.get("seed", 0))) % len(UC_LOOKS)])
+    # hard white pools of light down the walk, broken up like light through a gobo
+    pools = 1 if dark else 7
+    for i in range(pools):
+        yy = (-3.0 if dark else -d / 2 + 3.5 + i * 3.2)
+        _spot(coll, f"pool{i}", (rnd.uniform(-0.4, 0.4), yy - 1.2, h - 1.0), (0, yy, 0), energy=1800 if not dark else 1400, color=(1.0, 0.98, 0.94), size_deg=26, blend=0.25)
+    for i in range(90):  # dappled flecks of light on the boards (the broken edges of the pools)
+        yy = rnd.uniform(-d / 2 + 2, d / 2 - 2)
+        sphere(f"ug_fleck{i}", rnd.uniform(0.03, 0.1), (rnd.uniform(-1.0, 1.0), yy, 0.0), (rnd.uniform(1, 2.2), 1, 0.003), None,
+               mat=toon("#6E665C", rough=0.9, name="ug_fleck"), outline=0, coll=coll, segs=8)
+    lights(sky="#010101", ambient=0.04, sun_color="#FFF4E6", sun_energy=0.05, sun_angle=(55, 0, 20), fill=False)
+    area_light("audience_spill", (0, -2, 4.5), energy=70 if not dark else 25, size=8, color="#E8E2D8", rot=(0, 0, 0))
+    area_light("front_soft", (0, -d / 2 - 1.0, 2.8), energy=380 if not dark else 160, size=5, color="#FFF2E2", rot=(math.radians(75), 0, 0))
+    return {
+        "marks": {"center": (0, -1.0, 0), "runway_start": (-0.3, by - 1.5, 0), "runway_mid": (-0.3, 2.0, 0), "runway_end": (-0.3, -8.0, 0),
+                  "host": (0.9, -5.6, -15), "back": (0, 4.0, 0), "front": (0, -4.0, 0), "left": (-0.8, -2.0, 0), "right": (0.9, -3.0, -10),
+                  "entrance": (-0.3, by - 0.8, 0), "exit": (0.4, by - 0.8, 180)},
+        "surfaces": {"floor": (0.4, -1.0, 0)}, "seats": {}, "props": {},
+        "camera": {"wide": (0, -d / 2 + 2.0, 1.6), "target": (0, 2.0, 1.1)},
+    }
+
+
+def uc_tokyo_shop(coll, opts):
+    """A small Tokyo archive shop at night: bare concrete walls, a worn plank floor, bare bulbs on cords
+    and a few track spots; a back rail of the real bug pairs (photo cards) between dark jackets; wall
+    shelves of folded denim stacks; a glass case of folded pairs and silver rings; boots lined up on a
+    low riser; a counter with a till, a small CRT, a stack of old magazines and a cat figurine; abstract
+    posters (spirals, a spider, flies); a tall mirror; a plant; a front window onto a night street with
+    signs glowing; a clerk. rack 'jeans_hero' adds a hard light on the centre mark."""
+    rnd = random.Random(opts.get("seed", 1990))
+    w, d, h = 6.5, 6.0, 3.0
+    plane("floor", w, d + 4, (0, -2, 0), mat=toon("#5A4230", pattern="concrete", scale=0.5, rough=0.7, contrast=0.15, name="ut_floor"), coll=coll)
+    _planks(coll, "ut", w, (-6.0, d / 2), "#3A2A1E", rnd)
+    wall = toon("#8E8C88", pattern="concrete", scale=0.7, contrast=0.22, name="ut_wall")
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=wall, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=toon("#1E1E20", name="ut_ceil"), coll=coll)
+    for k in range(4):  # form-tie holes in the concrete
+        for j in range(3):
+            cylinder(f"tie{k}{j}", 0.02, 0.01, (-2.4 + k * 1.6, d / 2 - 0.005, 0.6 + j * 0.9), "#5A5856", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=8)
+    steel = toon("#1A1A1C", metallic=0.7, rough=0.35, name="ut_steel")
+    # back rail: the three real pairs between dark jackets
+    ry = d / 2 - 0.45
+    cylinder("rail", 0.02, 3.6, (0, ry, 2.05), None, mat=steel, rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    for sx in (1, -1):
+        cylinder(f"rail_drop{sx}", 0.015, 0.95, (sx * 1.8, ry, 2.5), None, mat=steel, outline=0, coll=coll)
+    hang = ["jacket", "dark", "jacket", "blue", "jacket", "cord", "jacket"]
+    for k, kind in enumerate(hang):
+        x = -1.5 + k * 0.5
+        torus(f"hook{k}", 0.03, 0.004, (x, ry, 2.06), "#8A8E92", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=10, minor_seg=4)
+        if kind == "jacket":
+            box(f"jacket{k}", (0.42, 0.12, 0.72), (x, ry, 1.65), rnd.choice(["#141416", "#1E1E22", "#2A2A2E"]), bevel=0.05, outline=0.003, coll=coll)
+            box(f"jsleeve{k}", (0.08, 0.1, 0.6), (x + 0.2, ry - 0.02, 1.62), rnd.choice(["#141416", "#1E1E22"]), bevel=0.03, outline=0.002, coll=coll)
+        else:
+            _uc_card(coll, f"rail_{kind}", kind, 1.15, (x, ry - 0.02, 0.9), (0, 0, 0))
+    # wall shelves of folded denim (left wall)
+    for z in (0.55, 1.05, 1.55, 2.05):
+        box(f"shelf{z}", (0.45, 2.6, 0.04), (-w / 2 + 0.25, 0.6, z), "#4A3424", bevel=0.005, outline=0.002, coll=coll)
+        for k in range(5):
+            for j in range(rnd.randint(2, 4)):
+                box(f"fold{z}_{k}_{j}", (0.36, 0.38, 0.06), (-w / 2 + 0.26, -0.5 + k * 0.52, z + 0.05 + j * 0.065), None,
+                    mat=toon(rnd.choice(["#1E2A44", "#2B3A5C", "#3A4A6A", "#141416", "#26324A"]), pattern="denim", scale=3.0, name=f"ut_fold{(k + j) % 5}"), bevel=0.02, outline=0.002, coll=coll)
+    # glass case with folded pairs and rings
+    cx, cy = -1.7, 0.2
+    box("case_base", (1.4, 0.6, 0.8), (cx, cy, 0.4), "#141416", bevel=0.01, outline=0.003, coll=coll)
+    box("case_glass", (1.4, 0.6, 0.32), (cx, cy, 0.97), None, mat=_glass_mat(), bevel=0, outline=0.002, coll=coll)
+    box("case_top", (1.42, 0.62, 0.02), (cx, cy, 1.14), None, mat=_glass_mat(), bevel=0, outline=0.002, coll=coll)
+    for k in range(3):
+        box(f"case_fold{k}", (0.32, 0.36, 0.06), (cx - 0.45 + k * 0.42, cy, 0.84), None,
+            mat=toon(["#26324A", "#141416", "#3A4A6A"][k], pattern="denim", scale=3.0, name=f"ut_cfold{k}"), bevel=0.02, outline=0.002, coll=coll)
+        torus(f"case_ring{k}", 0.025, 0.007, (cx - 0.45 + k * 0.42, cy - 0.22, 0.82), "#C9CCD0", outline=0, coll=coll, major_seg=12, minor_seg=5)
+    plane("case_glow", 1.3, 0.5, (cx, cy, 1.12), (math.pi, 0, 0), mat=toon("#FFF6E8", emission=3.0, name="ut_caselight"), coll=coll)
+    # boots on a low riser along the right wall
+    box("boot_riser", (0.5, 2.0, 0.15), (w / 2 - 0.3, -0.3, 0.075), "#2A2A2E", bevel=0.01, outline=0.002, coll=coll)
+    for k in range(4):
+        y = -1.05 + k * 0.5
+        box(f"boot{k}", (0.12, 0.3, 0.09), (w / 2 - 0.3, y, 0.2), "#0B0B0C", bevel=0.03, outline=0.003, coll=coll)
+        box(f"bootshaft{k}", (0.11, 0.12, 0.24), (w / 2 - 0.3, y + 0.08, 0.36), "#0B0B0C", bevel=0.03, outline=0.003, coll=coll)
+    # counter with till, CRT, magazines, figurine; clerk behind
+    kx, ky = 2.2, d / 2 - 1.3
+    box("counter", (1.6, 0.6, 1.0), (kx, ky, 0.5), None, mat=toon("#2A2018", pattern="wood", scale=2.0, name="ut_counter"), bevel=0.01, outline=0.003, coll=coll)
+    box("till", (0.3, 0.3, 0.16), (kx + 0.5, ky, 1.08), "#2A2A2C", bevel=0.02, outline=0.002, coll=coll)
+    box("crt", (0.34, 0.32, 0.3), (kx - 0.4, ky + 0.05, 1.15), "#C9C4B6", bevel=0.03, outline=0.002, coll=coll)
+    plane("crt_screen", 0.26, 0.2, (kx - 0.4, ky - 0.115, 1.17), (math.pi / 2, 0, 0), mat=toon("#6FA8C0", emission=2.0, name="ut_crt"), coll=coll)
+    for k in range(6):
+        box(f"mag{k}", (0.24, 0.32, 0.012), (kx + 0.05, ky - 0.05, 1.006 + k * 0.013), rnd.choice(["#E8E4DA", "#C9302A", "#141416", "#D9C9A8"]), bevel=0.002, outline=0, coll=coll, rot=(0, 0, rnd.uniform(-0.15, 0.15)))
+    sphere("cat_fig", 0.06, (kx + 0.15, ky + 0.15, 1.06), (1, 1, 1.1), "#F2F0EA", outline=0.002, coll=coll)
+    person(coll, "clerk", kx, ky + 0.6, yaw=180, seed=1990, top="#141416")
+    # posters
+    for k in range(3):
+        img = _cl(f"uc-poster{k}")
+        if img:
+            P.image_panel(f"poster{k}", img, height=0.7, loc=(-0.4 + k * 0.75 if k < 2 else w / 2 - 0.02, d / 2 - 0.02 if k < 2 else -0.6, 2.55 if k < 2 else 1.6),
+                          rot=(math.pi / 2, 0, 0) if k < 2 else (math.pi / 2, 0, math.pi / 2), emission=0.15, coll=coll)
+    # tall mirror, plant, stool
+    box("mirror", (0.04, 0.7, 1.8), (w / 2 - 0.05, -2.6, 1.0), None, mat=toon("#B8C6D0", metallic=1.0, rough=0.03, name="ut_mirror"), bevel=0, outline=0.003, coll=coll)
+    box("mirror_frame", (0.05, 0.76, 1.86), (w / 2 - 0.03, -2.6, 1.0), "#141416", bevel=0, outline=0.002, coll=coll)
+    cylinder("pot", 0.16, 0.32, (-w / 2 + 0.4, -1.6, 0.16), "#C9C4B6", outline=0.003, coll=coll)
+    for k in range(9):
+        lf = sphere(f"plant{k}", 0.12, (-w / 2 + 0.4 + 0.12 * math.cos(k), -1.6 + 0.12 * math.sin(k), 0.55 + k * 0.05), (0.4, 1.4, 0.1), "#3E6A2A", outline=0.002, coll=coll)
+        lf.rotation_euler = (0.6, 0, k * 0.8)
+    box("stool", (0.35, 0.35, 0.05), (0.6, -0.2, 0.5), "#6E5236", bevel=0.01, outline=0.002, coll=coll)
+    cylinder("stool_leg", 0.03, 0.48, (0.6, -0.2, 0.24), "#3A3A3C", outline=0, coll=coll)
+    # front window onto the night street (behind camera side is open; glow on the side wall)
+    plane("window", 2.0, 1.8, (-w / 2 + 0.02, -2.6, 1.3), (math.pi / 2, 0, math.pi / 2), mat=toon("#1C2240", emission=1.0, name="ut_night"), coll=coll)
+    for k, c in enumerate(("#FF4A7A", "#4AE0FF", "#FFC84A")):
+        box(f"streetsign{k}", (0.01, 0.12, 0.6), (-w / 2 + 0.03, -3.2 + k * 0.5, 1.5 + (k % 2) * 0.2), None, mat=toon(c, emission=5.0, name=f"ut_sign{k}"), bevel=0, outline=0, coll=coll)
+    # bare bulbs on cords + track spots
+    for k in range(5):
+        bx_, by_ = -1.6 + k * 0.8, -0.6 + (k % 2) * 1.2
+        _seg(coll, f"cord{k}", (bx_, by_, h), (bx_, by_, h - 0.7), 0.004, toon("#0E0E10", name="ut_cord"))
+        sphere(f"bulb{k}", 0.045, (bx_, by_, h - 0.75), (1, 1, 1.25), None, mat=toon("#FFD9A0", emission=8.0, name="ut_bulb"), outline=0, coll=coll)
+        lt = bpy.data.lights.new(f"bulb{k}", "POINT"); lt.energy = 45; lt.color = (1.0, 0.82, 0.6); lt.shadow_soft_size = 0.04
+        lo = bpy.data.objects.new(f"bulb{k}", lt); coll.objects.link(lo); lo.location = (bx_, by_, h - 0.82)
+    for k in range(3):
+        _spot(coll, f"railspot{k}", (-1.2 + k * 1.2, ry - 1.6, h - 0.1), (-1.2 + k * 1.2, ry, 1.2), energy=420, color=(1.0, 0.94, 0.86), size_deg=40, blend=0.5)
+    box("rug", (2.0, 1.4, 0.01), (0.1, -0.5, 0.005), None, mat=toon("#3A2E28", pattern="knit", scale=2.0, name="ut_rug"), bevel=0, outline=0, coll=coll)
+    lights(sky="#1A1C2A", ambient=0.3, sun_color="#FFE6C8", sun_energy=0.3, sun_angle=(60, 0, 30), fill=False)
+    area_light("front_soft", (0.4, -3.6, 2.0), energy=480, size=3.5, color="#FFEEDD", rot=(math.radians(72), 0, 0))
+    area_light("street_glow", (-w / 2 + 0.4, -2.6, 1.4), energy=160, size=2, color="#8E7AFF", rot=(0, math.radians(-90), 0))
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_top", (0.4, -2.2, 1.6), (0.0, -0.6, 0.45), energy=700, color=(1.0, 0.97, 0.92), size_deg=32, blend=0.35)
+    return {
+        "marks": {"center": (0, -0.6, 0), "rail": (-0.5, ry - 1.4, 0), "case": (cx + 0.3, cy - 0.85, 0), "counter": (kx + 0.3, ky - 0.9, 0),
+                  "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (-1.5, -3.4, 0)},
+        "surfaces": {"case": (cx, cy, 1.15), "counter": (kx, ky, 1.0), "floor": (0.3, -0.5, 0)},
+        "seats": {"stool": (0.6, -0.2, 0)}, "props": {},
+        "camera": {"wide": (0.2, -4.2, 1.6), "target": (0, 1.4, 1.2)},
+    }
+
+
 BUILD = {
     "bedroom": bedroom, "living_room": living_room, "doorstep": doorstep, "street": street,
     "warehouse": warehouse, "qc_station": lambda c, o: warehouse(c, o, qc=True), "store": store,
@@ -2678,6 +3352,7 @@ BUILD = {
     "scab_hall": scab_hall, "stuffed_runway": stuffed_runway, "ura_harajuku": ura_harajuku, "atelier": atelier,
     "dior_ss06": dior_ss06, "ds_backstage": ds_backstage, "ds_pub_gig": ds_pub_gig, "ds_photo_studio": ds_photo_studio, "ds_paris_night": ds_paris_night,
     "ch_ss03": ch_ss03, "ch_paint_shop": ch_paint_shop, "ch_record_store": ch_record_store, "ch_metro": ch_metro, "ch_archive_shop": ch_archive_shop,
+    "bg_garden": bg_garden, "uc_embroidery": uc_embroidery, "uc_guru_runway": uc_guru_runway, "uc_tokyo_shop": uc_tokyo_shop,
 }
 
 

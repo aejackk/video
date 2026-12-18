@@ -100,7 +100,9 @@ export async function renderProject(p: Project, cb: RenderCallbacks): Promise<{ 
   for (let i = 0; i < n; i++) {
     const s = plan.scenes[i];
     const nextT = i < n - 1 ? transitionFor(plan.scenes[i + 1].scene.transitionIn).dur : 0;
-    const len = s.end - s.start + nextT;
+    // +2 frames: frame rounding can otherwise leave less overlap than the transition needs,
+    // and xfade then ends the whole stream at that cut.
+    const len = s.end - s.start + nextT + 2 / FPS;
     await cb.progress(5 + (i / n) * 45, `Editing scene ${i + 1}/${n}`);
     await prepareScene(s.clip, len, s.scene.cameraFx, path.join(work, `scene_${i}.mp4`), FPS);
   }

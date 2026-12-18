@@ -1,0 +1,647 @@
+{
+  "topic": "Fit breakdown: Undercover AW06 'Guru Guru' bug jeans (Jun Takahashi)",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomColor": "#2D3132",
+      "bottomPhoto": "uc-bugdark",
+      "shoes": "boots",
+      "shoeColor": "#0E0E10"
+    }
+  },
+  "cast": [
+    "dre"
+  ],
+  "title": "Undercover bug jeans",
+  "logline": "Dre breaks down Undercover's AW06 'Guru Guru' bug jeans: embroidered flies, ants and spiders, cobweb yarn, the hooded La Cigale show, and what to check on an archive pair.",
+  "acts": {
+    "beginning": "What the bug jeans are and the season they come from.",
+    "middle": "The details on the denim and the hooded AW06 runway.",
+    "end": "Where Undercover started, what to check, how to wear them, the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "UNDERCOVER BUG JEANS",
+  "thumbnailText": "UNDERCOVER BUG JEANS",
+  "cta": "Want Undercover bug jeans? My finds are in my bio.",
+  "caption": "undercover aw06 guru guru bug jeans. jun takahashi put flies, ants and spiders on denim. my finds are in my bio",
+  "hashtags": [
+    "undercover",
+    "juntakahashi",
+    "archivefashion",
+    "denim",
+    "fashionhistory"
+  ],
+  "musicPrompt": "dark mid-2000s Tokyo post-punk, droning guitar, slow drums",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "Tight on Dre's bug jeans in the embroidery workshop, pulling back to Dre, smug.",
+      "transitionIn": "cut",
+      "sfx": "file:riser-soft",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Undercover put bugs on their jeans. Flies, ants, spiders. On purpose.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "uc_embroidery",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.2,
+          "frame": 0.8
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "At the multi-head embroidery machine, flies half-stitched in the hoops.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Fall 2006. Jun Takahashi's Guru Guru season.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "uc_embroidery",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "machine",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "By the cutting table, a real pair laid flat behind him; the camera circles.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Guru guru is Japanese for spinning round and round.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "uc_embroidery",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dusk temple garden; close on the jeans, ants marching across the stones.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Look close. The bugs are embroidered all down the front of the legs.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "bg_garden",
+        "timeOfDay": "evening",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.2,
+          "frame": 0.8
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre by the big dewy spider web, pointing at it.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Dark grey yarn crawls along the sides and pockets, like a cobweb.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "bg_garden",
+        "timeOfDay": "evening",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "web",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "right"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "By the lit stone lantern and the raked gravel rings.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Some pairs even have green and silver patches.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "bg_garden",
+        "timeOfDay": "evening",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "lantern",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "La Cigale blacked out; Dre at the edge of the walk, a hooded model in cream fur behind.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The runway that season was wild. Models in hoods, faces covered.",
+          "emotion": "surprised"
+        }
+      ],
+      "stage": {
+        "set": "uc_guru_runway",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "surprised"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre by a faceless model in a wrapped, studded hood and cream fur, standing in a pool of light.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Those hoods were leather, wool and suede, pierced with chains and spikes.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "uc_guru_runway",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.3,
+            "t1": 0.8
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Close on Dre in the dark, a pool of light on the boards.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "But here's the thing. Sellers say the bug jeans never walked that runway.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "uc_guru_runway",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Tokyo archive shop at night, the three real pairs on the rail behind him.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Takahashi started Undercover in 1990, while he was still a student in Tokyo.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "uc_tokyo_shop",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "rail",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Close on the bugs on his legs.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Buying a pair? Check the embroidery. Pulled threads on the bugs are common.",
+          "emotion": "determined"
+        }
+      ],
+      "stage": {
+        "set": "uc_tokyo_shop",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "determined"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "left",
+          "aim": 0.25,
+          "frame": 0.6
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "end",
+      "description": "Full fit by the glass case.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Wear them with a black leather jacket and boots. Let the bugs do the talking.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "uc_tokyo_shop",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "case",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "right"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Sign-off in the shop.",
+      "transitionIn": "cut",
+      "sfx": "none",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want Undercover bug jeans? My finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "uc_tokyo_shop",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    }
+  ]
+}
