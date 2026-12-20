@@ -481,7 +481,7 @@ def mode_manifest(job):
     out = {"sets": {}, "actions": list(animate.ACTIONS), "emotions": list(animate.EMOTIONS.keys()),
            "shots": list(camera.SHOTS), "moves": list(camera.MOVES), "props": sorted(props.BUILDERS.keys()),
            "timeOfDay": list(look.TIME_OF_DAY.keys()), "tops": list(character.TOPS.keys()),
-           "bottoms": ["sticks", "skirt"] + list(character.PANTS.keys()), "shoes": ["chunky", "hightops", "runners", "boots", "slides", "shearling_boots"],
+           "bottoms": ["sticks", "skirt"] + list(character.PANTS.keys()), "shoes": ["chunky", "hightops", "runners", "boots", "slides", "shearling_boots", "future"],
            "hairStyles": ["messy", "spiky", "buzz", "curly", "afro", "puffs", "buns", "long", "bob", "braids", "slick", "mohawk", "locs", "twists", "bald"],
            "accessories": list(character.ACCESSORIES), "patterns": list(character.PATTERNS), "layers": ["", "vest"], "metals": ["gold", "silver"],
            "species": ["human", "robot", "box"], "hats": sorted(character.HATS), "bodyTypes": list(character.BODY.keys()),

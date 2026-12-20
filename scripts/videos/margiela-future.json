@@ -1,0 +1,708 @@
+{
+  "topic": "Fit breakdown: the Maison Margiela Future high-top",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomColor": "#141416",
+      "distressed": false,
+      "shoes": "future",
+      "shoeVariant": "white",
+      "stack": false
+    }
+  },
+  "cast": [
+    "dre"
+  ],
+  "title": "The Margiela Future",
+  "logline": "Dre breaks down the Maison Margiela Future: hidden laces, the padded strap, every version since 2010, and the SS26 show it walked.",
+  "acts": {
+    "beginning": "What the Future is and where it started.",
+    "middle": "The details, the versions over the years, and the SS26 runway.",
+    "end": "What to check, how to wear them, the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "MARGIELA FUTURE",
+  "thumbnailText": "MARGIELA FUTURE",
+  "cta": "Want a pair of Futures? My finds are in my bio.",
+  "caption": "the maison margiela future. no visible laces, no logo, since 2010. my finds are in my bio",
+  "hashtags": [
+    "maisonmargiela",
+    "margielafuture",
+    "sneakers",
+    "archivefashion",
+    "fashionhistory"
+  ],
+  "musicPrompt": "minimal Paris electronic, soft strings, clean beat",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "Tight on Dre's white Futures on the atelier's white parquet, pulling back to Dre among the lasts and lab coats.",
+      "transitionIn": "cut",
+      "sfx": "file:riser-soft",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Maison Margiela made a sneaker where you can't see the laces. It's called the Future.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "mm_atelier",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.1,
+          "frame": 0.95
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Dre at the lasting bench, lasts and half-made uppers behind him.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "It first came out in late 2010, and it didn't even have a name yet. Just High-Top.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "mm_atelier",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "bench",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "shrug",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Slow orbit round Dre by the post-bed machine, a Future under the needle.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The press called it sci-fi. Honestly, just look at it.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "mm_atelier",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "machine",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Close on the shoes: the smooth panel over the tongue and the padded strap.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Two tabs hide the laces, and a padded Velcro strap locks your ankle.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "mm_atelier",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.1,
+          "frame": 0.95
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "From behind, low: the heel and its four little stitches.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "No logo anywhere. Just stitching on the back of the heel.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "mm_atelier",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "behind",
+          "aim": 0.1,
+          "frame": 0.95
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Archive room: Dre in front of the yellow sole, metallic and pony hair pairs on their plinths.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Over the years it got weird. Yellow soles, metallic leather, even pony hair.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "mm_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "early",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre by the cut-out pair and the see-through PVC pair under glass.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then cut-outs in 2017, and a see-through PVC version in 2019.",
+          "emotion": "surprised"
+        }
+      ],
+      "stage": {
+        "set": "mm_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "later",
+            "emotion": "surprised"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre by the 2025 reissue, white and black, boxes open.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "In 2025, Margiela brought back the original white and black.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "mm_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "reissue",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Wide on the SS26 show: draped white hall, the children's orchestra on the tiered stage, Dre on the walk.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "And in October 2025, the Future walked Glenn Martens' first Margiela show in Paris.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "mm_ss26",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre on the walk with the orchestra playing behind him.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "A children's orchestra played live while the models walked past.",
+          "emotion": "love"
+        }
+      ],
+      "stage": {
+        "set": "mm_ss26",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "love"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "look_around",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre beside the model in the white shirt and baggy black trousers over silver high-tops.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Silver high-tops, worn under baggy black trousers.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "mm_ss26",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "walk",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Back in the archive: close on Dre's strap and leather.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Buying a pair? Check the Velcro still grips and the leather isn't cracked at the strap.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "mm_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.1,
+          "frame": 0.95
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "end",
+      "description": "Full shot of the fit: black jacket, slim black jeans, white Futures.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Wear them with slim black jeans so the strap shows.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "mm_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "turn",
+            "t0": 0.6,
+            "t1": 1,
+            "target": "camera"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre at the archive centre, logo reveal.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want a pair of Futures? My finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "mm_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.7
+          },
+          {
+            "actor": "dre",
+            "action": "thumbs_up",
+            "t0": 0.7,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    }
+  ]
+}

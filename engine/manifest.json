@@ -710,6 +710,66 @@
     "sofa"
    ]
   },
+  "mm_archive": {
+   "marks": [
+    "center",
+    "colours",
+    "early",
+    "entrance",
+    "front",
+    "later",
+    "left",
+    "reissue",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
+  "mm_atelier": {
+   "marks": [
+    "bench",
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "machine",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bench",
+    "floor",
+    "table"
+   ]
+  },
+  "mm_ss26": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "host",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start",
+    "walk"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
   "office": {
    "marks": [
     "center",
@@ -1021,7 +1081,8 @@
   "runners",
   "boots",
   "slides",
-  "shearling_boots"
+  "shearling_boots",
+  "future"
  ],
  "shots": [
   "establishing",

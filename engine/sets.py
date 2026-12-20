@@ -21,7 +21,8 @@ from look import area_light, lights, TIME_OF_DAY
 SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station", "store", "cafe", "office", "studio", "runway", "gig", "boutique", "wild",
         "archive_store", "dark_runway", "scab_hall", "stuffed_runway", "ura_harajuku", "atelier",
         "dior_ss06", "ds_backstage", "ds_pub_gig", "ds_photo_studio", "ds_paris_night",
-        "ch_ss03", "ch_paint_shop", "ch_record_store", "ch_metro", "ch_archive_shop", "bg_garden", "uc_embroidery", "uc_guru_runway", "uc_tokyo_shop"]
+        "ch_ss03", "ch_paint_shop", "ch_record_store", "ch_metro", "ch_archive_shop", "bg_garden", "uc_embroidery", "uc_guru_runway", "uc_tokyo_shop",
+        "mm_atelier", "mm_archive", "mm_ss26"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -3344,6 +3345,609 @@ def uc_tokyo_shop(coll, opts):
     }
 
 
+
+# ---------------------------------------------------------------- Maison Margiela Future
+import future_shoe as FS
+
+
+def _fut_pair(coll, name, variant, loc, yaw=0.0, k=1.0):
+    """A Future pair standing on a surface at loc, turned by yaw (degrees)."""
+    root = bpy.data.objects.new(name, None)
+    coll.objects.link(root)
+    for o in FS.pair(name, variant, coll, k=k):
+        o.parent = root
+    root.location = loc
+    root.rotation_euler = (0, 0, math.radians(yaw))
+    return root
+
+
+def _last(coll, name, loc, yaw=0.0, wood="#B98E5E"):
+    """A wooden shoe last (the foot form a shoe is built on), standing toe-forward."""
+    wm = toon(wood, pattern="wood", scale=3.0, rough=0.55, name=f"mm_last_{wood}")
+    root = bpy.data.objects.new(name, None)
+    coll.objects.link(root)
+    ps = [box(f"{name}_foot", (0.09, 0.24, 0.07), (0, 0, 0.035), None, mat=wm, bevel=0.03, outline=0.003, coll=coll),
+          sphere(f"{name}_toe", 0.045, (0, -0.1, 0.03), (1, 1.2, 0.7), None, mat=wm, outline=0.003, coll=coll, cut_below=-0.3),
+          cylinder(f"{name}_cone", 0.04, 0.09, (0, 0.06, 0.11), None, mat=wm, outline=0.003, coll=coll, r2=0.032),
+          cylinder(f"{name}_pin", 0.008, 0.02, (0, 0.06, 0.165), "#8A8E92", outline=0, coll=coll)]
+    for o in ps:
+        o.parent = root
+    root.location = loc
+    root.rotation_euler = (0, 0, math.radians(yaw))
+    return root
+
+
+def _lab_coat(coll, name, x, y, yaw, seed, seated=False, prop=None):
+    """A studio worker in the house's white lab coat (blouse blanche) over dark trousers."""
+    root = person(coll, name, x, y, yaw=yaw, seated=seated, seed=seed, top="#F2F1EC", prop=prop)
+    hip = 0.47 if seated else 0.84
+    coat = toon("#F2F1EC", pattern="canvas", rough=0.85, name="mm_labcoat")
+    ps = [cone(f"{name}_coattail", 0.2, 0.5 if not seated else 0.25, (0, 0, hip - (0.35 if not seated else 0.05)), None, coll=coll, mat=coat),
+          box(f"{name}_placket", (0.012, 0.01, 0.5), (0, -0.152, hip + 0.38), "#D9D7D0", bevel=0, outline=0, coll=coll)]
+    for k in range(4):
+        ps.append(sphere(f"{name}_btn{k}", 0.008, (0.018, -0.156, hip + 0.18 + k * 0.11), (1, 0.5, 1), "#E8E6E0", outline=0, coll=coll, segs=6))
+    ps.append(box(f"{name}_pocket", (0.08, 0.008, 0.07), (-0.07, -0.152, hip + 0.48), "#E4E2DC", bevel=0.003, outline=0.001, coll=coll))
+    for o in ps:
+        o.parent = root
+    return root
+
+
+def _dust_sheet(coll, name, loc, size, yaw=0.0):
+    """Furniture draped in white cotton dust sheets, the way the house dressed its rooms."""
+    sh = toon("#EEECE6", pattern="canvas", rough=0.95, contrast=0.18, name="mm_dustsheet")
+    w, d, h = size
+    ps = [box(f"{name}_body", (w, d, h), (0, 0, h / 2), None, mat=sh, bevel=0.06, outline=0.003, coll=coll),
+          box(f"{name}_back", (w, 0.18, h * 0.8), (0, d / 2 - 0.09, h + h * 0.35), None, mat=sh, bevel=0.07, outline=0.003, coll=coll),
+          cone(f"{name}_skirt", max(w, d) * 0.62, h * 0.45, (0, 0, 0), None, coll=coll, mat=sh)]
+    root = bpy.data.objects.new(name, None)
+    coll.objects.link(root)
+    for o in ps:
+        o.parent = root
+    root.location = loc
+    root.rotation_euler = (0, 0, math.radians(yaw))
+    return root
+
+
+def mm_atelier(coll, opts):
+    """The house's white Paris atelier, set up as the shoe room where the Future is made: an old
+    building with white-painted parquet, moulded wall panels, cornices and radiators all painted
+    white, tall windows of daylight; a long workbench of wooden lasts with uppers being lasted, a
+    half-made Future on its last, hammers, awls, glue pots, thread and the padded straps waiting to
+    go on; a cutting table with a whole white hide and the paper pattern pieces of the shoe; a
+    post-bed sewing machine with a lamp; racks of lasts; shelves of finished pairs and plain white
+    boxes; a dress form and chairs under white dust sheets; staff in white lab coats.
+    rack 'jeans_hero' adds a hard light low on the centre mark (for the shoes)."""
+    rnd = random.Random(opts.get("seed", 2010))
+    w, d, h = 7.0, 6.5, 3.6
+    white = toon("#F1F0EB", pattern="plaster", rough=0.8, contrast=0.08, name="mm_wall")
+    trim = toon("#F6F5F0", rough=0.5, name="mm_trim")
+    plane("floor", w, d + 4, (0, -2, 0), mat=toon("#ECEAE3", pattern="planks", scale=1.6, rough=0.45, name="mm_parquet"), coll=coll)
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=white, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=white, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=toon("#F4F3EE", name="mm_ceiling"), coll=coll)
+    # cornice, skirting and moulded panels on the back wall, all painted white
+    box("cornice_b", (w, 0.12, 0.16), (0, d / 2 - 0.06, h - 0.08), None, mat=trim, bevel=0.02, outline=0.002, coll=coll)
+    box("skirt_b", (w, 0.03, 0.16), (0, d / 2 - 0.015, 0.08), None, mat=trim, bevel=0.005, outline=0.002, coll=coll)
+    for sx in (1, -1):
+        box(f"cornice{sx}", (0.12, d + 4, 0.16), (sx * (w / 2 - 0.06), -2, h - 0.08), None, mat=trim, bevel=0.02, outline=0.002, coll=coll)
+        box(f"skirt{sx}", (0.03, d + 4, 0.16), (sx * (w / 2 - 0.015), -2, 0.08), None, mat=trim, bevel=0.005, outline=0.002, coll=coll)
+    for k in range(3):  # moulded panels above the bench
+        px = -2.2 + k * 2.2
+        for (dx, dz, sx_, sz_) in ((0, 0.55, 1.8, 0.025), (0, -0.55, 1.8, 0.025), (-0.9, 0, 0.025, 1.1), (0.9, 0, 0.025, 1.1)):
+            box(f"mould{k}_{dx}_{dz}", (sx_, 0.02, sz_), (px + dx, d / 2 - 0.01, 2.45 + dz), None, mat=trim, bevel=0.006, outline=0.001, coll=coll)
+    # tall windows on the left wall: daylight
+    for k, wy in enumerate((-0.4, 1.8)):
+        plane(f"window{k}", 1.3, 2.3, (-w / 2 + 0.01, wy, 1.75), (math.pi / 2, 0, math.pi / 2), mat=toon("#DCE6F0", emission=1.2, name="mm_daylight"), coll=coll)
+        for dz in (-1.15, 1.15):
+            box(f"wframe{k}{dz}", (0.08, 1.4, 0.07), (-w / 2 + 0.04, wy, 1.75 + dz), None, mat=trim, bevel=0.01, outline=0.002, coll=coll)
+        for dy in (-0.65, 0, 0.65):
+            box(f"wmull{k}{dy}", (0.06, 0.05, 2.3), (-w / 2 + 0.04, wy + dy, 1.75), None, mat=trim, bevel=0.005, outline=0.001, coll=coll)
+        for dz in (-0.4, 0.35):
+            box(f"wbar{k}{dz}", (0.05, 1.3, 0.035), (-w / 2 + 0.04, wy, 1.75 + dz), None, mat=trim, bevel=0.004, outline=0.001, coll=coll)
+        box(f"radiator{k}", (0.12, 1.0, 0.55), (-w / 2 + 0.12, wy, 0.38), None, mat=trim, bevel=0.01, outline=0.002, coll=coll)
+        for j in range(9):
+            box(f"radfin{k}{j}", (0.14, 0.03, 0.5), (-w / 2 + 0.12, wy - 0.44 + j * 0.11, 0.38), None, mat=trim, bevel=0.008, outline=0.001, coll=coll)
+    # long workbench along the back wall: lasts, uppers being lasted, tools
+    by = d / 2 - 0.45
+    bench = toon("#EDEBE4", pattern="wood", scale=2.0, rough=0.6, contrast=0.1, name="mm_bench")
+    box("bench_top", (4.6, 0.75, 0.06), (0.2, by, 0.92), None, mat=bench, bevel=0.01, outline=0.003, coll=coll)
+    for sx in (-2.0, 0.2, 2.4):
+        box(f"bench_leg{sx}", (0.07, 0.6, 0.9), (sx, by, 0.45), None, mat=bench, bevel=0.008, outline=0.002, coll=coll)
+    box("bench_shelf", (4.4, 0.6, 0.03), (0.2, by, 0.28), None, mat=bench, bevel=0.005, outline=0.002, coll=coll)
+    for k in range(7):  # lasts in a row, some with uppers pulled over them
+        lx = -1.9 + k * 0.42
+        _last(coll, f"benchlast{k}", (lx, by + 0.12, 0.95), yaw=rnd.uniform(-12, 12))
+        if k in (1, 3, 4):
+            box(f"upper{k}", (0.1, 0.22, 0.09), (lx, by + 0.12, 1.0), "#F3F1EA", bevel=0.035, outline=0.003, coll=coll)
+            cylinder(f"uppershaft{k}", 0.05, 0.12, (lx, by + 0.17, 1.09), "#F3F1EA", outline=0.003, coll=coll, r2=0.046)
+            for j in range(4):  # lasting tacks round the edge
+                sphere(f"tack{k}{j}", 0.005, (lx + (0.05 if j % 2 else -0.05), by + 0.04 + j * 0.05, 0.96), (1, 1, 1), "#4A4C50", outline=0, coll=coll, segs=6)
+    # a finished-but-unsoled Future sitting at the front of the bench
+    for o in FS.build("bench_future", 0.0, coll, k=1.0, variant="white", outer=1):
+        o.location.x += -0.3
+        o.location.y += by - 0.18
+        o.location.z += 0.95
+    for k in range(3):  # padded straps waiting to go on
+        box(f"strap{k}", (0.16, 0.045, 0.02), (0.55 + k * 0.05, by - 0.2 + k * 0.03, 0.96 + k * 0.021), "#F3F1EA", bevel=0.009, outline=0.002, coll=coll)
+        box(f"velcro{k}", (0.04, 0.04, 0.004), (0.62 + k * 0.05, by - 0.2 + k * 0.03, 0.972 + k * 0.021), "#D9D6CC", bevel=0.001, outline=0, coll=coll)
+    tool = toon("#3A3C40", metallic=0.6, rough=0.4, name="mm_tool")
+    handle = toon("#8A6A48", pattern="wood", rough=0.6, name="mm_handle")
+    cylinder("hammer_h", 0.012, 0.28, (1.0, by - 0.15, 0.965), None, mat=handle, rot=(0, math.pi / 2, 0.3), outline=0.002, coll=coll)
+    box("hammer_head", (0.04, 0.1, 0.035), (1.13, by - 0.11, 0.97), None, mat=tool, bevel=0.008, outline=0.002, coll=coll)
+    for k in range(3):  # awls and a skiving knife
+        cylinder(f"awl_h{k}", 0.014, 0.08, (1.35 + k * 0.08, by - 0.18, 0.965), None, mat=handle, rot=(math.pi / 2, 0, 0), outline=0.002, coll=coll)
+        cylinder(f"awl_p{k}", 0.003, 0.07, (1.35 + k * 0.08, by - 0.255, 0.965), None, mat=tool, rot=(math.pi / 2, 0, 0), outline=0, coll=coll)
+    for k in range(3):  # glue pots with brushes
+        cylinder(f"gluepot{k}", 0.04, 0.08, (1.75 + k * 0.12, by + 0.15, 0.99), "#D8D5CC", outline=0.002, coll=coll)
+        cylinder(f"glue_brush{k}", 0.005, 0.16, (1.75 + k * 0.12, by + 0.15, 1.08), None, mat=handle, rot=(0.25, 0, 0), outline=0, coll=coll)
+    for k in range(6):  # thread cones, all white and off-white
+        cylinder(f"thread{k}", 0.03, 0.1, (2.05 + (k % 3) * 0.08, by + 0.18 - (k // 3) * 0.1, 1.0), rnd.choice(["#F4F3EE", "#E8E4D8", "#DDD8CA"]), outline=0.002, coll=coll, r2=0.015)
+    for k in range(5):  # soles stacked waiting
+        box(f"solestack{k}", (0.11, 0.27, 0.028), (-2.15, by - 0.1, 0.965 + k * 0.03), "#ECEAE2", bevel=0.01, outline=0.002, coll=coll)
+    # pegboard of tools and pinned paper patterns of the shoe
+    box("pegboard", (2.2, 0.03, 1.0), (-1.1, d / 2 - 0.03, 1.75), None, mat=toon("#E6E3DA", name="mm_peg"), bevel=0, outline=0.002, coll=coll)
+    for i in range(10):
+        for j in range(5):
+            cylinder(f"peg{i}{j}", 0.006, 0.01, (-2.1 + i * 0.22, d / 2 - 0.05, 1.33 + j * 0.2), "#B8B4AA", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=6)
+    paper = toon("#E9DDC2", rough=0.9, name="mm_pattern_paper")
+    for k, (px, pz, sx_, sz_, rr) in enumerate(((-1.85, 1.95, 0.34, 0.22, 0.1), (-1.4, 1.7, 0.26, 0.4, -0.05), (-0.95, 1.95, 0.38, 0.2, 0.0), (-0.5, 1.6, 0.22, 0.3, 0.12), (-0.35, 2.05, 0.2, 0.14, -0.1))):
+        p = box(f"pattern{k}", (sx_, 0.004, sz_), (px, d / 2 - 0.052, pz), None, mat=paper, bevel=0.01, outline=0.001, coll=coll)
+        p.rotation_euler = (0, rr, 0)
+        sphere(f"pin{k}", 0.008, (px, d / 2 - 0.06, pz + sz_ / 2 - 0.02), (1, 1, 1), "#C9302A", outline=0, coll=coll, segs=6)
+    for k in range(4):  # tools hanging: shears, rulers, a mallet
+        box(f"hang_ruler{k}", (0.03, 0.005, 0.5 - k * 0.07), (-0.05 + k * 0.08, d / 2 - 0.055, 1.6), "#C9C4B6", bevel=0.002, outline=0.001, coll=coll)
+    torus("shears_l", 0.035, 0.008, (0.35, d / 2 - 0.06, 1.95), None, mat=tool, rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=12, minor_seg=5)
+    torus("shears_r", 0.035, 0.008, (0.42, d / 2 - 0.06, 1.95), None, mat=tool, rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=12, minor_seg=5)
+    box("shears_blade", (0.02, 0.006, 0.2), (0.385, d / 2 - 0.06, 1.8), None, mat=tool, bevel=0.002, outline=0, coll=coll)
+    # shelves of finished pairs and plain white boxes (right of the pegboard)
+    for z in (1.4, 1.85, 2.3):
+        box(f"shelf{z}", (2.0, 0.32, 0.03), (1.35, d / 2 - 0.17, z), None, mat=trim, bevel=0.005, outline=0.002, coll=coll)
+    for k, v in enumerate(("white", "black", "white", "grey")):
+        _fut_pair(coll, f"shelfpair{k}", v, (0.6 + k * 0.5, d / 2 - 0.2, 1.415), yaw=rnd.uniform(-20, 20), k=0.8)
+    for k in range(4):
+        for j in range(2):
+            box(f"wbox{k}{j}", (0.36, 0.24, 0.13), (0.6 + k * 0.48, d / 2 - 0.18, 1.93 + j * 0.135), "#F7F6F2", bevel=0.006, outline=0.002, coll=coll)
+            box(f"wboxlbl{k}{j}", (0.08, 0.004, 0.04), (0.6 + k * 0.48, d / 2 - 0.302, 1.93 + j * 0.135), "#E2DFD6", bevel=0, outline=0, coll=coll)
+    for k in range(4):
+        _last(coll, f"shelflast{k}", (0.5 + k * 0.5, d / 2 - 0.2, 2.315), yaw=90)
+    # cutting table on the left: a whole white hide, paper patterns, knife and ruler
+    tx, ty = -2.1, 0.6
+    box("ctable", (1.3, 2.0, 0.05), (tx, ty, 0.9), None, mat=bench, bevel=0.01, outline=0.003, coll=coll)
+    for sx in (-0.58, 0.58):
+        for sy in (-0.92, 0.92):
+            box(f"ctleg{sx}{sy}", (0.06, 0.06, 0.88), (tx + sx, ty + sy, 0.44), None, mat=bench, bevel=0.005, outline=0.002, coll=coll)
+    box("cmat", (1.1, 1.6, 0.01), (tx, ty, 0.93), "#5E6E66", bevel=0.002, outline=0, coll=coll)
+    hide = toon("#F4F2EC", pattern="leather", rough=0.4, contrast=0.08, name="mm_hide")
+    hd = sphere("hide", 0.6, (tx + 0.05, ty + 0.15, 0.94), (0.85, 1.15, 0.006), None, mat=hide, outline=0.002, coll=coll)
+    hd.rotation_euler = (0, 0, 0.2)
+    for k, (dx, dy, rr) in enumerate(((-0.25, -0.5, 0.3), (0.2, -0.6, -0.2), (0.3, 0.55, 0.5))):  # pieces already clicked out
+        box(f"cutpiece{k}", (0.22, 0.12, 0.005), (tx + dx, ty + dy, 0.95), "#F4F2EC", bevel=0.03, outline=0.002, coll=coll, rot=(0, 0, rr))
+        box(f"cardpattern{k}", (0.2, 0.11, 0.004), (tx + dx + 0.05, ty + dy + 0.12, 0.953), None, mat=paper, bevel=0.03, outline=0.001, coll=coll, rot=(0, 0, rr + 0.2))
+    box("steel_rule", (0.03, 1.0, 0.004), (tx + 0.45, ty, 0.95), None, mat=toon("#B8BCC2", metallic=0.9, rough=0.3, name="mm_rule"), bevel=0, outline=0, coll=coll)
+    box("knife", (0.015, 0.16, 0.012), (tx + 0.35, ty - 0.3, 0.955), None, mat=tool, bevel=0.003, outline=0, coll=coll, rot=(0, 0, 0.4))
+    _lab_coat(coll, "cutter", tx + 0.95, ty + 0.2, yaw=-95, seed=11)
+    # post-bed sewing machine on the right with a lamp; the second worker at it
+    mx, my = 2.45, 0.7
+    box("mtable", (1.1, 0.6, 0.05), (mx, my, 0.82), None, mat=bench, bevel=0.008, outline=0.002, coll=coll)
+    for sx in (-0.5, 0.5):
+        box(f"mtleg{sx}", (0.05, 0.55, 0.8), (mx + sx, my, 0.4), None, mat=bench, bevel=0.005, outline=0.002, coll=coll)
+    mach = toon("#DCD9D0", metallic=0.2, rough=0.4, name="mm_machine")
+    box("m_base", (0.5, 0.2, 0.08), (mx, my, 0.89), None, mat=mach, bevel=0.02, outline=0.003, coll=coll)
+    cylinder("m_post", 0.035, 0.22, (mx - 0.16, my, 1.04), None, mat=mach, outline=0.003, coll=coll)
+    box("m_arm", (0.5, 0.11, 0.1), (mx + 0.02, my, 1.2), None, mat=mach, bevel=0.03, outline=0.003, coll=coll)
+    box("m_head", (0.1, 0.1, 0.18), (mx - 0.17, my, 1.17), None, mat=mach, bevel=0.02, outline=0.003, coll=coll)
+    cylinder("m_needle", 0.003, 0.06, (mx - 0.17, my - 0.02, 1.06), "#9A9EA4", outline=0, coll=coll)
+    cylinder("m_wheel", 0.07, 0.03, (mx + 0.29, my, 1.2), None, mat=tool, rot=(0, math.pi / 2, 0), outline=0.002, coll=coll)
+    cylinder("m_spool", 0.02, 0.06, (mx + 0.05, my, 1.29), "#F4F3EE", outline=0.001, coll=coll)
+    _seg(coll, "m_lamparm", (mx + 0.25, my + 0.1, 0.85), (mx - 0.05, my - 0.05, 1.45), 0.008, tool)
+    cone("m_lampshade", 0.07, 0.1, (mx - 0.1, my - 0.05, 1.4), "#EDEBE4", coll=coll)
+    for o in FS.build("mach_future", 0.0, coll, k=0.9, variant="white", outer=-1):  # an upper under the needle
+        o.location.x += mx - 0.3
+        o.location.y += my - 0.05
+        o.location.z += 0.93
+    _lab_coat(coll, "stitcher", mx, my + 0.55, yaw=180, seed=12, seated=True)
+    box("mstool", (0.35, 0.35, 0.04), (mx, my + 0.55, 0.45), "#ECEAE3", bevel=0.01, outline=0.002, coll=coll)
+    # rack of lasts on dowels (right wall)
+    for z in (0.5, 0.85, 1.2, 1.55):
+        cylinder(f"lastrail{z}", 0.012, 2.0, (w / 2 - 0.25, -1.1, z), None, mat=trim, rot=(math.pi / 2, 0, 0), outline=0.001, coll=coll)
+        for k in range(7):
+            _last(coll, f"racklast{z}{k}", (w / 2 - 0.25, -1.95 + k * 0.28, z + 0.01), yaw=90, wood=rnd.choice(["#B98E5E", "#A67C50", "#C49A6C"]))
+    box("lastrack_frame", (0.06, 2.1, 1.6), (w / 2 - 0.08, -1.1, 1.0), None, mat=trim, bevel=0.005, outline=0.002, coll=coll)
+    # dress form and armchair under white dust sheets; rail of lab coats; stack of white boxes
+    cylinder("form_stand", 0.015, 0.8, (-2.6, -1.9, 0.4), "#C9C4B6", outline=0, coll=coll)
+    sphere("form_body", 0.2, (-2.6, -1.9, 1.15), (1, 0.75, 1.6), None, mat=toon("#EEECE6", pattern="canvas", rough=0.95, name="mm_dustsheet"), outline=0.003, coll=coll)
+    cone("form_sheet", 0.3, 0.55, (-2.6, -1.9, 0.65), None, coll=coll, mat=toon("#EEECE6", pattern="canvas", rough=0.95, name="mm_dustsheet"))
+    _dust_sheet(coll, "sheet_chair", (2.5, -1.9, 0), (0.75, 0.7, 0.45), yaw=-30)
+    cylinder("coatrail", 0.012, 1.2, (-1.2, -2.6, 1.7), None, mat=tool, rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    for sx in (-0.6, 0.6):
+        cylinder(f"coatrail_leg{sx}", 0.012, 1.7, (-1.2 + sx, -2.6, 0.85), None, mat=tool, outline=0, coll=coll)
+    for k in range(4):
+        box(f"hangcoat{k}", (0.4, 0.1, 0.95), (-1.6 + k * 0.27, -2.6, 1.2), None, mat=toon("#F2F1EC", pattern="canvas", rough=0.85, name="mm_labcoat"), bevel=0.04, outline=0.002, coll=coll, rot=(0, 0, 0.15 * (k % 2)))
+    for k in range(6):
+        box(f"boxstack{k}", (0.36, 0.24, 0.13), (1.6 + (k % 2) * 0.05, -2.3, 0.065 + k * 0.132), "#F7F6F2", bevel=0.006, outline=0.002, coll=coll, rot=(0, 0, rnd.uniform(-0.08, 0.08)))
+    # pendant lamps
+    for k, lx in enumerate((-1.6, 0.4, 2.2)):
+        _seg(coll, f"pcord{k}", (lx, 0.8, h), (lx, 0.8, h - 0.9), 0.004, toon("#E8E6E0", name="mm_cord"))
+        cone(f"pshade{k}", 0.2, 0.18, (lx, 0.8, h - 1.05), "#F4F3EE", coll=coll)
+        lt = bpy.data.lights.new(f"pend{k}", "POINT"); lt.energy = 25; lt.color = (1.0, 0.95, 0.88); lt.shadow_soft_size = 0.2
+        lo = bpy.data.objects.new(f"pend{k}", lt); coll.objects.link(lo); lo.location = (lx, 0.8, h - 1.12)
+    lights(sky="#C8CCD2", ambient=0.22, sun_color="#FFF6EA", sun_energy=0.5, sun_angle=(50, 0, -70), fill=False)
+    area_light("window_light", (-w / 2 + 0.3, 0.7, 1.8), energy=160, size=3.0, color="#EEF4FF", rot=(0, math.radians(-90), 0))
+    area_light("front_soft", (0.3, -3.8, 2.2), energy=170, size=3.5, color="#FFF8F0", rot=(math.radians(70), 0, 0))
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_low", (0.5, -2.0, 1.0), (0.0, -0.55, 0.1), energy=140, color=(1.0, 0.98, 0.94), size_deg=30, blend=0.4)
+        _spot(coll, "hero_back", (-0.4, 1.0, 1.0), (0.0, -0.6, 0.1), energy=110, color=(1.0, 0.98, 0.94), size_deg=30, blend=0.4)
+    return {
+        "marks": {"center": (0, -0.6, 0), "bench": (0.1, by - 1.25, 0), "table": (tx + 1.05, ty - 1.0, 25), "machine": (mx - 0.9, my - 1.0, -20),
+                  "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+        "surfaces": {"bench": (0.2, by, 0.95), "table": (tx, ty, 0.93), "floor": (0.3, -0.5, 0)},
+        "seats": {}, "props": {},
+        "camera": {"wide": (0.2, -4.4, 1.7), "target": (0, 1.4, 1.1)},
+    }
+
+
+MM_ARCHIVE = [("white", "2010"), ("black", "2010"), ("grey", "2010"), ("red", "colour"), ("blue", "colour"), ("yellow_sole", "early"), ("metallic", "early"),
+              ("pony", "2014"), ("cutout", "2017"), ("pvc", "2019")]
+
+
+def mm_archive(coll, opts):
+    """A white archive room where every version of the Future stands on its own white plinth in year
+    order along the back wall, each under its own spot with a blank card: the original white, black
+    and grey, the yellow sole, metallic silver, pony hair (2014), the cut-out pair (2017) and the
+    see-through PVC pair (2019); the 2025 reissue in white and black on a wide low plinth on the left;
+    a long white table with an open box, tissue paper, a loupe and a magnifier lamp for checking a
+    pair; a wall of plain white boxes; a white lab coat on a hook; a bench and an armchair under white
+    dust sheets; a tall mirror; gallery track lights. rack 'jeans_hero' adds a low hard light on centre."""
+    rnd = random.Random(opts.get("seed", 2025))
+    w, d, h = 8.0, 7.0, 3.4
+    white = toon("#F3F2EE", pattern="plaster", rough=0.8, contrast=0.06, name="ma_wall")
+    plane("floor", w, d + 4, (0, -2, 0), mat=toon("#C9C6BE", pattern="concrete", scale=0.5, rough=0.3, contrast=0.1, name="ma_floor"), coll=coll)
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=white, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=white, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=toon("#ECEBE6", name="ma_ceiling"), coll=coll)
+    box("skirt_b", (w, 0.02, 0.1), (0, d / 2 - 0.01, 0.05), "#E6E4DE", bevel=0, outline=0.001, coll=coll)
+    plinth = toon("#F7F6F2", rough=0.7, name="ma_plinth")
+    card = toon("#E4E1D8", rough=0.8, name="ma_card")
+    py = d / 2 - 0.7
+    track = toon("#1C1C1E", metallic=0.5, rough=0.4, name="ma_track")
+    box("track_back", (w - 0.6, 0.04, 0.04), (0, py - 0.9, h - 0.05), None, mat=track, bevel=0, outline=0, coll=coll)
+    for k, (v, era) in enumerate(MM_ARCHIVE):
+        x = -3.15 + k * 0.7
+        ph = 0.82 + 0.08 * (k % 2)
+        box(f"plinth{k}", (0.5, 0.5, ph), (x, py, ph / 2), None, mat=plinth, bevel=0.004, outline=0.002, coll=coll)
+        _fut_pair(coll, f"arch{k}", v, (x, py - 0.02, ph), yaw=-18 + (k % 3) * 6)
+        box(f"card{k}", (0.12, 0.004, 0.07), (x + 0.12, py - 0.253, ph - 0.12), None, mat=card, bevel=0, outline=0.001, coll=coll)
+        for j in range(3):  # blank lines on the card, no readable text
+            box(f"cardline{k}{j}", (0.08 - j * 0.02, 0.002, 0.005), (x + 0.11, py - 0.256, ph - 0.1 - j * 0.015), "#B8B4AA", bevel=0, outline=0, coll=coll)
+        cylinder(f"spotcan{k}", 0.035, 0.1, (x, py - 0.9, h - 0.12), None, mat=track, rot=(0.6, 0, 0), outline=0, coll=coll)
+        _spot(coll, f"plinthspot{k}", (x, py - 0.9, h - 0.15), (x, py, ph + 0.1), energy=160, color=(1.0, 0.97, 0.92), size_deg=22, blend=0.35)
+    # vitrine hood over the PVC pair
+    box("vitrine", (0.48, 0.48, 0.42), (3.15, py, 0.9 + 0.21), None, mat=_glass_mat(), bevel=0, outline=0.002, coll=coll)
+    # the 2025 reissue: white and black side by side on a wide low plinth (left)
+    rx, ry = -2.9, 0.4
+    box("reissue_plinth", (1.2, 0.7, 0.45), (rx, ry, 0.225), None, mat=plinth, bevel=0.004, outline=0.002, coll=coll)
+    _fut_pair(coll, "reissue_w", "white", (rx - 0.28, ry, 0.45), yaw=25)
+    _fut_pair(coll, "reissue_b", "black", (rx + 0.3, ry, 0.45), yaw=25)
+    for k, v in enumerate(("white", "black")):  # their boxes, lids off
+        bxx = rx - 0.35 + k * 0.7
+        box(f"reissue_box{k}", (0.34, 0.22, 0.12), (bxx, ry + 0.55, 0.06), "#F7F6F2", bevel=0.005, outline=0.002, coll=coll)
+        box(f"reissue_lid{k}", (0.35, 0.23, 0.03), (bxx + 0.05, ry + 0.85, 0.015), "#F7F6F2", bevel=0.004, outline=0.002, coll=coll, rot=(0, 0, 0.3))
+        box(f"tissue{k}", (0.32, 0.2, 0.01), (bxx, ry + 0.55, 0.125), "#FBFAF7", bevel=0.01, outline=0, coll=coll)
+    _spot(coll, "reissue_spot", (rx + 0.8, ry - 1.0, h - 0.2), (rx, ry, 0.5), energy=260, color=(1.0, 0.97, 0.92), size_deg=30, blend=0.4)
+    # long white table: an open box, tissue, loupe and magnifier lamp for checking a pair
+    tx, ty = -1.2, 0.9
+    box("table_top", (1.6, 0.7, 0.04), (tx, ty, 0.9), None, mat=plinth, bevel=0.004, outline=0.002, coll=coll)
+    for sx in (-0.75, 0.75):
+        box(f"table_leg{sx}", (0.04, 0.66, 0.88), (tx + sx, ty, 0.44), None, mat=plinth, bevel=0.003, outline=0.002, coll=coll)
+    box("tbox", (0.36, 0.24, 0.13), (tx - 0.45, ty + 0.1, 0.985), "#F7F6F2", bevel=0.006, outline=0.002, coll=coll)
+    box("ttissue", (0.4, 0.3, 0.01), (tx - 0.45, ty + 0.1, 1.055), "#FBFAF7", bevel=0.02, outline=0, coll=coll, rot=(0.1, 0.05, 0.2))
+    _fut_pair(coll, "table_pair", "white", (tx + 0.1, ty - 0.05, 0.92), yaw=-35, k=0.95)
+    cylinder("loupe", 0.022, 0.03, (tx + 0.55, ty - 0.15, 0.935), "#1C1C1E", outline=0.001, coll=coll)
+    _seg(coll, "maglamp_arm", (tx + 0.7, ty + 0.25, 0.92), (tx + 0.35, ty - 0.05, 1.35), 0.01, track)
+    cylinder("maglamp_ring", 0.1, 0.04, (tx + 0.3, ty - 0.08, 1.33), "#E6E4DE", rot=(0.4, 0, 0), outline=0.002, coll=coll)
+    cylinder("maglamp_lens", 0.085, 0.01, (tx + 0.3, ty - 0.08, 1.33), None, mat=_glass_mat(), rot=(0.4, 0, 0), outline=0, coll=coll)
+    # wall of plain white boxes (right wall)
+    for i in range(5):
+        for j in range(8):
+            box(f"wallbox{i}{j}", (0.24, 0.36, 0.13), (w / 2 - 0.14, -1.9 + i * 0.38, 0.07 + j * 0.135), "#F7F6F2", bevel=0.005, outline=0.0015, coll=coll)
+            box(f"wallboxlbl{i}{j}", (0.004, 0.08, 0.04), (w / 2 - 0.262, -1.9 + i * 0.38, 0.07 + j * 0.135), "#E2DFD6", bevel=0, outline=0, coll=coll)
+    # a white lab coat on a hook, the bench and armchair under dust sheets, a tall mirror
+    cylinder("hook", 0.012, 0.06, (-w / 2 + 0.03, 2.4, 1.85), "#B8BCC2", rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    box("hook_coat", (0.1, 0.42, 1.0), (-w / 2 + 0.08, 2.4, 1.3), None, mat=toon("#F2F1EC", pattern="canvas", rough=0.85, name="mm_labcoat"), bevel=0.04, outline=0.002, coll=coll)
+    _dust_sheet(coll, "ma_chair", (-3.0, -1.7, 0), (0.75, 0.7, 0.45), yaw=35)
+    box("ma_bench", (1.4, 0.4, 0.42), (0.2, -2.6, 0.21), None, mat=toon("#EEECE6", pattern="canvas", rough=0.95, name="mm_dustsheet"), bevel=0.05, outline=0.002, coll=coll)
+    box("ma_mirror", (0.04, 0.7, 1.8), (-w / 2 + 0.03, -1.0, 1.0), None, mat=toon("#B8C6D0", metallic=1.0, rough=0.03, name="ma_mirror"), bevel=0, outline=0.003, coll=coll)
+    box("ma_mirror_frame", (0.03, 0.76, 1.86), (-w / 2 + 0.015, -1.0, 1.0), "#F6F5F0", bevel=0, outline=0.002, coll=coll)
+    # framed photographs of the pairs above the plinths (black, white, red, blue)
+    for k in range(4):
+        fx = -2.4 + k * 1.6
+        img = _cl(f"mm-photo{k}")
+        fh = 0.62 if k < 2 else 0.4
+        fw = fh * (0.666 if k < 2 else 1.5)
+        box(f"frame{k}", (fw + 0.16, 0.03, fh + 0.16), (fx, d / 2 - 0.02, 2.35), "#1A1A1C", bevel=0.004, outline=0.001, coll=coll)
+        box(f"mount{k}", (fw + 0.1, 0.01, fh + 0.1), (fx, d / 2 - 0.04, 2.35), "#F6F5F0", bevel=0, outline=0, coll=coll)
+        if img:
+            P.image_panel(f"photo{k}", img, height=fh, loc=(fx, d / 2 - 0.047, 2.35), rot=(math.pi / 2, 0, 0), emission=0.25, coll=coll)
+    # flat-file archive cabinet with shallow drawers, a stack of binders and a loupe on top (right, front)
+    fx_, fy_ = 3.3, -2.6
+    box("flatfile", (1.1, 0.8, 0.9), (fx_, fy_, 0.45), "#E9E8E3", bevel=0.006, outline=0.002, coll=coll)
+    for k in range(6):
+        box(f"drawer{k}", (1.02, 0.01, 0.12), (fx_, fy_ - 0.405, 0.1 + k * 0.14), "#F4F3EF", bevel=0.003, outline=0.001, coll=coll)
+        box(f"dhandle{k}", (0.16, 0.02, 0.015), (fx_, fy_ - 0.42, 0.13 + k * 0.14), "#9A9EA4", bevel=0.003, outline=0, coll=coll)
+    for k in range(5):
+        box(f"binder{k}", (0.3, 0.06, 0.32), (fx_ - 0.35 + k * 0.065, fy_ + 0.2, 1.06), ["#F2F1EC", "#E6E4DE", "#F7F6F2"][k % 3], bevel=0.004, outline=0.001, coll=coll)
+    box("lookbook", (0.3, 0.22, 0.03), (fx_ + 0.2, fy_ - 0.1, 0.915), "#F6F5F0", bevel=0.003, outline=0.001, coll=coll, rot=(0, 0, 0.3))
+    # a rail of white garment bags along the left wall (back)
+    gx = -w / 2 + 0.45
+    cylinder("bagrail", 0.015, 1.8, (gx, 2.1, 1.85), None, mat=track, rot=(math.pi / 2, 0, 0), outline=0, coll=coll)
+    for sy in (-0.9, 0.9):
+        cylinder(f"bagrail_leg{sy}", 0.015, 1.85, (gx, 2.1 + sy, 0.925), None, mat=track, outline=0, coll=coll)
+    for k in range(6):
+        box(f"gbag{k}", (0.14, 0.5, 1.15), (gx, 1.4 + k * 0.27, 1.22), None, mat=toon("#F4F3EF", pattern="canvas", rough=0.9, contrast=0.12, name="ma_garmentbag"), bevel=0.05, outline=0.002, coll=coll)
+        box(f"gbagtag{k}", (0.005, 0.05, 0.07), (gx - 0.075, 1.4 + k * 0.27, 1.55), "#E0DDD4", bevel=0, outline=0, coll=coll)
+    # stepladder against the box wall
+    lm = toon("#E2E0DA", rough=0.5, name="ma_ladder")
+    for sy in (-0.18, 0.18):
+        lg = box(f"ladder_rail{sy}", (0.03, 0.03, 1.6), (w / 2 - 0.55, -0.3 + sy, 0.8), None, mat=lm, bevel=0.005, outline=0.001, coll=coll)
+        lg.rotation_euler = (0, 0.2, 0)
+    for k in range(4):
+        box(f"ladder_step{k}", (0.1, 0.36, 0.025), (w / 2 - 0.55 - 0.16 + k * 0.08, -0.3, 0.3 + k * 0.36), None, mat=lm, bevel=0.004, outline=0.001, coll=coll)
+    lights(sky="#C8CCD2", ambient=0.2, sun_color="#FFF6EA", sun_energy=0.15, sun_angle=(60, 0, 30), fill=False)
+    area_light("ceiling_soft", (0, 0.5, h - 0.1), energy=140, size=5.0, color="#FFFAF4", rot=(0, 0, 0))
+    area_light("front_soft", (0.3, -4.0, 2.2), energy=170, size=3.5, color="#FFF8F0", rot=(math.radians(70), 0, 0))
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_low", (0.5, -2.0, 1.0), (0.0, -0.45, 0.1), energy=140, color=(1.0, 0.98, 0.94), size_deg=30, blend=0.4)
+    return {
+        "marks": {"center": (0, -0.4, 0), "early": (0.7, py - 1.25, 0), "later": (2.5, py - 1.25, -12), "colours": (-1.3, py - 1.25, 0), "reissue": (rx + 1.05, ry - 0.7, 22),
+                  "table": (tx - 0.2, ty - 0.85, -10), "left": (-0.9, -0.6, 10), "right": (0.9, -0.6, -10), "front": (0, -1.6, 0), "entrance": (0, -3.4, 0)},
+        "surfaces": {"table": (tx, ty, 0.92), "floor": (0.3, -0.5, 0)},
+        "seats": {}, "props": {},
+        "camera": {"wide": (0.2, -4.4, 1.7), "target": (0, 1.4, 1.1)},
+    }
+
+
+def _ss26_model(coll, name, x, y, yaw, seed, look):
+    """A look from the SS26 show photos, with the show's metal mouthpiece holding the lips open."""
+    tops = {"leather": "#141414", "shirt": "#F4F3EF", "cream": "#E9E3D4", "trench": "#B9A684", "red": "#A8121A", "grey": "#9A9A98"}
+    root = person(coll, name, x, y, yaw=yaw, seed=seed, top=tops[look])
+    hip = 0.84
+    steel = toon("#C9CCD2", metallic=0.95, rough=0.2, name="ss_steel")
+    ps = [sphere(f"{name}_mouth", 0.03, (0, -0.118, hip + 0.68), (1.1, 0.4, 0.75), "#3A0E12", outline=0, coll=coll, segs=12)]
+    ps.append(torus(f"{name}_guard", 0.032, 0.004, (0, -0.124, hip + 0.68), None, mat=steel, rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=16, minor_seg=4))
+    for sx in (1, -1):
+        ps.append(box(f"{name}_guardbar{sx}", (0.045, 0.004, 0.004), (sx * 0.05, -0.11, hip + 0.68), None, mat=steel, bevel=0, outline=0, coll=coll, rot=(0, 0, sx * 0.5)))
+    if look == "leather":  # long gothic black leather coat, open to the waist
+        ps.append(cone(f"{name}_coat", 0.22, 0.85, (0, 0, 0.12), None, coll=coll, mat=toon("#141414", pattern="leather", rough=0.3, name="ss_leather")))
+        ps.append(box(f"{name}_opening", (0.06, 0.01, 0.3), (0, -0.152, hip + 0.42), None, mat=toon(SKIN[1], name="ss_skin"), bevel=0.01, outline=0, coll=coll))
+    if look == "shirt":  # white shirt with a bib front, baggy black trousers over silver high-tops
+        ps.append(box(f"{name}_bib", (0.16, 0.01, 0.26), (0, -0.152, hip + 0.42), "#FAFAF8", bevel=0.02, outline=0.001, coll=coll))
+        tm = toon("#111113", pattern="canvas", rough=0.85, name="ss_trouser")
+        for sx in (1, -1):
+            ps.append(cone(f"{name}_baggy{sx}", 0.1, 0.75, (sx * 0.09, 0, 0.17), None, coll=coll, mat=tm))
+    if look == "trench":
+        ps.append(cone(f"{name}_coat", 0.22, 0.7, (0, 0, 0.25), None, coll=coll, mat=toon("#B9A684", pattern="canvas", rough=0.8, name="ss_trench")))
+        ps.append(torus(f"{name}_belt", 0.17, 0.015, (0, 0, hip + 0.18), "#9C8A68", coll=coll, outline=0))
+    if look in ("cream", "grey"):  # loose tailoring
+        tm = toon(tops[look], pattern="canvas", rough=0.8, name=f"ss_suit_{look}")
+        for sx in (1, -1):
+            ps.append(cone(f"{name}_trouser{sx}", 0.09, 0.8, (sx * 0.09, 0, 0.06), None, coll=coll, mat=tm))
+    if look == "red":  # red plastic-coated jacket over a floral skirt
+        ps.append(cone(f"{name}_skirt", 0.2, 0.6, (0, 0, 0.2), None, coll=coll, mat=toon("#C8D8E8", pattern="knit", rough=0.7, name="ss_floral")))
+        ps.append(capsule(f"{name}_jacket", 0.17, 0.3, (0, 0, hip + 0.32), None, mat=toon("#A8121A", rough=0.12, name="ss_redpvc"), outline=0.004, coll=coll))
+    for o in ps:
+        o.parent = root
+    for o in root.children:
+        if o.name.endswith("_shoe-1") or o.name.endswith("_shoe1"):
+            if look == "shirt":
+                o.hide_render = True
+                o.hide_viewport = True
+    if look == "shirt":  # the silver Futures
+        for sx in (1, -1):
+            for o in FS.build(f"{name}_fut{sx}", sx * 0.085, coll, k=0.82, variant="silver", outer=sx):
+                o.location.y += -0.01
+                o.parent = root
+    return root
+
+
+def mm_ss26(coll, opts):
+    """Maison Margiela SS26, Glenn Martens' first ready-to-wear show (Le Centquatre, Paris, 4 Oct 2025),
+    as the runway photos show it: a big hall with polished grey concrete floor and tall grey steel
+    columns, every wall hung floor to ceiling with gathered white cloth; a curved, tiered white stage
+    where a children's orchestra in oversize black tuxedos, white shirts and bow ties plays from white
+    chairs behind white music stands (violins, cellos, flutes, a white grand piano, mic stands on
+    booms); the models walk on the concrete round the front of the stage, mouths held open by metal
+    mouthpieces; guests on white benches across the walk. rack 'lights_down' dims the hall to the stage."""
+    rnd = random.Random(opts.get("seed", 2025))
+    dark = opts.get("rack") == "lights_down"
+    W, D, H = 30.0, 30.0, 11.0
+    cx, cy = 0.0, 4.2  # stage centre
+    plane("floor", W, D, (0, 0, 0), mat=toon("#8C8880", pattern="concrete", scale=0.35, rough=0.15, contrast=0.22, name="ss_floor"), coll=coll)
+    plane("ceiling", W, D, (0, 0, H), (math.pi, 0, 0), mat=toon("#2A2A2C", name="ss_ceiling"), coll=coll)
+    steel = toon("#5E6064", metallic=0.4, rough=0.5, name="ss_column")
+    for k in range(9):  # roof trusses
+        box(f"truss{k}", (W, 0.25, 0.5), (0, -12 + k * 3.2, H - 0.4), None, mat=steel, bevel=0, outline=0.002, coll=coll)
+    cloth = [toon(c, pattern="canvas", rough=0.95, contrast=0.12, name=f"ss_cloth{i}") for i, c in enumerate(("#E4E3DE", "#D8D7D2", "#ECEBE6"))]
+
+    def drape_run(pre, p0, p1, z0=0.0, height=H - 1.0):
+        """A wall of gathered white cloth: one continuous sheet rippling in deep soft folds, gathered
+        tighter at the top and pooling a little on the floor."""
+        p0, p1 = Vector((p0[0], p0[1], 0.0)), Vector((p1[0], p1[1], 0.0))
+        L = (p1 - p0).length
+        tng = (p1 - p0).normalized()
+        nrm = tng.cross(Vector((0, 0, 1)))
+        nx, nz = max(8, int(L / 0.05)), 14
+        ph1, ph2 = rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)
+        verts, faces = [], []
+        for j in range(nz + 1):
+            v = j / nz
+            z = z0 + height * v
+            amp = 0.1 + 0.08 * v  # deeper folds up where it is gathered
+            for i in range(nx + 1):
+                u = i / nx
+                sd = u * L
+                off = amp * math.sin(sd * 2 * math.pi / 0.55 + ph1 + 0.6 * v) + 0.035 * math.sin(sd * 2 * math.pi / 0.21 + ph2)
+                if v < 0.04:
+                    off += 0.12 * (0.04 - v) / 0.04  # pooling on the floor
+                q = p0 + tng * sd + nrm * off
+                verts.append((q.x, q.y, z))
+        for j in range(nz):
+            for i in range(nx):
+                a = j * (nx + 1) + i
+                faces.append((a, a + 1, a + nx + 2, a + nx + 1))
+        me = bpy.data.meshes.new(f"{pre}_cloth")
+        me.from_pydata(verts, [], faces)
+        for f in me.polygons:
+            f.use_smooth = True
+        me.materials.append(cloth[0])
+        ob = bpy.data.objects.new(f"{pre}_cloth", me)
+        coll.objects.link(ob)
+        return ob
+
+    # cloth hung on every wall of the hall, and a curved cloth backdrop right behind the stage
+    drape_run("dr_back", (-W / 2 + 0.5, D / 2 - 0.4), (W / 2 - 0.5, D / 2 - 0.4))
+    for sx in (1, -1):
+        drape_run(f"dr_side{sx}", (sx * (W / 2 - 0.4), D / 2 - 0.5), (sx * (W / 2 - 0.4), -D / 2 + 0.5))
+    for i in range(14):
+        a0, a1 = math.radians(-105 + i * 15), math.radians(-105 + (i + 1) * 15)
+        R = 6.4
+        drape_run(f"dr_stage{i}", (cx + R * math.sin(a0), cy + R * math.cos(a0)), (cx + R * math.sin(a1), cy + R * math.cos(a1)), height=8.0)
+    for k, (px, py_) in enumerate(((-6.8, 6.0), (6.8, 6.0), (-4.2, 9.8), (4.2, 9.8), (-9.5, -1.0), (9.5, -1.0))):
+        box(f"column{k}", (0.4, 0.4, H), (px, py_, H / 2), None, mat=steel, bevel=0.01, outline=0.002, coll=coll)
+    # the tiered white stage, front edge curving toward the walk
+    stage = toon("#F4F3EF", rough=0.6, name="ss_stage")
+    tiers = [(5.0, 0.28), (4.2, 0.56), (3.4, 0.84), (2.6, 1.12)]
+    for i, (r, top) in enumerate(tiers):
+        o = cylinder(f"tier{i}", r, top, (cx, cy, top / 2), None, mat=stage, outline=0.003, coll=coll, verts=72)
+    chair = toon("#F7F6F2", rough=0.55, name="ss_chair")
+    standm = toon("#F2F1EC", rough=0.5, name="ss_stand")
+    sheet = toon("#FFFFFF", rough=0.9, name="ss_sheetmusic")
+    tux = "#111114"
+    wood = toon("#7A3E1E", rough=0.35, name="ss_violin")
+    rows = [(4.55, 0.28, 15), (3.75, 0.56, 12), (2.95, 0.84, 10), (2.2, 1.12, 7)]
+    n_kid = 0
+    for ri, (r, z, n) in enumerate(rows):
+        for j in range(n):
+            a = math.radians(-78 + 156 * (j + 0.5) / n + rnd.uniform(-2, 2))
+            if not dark and ri == 0 and abs(math.degrees(a)) < 9:
+                continue  # an aisle in front, where the host stands
+            kx, ky = cx + r * math.sin(a), cy - r * math.cos(a)
+            yaw = math.degrees(a)
+            kid = person(coll, f"kid{n_kid}", kx, ky, yaw=yaw, seated=True, seed=300 + n_kid, top=tux, scale=0.74)
+            kid.location.z = z
+            for o in kid.children:  # tux trousers
+                if "_thigh" in o.name or "_shin" in o.name:
+                    o.data.materials.clear()
+                    o.data.materials.append(toon(tux, name="ss_tux"))
+            fx, fy = -math.sin(a), math.cos(a)  # toward the stage centre (behind the kid)
+            ox, oy = math.sin(a), -math.cos(a)  # outward, toward the walk
+            ps = [box(f"kid{n_kid}_shirt", (0.12, 0.01, 0.2), (0, -0.152, 0.47 + 0.55), "#FAFAF8", bevel=0.01, outline=0, coll=coll),
+                  box(f"kid{n_kid}_bow", (0.07, 0.012, 0.025), (0, -0.158, 0.47 + 0.66), "#050506", bevel=0.006, outline=0, coll=coll)]
+            for o in ps:
+                o.parent = kid
+            # white chair under the kid
+            box(f"chair{n_kid}", (0.32, 0.32, 0.04), (kx + fx * 0.02, ky + fy * 0.02, z + 0.34), None, mat=chair, bevel=0.01, outline=0.002, coll=coll)
+            bk = box(f"chairback{n_kid}", (0.32, 0.03, 0.38), (kx + fx * 0.17, ky + fy * 0.17, z + 0.55), None, mat=chair, bevel=0.01, outline=0.002, coll=coll)
+            bk.rotation_euler = (0, 0, a)
+            for lx, ly in ((-0.13, -0.13), (0.13, -0.13), (-0.13, 0.13), (0.13, 0.13)):
+                cylinder(f"chairleg{n_kid}{lx}{ly}", 0.01, 0.34, (kx + lx, ky + ly, z + 0.17), None, mat=chair, outline=0, coll=coll, verts=6)
+            # music stand out in front, with a white sheet of music
+            sx_, sy_ = kx + ox * 0.5, ky + oy * 0.5
+            cylinder(f"stand{n_kid}", 0.008, 0.95, (sx_, sy_, z + 0.48), None, mat=standm, outline=0, coll=coll, verts=6)
+            for t in range(3):
+                ta = t * 2.1
+                _seg(coll, f"standleg{n_kid}{t}", (sx_, sy_, z + 0.15), (sx_ + 0.16 * math.cos(ta), sy_ + 0.16 * math.sin(ta), z + 0.005), 0.005, standm)
+            desk = box(f"desk{n_kid}", (0.42, 0.02, 0.3), (sx_, sy_, z + 1.0), None, mat=standm, bevel=0.004, outline=0.002, coll=coll)
+            desk.rotation_euler = (-0.35, 0, a)
+            pg = box(f"music{n_kid}", (0.36, 0.006, 0.25), (sx_ - ox * 0.012, sy_ - oy * 0.012, z + 1.01), None, mat=sheet, bevel=0, outline=0, coll=coll)
+            pg.rotation_euler = (-0.35, 0, a)
+            # instrument
+            kind = (n_kid * 7) % 10
+            if kind < 5:  # violin / viola under the chin
+                v = box(f"violin{n_kid}", (0.08, 0.24, 0.035), (0.1, -0.12, 0.47 + 0.6), None, mat=wood, bevel=0.015, outline=0.002, coll=coll)
+                v.rotation_euler = (0.2, 0.3, -0.6)
+                v.parent = kid
+            elif kind < 7:  # cello between the knees
+                c_ = capsule(f"cello{n_kid}", 0.13, 0.42, (0, -0.42, 0.25), None, mat=wood, outline=0.002, coll=coll, r2=0.11)
+                c_.parent = kid
+                nk = box(f"cellonk{n_kid}", (0.035, 0.03, 0.4), (0, -0.42, 0.85), "#1A1A1C", bevel=0.005, outline=0, coll=coll)
+                nk.parent = kid
+            elif kind < 9:  # flute held out to the side
+                f_ = cylinder(f"flute{n_kid}", 0.008, 0.36, (0.16, -0.15, 0.47 + 0.66), None, mat=toon("#D9DCE2", metallic=1.0, rough=0.2, name="ss_flute"), rot=(0, math.pi / 2, 0.15), outline=0, coll=coll)
+                f_.parent = kid
+            n_kid += 1
+    # white grand piano on the top tier, lid raised
+    pz = 1.12
+    pw = toon("#F7F6F2", rough=0.2, name="ss_piano")
+    pr = bpy.data.objects.new("piano", None); coll.objects.link(pr)
+    pp = [box("piano_body", (1.4, 1.9, 0.32), (0, 0, 0.85), None, mat=pw, bevel=0.15, outline=0.003, coll=coll),
+          box("piano_lid", (1.35, 1.8, 0.03), (0.0, 0.1, 1.35), None, mat=pw, bevel=0.1, outline=0.002, coll=coll, rot=(0, -0.55, 0)),
+          box("piano_keys", (1.2, 0.18, 0.04), (0, -1.0, 0.78), "#FFFFFF", bevel=0.005, outline=0.002, coll=coll)]
+    for k in range(3):
+        pp.append(cylinder(f"piano_leg{k}", 0.05, 0.7, ((-0.55, 0.55, 0)[k], (-0.7, -0.7, 0.8)[k], 0.35), None, mat=pw, outline=0.002, coll=coll))
+    for k in range(18):
+        pp.append(box(f"piano_black{k}", (0.025, 0.09, 0.02), (-0.55 + k * 0.065, -1.0, 0.81), "#111114", bevel=0, outline=0, coll=coll))
+    for o in pp:
+        o.parent = pr
+    pr.location = (cx - 1.0, cy + 0.6, pz)
+    pr.rotation_euler = (0, 0, math.radians(30))
+    # mic stands on booms between the rows
+    micm = toon("#1C1C1E", metallic=0.5, rough=0.35, name="ss_mic")
+    for k, a_deg in enumerate((-60, -32, -12, 14, 38, 62)):
+        a = math.radians(a_deg)
+        r = 4.15 if k % 2 else 3.35
+        z = 0.56 if k % 2 else 0.84
+        mx, my = cx + r * math.sin(a), cy - r * math.cos(a)
+        _seg(coll, f"micpole{k}", (mx, my, z), (mx, my, z + 1.55), 0.01, micm)
+        _seg(coll, f"micboom{k}", (mx, my, z + 1.5), (mx + 0.5 * math.sin(a), my - 0.5 * math.cos(a), z + 1.25), 0.008, micm)
+        sphere(f"mic{k}", 0.025, (mx + 0.52 * math.sin(a), my - 0.52 * math.cos(a), z + 1.22), (1, 1, 1.6), None, mat=micm, outline=0, coll=coll, segs=8)
+    # the conductor on a small white podium at the stage edge (stage left), back to the walk
+    a = math.radians(-46)
+    px_, py2 = cx + 5.35 * math.sin(a), cy - 5.35 * math.cos(a)
+    cylinder("podium", 0.4, 0.3, (px_, py2, 0.15), None, mat=stage, outline=0.002, coll=coll)
+    cond = person(coll, "conductor", px_, py2, yaw=math.degrees(a) + 180, seed=77, top="#141416")
+    cond.location.z = 0.3
+    # guests on white benches across the walk, left and right of a central aisle (camera side)
+    bench_m = toon("#F4F3EF", rough=0.6, name="ss_bench")
+    gk = 0
+    for ri, r in enumerate((7.6, 8.4, 9.2)):
+        for side in (1, -1):
+            for j in range(9):
+                a = math.radians(side * (24 + j * 6.5))
+                gx, gy = cx + r * math.sin(a), cy - r * math.cos(a)
+                if j % 3 == 0:
+                    bn = box(f"bench{ri}{side}{j}", (1.4, 0.4, 0.42), (gx, gy, 0.21), None, mat=bench_m, bevel=0.01, outline=0.002, coll=coll)
+                    bn.rotation_euler = (0, 0, a)
+                person(coll, f"guest{gk}", gx, gy, yaw=math.degrees(a) + 180, seated=True, seed=600 + gk)
+                gk += 1
+    # photographers at the far end of the walk (stage right)
+    for k in range(7):
+        a = math.radians(70 + k * 3)
+        person(coll, f"photog{k}", cx + 8.0 * math.sin(a), cy - 8.0 * math.cos(a) + (k % 2) * 0.3, yaw=a * 57.3 + 180, seed=900 + k, prop="camera")
+    # models on the walk round the front of the stage
+    looks = [("leather", -3.6, -0.45, 55), ("cream", 3.9, 0.3, -60), ("trench", -5.4, 1.9, 70), ("red", 5.3, 2.4, -75)]
+    for k, (lk, x, y, yaw) in enumerate(looks):
+        _ss26_model(coll, f"ssmodel{k}", x, y, yaw, 50 + k, lk)
+    _ss26_model(coll, "ssmodel_fut", -0.85, -1.0, 12, 61, "shirt")
+    if dark:
+        lights(sky="#101012", ambient=0.12, sun_color="#FFFFFF", sun_energy=0.0, sun_angle=(60, 0, 30), fill=False)
+        area_light("stage_top", (cx, cy, 8.0), energy=1600, size=8.0, color="#FFFFFF", rot=(0, 0, 0))
+    else:
+        lights(sky="#B8BABE", ambient=0.2, sun_color="#FFFFFF", sun_energy=0.2, sun_angle=(70, 0, 20), fill=False)
+        for k, (lx, ly) in enumerate(((0, 4), (-6, 0), (6, 0), (0, -4))):
+            area_light(f"hall{k}", (lx, ly, H - 1.2), energy=700, size=6.0, color="#FFFDF8", rot=(0, 0, 0))
+        area_light("front_soft", (0.3, -6.0, 2.4), energy=260, size=4.0, color="#FFFAF4", rot=(math.radians(72), 0, 0))
+    return {
+        "marks": {"host": (0.15, -1.1, 0), "walk": (-0.25, -1.25, 8), "center": (0, -1.6, 0), "runway_start": (-5.6, 0.8, 70),
+                  "runway_mid": (0, -1.6, 0), "runway_end": (5.6, 0.8, -70), "left": (-1.2, -1.4, 10), "right": (1.2, -1.4, -10),
+                  "front": (0, -2.6, 0), "back": (0, -0.6, 0), "entrance": (-6.5, 2.0, 80), "exit": (6.5, 2.0, -80)},
+        "surfaces": {"floor": (0, -1.6, 0)},
+        "seats": {}, "props": {},
+        "camera": {"wide": (0.3, -7.5, 2.4), "target": (0, 3.0, 1.2)},
+    }
+
+
 BUILD = {
     "bedroom": bedroom, "living_room": living_room, "doorstep": doorstep, "street": street,
     "warehouse": warehouse, "qc_station": lambda c, o: warehouse(c, o, qc=True), "store": store,
@@ -3353,6 +3957,7 @@ BUILD = {
     "dior_ss06": dior_ss06, "ds_backstage": ds_backstage, "ds_pub_gig": ds_pub_gig, "ds_photo_studio": ds_photo_studio, "ds_paris_night": ds_paris_night,
     "ch_ss03": ch_ss03, "ch_paint_shop": ch_paint_shop, "ch_record_store": ch_record_store, "ch_metro": ch_metro, "ch_archive_shop": ch_archive_shop,
     "bg_garden": bg_garden, "uc_embroidery": uc_embroidery, "uc_guru_runway": uc_guru_runway, "uc_tokyo_shop": uc_tokyo_shop,
+    "mm_atelier": mm_atelier, "mm_archive": mm_archive, "mm_ss26": mm_ss26,
 }
 
 

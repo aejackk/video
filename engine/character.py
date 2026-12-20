@@ -48,7 +48,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -664,7 +664,7 @@ def _legs(ch):
                         gm = toon("#4E5B69", name="ghost_pocket")
                         for k, (dx, dz, sx_, sz_) in enumerate(((0, 0.045, 1.25, 0.006), (0, -0.045, 1.25, 0.006), (-0.6, 0, 0.006, 0.09), (0.6, 0, 0.006, 0.09))):
                             ch.attach(box(f"{ch.id}_ghost{k}", (r1 * sx_ if sx_ > 0.1 else 0.006, 0.003, sz_ if sz_ > 0.01 else 0.006), (hx + dx * r1, r1 * 0.95, pz + dz), None, mat=gm, bevel=0, coll=c, outline=0), f"thigh.{side}")
-                if kind == "stacked_jeans" and not photo:
+                if kind == "stacked_jeans" and not photo and s.get("stack", True):
                     # skinny leg that bunches up in stacks over the shoe/boot, with a few rips
                     sm = glitter_mat(col) if pat == "glitter" else clawmark_mat() if pat == "clawmark" else toon(shade(col, 0.92), pattern=pat)
                     for j in range(4):
@@ -699,6 +699,11 @@ def _shoe(ch, side, hx):
         ch.attach(o, f"foot.{side}")
         return o
 
+    if kind == "future":
+        import future_shoe
+        for o in future_shoe.build(f"{ch.id}_future_{side}", hx, c, k=k, variant=s.get("shoeVariant") or "white", outer=1 if hx > 0 else -1):
+            add(o)
+        return
     add(box(f"{ch.id}_sole_{side}", (w * 1.08, L * 1.04, sole_h), (hx, y0, sole_h / 2), sole, bevel=0.018, coll=c, outline=0.005))
     if kind == "slides":
         add(box(f"{ch.id}_strap_{side}", (w * 1.02, L * 0.35, up_h), (hx, y0 - L * 0.18, sole_h + up_h / 2), main, bevel=0.012, coll=c, outline=0.004))
