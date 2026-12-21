@@ -822,6 +822,104 @@
     "scale"
    ]
   },
+  "ro_archive": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "rail",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [
+    "bench"
+   ],
+   "surfaces": [
+    "double",
+    "floor",
+    "table"
+   ]
+  },
+  "ro_la": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "machine",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [
+    "couch"
+   ],
+   "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
+  "ro_paris": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [
+    "daybed"
+   ],
+   "surfaces": [
+    "floor",
+    "jeans",
+    "table",
+    "zip"
+   ]
+  },
+  "ro_plinth": {
+   "marks": [
+    "back",
+    "center",
+    "entrance",
+    "exit",
+    "front",
+    "host",
+    "left",
+    "right",
+    "runway_end",
+    "runway_mid",
+    "runway_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "model"
+   ]
+  },
+  "ro_wash": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "press",
+    "right",
+    "washers"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "pocket",
+    "press"
+   ]
+  },
   "runway": {
    "marks": [
     "back",

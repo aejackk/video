@@ -1,0 +1,723 @@
+{
+  "topic": "Fit breakdown: Rick Owens Aircut jeans",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomColor": "#1B1D20",
+      "bottomPhoto": "ro-waxed",
+      "shoes": "boots",
+      "shoeColor": "#0E0E10",
+      "soleColor": "#1C1C1E",
+      "bootStraps": true
+    }
+  },
+  "cast": [
+    "dre"
+  ],
+  "title": "Rick Owens Aircuts",
+  "logline": "Dre breaks down Rick Owens Aircuts: the crooked zip, the patch pocket, the waxy foil, the double layer pairs and the Plinth season.",
+  "acts": {
+    "beginning": "The crooked zip.",
+    "middle": "LA to Paris, the details, the double layer and Plinth.",
+    "end": "What to check, how to wear them, the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "RICK OWENS AIRCUTS",
+  "thumbnailText": "RICK OWENS AIRCUTS",
+  "cta": "Want Rick Owens Aircuts? My Litbuy finds are in my bio.",
+  "caption": "rick owens aircuts. the zip is crooked on purpose. my litbuy finds are in my bio",
+  "hashtags": [
+    "rickowens",
+    "drkshdw",
+    "aircut",
+    "archivefashion",
+    "fashionhistory"
+  ],
+  "musicPrompt": "dark slow industrial techno, deep bass, sparse",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "Tight on the curved zip of the real waxed pair, pulling out.",
+      "transitionIn": "cut",
+      "sfx": "file:riser-soft",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Rick Owens put the zip on these jeans in the wrong place. On purpose.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ro_paris",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "insert",
+          "move": "pull_out",
+          "target": "zip",
+          "frame": 0.75
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Dre in the raw concrete Paris studio between the hung pairs.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "They're called Aircuts, and that crooked zip is the whole signature.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ro_paris",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "push_in"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Very tight on the real zip, tilting down its curve from the hip to the thigh.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "It starts at the hip and curves down the thigh, with a button at the top.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "ro_paris",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "insert",
+          "move": "tilt_down",
+          "target": "zip",
+          "frame": 0.5
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre in the 1990s LA workroom, tees drying behind him.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Rick started his label in LA in 1994, then moved to Paris in 2003.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ro_la",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "push_in"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre by the trestle cutting table.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "In 2005 came DRKSHDW, his denim and streetwear line. Most Aircuts you'll see are from there.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "ro_la",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "medium",
+          "move": "orbit_right"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Close on the front patch pocket of the waxed pair on the chain.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Look at the front. One big slanted patch pocket, on one side only.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ro_wash",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "washers",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "insert",
+          "move": "push_in",
+          "target": "pocket",
+          "frame": 0.95
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre beside the foil press, a pair on the bed.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Some pairs get a clear foil pressed on after they're sewn. That's the waxy shine.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "ro_wash",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "press",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "wide",
+          "move": "static"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The four real pairs under their spots, on the double layer.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Collectors go after the double layer pairs. A lot of those are tagged Fall 2008, the Stag season.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ro_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "left",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "insert",
+          "move": "push_in",
+          "target": "double",
+          "frame": 1.35
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The FW13 Plinth show, wide: strip light, pink wall, blue floor, models.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then there's Fall 2013. The show was called Plinth.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "ro_plinth",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "wide",
+          "move": "push_in"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "A Plinth model head to boots: long black coat, slim black trousers, strapped boots, huge hair.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Slim black pants, big coats, and heavy boots with straps.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ro_plinth",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "insert",
+          "move": "tilt_down",
+          "target": "model",
+          "frame": 1.9
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Close on Dre's Aircuts on the streaked runway floor.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Aircuts from that season still get resold with the Plinth name on them.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "ro_plinth",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "close_up",
+          "move": "pull_out",
+          "aim": 0.17,
+          "frame": 0.72
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre behind the concrete table, the double layer pair laid out under the magnifier.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Buying a pair? Run that side zip, check the button, and look for cracks in the coating.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "ro_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.5
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.5,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "high_angle",
+          "move": "static",
+          "aim": 0.42,
+          "frame": 2.1
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Head to toe fit in front of the four pairs.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Let them stack over big boots and keep the top slim.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "ro_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "shrug",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "orbit_right"
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre to camera for the ending.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want Rick Owens Aircuts? My Litbuy finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "ro_archive",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.7
+          },
+          {
+            "actor": "dre",
+            "action": "wave",
+            "t0": 0.7,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "medium",
+          "move": "push_in"
+        }
+      }
+    }
+  ]
+}

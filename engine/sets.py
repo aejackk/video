@@ -22,7 +22,8 @@ SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station
         "archive_store", "dark_runway", "scab_hall", "stuffed_runway", "ura_harajuku", "atelier",
         "dior_ss06", "ds_backstage", "ds_pub_gig", "ds_photo_studio", "ds_paris_night",
         "ch_ss03", "ch_paint_shop", "ch_record_store", "ch_metro", "ch_archive_shop", "bg_garden", "uc_embroidery", "uc_guru_runway", "uc_tokyo_shop",
-        "mm_atelier", "mm_archive", "mm_ss26"]
+        "mm_atelier", "mm_archive", "mm_ss26",
+        "ro_paris", "ro_la", "ro_wash", "ro_plinth", "ro_archive"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -3948,6 +3949,593 @@ def mm_ss26(coll, opts):
     }
 
 
+# ---------------------------------------------------------------- Rick Owens Aircuts
+def _ro_card(coll, name, pair, h, loc, rot=(0, 0, 0)):
+    """One of the user's real Aircut pairs (cut-out photo). loc is the hem centre. Returns its width."""
+    p = _cl(f"ro-{pair}")
+    if not p:
+        return 0.5
+    c, w = P._photo_card(name, p, h, coll)
+    c.location = loc
+    c.rotation_euler = rot
+    return w
+
+
+def _ro_shell(coll, pre, w, d, h, floor, wall, ceil):
+    plane("floor", w, d + 4, (0, -2, 0), mat=floor, coll=coll)
+    plane("wall_back", w, h, (0, d / 2, h / 2), (math.pi / 2, 0, 0), mat=wall, coll=coll)
+    for sx in (1, -1):
+        plane(f"wall{sx}", d + 4, h, (sx * w / 2, -2, h / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=wall, coll=coll)
+    plane("ceiling", w, d + 4, (0, -2, h), (math.pi, 0, 0), mat=ceil, coll=coll)
+
+
+def _ro_formwork(coll, w, d, h, line, step=1.4):
+    """Shuttering joints and tie holes of cast concrete on the back and side walls."""
+    n = int(w / step)
+    for k in range(n + 1):
+        x = -w / 2 + k * step
+        box(f"fj{k}", (0.012, 0.006, h), (x, d / 2 - 0.004, h / 2), line, bevel=0, outline=0, coll=coll)
+        for z in (0.5, 1.5, 2.5):
+            cylinder(f"fh{k}{z}", 0.022, 0.01, (x + step / 2, d / 2 - 0.006, z), line, rot=(math.pi / 2, 0, 0), outline=0, coll=coll, verts=10)
+    for z in (1.0, 2.0, 3.0):
+        if z < h:
+            box(f"fjh{z}", (w, 0.006, 0.012), (0, d / 2 - 0.004, z), line, bevel=0, outline=0, coll=coll)
+            for sx in (1, -1):
+                box(f"fjs{sx}{z}", (0.006, d + 4, 0.012), (sx * (w / 2 - 0.004), -2, z), line, bevel=0, outline=0, coll=coll)
+
+
+def _ro_boot(coll, name, x, y, z=0.0, yaw=0.0, col="#0C0C0D", straps=True):
+    """A heavy lug-soled boot with buckled straps, as on the FW13 runway."""
+    r = bpy.data.objects.new(name, None)
+    coll.objects.link(r)
+    lm = toon(col, pattern="leather", rough=0.4, name=f"ro_boot_{col}")
+    ps = [box(f"{name}_sole", (0.12, 0.3, 0.05), (0, 0, 0.025), "#1A1A1B", bevel=0.01, outline=0.002, coll=coll),
+          box(f"{name}_foot", (0.11, 0.27, 0.09), (0, -0.005, 0.09), None, mat=lm, bevel=0.035, outline=0.003, coll=coll),
+          cylinder(f"{name}_shaft", 0.062, 0.24, (0, 0.07, 0.23), None, mat=lm, outline=0.003, coll=coll, r2=0.068)]
+    for i in range(5):
+        ps.append(box(f"{name}_lug{i}", (0.125, 0.03, 0.02), (0, -0.12 + i * 0.06, 0.01), "#0A0A0A", bevel=0, outline=0, coll=coll))
+    if straps:
+        for i, zz in enumerate((0.17, 0.3)):
+            ps.append(torus(f"{name}_strap{i}", 0.066, 0.012, (0, 0.07, zz), None, mat=lm, outline=0.002, coll=coll, major_seg=16, minor_seg=6))
+            ps.append(box(f"{name}_buckle{i}", (0.03, 0.012, 0.028), (0.045, 0.015, zz), "#A9ACB0", bevel=0.003, outline=0, coll=coll))
+    for o in ps:
+        o.parent = r
+    r.location = (x, y, z)
+    r.rotation_euler = (0, 0, math.radians(yaw))
+    return r
+
+
+def _ro_jacket(coll, name, x, y, ztop, col, rnd, yaw=0.0):
+    """A slim leather biker on a hanger, long narrow sleeves and an off-centre zip."""
+    r = bpy.data.objects.new(name, None)
+    coll.objects.link(r)
+    lm = toon(col, pattern="leather", rough=0.42, name=f"ro_jk_{col}")
+    ps = [box(f"{name}_b", (0.36, 0.13, 0.58), (0, 0, -0.38), None, mat=lm, bevel=0.05, outline=0.003, coll=coll),
+          torus(f"{name}_hk", 0.03, 0.004, (0, 0, -0.02), "#8A8E92", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=10, minor_seg=4)]
+    for sx in (1, -1):
+        ps.append(capsule(f"{name}_s{sx}", 0.045, 0.62, (sx * 0.2, 0, -0.17), None, mat=lm, rot=(0, -sx * 0.08, 0), outline=0.002, coll=coll, r2=0.032))
+        ps.append(box(f"{name}_l{sx}", (0.1, 0.02, 0.2), (sx * 0.07, -0.07, -0.22), None, mat=lm, bevel=0.01, outline=0.002, coll=coll, rot=(0, sx * 0.5, 0)))
+    ps.append(box(f"{name}_z", (0.01, 0.008, 0.42), (0.06, -0.07, -0.44), "#B4B7BB", bevel=0, outline=0, coll=coll, rot=(0, 0.14, 0)))
+    for o in ps:
+        o.parent = r
+    r.location = (x, y, ztop)
+    r.rotation_euler = (0, 0, math.radians(yaw))
+    return r
+
+
+def ro_paris(coll, opts):
+    """Rick Owens' Paris studio, after the published photos of his house on Place du Palais Bourbon: raw
+    unpolished concrete everywhere, tall old windows with grey light, wiring plaited into a bare-bulb
+    chandelier, his own black plywood and antler furniture, a grey felt daybed; set to work with a cutting
+    table of black hides and patterns, draped dress forms, a rail of leather bikers, rows of boots, and two
+    real Aircut pairs hung on chains. rack 'jeans_hero' adds a low hard light on centre."""
+    rnd = random.Random(opts.get("seed", 2003))
+    w, d, h = 7.2, 6.6, 3.8
+    conc = toon("#8E8C88", pattern="concrete", scale=0.6, rough=0.9, contrast=0.24, name="rp_wall")
+    _ro_shell(coll, "rp", w, d, h, toon("#6E6C69", pattern="concrete", scale=0.5, rough=0.75, contrast=0.22, name="rp_floor"), conc,
+              toon("#7C7A77", pattern="concrete", scale=0.5, name="rp_ceil"))
+    _ro_formwork(coll, w, d, h, "#6A6865")
+    black = toon("#121213", rough=0.55, name="rp_black")
+    ply = toon("#1A1918", pattern="wood", scale=2.0, rough=0.6, name="rp_ply")
+    steel = toon("#8A8D92", metallic=0.9, rough=0.35, name="rp_steel")
+    # tall French windows (left) with folded shutters
+    for k, wy in enumerate((-1.0, 1.4)):
+        plane(f"win{k}", 1.2, 2.7, (-w / 2 + 0.02, wy, 1.65), (math.pi / 2, 0, math.pi / 2), mat=toon("#C6D0DA", emission=1.1, name="rp_day"), coll=coll)
+        for dy in (-0.6, 0, 0.6):
+            box(f"wm{k}{dy}", (0.06, 0.05, 2.75), (-w / 2 + 0.05, wy + dy, 1.65), "#3A3937", bevel=0.004, outline=0.001, coll=coll)
+        for dz in (-1.35, -0.45, 0.45, 1.35):
+            box(f"wb{k}{dz}", (0.05, 1.2, 0.035), (-w / 2 + 0.05, wy, 1.65 + dz), "#3A3937", bevel=0.004, outline=0.001, coll=coll)
+        for sy in (-1, 1):
+            box(f"shut{k}{sy}", (0.2, 0.05, 2.7), (-w / 2 + 0.12, wy + sy * 0.68, 1.65), "#77756F", bevel=0.005, outline=0.002, coll=coll)
+    # the two real pairs hung on chains (the waxed pair near centre, the flared pair further back)
+    def hang(nm, pair, x, y, z, hh, yaw=0.0):
+        cw = _ro_card(coll, nm, pair, hh, (x, y, z), (0, 0, yaw))
+        cylinder(f"{nm}_bar", 0.012, cw * 0.9, (x, y, z + hh + 0.02), None, mat=steel, rot=(0, math.pi / 2, yaw), outline=0, coll=coll)
+        for sx in (-0.3, 0.3):
+            for i in range(int((h - z - hh) / 0.07)):
+                torus(f"{nm}_ch{sx}{i}", 0.02, 0.005, (x + sx * cw * 0.9, y, z + hh + 0.05 + i * 0.07), None, mat=steel, rot=(math.pi / 2, 0, (i % 2) * math.pi / 2), outline=0, coll=coll, major_seg=8, minor_seg=4)
+            box(f"{nm}_clip{sx}", (0.04, 0.03, 0.07), (x + sx * cw * 0.9, y - 0.02, z + hh - 0.01), None, mat=steel, bevel=0.004, outline=0.001, coll=coll)
+        return cw
+    cw = hang("hero_waxed", "waxed", -0.85, 0.5, 0.75, 1.3)
+    hang("hero_flare", "flare", 1.0, 1.1, 0.8, 1.25)
+    # cutting table along the back: hides, patterns, tools, a zip laid out in its curve
+    ty = d / 2 - 0.6
+    box("ct_top", (3.6, 0.9, 0.07), (-0.6, ty, 0.88), None, mat=conc, bevel=0.01, outline=0.003, coll=coll)
+    for sx in (-2.1, 0.9):
+        box(f"ct_leg{sx}", (0.12, 0.85, 0.85), (sx, ty, 0.42), None, mat=conc, bevel=0.01, outline=0.002, coll=coll)
+    hd = sphere("hide", 0.5, (-1.5, ty, 0.925), (1.2, 0.75, 0.01), None, mat=toon("#141415", pattern="leather", rough=0.35, name="rp_hide"), outline=0.002, coll=coll)
+    hd.rotation_euler = (0, 0, 0.2)
+    for k in range(4):
+        box(f"patt{k}", (0.34, 0.24, 0.004), (-0.6 + k * 0.32, ty + rnd.uniform(-0.15, 0.15), 0.922 + k * 0.004), "#D8C9A4", bevel=0.03, outline=0.001, coll=coll, rot=(0, 0, rnd.uniform(-0.5, 0.5)))
+    for k in range(26):
+        a = k / 25 * 1.3
+        box(f"zipt{k}", (0.016, 0.01, 0.008), (0.45 + 0.42 * math.sin(a), ty - 0.3 + 0.42 * (1 - math.cos(a)), 0.94), None, mat=steel, bevel=0, outline=0, coll=coll, rot=(0, 0, a))
+    for k in range(5):
+        cylinder(f"roll{k}", 0.075, 0.9, (2.55 + (k % 3) * 0.17, ty + 0.3, 0.5 + (k // 3) * 0.02), None, mat=toon(["#141415", "#2A2927", "#5A5853", "#1C1B1A", "#3E3C38"][k], pattern="canvas", name=f"rp_roll{k}"), rot=(0.1, 0.05 * k, 0), outline=0.002, coll=coll)
+    for sx in (0, 0.05):
+        torus(f"shear{sx}", 0.03, 0.008, (0.1 + sx, ty - 0.32, 0.93), None, mat=black, outline=0, coll=coll, major_seg=12, minor_seg=5)
+    box("shearb", (0.02, 0.2, 0.006), (0.125, ty - 0.2, 0.93), None, mat=steel, bevel=0.002, outline=0, coll=coll)
+    # rail of leather bikers and long tees on the back wall
+    cylinder("rail", 0.016, 3.0, (-0.8, d / 2 - 0.25, 2.35), None, mat=black, rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    for k in range(7):
+        _ro_jacket(coll, f"jk{k}", -2.1 + k * 0.42, d / 2 - 0.25, 2.34, rnd.choice(["#121213", "#1D1B1A", "#4A4742", "#2A2624"]), rnd, yaw=rnd.uniform(-25, 25))
+    # draped dress forms
+    for k, (fx, fy) in enumerate(((2.6, 0.3), (2.9, 1.5))):
+        cylinder(f"fs{k}", 0.018, 0.9, (fx, fy, 0.45), None, mat=black, outline=0, coll=coll)
+        cylinder(f"fb{k}", 0.22, 0.03, (fx, fy, 0.015), None, mat=black, outline=0.002, coll=coll)
+        sphere(f"ft{k}", 0.18, (fx, fy, 1.3), (1, 0.75, 1.8), None, mat=toon("#C9BDA6", pattern="canvas", name="rp_form"), outline=0.003, coll=coll)
+        cylinder(f"fd{k}", 0.27, 0.85, (fx, fy, 1.0), None, mat=toon(["#151515", "#6B6862"][k], pattern="canvas", rough=0.9, name=f"rp_drape{k}"), outline=0.003, coll=coll, r2=0.13)
+        for j in range(6):
+            a = j * 1.05
+            _seg(coll, f"ff{k}{j}", (fx + 0.13 * math.cos(a), fy + 0.13 * math.sin(a), 1.4), (fx + 0.28 * math.cos(a + 0.3), fy + 0.28 * math.sin(a + 0.3), 0.58), 0.022, toon(["#1E1E1E", "#77746D"][k], name=f"rp_fold{k}"))
+    # his furniture: black plywood block chair with an antler, grey felt daybed, plywood stool with books
+    box("ch_seat", (0.7, 0.7, 0.4), (-2.6, -1.6, 0.2), None, mat=ply, bevel=0.01, outline=0.003, coll=coll)
+    box("ch_back", (0.7, 0.1, 0.9), (-2.6, -1.28, 0.65), None, mat=ply, bevel=0.01, outline=0.003, coll=coll)
+    bone = toon("#CFC2A8", rough=0.6, name="rp_bone")
+    for i, (p, q) in enumerate((((0, 0, 0), (0.12, 0, 0.3)), ((0.12, 0, 0.3), (0.06, 0, 0.6)), ((0.12, 0, 0.3), (0.32, 0, 0.45)), ((0.06, 0.0, 0.6), (0.2, 0, 0.8)), ((0.06, 0, 0.6), (-0.06, 0, 0.78)))):
+        _seg(coll, f"antler{i}", (-2.35 + p[0], -1.28, 1.0 + p[2]), (-2.35 + q[0], -1.28, 1.0 + q[2]), 0.018, bone)
+    box("bed_base", (0.95, 2.0, 0.22), (2.95, -1.7, 0.11), None, mat=ply, bevel=0.01, outline=0.003, coll=coll)
+    box("bed_felt", (0.9, 1.95, 0.18), (2.95, -1.7, 0.31), None, mat=toon("#77756F", pattern="fleece", rough=1.0, name="rp_felt"), bevel=0.05, outline=0.003, coll=coll)
+    cylinder("bed_bol", 0.13, 0.85, (2.95, -0.9, 0.5), None, mat=toon("#5E5C57", pattern="fleece", name="rp_felt2"), rot=(0, math.pi / 2, 0), outline=0.003, coll=coll)
+    box("stool", (0.4, 0.4, 0.42), (1.9, -0.9, 0.21), None, mat=ply, bevel=0.008, outline=0.003, coll=coll)
+    for k in range(5):
+        box(f"bk{k}", (0.28, 0.2, 0.035), (1.9, -0.9, 0.44 + k * 0.036), rnd.choice(["#141414", "#D9D5CB", "#6A6761"]), bevel=0.003, outline=0.001, coll=coll, rot=(0, 0, rnd.uniform(-0.3, 0.3)))
+    for k in range(6):
+        _ro_boot(coll, f"bt{k}", 1.55 + k * 0.17, 2.15, yaw=rnd.uniform(-6, 6), straps=k % 2 == 0)
+    # chandelier of plaited wire and bare bulbs, exposed conduit
+    wire = toon("#0E0E0F", name="rp_wire")
+    for k in range(3):
+        a = k * 2.1 + 0.4
+        tip = (0.3 + 0.45 * math.cos(a), 0.9 + 0.45 * math.sin(a), 2.75)
+        _seg(coll, f"cw{k}", (0.3, 0.9, h), (0.3, 0.9, 3.05), 0.012, wire)
+        _seg(coll, f"ca{k}", (0.3, 0.9, 3.05), tip, 0.01, wire)
+        sphere(f"cb{k}", 0.05, (tip[0], tip[1], tip[2] - 0.06), (1, 1, 1.25), None, mat=toon("#FFE2B4", emission=5.0, name="rp_bulb"), outline=0, coll=coll)
+    for z in (3.3, 3.4):
+        cylinder(f"cond{z}", 0.014, w, (0, d / 2 - 0.03, z), None, mat=steel, rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    lights(sky="#8E949C", ambient=0.2, sun_color="#E8EEF6", sun_energy=0.5, sun_angle=(55, 0, -70), fill=False)
+    area_light("window_soft", (-w / 2 + 0.35, 0.2, 1.8), energy=200, size=3.0, color="#DCE8F6", rot=(0, math.radians(-90), 0))
+    area_light("front_soft", (0.3, -4.0, 2.2), energy=230, size=3.5, color="#FFF4E8", rot=(math.radians(70), 0, 0))
+    _spot(coll, "card_a", (-0.4, -1.3, 2.9), (-0.85, 0.5, 1.5), energy=170, size_deg=42, blend=0.6)
+    _spot(coll, "card_b", (1.2, -0.9, 3.0), (1.0, 1.1, 1.5), energy=130, size_deg=42, blend=0.6)
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_low", (-0.6, -2.4, 1.4), (0.0, -0.7, 0.35), energy=190, color=(1, 0.97, 0.92), size_deg=36, blend=0.5)
+    return {"marks": {"center": (0.1, -0.7, 0), "table": (0.35, 0.9, 0), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+            "surfaces": {"zip": (-0.85 - cw * 0.14, 0.45, 1.65), "jeans": (-0.85, 0.45, 1.3), "table": (-0.6, ty, 0.92), "floor": (0.3, -0.5, 0)},
+            "seats": {"daybed": (2.7, -1.7, -90)}, "props": {}, "camera": {"wide": (0.2, -4.4, 1.7), "target": (0, 1.2, 1.3)}}
+
+
+def ro_la(coll, opts):
+    """The 1990s Los Angeles shop-front workroom off Hollywood Boulevard: painted brick, windows blacked
+    out with a slit of palm trees and sunset, worn boards, an industrial sewing machine, a cutting table on
+    trestles, a dye tub with tees dripping on a line, rolls of army-surplus cloth, a couch under blankets,
+    milk crates of records, a box fan, a radio, bare bulbs."""
+    rnd = random.Random(opts.get("seed", 1994))
+    w, d, h = 6.4, 6.0, 3.2
+    _ro_shell(coll, "rl", w, d, h, toon("#4A3A2C", pattern="concrete", scale=0.5, rough=0.7, contrast=0.15, name="rl_floor"),
+              toon("#6E655A", pattern="bricks", scale=1.0, rough=0.9, name="rl_brick"), toon("#2A2622", name="rl_ceil"))
+    _planks(coll, "rl", w, (-5.0, d / 2), "#2C2119", rnd)
+    metal = toon("#5A5C60", metallic=0.6, rough=0.4, name="rl_metal")
+    wood = toon("#7A5A3A", pattern="wood", scale=2.0, rough=0.6, name="rl_wood")
+    # blacked-out shop window with a peeled slit onto the street
+    wx = 1.55
+    box("sw_frame", (2.5, 0.1, 2.2), (wx, d / 2 - 0.04, 1.55), "#2E2A26", bevel=0.01, outline=0.003, coll=coll)
+    plane("sw_sky", 2.3, 2.0, (wx, d / 2 - 0.1, 1.55), (math.pi / 2, 0, 0), mat=toon("#F08A4A", emission=1.3, name="rl_sunset"), coll=coll)
+    for k, px in enumerate((wx - 0.32, wx + 0.05, wx + 0.36)):
+        ph = 0.95 + (k % 2) * 0.25
+        _seg(coll, f"palm{k}", (px, d / 2 - 0.115, 0.6), (px + 0.03, d / 2 - 0.115, 0.6 + ph), 0.012, toon("#2A1420", name="rl_palm"))
+        for j in range(7):
+            a = -0.5 + j * 0.7
+            _seg(coll, f"frond{k}{j}", (px + 0.03, d / 2 - 0.115, 0.6 + ph), (px + 0.03 + 0.17 * math.cos(a), d / 2 - 0.115, 0.6 + ph + 0.12 * math.sin(a)), 0.009, toon("#2A1420", name="rl_palm"))
+    for sx in (-1, 1):  # black paper taped over most of the glass
+        box(f"paper{sx}", (0.68, 0.01, 2.02), (wx + sx * 0.82, d / 2 - 0.13, 1.55), "#0D0D0E", bevel=0, outline=0.002, coll=coll, rot=(0, sx * 0.02, 0))
+        for k in range(4):
+            box(f"tape{sx}{k}", (0.12, 0.012, 0.035), (wx + sx * 0.5, d / 2 - 0.137, 0.75 + k * 0.52), "#B9AE93", bevel=0, outline=0, coll=coll, rot=(0, rnd.uniform(-0.4, 0.4), 0))
+    # cutting table on trestles with cut black pieces, chalk, pins, an ashtray and coffee
+    tx, ty = -1.35, 1.35
+    box("tt", (2.2, 0.95, 0.05), (tx, ty, 0.88), None, mat=wood, bevel=0.005, outline=0.003, coll=coll)
+    for sx in (-0.85, 0.85):
+        for sy in (-0.35, 0.35):
+            for q in (-0.14, 0.14):
+                _seg(coll, f"tr{sx}{sy}{q}", (tx + sx, ty + sy, 0.86), (tx + sx + q, ty + sy, 0), 0.02, wood)
+    for k in range(5):
+        box(f"piece{k}", (0.5, 0.2, 0.006), (tx - 0.75 + k * 0.36, ty + rnd.uniform(-0.2, 0.2), 0.91 + k * 0.005), None, mat=toon(["#161616", "#24221F", "#3B3833"][k % 3], pattern="canvas", name=f"rl_pc{k % 3}"), bevel=0.04, outline=0.002, coll=coll, rot=(0, 0, rnd.uniform(-0.8, 0.8)))
+    for k in range(3):
+        box(f"chalk{k}", (0.05, 0.03, 0.01), (tx + 0.6 + k * 0.07, ty - 0.35, 0.93), "#F1EEE4", bevel=0.004, outline=0, coll=coll, rot=(0, 0, k))
+    cylinder("cup", 0.035, 0.09, (tx + 0.95, ty - 0.25, 0.95), "#E9E3D2", outline=0.002, coll=coll)
+    sphere("pincush", 0.05, (tx + 0.8, ty + 0.2, 0.94), (1, 1, 0.7), "#8E1E22", outline=0.002, coll=coll)
+    for k in range(7):
+        _seg(coll, f"pin{k}", (tx + 0.8, ty + 0.2, 0.96), (tx + 0.8 + 0.05 * math.cos(k), ty + 0.2 + 0.05 * math.sin(k), 1.02), 0.0025, metal)
+    # industrial sewing machine by the right wall, with someone at it
+    mx, my = 2.35, 0.9
+    box("mt", (1.0, 0.55, 0.05), (mx, my, 0.78), None, mat=wood, bevel=0.005, outline=0.003, coll=coll)
+    for sx in (-0.42, 0.42):
+        box(f"ml{sx}", (0.05, 0.5, 0.76), (mx + sx, my, 0.38), None, mat=metal, bevel=0.004, outline=0.002, coll=coll)
+    grn = toon("#4A5A50", rough=0.35, name="rl_mach")
+    box("mb", (0.5, 0.18, 0.06), (mx, my, 0.83), None, mat=grn, bevel=0.015, outline=0.003, coll=coll)
+    box("mp", (0.12, 0.14, 0.26), (mx + 0.18, my, 0.97), None, mat=grn, bevel=0.03, outline=0.003, coll=coll)
+    box("ma", (0.46, 0.12, 0.1), (mx, my, 1.1), None, mat=grn, bevel=0.03, outline=0.003, coll=coll)
+    box("mh", (0.09, 0.1, 0.18), (mx - 0.18, my, 1.02), None, mat=grn, bevel=0.02, outline=0.003, coll=coll)
+    cylinder("mw", 0.07, 0.03, (mx + 0.27, my, 1.08), None, mat=metal, rot=(0, math.pi / 2, 0), outline=0.002, coll=coll)
+    box("mc", (0.4, 0.4, 0.012), (mx - 0.25, my - 0.12, 0.815), "#151516", bevel=0.01, outline=0.001, coll=coll, rot=(0, 0, 0.3))
+    person(coll, "sewer", mx, my + 0.5, seated=True, seed=9, top="#1B1B1D")
+    # dye tub and a line of dripping tees
+    cylinder("tub", 0.42, 0.55, (-2.45, -0.6, 0.28), None, mat=metal, outline=0.004, coll=coll, r2=0.46)
+    cylinder("dye", 0.42, 0.02, (-2.45, -0.6, 0.52), None, mat=toon("#0F0E12", rough=0.08, name="rl_dye"), outline=0, coll=coll)
+    _seg(coll, "paddle", (-2.5, -0.65, 0.4), (-2.15, -0.35, 1.25), 0.02, wood)
+    _seg(coll, "line", (-w / 2, 2.35, 2.35), (0.2, 2.6, 2.4), 0.006, toon("#D9D2C0", name="rl_rope"))
+    for k in range(6):
+        x = -2.8 + k * 0.52
+        c = ["#1A1A1B", "#4A4742", "#77726A", "#242322", "#5C5750", "#151515"][k]
+        fm = toon(c, pattern="canvas", rough=0.9, name=f"rl_tee{k}")
+        box(f"tee{k}", (0.36, 0.03, 0.72), (x, 2.42 + k * 0.02, 1.98), None, mat=fm, bevel=0.015, outline=0.002, coll=coll)
+        for sx in (1, -1):
+            box(f"teesl{k}{sx}", (0.1, 0.03, 0.5), (x + sx * 0.2, 2.42 + k * 0.02, 2.06), None, mat=fm, bevel=0.012, outline=0.002, coll=coll, rot=(0, -sx * 0.12, 0))
+            box(f"peg{k}{sx}", (0.015, 0.045, 0.06), (x + sx * 0.12, 2.42 + k * 0.02, 2.36), "#C9A97A", bevel=0, outline=0, coll=coll)
+    # surplus cloth rolls, couch under army blankets, crates, fan, radio, pinned sketches
+    for k in range(6):
+        cylinder(f"cr{k}", 0.09, 1.5, (-2.95 + (k % 3) * 0.19, 2.75 - (k // 3) * 0.2, 0.78), None, mat=toon(["#4B4A35", "#2A2A28", "#6B6146", "#1A1A1A", "#57533F", "#37342E"][k], pattern="canvas", name=f"rl_roll{k}"), rot=(0.08, 0.04 * (k % 3), 0), outline=0.002, coll=coll)
+    blanket = toon("#4F4D3C", pattern="fleece", rough=1.0, name="rl_blanket")
+    box("co_seat", (0.8, 1.7, 0.4), (2.75, -1.2, 0.22), None, mat=blanket, bevel=0.08, outline=0.003, coll=coll)
+    box("co_back", (0.25, 1.7, 0.45), (3.0, -1.2, 0.6), None, mat=blanket, bevel=0.09, outline=0.003, coll=coll)
+    box("co_throw", (0.82, 0.6, 0.03), (2.74, -1.5, 0.44), "#8A857A", bevel=0.01, outline=0.002, coll=coll)
+    for k, (cx, cy) in enumerate(((1.15, 2.45), (1.6, 2.45), (1.15, 2.05))):
+        box(f"crate{k}", (0.38, 0.34, 0.3), (cx, cy, 0.15), None, mat=toon(["#7A2A22", "#2A4A6A", "#4A4A48"][k], rough=0.5, name=f"rl_crate{k}"), bevel=0.01, outline=0.003, coll=coll)
+        for j in range(8):
+            box(f"lp{k}{j}", (0.02, 0.29, 0.29), (cx - 0.15 + j * 0.043, cy, 0.24), rnd.choice(["#141414", "#D9D2C0", "#8E2A22", "#3A4A5A"]), bevel=0, outline=0, coll=coll)
+    box("radio", (0.42, 0.14, 0.24), (1.37, 2.45, 0.5), "#1C1C1E", bevel=0.02, outline=0.003, coll=coll)
+    for sx in (-0.12, 0.12):
+        cylinder(f"spk{sx}", 0.065, 0.02, (1.37 + sx, 2.375, 0.49), "#4A4C50", rot=(math.pi / 2, 0, 0), outline=0.001, coll=coll)
+    _seg(coll, "aerial", (1.52, 2.45, 0.62), (1.75, 2.45, 1.0), 0.004, metal)
+    box("fan", (0.55, 0.14, 0.55), (0.45, 2.7, 0.28), "#B9B2A0", bevel=0.02, outline=0.003, coll=coll)
+    for r_ in (0.08, 0.15, 0.22):
+        torus(f"fang{r_}", r_, 0.005, (0.45, 2.62, 0.28), None, mat=metal, rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=20, minor_seg=4)
+    for k in range(7):
+        x, z = -w / 2 + 0.012, 1.5 + (k % 2) * 0.42
+        y = -1.6 + k * 0.38
+        box(f"sk{k}", (0.004, 0.24, 0.32), (x, y, z), "#E6DFCD", bevel=0, outline=0.001, coll=coll, rot=(rnd.uniform(-0.12, 0.12), 0, 0))
+        _seg(coll, f"skb{k}", (x + 0.006, y, z + 0.1), (x + 0.006, y + 0.02, z - 0.02), 0.012, toon("#1A1A1A", name="rl_ink"))
+        for q in (-0.03, 0.04):
+            _seg(coll, f"skl{k}{q}", (x + 0.006, y + 0.02, z - 0.02), (x + 0.006, y + q, z - 0.13), 0.006, toon("#1A1A1A", name="rl_ink"))
+    for k, (bx, by) in enumerate(((-1.3, 1.0), (0.4, 0.3), (2.1, 0.7))):
+        _seg(coll, f"cord{k}", (bx, by, h), (bx, by, h - 0.8), 0.005, toon("#0E0E10", name="rl_cord"))
+        sphere(f"bulb{k}", 0.05, (bx, by, h - 0.86), (1, 1, 1.25), None, mat=toon("#FFD49A", emission=6.0, name="rl_bulb"), outline=0, coll=coll).visible_shadow = False
+        lt = bpy.data.lights.new(f"bulb{k}", "POINT"); lt.energy = 42; lt.color = (1.0, 0.8, 0.56); lt.shadow_soft_size = 0.05
+        lo = bpy.data.objects.new(f"bulb{k}", lt); coll.objects.link(lo); lo.location = (bx, by, h - 0.95)
+    plane("rug", 2.6, 1.7, (0.35, -0.7, 0.012), mat=toon("#5A2A24", pattern="fleece", rough=1.0, name="rl_rug"), coll=coll)
+    plane("rug_in", 2.3, 1.4, (0.35, -0.7, 0.015), mat=toon("#7A4434", pattern="fleece", rough=1.0, name="rl_rug2"), coll=coll)
+    for k in range(26):  # offcuts and thread on the boards
+        sx_, sy_ = rnd.uniform(-2.2, 2.2), rnd.uniform(-1.9, 2.0)
+        box(f"scrap{k}", (rnd.uniform(0.06, 0.2), rnd.uniform(0.03, 0.09), 0.006), (sx_, sy_, 0.022), rnd.choice(["#141414", "#3B3833", "#77726A", "#B9AE93"]), bevel=0, outline=0.001, coll=coll, rot=(0, 0, rnd.uniform(0, 3)))
+    for k in range(8):  # cones of thread on a wall shelf over the machine
+        cylinder(f"cone{k}", 0.05, 0.14, (w / 2 - 0.12, 0.2 + k * 0.17, 1.63), rnd.choice(["#141414", "#D9D2C0", "#4A4742", "#6B6146"]), outline=0.002, coll=coll, r2=0.025)
+    box("coneshelf", (0.22, 1.5, 0.03), (w / 2 - 0.12, 0.8, 1.54), None, mat=wood, bevel=0, outline=0.002, coll=coll)
+    lights(sky="#5A4638", ambient=0.3, sun_color="#FFB27A", sun_energy=0.3, sun_angle=(60, 0, 30), fill=False)
+    area_light("front_soft", (0.3, -3.8, 2.1), energy=250, size=3.4, color="#FFE6C8", rot=(math.radians(72), 0, 0))
+    area_light("sunset", (wx, d / 2 - 0.5, 1.6), energy=60, size=1.0, color="#FF8A4A", rot=(math.radians(-90), 0, 0))
+    return {"marks": {"center": (0.25, -0.5, 0), "table": (-0.6, 0.35, 8), "machine": (1.35, 0.1, -12), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.7, 0), "entrance": (0, -3.2, 0)},
+            "surfaces": {"table": (tx, ty, 0.91), "floor": (0.3, -0.5, 0)}, "seats": {"couch": (2.6, -1.2, -90)}, "props": {},
+            "camera": {"wide": (0.2, -4.1, 1.6), "target": (0, 1.2, 1.2)}}
+
+
+def ro_wash(coll, opts):
+    """An Italian denim wash and finishing house: white tiles, a row of big steel drum washers, a heat press
+    laying clear foil on a pair of trousers with foil rolls beside it, black jeans travelling on an overhead
+    chain, trouser forms, carts of wet denim, pipes, gauges, steam, hoses and a wet concrete floor with a
+    drain; the real grey and waxed pairs hang on the chain in front; two workers."""
+    rnd = random.Random(opts.get("seed", 2016))
+    w, d, h = 7.6, 6.6, 3.8
+    _ro_shell(coll, "rw", w, d, h, toon("#7E7F7C", pattern="concrete", scale=0.5, rough=0.22, contrast=0.2, name="rw_floor"),
+              toon("#C4C8C5", pattern="tiles", scale=2.2, rough=0.3, name="rw_tile"), toon("#5A5C5C", name="rw_ceil"))
+    steel = toon("#A9ADB2", metallic=0.85, rough=0.3, name="rw_steel")
+    dark = toon("#2A2C2E", metallic=0.4, rough=0.5, name="rw_dark")
+    by = d / 2 - 0.65
+    for k in range(4):  # drum washers
+        x = -2.85 + k * 1.25
+        box(f"wm{k}", (1.12, 1.0, 1.75), (x, by, 0.95), None, mat=steel, bevel=0.03, outline=0.004, coll=coll)
+        torus(f"wmr{k}", 0.36, 0.05, (x, by - 0.52, 0.95), None, mat=dark, rot=(math.pi / 2, 0, 0), outline=0.003, coll=coll)
+        cylinder(f"wmg{k}", 0.34, 0.03, (x, by - 0.52, 0.95), None, mat=toon("#141B26", rough=0.06, name="rw_glass"), rot=(math.pi / 2, 0, 0), outline=0, coll=coll)
+        for j in range(5):
+            sphere(f"wmd{k}{j}", 0.13, (x + rnd.uniform(-0.18, 0.18), by - 0.53, 0.8 + rnd.uniform(-0.08, 0.1)), (1, 0.12, 0.6), None, mat=toon(rnd.choice(["#1B2230", "#15161A", "#2C3038"]), pattern="denim", name=f"rw_wet{j % 3}"), outline=0, coll=coll, segs=10)
+        box(f"wmh{k}", (0.05, 0.06, 0.2), (x + 0.42, by - 0.55, 0.95), None, mat=dark, bevel=0.01, outline=0.002, coll=coll)
+        box(f"wmp{k}", (0.9, 0.03, 0.2), (x, by - 0.51, 1.65), "#3A3D40", bevel=0.005, outline=0.002, coll=coll)
+        for j, c in enumerate(("#3BD17A", "#FFB02E", "#E8463A")):
+            sphere(f"wml{k}{j}", 0.02, (x - 0.3 + j * 0.09, by - 0.535, 1.65), (1, 0.5, 1), None, mat=toon(c, emission=3.0, name=f"rw_led{j}"), outline=0, coll=coll, segs=8)
+        cylinder(f"wmgauge{k}", 0.055, 0.02, (x + 0.25, by - 0.535, 1.65), "#F2F1EA", rot=(math.pi / 2, 0, 0), outline=0.002, coll=coll)
+        _seg(coll, f"wmn{k}", (x + 0.25, by - 0.55, 1.65), (x + 0.28, by - 0.55, 1.69), 0.004, toon("#C0281E", name="rw_needle"))
+        cylinder(f"wmpipe{k}", 0.05, h - 1.8, (x - 0.35, by + 0.2, (h + 1.8) / 2), None, mat=steel, outline=0.002, coll=coll)
+        for j in range(2):
+            torus(f"valve{k}{j}", 0.08, 0.012, (x - 0.35, by + 0.13, 2.2 + j * 0.5), "#B2281F", rot=(math.pi / 2, 0, 0), outline=0, coll=coll, major_seg=14, minor_seg=5)
+    for z, r in ((3.35, 0.09), (3.1, 0.05)):
+        cylinder(f"main{z}", r, w, (0, by + 0.2, z), None, mat=steel, rot=(0, math.pi / 2, 0), outline=0.002, coll=coll)
+        for k in range(7):
+            torus(f"flange{z}{k}", r + 0.015, 0.012, (-3.2 + k * 1.05, by + 0.2, z), None, mat=dark, rot=(0, math.pi / 2, 0), outline=0, coll=coll, major_seg=16, minor_seg=5)
+    # the foil heat press (right), jaws open over a pair, foil on rolls
+    px, py = 2.35, 0.75
+    box("pr_base", (1.2, 0.9, 0.75), (px, py, 0.38), None, mat=dark, bevel=0.02, outline=0.004, coll=coll)
+    box("pr_bed", (1.15, 0.85, 0.06), (px, py, 0.79), "#D9D3C4", bevel=0.01, outline=0.003, coll=coll)
+    box("pr_col", (0.16, 0.2, 1.1), (px, py + 0.45, 1.3), None, mat=steel, bevel=0.01, outline=0.003, coll=coll)
+    box("pr_head", (1.15, 0.85, 0.12), (px, py + 0.12, 1.55), None, mat=steel, bevel=0.02, outline=0.004, coll=coll, rot=(0.45, 0, 0))
+    plane("pr_glow", 1.0, 0.7, (px, py + 0.09, 1.485), (math.pi + 0.45, 0, 0), mat=toon("#FF6A2A", emission=1.6, name="rw_hot"), coll=coll)
+    _ro_card(coll, "pr_jeans", "waxed", 0.95, (px - 0.45, py, 0.85), (-math.pi / 2, 0, -math.pi / 2))
+    foil = toon("#DDE4EA", metallic=0.6, rough=0.08, name="rw_foil")
+    for k in range(3):
+        cylinder(f"foil{k}", 0.09 - k * 0.012, 1.0, (px, py - 0.55 - k * 0.0, 0.28 + k * 0.2), None, mat=foil, rot=(0, math.pi / 2, 0), outline=0.002, coll=coll)
+    box("foil_sheet", (0.9, 0.35, 0.004), (px, py - 0.3, 0.835), None, mat=_glass_mat(), bevel=0, outline=0.001, coll=coll)
+    for k, c in enumerate(("#3BD17A", "#E8463A")):
+        cylinder(f"pbtn{k}", 0.035, 0.03, (px - 0.35 + k * 0.12, py - 0.46, 0.62), None, mat=toon(c, emission=1.4, name=f"rw_btn{k}"), rot=(math.pi / 2, 0, 0), outline=0.002, coll=coll)
+    for k in range(7):  # steam
+        sphere(f"steam{k}", 0.1 + k * 0.025, (px - 0.3 + rnd.uniform(-0.1, 0.6), py + rnd.uniform(-0.2, 0.2), 1.75 + k * 0.17), (1, 1, 0.8), None, mat=_glass_mat(), outline=0, coll=coll)
+    # overhead chain carrying jeans; the real pairs near centre
+    cy = 0.7
+    box("rail", (5.0, 0.06, 0.08), (-1.2, cy, 2.75), "#D9A21E", bevel=0.005, outline=0.002, coll=coll)
+    for k in range(5):
+        _seg(coll, f"rdrop{k}", (-3.4 + k * 1.1, cy, h), (-3.4 + k * 1.1, cy, 2.78), 0.012, dark)
+    cws = {}
+    for k, (x, pair) in enumerate(((-2.9, "double"), (-2.1, "flare"), (-1.2, "grey"), (0.55, "waxed"))):
+        cws[pair] = _ro_card(coll, f"ch_{pair}", pair, 1.25, (x, cy, 1.25), (0, 0, 0))
+        for sx in (-0.2, 0.2):
+            _seg(coll, f"hk{k}{sx}", (x, cy, 2.72), (x + sx, cy, 2.48), 0.008, steel)
+    # carts, forms, buckets, hose, drain, boots, workers
+    for k, (x, y) in enumerate(((-2.7, -0.7), (3.0, -1.0))):
+        box(f"cart{k}", (0.8, 0.55, 0.5), (x, y, 0.42), None, mat=toon("#3A6A8A", rough=0.5, name="rw_cart"), bevel=0.04, outline=0.004, coll=coll)
+        for j in range(7):
+            sphere(f"cartj{k}{j}", 0.17, (x + rnd.uniform(-0.25, 0.25), y + rnd.uniform(-0.14, 0.14), 0.7 + rnd.uniform(0, 0.12)), (1.2, 0.8, 0.45), None, mat=toon(rnd.choice(["#15161A", "#1F2633", "#2E3138"]), pattern="denim", name=f"rw_heap{j % 3}"), outline=0.002, coll=coll, segs=12)
+        for sx in (-0.3, 0.3):
+            for sy in (-0.2, 0.2):
+                sphere(f"cw{k}{sx}{sy}", 0.05, (x + sx, y + sy, 0.08), (0.5, 1, 1), "#141414", outline=0, coll=coll, segs=10)
+    for k in range(3):
+        cylinder(f"drum{k}", 0.2, 0.55, (-3.35, 0.4 + k * 0.45, 0.28), None, mat=toon(["#2A4A8A", "#2A4A8A", "#8A8D90"][k], rough=0.4, name=f"rw_drum{k}"), outline=0.003, coll=coll)
+    for k in range(3):
+        torus(f"hose{k}", 0.2 - k * 0.03, 0.022, (0.9, 2.2 - 0.4, 0.03 + k * 0.035), "#C9541E", outline=0.002, coll=coll, major_seg=24, minor_seg=6)
+    box("drain", (1.8, 0.16, 0.008), (0, -0.1, 0.006), None, mat=dark, bevel=0, outline=0, coll=coll)
+    for k in range(18):
+        box(f"grate{k}", (0.02, 0.14, 0.012), (-0.85 + k * 0.1, -0.1, 0.008), None, mat=steel, bevel=0, outline=0, coll=coll)
+    for k in range(6):
+        sphere(f"puddle{k}", 0.3, (rnd.uniform(-2.2, 2.2), rnd.uniform(-1.6, 1.4), 0.002), (rnd.uniform(0.7, 1.5), 0.7, 0.008), None, mat=toon("#5E6468", rough=0.03, name="rw_puddle"), outline=0, coll=coll)
+    a = person(coll, "washer", -2.0, 1.55, yaw=165, seed=21, top="#2B4A6A")
+    b = person(coll, "presser", 3.2, 0.75, yaw=-90, seed=33, top="#2B4A6A")
+    for nm, r in (("washer", a), ("presser", b)):
+        ap = box(f"{nm}_apron", (0.24, 0.02, 0.7), (0, -0.16, 1.05), "#3A3C3E", bevel=0.01, outline=0.002, coll=coll); ap.parent = r
+    for k in range(3):  # strip lights
+        box(f"tube{k}", (1.6, 0.08, 0.05), (-2.2 + k * 2.2, 0.2, h - 0.12), None, mat=toon("#F2F8F6", emission=4.0, name="rw_tube"), bevel=0.01, outline=0, coll=coll)
+        area_light(f"tubel{k}", (-2.2 + k * 2.2, 0.0, h - 0.2), energy=75, size=1.6, color="#EAF6F2", rot=(0, 0, 0))
+    lights(sky="#B8C2C2", ambient=0.22, sun_color="#FFFFFF", sun_energy=0.15, sun_angle=(60, 0, 20), fill=False)
+    area_light("front_soft", (0.3, -4.0, 2.2), energy=230, size=3.5, color="#F6FBFF", rot=(math.radians(70), 0, 0))
+    _spot(coll, "cardspot", (0.4, -1.8, 3.2), (0.55, cy, 1.9), energy=230, size_deg=40, blend=0.6)
+    return {"marks": {"center": (-0.3, -0.6, 0), "press": (1.2, -0.25, -12), "washers": (-1.6, 0.0, 8), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+            "surfaces": {"pocket": (0.55 + cws["waxed"] * 0.2, cy - 0.05, 2.08), "press": (px, py, 0.85), "floor": (0.3, -0.5, 0)},
+            "seats": {}, "props": {}, "camera": {"wide": (0.2, -4.5, 1.7), "target": (0, 1.2, 1.3)}}
+
+
+def _plinth_model(coll, name, x, y, yaw, seed, look, hair):
+    """A look from the FW13 'Plinth' men's runway photos: long boxy coat or leather, black roll neck, black
+    gloves, slim black trousers and heavy strapped boots; some with a huge cloud of teased hair."""
+    cols = {"black": "#17181A", "leather": "#1B1C1E", "cream": "#E4DDCA", "white": "#EFEEE9", "grey": "#A79E92", "open": "#1A1B1D"}
+    root = person(coll, name, x, y, yaw=yaw, seed=seed, top="#101011")
+    hip = 0.84
+    leg = toon("#17181B", pattern="leather", rough=0.35, name="rq_trouser")
+    for o in list(root.children):
+        if "_leg" in o.name:
+            o.data.materials.clear(); o.data.materials.append(leg)
+        if "_shoe" in o.name or (hair and o.name.endswith("_hair")):
+            o.hide_render = o.hide_viewport = True
+        if "_arm" in o.name:
+            o.data.materials.clear()
+            o.data.materials.append(toon(cols[look], pattern="leather" if look == "leather" else "canvas", rough=0.35 if look == "leather" else 0.85, name=f"rq_coat_{look}"))
+    cm = toon(cols[look], pattern="leather" if look == "leather" else "canvas", rough=0.35 if look == "leather" else 0.85, name=f"rq_coat_{look}")
+    ps = [cylinder(f"{name}_coat", 0.225, 0.78, (0, 0, hip + 0.18), None, mat=cm, outline=0.005, coll=coll, r2=0.155),
+          sphere(f"{name}_shoulder", 0.18, (0, 0, hip + 0.55), (1.15, 0.8, 0.5), None, mat=cm, outline=0.004, coll=coll),
+          cylinder(f"{name}_neck", 0.085, 0.1, (0, 0, hip + 0.63), "#0D0D0E", outline=0.003, coll=coll),
+          box(f"{name}_front", (0.008, 0.012, 0.7), (0.02, -0.2, hip + 0.18), "#0B0B0C" if look not in ("cream", "white") else "#B9B2A0", bevel=0, outline=0, coll=coll, rot=(-0.09, 0, 0))]
+    if look == "open":
+        ps.append(box(f"{name}_shirt", (0.12, 0.02, 0.72), (-0.02, -0.2, hip + 0.16), "#EFEEE9", bevel=0.01, outline=0.002, coll=coll, rot=(-0.09, 0.12, 0)))
+    if look in ("leather", "white"):
+        ps.append(cylinder(f"{name}_belt", 0.2, 0.06, (0, 0, hip + 0.24), None, mat=cm, outline=0.004, coll=coll, r2=0.195))
+    for sx in (1, -1):
+        ps.append(sphere(f"{name}_glove{sx}", 0.055, (sx * 0.235, 0, hip + 0.04), (0.8, 0.8, 1.3), "#0A0A0B", outline=0.003, coll=coll))
+        for i in range(4):
+            ps.append(torus(f"{name}_ruck{sx}{i}", 0.06, 0.01, (sx * 0.085, 0, 0.34 + i * 0.05), None, mat=leg, outline=0, coll=coll, major_seg=14, minor_seg=5, rot=(0.12 * (-1) ** i, 0, 0)))
+        ps.append(_ro_boot(coll, f"{name}_boot{sx}", sx * 0.085, -0.05 + sx * 0.07, col="#0C0C0D"))
+    if hair:
+        hm = toon(hair, pattern="fleece", scale=3.0, rough=1.0, contrast=0.4, name=f"rq_hair_{hair}")
+        hr = random.Random(seed)
+        c0 = Vector((0, 0.03, hip + 0.75))
+        # soft teased mass: crown, sides and back, widening toward the shoulders
+        for i in range(46):
+            a, b = hr.uniform(-0.35, math.pi + 0.35), hr.uniform(-0.9, 1.45)
+            wide = 1.0 + max(0.0, -b) * 0.35
+            q = c0 + Vector((math.cos(a) * math.cos(b) * 0.13 * wide, abs(math.sin(a)) * math.cos(b) * 0.09, math.sin(b) * 0.13))
+            ps.append(sphere(f"{name}_mass{i}", hr.uniform(0.055, 0.08), tuple(q), (1, 1, 1), None, mat=hm, outline=0, coll=coll, segs=12))
+        for i in range(420):  # flyaway frizz, hair-thin and kinked, over the mass
+            a, b = hr.uniform(-0.4, math.pi + 0.4), hr.uniform(-1.0, 1.5)
+            u = Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b) * 0.8, math.sin(b)))
+            p0 = c0 + u * hr.uniform(0.15, 0.19)
+            p1 = p0 + u * 0.035 + Vector((hr.uniform(-0.03, 0.03), hr.uniform(-0.03, 0.03), hr.uniform(-0.03, 0.02)))
+            p2 = p1 + u * 0.02 + Vector((hr.uniform(-0.035, 0.035), hr.uniform(-0.03, 0.03), hr.uniform(-0.045, 0.01)))
+            ps.append(_seg(coll, f"{name}_fr{i}", p0, p1, 0.0035, hm))
+            ps.append(_seg(coll, f"{name}_fs{i}", p1, p2, 0.0025, hm))
+    if look == "black":  # this model gets a close-up: a simple face
+        for sx in (1, -1):
+            ps.append(sphere(f"{name}_eye{sx}", 0.013, (sx * 0.042, -0.112, hip + 0.76), (0.8, 0.5, 1.3), "#141416", outline=0, coll=coll, segs=10))
+            ps.append(box(f"{name}_brow{sx}", (0.042, 0.01, 0.009), (sx * 0.044, -0.112, hip + 0.795), "#6A4A2A", bevel=0.003, outline=0, coll=coll))
+        ps.append(sphere(f"{name}_nose", 0.013, (0, -0.128, hip + 0.728), (0.8, 0.8, 1.2), "#D9A987", outline=0, coll=coll, segs=10))
+        ps.append(box(f"{name}_mouth", (0.036, 0.01, 0.007), (0, -0.112, hip + 0.69), "#8A4A44", bevel=0.003, outline=0, coll=coll))
+    for o in ps:
+        o.parent = root
+    return root
+
+
+def ro_plinth(coll, opts):
+    """Rick Owens men's FW13 'Plinth' (Paris, January 2013), rebuilt from the firstVIEW photos: a wide pale
+    floor covered in long dark streaks, washed blue near the camera and white where the models walk; a bare
+    beige back wall glowing pink, with one long white strip light running its whole width, a tall white
+    column and a recessed grey door; the audience packed in dark raked rows hard against both sides; models
+    in long black, cream and white coats, leather, black gloves, slim black trousers, strapped boots and
+    huge teased hair. Marks host, runway_start, runway_mid, runway_end."""
+    rnd = random.Random(opts.get("seed", 2013))
+    W, D, H = 18.0, 24.0, 8.0
+    by = 8.0
+    plane("floor", W, D, (0, by - D / 2, 0), mat=toon("#B9BCC0", pattern="concrete", scale=0.5, rough=0.45, contrast=0.2, name="rq_floor"), coll=coll)
+    for k in range(230):  # scraped streaks running across the floor
+        ln = rnd.uniform(0.2, 1.5)
+        box(f"streak{k}", (ln, rnd.uniform(0.008, 0.035), 0.002), (rnd.uniform(-3.0, 3.0), rnd.uniform(-9.0, 7.6), 0.002), None,
+            mat=toon(rnd.choice(["#8E9196", "#9EA1A6", "#7A7D83", "#CDD0D3"]), rough=0.6, name=f"rq_st{k % 4}"), bevel=0, outline=0, coll=coll, rot=(0, 0, rnd.uniform(-0.06, 0.06)))
+    black = toon("#060607", rough=0.95, name="rq_black")
+    plane("back_dark", W, H, (0, by + 0.05, H / 2), (math.pi / 2, 0, 0), mat=black, coll=coll)
+    plane("back_wall", W, 3.6, (0, by, 1.8), (math.pi / 2, 0, 0), mat=toon("#B39C8C", pattern="plaster", rough=0.9, contrast=0.12, name="rq_wall"), coll=coll)
+    box("wall_ledge", (W, 0.12, 0.1), (0, by - 0.06, 0.05), "#D9D2C8", bevel=0.005, outline=0.001, coll=coll)
+    for k in range(9):
+        box(f"wall_joint{k}", (0.012, 0.006, 3.5), (-7.2 + k * 1.8, by - 0.006, 1.8), "#8E7A6D", bevel=0, outline=0, coll=coll)
+    box("wall_panel", (1.8, 0.02, 0.4), (-0.6, by - 0.012, 3.0), "#9E897B", bevel=0, outline=0.002, coll=coll)
+    box("white_column", (0.6, 0.35, 1.9), (2.1, by - 0.2, 0.95), "#E9E6E1", bevel=0.01, outline=0.003, coll=coll)
+    box("grey_door", (1.3, 0.05, 1.75), (3.15, by - 0.03, 0.875), "#77716B", bevel=0.005, outline=0.003, coll=coll)
+    box("door_bar", (0.9, 0.04, 0.04), (3.15, by - 0.07, 0.95), "#A9A49C", bevel=0.005, outline=0, coll=coll)
+    box("strip", (15.0, 0.14, 0.2), (0, by - 0.5, 3.85), None, mat=toon("#FFFFFF", emission=7.0, name="rq_strip"), bevel=0.01, outline=0, coll=coll)
+    box("strip_house", (15.2, 0.2, 0.08), (0, by - 0.45, 4.0), "#141416", bevel=0, outline=0, coll=coll)
+    for sx in (1, -1):
+        plane(f"side{sx}", D, H, (sx * W / 2, by - D / 2, H / 2), (math.pi / 2, 0, -sx * math.pi / 2), mat=black, coll=coll)
+    plane("ceiling", W, D, (0, by - D / 2, H), (math.pi, 0, 0), mat=black, coll=coll)
+    for k in range(4):  # lighting truss with lamps
+        y = -5 + k * 3.4
+        for z in (6.0, 6.35):
+            cylinder(f"truss{k}{z}", 0.03, 9.0, (0, y, z), "#2E3034", rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+        for j in range(6):
+            cylinder(f"lamp{k}{j}", 0.12, 0.26, (-3.4 + j * 1.36, y, 5.8), "#17181A", rot=(0.4, 0, 0), outline=0, coll=coll)
+            cylinder(f"lens{k}{j}", 0.1, 0.02, (-3.4 + j * 1.36, y - 0.05, 5.66), None, mat=toon("#DDEBFF", emission=3.0, name="rq_lens"), rot=(0.4, 0, 0), outline=0, coll=coll)
+    # raked dark audience both sides, phones and notebooks here and there
+    n = 0
+    for sx in (1, -1):
+        for r in range(4):
+            box(f"tier{sx}{r}", (0.75, 11.0, 0.3 * r + 0.02), (sx * (3.05 + r * 0.72), 1.2, 0.15 * r), None, mat=black, bevel=0, outline=0, coll=coll)
+            for k in range(15):
+                y = -4.1 + k * 0.72 + rnd.uniform(-0.1, 0.1)
+                p = person(coll, f"aud{n}", sx * (3.05 + r * 0.72), y, yaw=-sx * 90 + rnd.uniform(-14, 14), seated=True, seed=1300 + n,
+                           top=rnd.choice(["#141416", "#1C1D21", "#24252A", "#101012", "#2C2622", "#1A2030", "#3A2A20"]), prop="phone_up" if n % 11 == 4 else None)
+                p.location.z = 0.3 * r
+                if n % 6 == 0:
+                    hat = cylinder(f"aud{n}_cap", 0.135, 0.08, (0, 0, 1.31), rnd.choice(["#0E0E10", "#D8642A", "#3A3C42"]), outline=0.002, coll=coll); hat.parent = p
+                if r == 0 and n % 4 == 1:
+                    nb = box(f"aud{n}_notes", (0.16, 0.2, 0.015), (0, -0.28, 0.58), "#EDEAE0", bevel=0, outline=0.001, coll=coll); nb.parent = p
+                n += 1
+    looks = [(-1.1, 0.1, 4, "black", "#C98A4A"), (1.25, 1.5, -6, "cream", None), (-1.35, 3.0, 5, "open", "#D9B47A"), (0.95, 4.5, -4, "leather", None),
+             (-0.8, 6.0, 3, "white", None), (1.6, 6.6, -80, "grey", "#B9824A")]
+    for k, (x, y, yaw, lk, hr) in enumerate(looks):
+        _plinth_model(coll, f"plm{k}", x, y, yaw, 40 + k, lk, hr)
+    lights(sky="#20242E", ambient=0.12, sun_color="#FFFFFF", sun_energy=0.0, sun_angle=(60, 0, 30), fill=False)
+    area_light("strip_l", (0, by - 0.9, 3.8), energy=260, size=8.0, color="#FFF6EE", rot=(math.radians(20), 0, 0))
+    area_light("pink", (-1.0, by - 1.4, 0.8), energy=55, size=4.0, color="#FF8A78", rot=(math.radians(100), 0, 0))
+    area_light("blue_floor", (0, -3.6, 5.4), energy=620, size=5.0, color="#3E8CFF", rot=(0, 0, 0))
+    for k, y in enumerate((-1.0, 1.6, 4.2)):
+        _spot(coll, f"walk{k}", (0.8 * (-1) ** k, y - 3.2, 5.6), (0, y, 0.6), energy=640, color=(1.0, 0.98, 0.95), size_deg=46, blend=0.6)
+    area_light("front_soft", (0.4, -5.2, 2.2), energy=210, size=3.0, color="#F4F6FF", rot=(math.radians(74), 0, 0))
+    return {"marks": {"host": (0.3, -1.2, 0), "center": (0, -1.2, 0), "runway_start": (0, 6.4, 0), "runway_mid": (0.2, 1.6, 0), "runway_end": (0, -2.4, 0), "left": (-0.9, -1.2, 10),
+                      "right": (0.9, -1.2, -10), "front": (0, -2.4, 0), "back": (0, 5.0, 0), "entrance": (0, 6.4, 0), "exit": (0, 6.4, 180)},
+            "surfaces": {"model": (-1.1, 0.1, 0.85), "floor": (0, -1.2, 0)}, "seats": {}, "props": {}, "camera": {"wide": (0.3, -6.2, 1.9), "target": (0, 3.0, 1.2)}}
+
+
+def ro_archive(coll, opts):
+    """A dark Rick Owens archive: black plaster and raw concrete, the four real Aircut pairs hung along the
+    back under their own spots (waxed, double layer with its front open, faded grey, flared with the panel
+    folded down), a steel rail of leather bikers and long coats, strapped boots on concrete blocks, a
+    concrete table with a pair laid out under a magnifier lamp with loose zips and pulls, black garment
+    boxes, folded denim, antlers, a mirror, a plywood bench. rack 'jeans_hero' adds a low hard light."""
+    rnd = random.Random(opts.get("seed", 2008))
+    w, d, h = 7.4, 6.6, 3.5
+    _ro_shell(coll, "ra", w, d, h, toon("#6A6764", pattern="concrete", scale=0.5, rough=0.4, contrast=0.26, name="ra_floor"),
+              toon("#5C5A57", pattern="concrete", scale=0.6, rough=0.9, contrast=0.2, name="ra_wall"), toon("#161617", name="ra_ceil"))
+    _ro_formwork(coll, w, d, h, "#454341")
+    steel = toon("#8A8D92", metallic=0.9, rough=0.35, name="ra_steel")
+    black = toon("#111112", rough=0.5, name="ra_black")
+    conc = toon("#7C7A76", pattern="concrete", scale=1.2, rough=0.9, contrast=0.22, name="ra_block")
+    ry = d / 2 - 0.55
+    cylinder("rail", 0.018, 4.6, (0, ry, 2.42), None, mat=steel, rot=(0, math.pi / 2, 0), outline=0, coll=coll)
+    for x in (-2.25, 0, 2.25):
+        _seg(coll, f"raild{x}", (x, ry, h), (x, ry, 2.42), 0.012, steel)
+    cw = {}
+    box("tracklight", (5.4, 0.05, 0.05), (0, ry - 1.5, h - 0.04), None, mat=black, bevel=0, outline=0, coll=coll)
+    for k, pair in enumerate(("grey", "double", "waxed", "flare")):
+        x = -1.65 + k * 1.1
+        cw[pair] = _ro_card(coll, f"rail_{pair}", pair, 1.35, (x, ry - 0.03, 0.98), (0, 0, 0))
+        torus(f"rh{k}", 0.03, 0.005, (x, ry, 2.44), None, mat=steel, rot=(0, math.pi / 2, 0), outline=0, coll=coll, major_seg=12, minor_seg=4)
+        box(f"rhb{k}", (cw[pair] * 0.8, 0.02, 0.025), (x, ry, 2.36), None, mat=black, bevel=0.004, outline=0.001, coll=coll)
+        box(f"slab{k}", (0.7, 0.5, 0.14), (x, ry - 0.05, 0.07), None, mat=conc, bevel=0.01, outline=0.003, coll=coll)
+        _ro_boot(coll, f"rb{k}a", x - 0.1, ry - 0.1, 0.14, yaw=6, straps=k % 2 == 1)
+        _ro_boot(coll, f"rb{k}b", x + 0.1, ry - 0.1, 0.14, yaw=-6, straps=k % 2 == 1)
+        cylinder(f"can{k}", 0.045, 0.14, (x, ry - 1.5, h - 0.14), None, mat=black, rot=(0.6, 0, 0), outline=0, coll=coll)
+        _spot(coll, f"cs{k}", (x, ry - 1.42, h - 0.36), (x, ry, 1.55), energy=270, color=(1.0, 0.95, 0.88), size_deg=40, blend=0.5)
+    # rail of bikers and coats (left wall)
+    lx = -w / 2 + 0.4
+    cylinder("lrail", 0.016, 3.0, (lx, 0.7, 1.95), None, mat=steel, rot=(math.pi / 2, 0, 0), outline=0, coll=coll)
+    for sy in (-0.8, 2.2):
+        cylinder(f"lpost{sy}", 0.016, 1.95, (lx, sy, 0.975), None, mat=steel, outline=0, coll=coll)
+    for k in range(9):
+        _ro_jacket(coll, f"lj{k}", lx, -0.6 + k * 0.32, 1.94, rnd.choice(["#121213", "#2A2624", "#5A564F", "#1C1B1A"]), rnd, yaw=90 + rnd.uniform(-10, 10))
+        if k % 3 == 1:
+            box(f"lc{k}", (0.12, 0.38, 0.75), (lx, -0.6 + k * 0.32, 0.88), None, mat=toon("#1B1A19", pattern="canvas", name="ra_coat"), bevel=0.04, outline=0.002, coll=coll)
+    # concrete table: a pair laid out, magnifier lamp, loose zips, thread, gloves
+    tx, ty = 2.45, 0.45
+    box("tt", (2.1, 0.85, 0.1), (tx - 0.25, ty, 0.83), None, mat=conc, bevel=0.01, outline=0.004, coll=coll)
+    for sx in (-1.15, 0.6):
+        box(f"tl{sx}", (0.14, 0.75, 0.78), (tx + sx, ty, 0.39), None, mat=conc, bevel=0.01, outline=0.003, coll=coll)
+    _ro_card(coll, "table_pair", "double", 1.15, (tx - 1.2, ty, 0.915), (-math.pi / 2, 0, -math.pi / 2))
+    _seg(coll, "mg1", (tx + 0.7, ty + 0.3, 0.88), (tx + 0.55, ty + 0.2, 1.4), 0.012, black)
+    _seg(coll, "mg2", (tx + 0.55, ty + 0.2, 1.4), (tx + 0.4, ty, 1.3), 0.012, black)
+    torus("mgr", 0.1, 0.016, (tx + 0.33, ty - 0.03, 1.28), None, mat=black, outline=0.002, coll=coll)
+    cylinder("mgl", 0.095, 0.01, (tx + 0.33, ty - 0.03, 1.28), None, mat=_glass_mat(), outline=0, coll=coll)
+    for k in range(3):
+        for i in range(12):
+            a = i / 11 * 1.2
+            box(f"lz{k}{i}", (0.014, 0.008, 0.006), (tx - 0.6 + k * 0.16 + 0.2 * math.sin(a), ty - 0.36 + 0.1 * (1 - math.cos(a)), 0.886), None, mat=steel, bevel=0, outline=0, coll=coll, rot=(0, 0, a))
+    # black boxes, folded denim, antlers, mirror, bench, books
+    for i in range(4):
+        for j in range(5):
+            box(f"bx{i}{j}", (0.42, 0.5, 0.2), (w / 2 - 0.25, -2.6 + i * 0.54, 0.11 + j * 0.21), None, mat=black, bevel=0.006, outline=0.003, coll=coll)
+            box(f"bxl{i}{j}", (0.004, 0.14, 0.06), (w / 2 - 0.465, -2.6 + i * 0.54, 0.11 + j * 0.21), "#B9B5AC", bevel=0, outline=0, coll=coll)
+    for z in (1.5, 1.9):
+        box(f"sh{z}", (0.4, 2.2, 0.04), (w / 2 - 0.22, 1.9, z), None, mat=black, bevel=0.003, outline=0.002, coll=coll)
+        for k in range(5):
+            for j in range(rnd.randint(2, 4)):
+                box(f"fd{z}{k}{j}", (0.32, 0.36, 0.05), (w / 2 - 0.23, 1.05 + k * 0.42, z + 0.05 + j * 0.055), None, mat=toon(rnd.choice(["#16171A", "#2A2C30", "#4A4843", "#202633"]), pattern="denim", scale=3.0, name=f"ra_fd{(k + j) % 4}"), bevel=0.018, outline=0.002, coll=coll)
+    bone = toon("#CFC2A8", rough=0.6, name="ra_bone")
+    for sx in (1, -1):
+        pts = [(0, 0), (0.18, 0.2), (0.24, 0.48), (0.16, 0.7)]
+        for i in range(3):
+            _seg(coll, f"an{sx}{i}", (lx - 0.3 + 0.02, -1.9 + sx * pts[i][0], 1.7 + pts[i][1]), (lx - 0.28, -1.9 + sx * pts[i + 1][0], 1.7 + pts[i + 1][1]), 0.018, bone)
+            _seg(coll, f"at{sx}{i}", (lx - 0.28, -1.9 + sx * pts[i + 1][0], 1.7 + pts[i + 1][1]), (lx - 0.16, -1.9 + sx * (pts[i + 1][0] + 0.12), 1.7 + pts[i + 1][1] + 0.13), 0.012, bone)
+    box("mir", (0.7, 0.04, 1.9), (-2.95, d / 2 - 0.1, 1.0), None, mat=toon("#A9B2B8", metallic=1.0, rough=0.04, name="ra_mirror"), bevel=0, outline=0.004, coll=coll, rot=(-0.06, 0, 0))
+    box("bench", (1.5, 0.45, 0.4), (-2.2, -1.9, 0.2), None, mat=toon("#1A1918", pattern="wood", scale=2.0, rough=0.6, name="ra_ply"), bevel=0.01, outline=0.004, coll=coll)
+    for k in range(5):
+        box(f"bk{k}", (0.3, 0.22, 0.04), (-2.6, -1.9, 0.42 + k * 0.041), rnd.choice(["#0E0E0F", "#CFCBC1", "#5A5751"]), bevel=0.003, outline=0.001, coll=coll, rot=(0, 0, rnd.uniform(-0.25, 0.25)))
+    lights(sky="#7A7C82", ambient=0.42, sun_color="#FFFFFF", sun_energy=0.1, sun_angle=(60, 0, 30), fill=False)
+    area_light("front_soft", (0.3, -4.0, 2.2), energy=420, size=3.5, color="#FFF2E2", rot=(math.radians(70), 0, 0))
+    _spot(coll, "table_spot", (tx - 0.3, ty - 1.0, h - 0.2), (tx, ty, 0.9), energy=320, color=(1.0, 0.94, 0.85), size_deg=40, blend=0.5)
+    if opts.get("rack") == "jeans_hero":
+        _spot(coll, "hero_low", (-0.6, -2.2, 1.4), (0.0, -0.5, 0.35), energy=190, color=(1.0, 0.97, 0.92), size_deg=36, blend=0.5)
+    return {"marks": {"center": (0, -0.5, 0), "rail": (0.0, 1.1, 0), "table": (2.2, 1.35, 0), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.7, 0), "entrance": (0, -3.4, 0)},
+            "surfaces": {"double": (-0.55, ry - 0.08, 1.85), "table": (tx, ty, 0.89), "floor": (0.3, -0.5, 0)},
+            "seats": {"bench": (-1.9, -1.9, 0)}, "props": {}, "camera": {"wide": (0.2, -4.5, 1.7), "target": (0, 1.2, 1.3)}}
+
+
 BUILD = {
     "bedroom": bedroom, "living_room": living_room, "doorstep": doorstep, "street": street,
     "warehouse": warehouse, "qc_station": lambda c, o: warehouse(c, o, qc=True), "store": store,
@@ -3958,6 +4546,7 @@ BUILD = {
     "ch_ss03": ch_ss03, "ch_paint_shop": ch_paint_shop, "ch_record_store": ch_record_store, "ch_metro": ch_metro, "ch_archive_shop": ch_archive_shop,
     "bg_garden": bg_garden, "uc_embroidery": uc_embroidery, "uc_guru_runway": uc_guru_runway, "uc_tokyo_shop": uc_tokyo_shop,
     "mm_atelier": mm_atelier, "mm_archive": mm_archive, "mm_ss26": mm_ss26,
+    "ro_paris": ro_paris, "ro_la": ro_la, "ro_wash": ro_wash, "ro_plinth": ro_plinth, "ro_archive": ro_archive,
 }
 
 

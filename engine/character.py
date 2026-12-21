@@ -731,6 +731,11 @@ def _shoe(ch, side, hx):
         add(box(f"{ch.id}_heel_{side}", (w * 0.55, 0.02, up_h * 0.8), (hx, y0 + L * 0.48, sole_h + up_h * 0.5), acc, bevel=0.006, coll=c, outline=0))
         for i in range(3):
             add(box(f"{ch.id}_lace{i}_{side}", (w * 0.5, 0.012, 0.008), (hx, y0 - L * 0.12 + i * 0.03, sole_h + up_h + 0.002 - i * 0.004), "#FFFFFF", bevel=0.003, coll=c, outline=0))
+    if kind == "boots" and s.get("bootStraps"):  # two buckled straps round the shaft
+        for i, f in enumerate((0.5, 0.88)):
+            z = sole_h + up_h * f
+            add(box(f"{ch.id}_bstrap{i}_{side}", (w * 1.06, L * 0.96, 0.02), (hx, y0 + L * 0.03, z), main, bevel=0.008, coll=c, outline=0.004))
+            add(box(f"{ch.id}_bbuckle{i}_{side}", (0.034, 0.012, 0.03), (hx + w * 0.2, y0 - L * 0.455, z), "#A9ACB0", bevel=0.004, coll=c, outline=0.002))
     if kind == "hightops":
         add(torus(f"{ch.id}_ankle_{side}", 0.04, 0.014, (hx, y0 + L * 0.1, sole_h + up_h), acc, coll=c, outline=0))
 
