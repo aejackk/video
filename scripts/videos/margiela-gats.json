@@ -1,0 +1,765 @@
+{
+  "topic": "Fit breakdown: the Maison Margiela GAT",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "top": "leather_jacket",
+      "topColor": "#121214",
+      "bottom": "stacked_jeans",
+      "bottomColor": "#34435C",
+      "distressed": false,
+      "shoes": "gat",
+      "shoeVariant": "white",
+      "stack": false
+    }
+  },
+  "cast": [
+    "dre"
+  ],
+  "title": "Margiela GATs",
+  "logline": "Dre tells how a German army gym shoe became a Maison Margiela sneaker: surplus shops, the spring 1999 show, the graffiti pairs and the Italian-made ones.",
+  "acts": {
+    "beginning": "Army gym shoes and surplus shops.",
+    "middle": "Margiela finds them, the 1999 show, the graffiti pairs.",
+    "end": "What to check, how to wear them, the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "MARGIELA GATS",
+  "thumbnailText": "MARGIELA GATS",
+  "cta": "Want a pair of GATs? My Litbuy finds are in my bio.",
+  "caption": "margiela gats started out as german army gym shoes. my litbuy finds are in my bio",
+  "hashtags": [
+    "maisonmargiela",
+    "margielagats",
+    "germanarmytrainer",
+    "archivefashion",
+    "fashionhistory"
+  ],
+  "musicPrompt": "minimal Paris electronic, soft strings, clean beat",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "Tight on a row of GATs on the gym bench, pulling out.",
+      "transitionIn": "cut",
+      "sfx": "file:riser-soft",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "These Margiela sneakers started out as German army gym shoes.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "gt_gym",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "bench",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "insert",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "target": "shoes",
+          "frame": 0.95
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Dre in the barracks sports hall, conscripts training behind him.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "They're called GATs. German Army Trainers. Soldiers wore them for indoor training.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "gt_gym",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "bench",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Close on Dre's white GATs on the court.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "White leather, grey suede, gum sole. And to this day, nobody can prove who designed them.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "gt_gym",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "close_up",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "aim": 0.1,
+          "frame": 0.95
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Army surplus shop packed to the ceiling.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then the Berlin Wall fell, the army shrank, and surplus shops filled up with them.",
+          "emotion": "surprised"
+        }
+      ],
+      "stage": {
+        "set": "gt_shop",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "surprised"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "look_around",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre by the bin heaped with used GATs.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "In the nineties, Martin Margiela found some in Austria and bought dozens of pairs.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "gt_shop",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "bin",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The cleaning bench: washed pairs, new laces, the stamp.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "His team cleaned them, changed the laces, and stamped his numbers on the tongue.",
+          "emotion": "proud"
+        }
+      ],
+      "stage": {
+        "set": "gt_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "clean",
+            "emotion": "proud"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "insert",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "target": "press",
+          "frame": 1.3
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The spring 1999 show: green silk, red panels, the men in painted GATs.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then he used them for his spring 1999 show, inside an abandoned house in Paris.",
+          "emotion": "excited"
+        }
+      ],
+      "stage": {
+        "set": "gt_show",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "excited"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre under the bare bulbs.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The shutters were closed. The only light was bare bulbs hanging from the ceiling.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "gt_show",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "look_around",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Lights out, helpers follow a model with handheld lamps.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Then the bulbs went out, and helpers followed each model with a handheld light.",
+          "emotion": "surprised"
+        }
+      ],
+      "stage": {
+        "set": "gt_show",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "host",
+            "emotion": "surprised"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        },
+        "dressing": "lights_down"
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre by the graffiti table while the team draws.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Around 2002, his team drew all over them by hand. No two pairs were the same.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "gt_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "graffiti",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Close on the drawn pairs, pens and the card.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "They came with a card that said, feel free to add your own graffiti.",
+          "emotion": "love"
+        }
+      ],
+      "stage": {
+        "set": "gt_studio",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "graffiti",
+            "emotion": "love"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "insert",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "target": "graffiti",
+          "frame": 0.9
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "The Italian workshop.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "When old pairs got hard to find, Margiela started making its own, in Italy.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "gt_italy",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "bench",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "look_around",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "wide",
+          "move": "push_in",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "The white and black pairs on oak blocks.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Buying a pair? Zoom in on the suede toe and the gum sole. Wear shows there first.",
+          "emotion": "thinking"
+        }
+      ],
+      "stage": {
+        "set": "gt_italy",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "table",
+            "emotion": "thinking"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "insert",
+          "move": "orbit_right",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "target": "hero",
+          "frame": 1.6
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "The whole fit.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Wear them with straight jeans that just touch the laces. And be honest, clean or beat up?",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "gt_italy",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "smug"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "turn",
+            "t0": 0.6,
+            "t1": 1,
+            "target": "camera"
+          }
+        ],
+        "camera": {
+          "shot": "full",
+          "move": "pull_out",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        },
+        "dressing": "jeans_hero"
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre in front of the lit wall of GATs.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want a pair of GATs? My Litbuy finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "gt_italy",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "wall",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.6
+          },
+          {
+            "actor": "dre",
+            "action": "thumbs_up",
+            "t0": 0.6,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "shot": "medium",
+          "move": "static",
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front"
+        }
+      }
+    }
+  ]
+}

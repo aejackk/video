@@ -678,6 +678,101 @@
     "floor"
    ]
   },
+  "gt_gym": {
+   "marks": [
+    "bench",
+    "center",
+    "entrance",
+    "front",
+    "goal",
+    "left",
+    "right",
+    "ropes"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "shoes"
+   ]
+  },
+  "gt_italy": {
+   "marks": [
+    "bench",
+    "center",
+    "entrance",
+    "front",
+    "left",
+    "right",
+    "table",
+    "wall"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bench",
+    "display",
+    "floor",
+    "hero"
+   ]
+  },
+  "gt_shop": {
+   "marks": [
+    "bin",
+    "center",
+    "counter",
+    "entrance",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bin",
+    "counter",
+    "floor"
+   ]
+  },
+  "gt_show": {
+   "marks": [
+    "center",
+    "entrance",
+    "front",
+    "host",
+    "left",
+    "right",
+    "sofa"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bulb",
+    "floor",
+    "sneakers"
+   ]
+  },
+  "gt_studio": {
+   "marks": [
+    "center",
+    "clean",
+    "entrance",
+    "front",
+    "graffiti",
+    "left",
+    "right",
+    "tables"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "card",
+    "floor",
+    "graffiti",
+    "press",
+    "wash"
+   ]
+  },
   "living_room": {
    "marks": [
     "center",
@@ -1180,7 +1275,8 @@
   "boots",
   "slides",
   "shearling_boots",
-  "future"
+  "future",
+  "gat"
  ],
  "shots": [
   "establishing",

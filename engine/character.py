@@ -48,7 +48,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -699,6 +699,11 @@ def _shoe(ch, side, hx):
         ch.attach(o, f"foot.{side}")
         return o
 
+    if kind == "gat":
+        import gat_shoe
+        for o in gat_shoe.build(f"{ch.id}_{side}", hx, c, k=k, variant=s.get("shoeVariant") or "white"):
+            add(o)
+        return
     if kind == "future":
         import future_shoe
         for o in future_shoe.build(f"{ch.id}_future_{side}", hx, c, k=k, variant=s.get("shoeVariant") or "white", outer=1 if hx > 0 else -1):
