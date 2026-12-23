@@ -1,0 +1,1046 @@
+{
+ "topic": "Fit breakdown: Undercover fall 2005 'Arts and Crafts' heart jeans (Jun Takahashi)",
+ "category": "educational",
+ "duration": 60,
+ "branded": false,
+ "wardrobe": {
+  "dre": {
+   "top": "leather_jacket",
+   "topColor": "#121214",
+   "bottom": "stacked_jeans",
+   "bottomColor": "#4F6E93",
+   "bottomPhoto": "ac-heart",
+   "shoes": "boots",
+   "shoeColor": "#0E0E10",
+   "innerColor": "#141416",
+   "soleColor": "#0E0E10"
+  },
+  "model": {
+   "top": "sweater",
+   "topColor": "#D6CBBE",
+   "accentColor": "#D6CBBE",
+   "hatColor": "#C9A468",
+   "hairColor": "#7C7A78",
+   "hairStyle": "bald",
+   "accessories": [
+    "felt_cap",
+    "felt_hat",
+    "felt_fur"
+   ],
+   "bottom": "stacked_jeans",
+   "bottomColor": "#5E7C9A",
+   "bottomPrint": "ac-patched",
+   "shoes": "shearling_boots",
+   "shoeColor": "#E3C98A",
+   "stack": false,
+   "soleColor": "#C9A468"
+  },
+  "rocker": {
+   "top": "trench",
+   "topColor": "#8C8D90",
+   "innerColor": "#EDEAE2",
+   "hairColor": "#4A3428",
+   "hairStyle": "bald",
+   "accessories": [
+    "felt_cap"
+   ],
+   "bottom": "stacked_jeans",
+   "bottomColor": "#5E7C9A",
+   "bottomPrint": "ac-patched",
+   "shoes": "boots",
+   "shoeColor": "#17171A",
+   "stack": false,
+   "soleColor": "#0E0E10"
+  },
+  "shopper": {
+   "top": "flannel",
+   "topColor": "#7B2C3A",
+   "innerColor": "#E9E2CF",
+   "bottom": "baggy_jeans",
+   "bottomColor": "#3E5C82",
+   "hairStyle": "bob",
+   "hairColor": "#17110F",
+   "accessories": [],
+   "shoes": "runners"
+  }
+ },
+ "cast": [
+  "dre",
+  "model",
+  "rocker",
+  "shopper"
+ ],
+ "title": "Undercover Arts and Crafts jeans",
+ "logline": "Dre explains Undercover's fall 2005 Arts and Crafts heart jeans: the school timetable invite, the felt show in Paris, the four hearts, the lightning bolt, and what to check on a pair.",
+ "acts": {
+  "beginning": "A school art room and the idea of the collection.",
+  "middle": "The felt show in Paris, the hearts, the back pockets, the bolt.",
+  "end": "What to check, how to wear them, the bio line."
+ },
+ "hookArchetype": "FIT BREAKDOWN: history story",
+ "hookText": "UNDERCOVER HEART JEANS",
+ "thumbnailText": "UNDERCOVER HEART JEANS",
+ "cta": "Want the Arts and Crafts jeans? My Litbuy finds are in my bio.",
+ "caption": "undercover made jeans look like a kid's art project. fall 2005, arts and crafts. my litbuy finds are in my bio",
+ "hashtags": [
+  "undercover",
+  "juntakahashi",
+  "archivefashion",
+  "denim",
+  "fashionhistory"
+ ],
+ "musicPrompt": "playful lo-fi Tokyo indie, toy piano, soft drum machine, warm bass",
+ "scenes": [
+  {
+   "act": "beginning",
+   "description": "Dre walks between the pupils' tables towards us and holds up the heart jeans.",
+   "transitionIn": "cut",
+   "sfx": "file:riser-soft",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Undercover made these jeans look like a kid's art project.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "ac_school",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "excited",
+      "holding": "j"
+     }
+    ],
+    "props": [
+     {
+      "id": "j",
+      "type": "ac_jeans",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.57,
+      "t1": 1,
+      "prop": "j"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Wide on the art room; Dre walks down the aisle and points at the hearts.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Pink hearts, shredded pockets, a tiny lightning bolt. And that was the whole idea.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ac_school",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "aisle",
+      "emotion": "excited"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "front"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.57,
+      "t1": 0.8
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.8,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_right"
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "At the chalkboard for the arts and crafts class.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "It's fall 2005. Jun Takahashi names his new collection Arts and Crafts.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ac_school",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "left",
+      "emotion": "excited"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "board"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.48,
+      "t1": 0.8
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.8,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "push_in"
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Beside the timetable with the class ringed in red.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The invite was a school timetable, with arts and crafts class circled.",
+     "emotion": "surprised"
+    }
+   ],
+   "stage": {
+    "set": "ac_school",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "timetable",
+      "emotion": "surprised"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "look_around",
+      "t0": 0,
+      "t1": 0.2
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.2,
+      "t1": 0.6
+     },
+     {
+      "actor": "dre",
+      "action": "lean_in",
+      "t0": 0.6,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "left",
+     "shot": "full",
+     "move": "dolly_right",
+     "frame": 2.8
+    },
+    "dressing": "jeans_hero"
+   }
+  },
+  {
+   "act": "middle",
+   "description": "A model walks out of the dark past Dre.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The soundtrack in Paris? Kids playing in a schoolyard.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "ac_show",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "host",
+      "emotion": "smug"
+     },
+     {
+      "id": "model",
+      "mark": "walk_start",
+      "emotion": "determined"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "walk_end"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.1,
+      "t1": 0.45
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.45,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre",
+      "model"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "static",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "A model with sculpted felt hair stands beside Dre, who looks it up and down.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The models looked like paper dolls. Even their hair was made of felt.",
+     "emotion": "surprised"
+    }
+   ],
+   "stage": {
+    "set": "ac_show",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "back",
+      "emotion": "surprised"
+     },
+     {
+      "id": "rocker",
+      "mark": "walk_end",
+      "emotion": "determined"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "host"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.5,
+      "t1": 0.8,
+      "target": "rocker"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.8,
+      "t1": 1
+     },
+     {
+      "actor": "rocker",
+      "action": "turn",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre",
+      "rocker"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "dolly_left",
+     "frame": 2.7
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "A model in the giant cut-felt coat turns next to Dre.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "And those giant fur coats? Not fur. That's cut-up felt.",
+     "emotion": "shocked"
+    }
+   ],
+   "stage": {
+    "set": "ac_show",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "host",
+      "emotion": "shocked"
+     },
+     {
+      "id": "model",
+      "mark": "walk_end",
+      "emotion": "determined"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "shocked",
+      "t0": 0,
+      "t1": 0.35
+     },
+     {
+      "actor": "dre",
+      "action": "lean_in",
+      "t0": 0.35,
+      "t1": 0.6
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.6,
+      "t1": 1
+     },
+     {
+      "actor": "model",
+      "action": "turn",
+      "t0": 0.1,
+      "t1": 0.9
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre",
+      "model"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "dolly_right",
+     "frame": 2.7
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Two models in ripped, patched jeans walk past; low camera.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The runway jeans were ripped and patched all over. But the hearts are the ones people remember.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ac_show",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "host",
+      "emotion": "excited"
+     },
+     {
+      "id": "model",
+      "mark": "walk_start",
+      "emotion": "determined"
+     },
+     {
+      "id": "rocker",
+      "mark": "door",
+      "emotion": "determined"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.75,
+      "target": "walk_end"
+     },
+     {
+      "actor": "rocker",
+      "action": "walk_to",
+      "t0": 0.1,
+      "t1": 1,
+      "target": "lane2"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.45
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.45,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre",
+      "model"
+     ],
+     "angle": "front",
+     "shot": "low_angle",
+     "move": "static",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks out from the cutting table and holds up the pair.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Look close. Three hearts down one leg, each with a curly little tail.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "ac_workroom",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "smug",
+      "holding": "j"
+     }
+    ],
+    "props": [
+     {
+      "id": "j",
+      "type": "ac_jeans",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.42,
+      "t1": 1,
+      "prop": "j"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "The one close-up: the torn heart on the pair he is holding.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "And this one's torn apart. A broken heart.",
+     "emotion": "sad"
+    }
+   ],
+   "stage": {
+    "set": "ac_workroom",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "sad",
+      "holding": "j"
+     }
+    ],
+    "props": [
+     {
+      "id": "j",
+      "type": "ac_jeans",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0,
+      "t1": 1,
+      "prop": "j"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "insert",
+     "target": "j",
+     "move": "push_in",
+     "frame": 0.42
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "He flips the jeans to the shredded pockets and the fourth heart.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Now flip them. Both back pockets are shredded, and there's a fourth heart hiding under one.",
+     "emotion": "surprised"
+    }
+   ],
+   "stage": {
+    "set": "ac_workroom",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "machine",
+      "emotion": "surprised",
+      "holding": "j"
+     }
+    ],
+    "props": [
+     {
+      "id": "j",
+      "type": "ac_jeans_back",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.3,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.32,
+      "t1": 1,
+      "prop": "j"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "push_in"
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "New York hotel room at night; a friend dances by the record player, Dre walks from the typewriter desk with the pair, the bolt on its knee.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The bolt on the knee is for Patti Smith. She had a little lightning bolt tattooed on hers.",
+     "emotion": "proud"
+    }
+   ],
+   "stage": {
+    "set": "ac_newyork",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "desk",
+      "emotion": "proud",
+      "holding": "j"
+     },
+     {
+      "id": "shopper",
+      "mark": "strum",
+      "emotion": "happy"
+     }
+    ],
+    "props": [
+     {
+      "id": "j",
+      "type": "ac_jeans",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.47,
+      "t1": 1,
+      "prop": "j"
+     },
+     {
+      "actor": "shopper",
+      "action": "dance",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "dolly_right",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks through the shop with a pair, a shopper browsing the rail.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Buying a pair? Count four hearts, and make sure none of them are peeling.",
+     "emotion": "determined"
+    }
+   ],
+   "stage": {
+    "set": "ac_shop",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "determined",
+      "holding": "j"
+     },
+     {
+      "id": "shopper",
+      "mark": "browse",
+      "emotion": "happy"
+     }
+    ],
+    "props": [
+     {
+      "id": "j",
+      "type": "ac_jeans",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.47,
+      "t1": 1,
+      "prop": "j"
+     },
+     {
+      "actor": "shopper",
+      "action": "look_around",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Turns to show the fit, then asks the question.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Keep the rest plain. Black tee, black boots. So, hearts or bug jeans? Comment it.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ac_shop",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "excited"
+     },
+     {
+      "id": "shopper",
+      "mark": "browse",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "turn",
+      "t0": 0,
+      "t1": 0.4
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.4,
+      "t1": 0.7
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.7,
+      "t1": 1
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "rail"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_right"
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "In front of the wall of heart jeans, holding a pair.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "logo-reveal",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Want the Arts and Crafts jeans? My Litbuy finds are in my bio.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "ac_shop",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "wall",
+      "emotion": "happy",
+      "holding": "j"
+     }
+    ],
+    "props": [
+     {
+      "id": "j",
+      "type": "ac_jeans",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "front"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "j"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  }
+ ]
+}

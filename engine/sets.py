@@ -24,7 +24,8 @@ SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station
         "ch_ss03", "ch_paint_shop", "ch_record_store", "ch_metro", "ch_archive_shop", "bg_garden", "uc_embroidery", "uc_guru_runway", "uc_tokyo_shop",
         "mm_atelier", "mm_archive", "mm_ss26",
         "ro_paris", "ro_la", "ro_wash", "ro_plinth", "ro_archive",
-        "gt_gym", "gt_shop", "gt_studio", "gt_show", "gt_italy"]
+        "gt_gym", "gt_shop", "gt_studio", "gt_show", "gt_italy",
+        "ac_school", "ac_show", "ac_workroom", "ac_newyork", "ac_shop"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -4538,10 +4539,10 @@ def ro_archive(coll, opts):
 
 
 def _gat_set(name):
-    """The GAT video's sets live in gat_sets.py (loaded on first use, because it borrows helpers from here)."""
+    """The GAT and Arts and Crafts videos' sets live in gat_sets.py and ac_sets.py (loaded on first use, because it borrows helpers from here)."""
     def fn(coll, opts):
-        import gat_sets
-        return getattr(gat_sets, name)(coll, opts)
+        import importlib
+        return getattr(importlib.import_module("ac_sets" if name.startswith("ac_") else "gat_sets"), name)(coll, opts)
     return fn
 
 
@@ -4556,7 +4557,7 @@ BUILD = {
     "bg_garden": bg_garden, "uc_embroidery": uc_embroidery, "uc_guru_runway": uc_guru_runway, "uc_tokyo_shop": uc_tokyo_shop,
     "mm_atelier": mm_atelier, "mm_archive": mm_archive, "mm_ss26": mm_ss26,
     "ro_paris": ro_paris, "ro_la": ro_la, "ro_wash": ro_wash, "ro_plinth": ro_plinth, "ro_archive": ro_archive,
-    **{n: _gat_set(n) for n in ("gt_gym", "gt_shop", "gt_studio", "gt_show", "gt_italy")},
+    **{n: _gat_set(n) for n in ("gt_gym", "gt_shop", "gt_studio", "gt_show", "gt_italy", "ac_school", "ac_show", "ac_workroom", "ac_newyork", "ac_shop")},
 }
 
 

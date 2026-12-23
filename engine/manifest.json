@@ -27,7 +27,10 @@
   "belt",
   "studded_belt",
   "wallet_chain",
-  "socks"
+  "socks",
+  "felt_cap",
+  "felt_hat",
+  "felt_fur"
  ],
  "actions": [
   "idle",
@@ -164,7 +167,9 @@
   "bucket_hat",
   "cap",
   "cap_back",
-  "durag"
+  "durag",
+  "felt_cap",
+  "felt_hat"
  ],
  "layers": [
   "",
@@ -207,6 +212,8 @@
   "clawmark"
  ],
  "props": [
+  "ac_jeans",
+  "ac_jeans_back",
   "bed",
   "bench",
   "bomber_coat",
@@ -224,6 +231,7 @@
   "counter",
   "desk",
   "door",
+  "felt_heart",
   "floor_lamp",
   "gat_black",
   "gat_graffiti",
@@ -290,6 +298,107 @@
   "yarn_spool"
  ],
  "sets": {
+  "ac_newyork": {
+   "marks": [
+    "center",
+    "desk",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "strum",
+    "window"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "desk",
+    "floor"
+   ]
+  },
+  "ac_school": {
+   "marks": [
+    "aisle",
+    "board",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "timetable"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "hearts",
+    "timetable"
+   ]
+  },
+  "ac_shop": {
+   "marks": [
+    "browse",
+    "browse2",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "rail",
+    "right",
+    "wall"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "counter",
+    "floor",
+    "table"
+   ]
+  },
+  "ac_show": {
+   "marks": [
+    "among",
+    "back",
+    "center",
+    "door",
+    "entrance",
+    "front",
+    "host",
+    "lane2",
+    "left",
+    "right",
+    "walk_end",
+    "walk_start"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "ac_workroom": {
+   "marks": [
+    "board",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "machine",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "hearts",
+    "table"
+   ]
+  },
   "archive_store": {
    "marks": [
     "center",

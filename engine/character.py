@@ -82,9 +82,10 @@ PATTERNS = ["camo", "plaid", "stripes", "denim", "leather", "knit", "fleece", "c
 BOLD = {"camo": 0.5, "plaid": 0.45, "stripes": 0.55}
 ACCESSORIES = ["chain", "chain_silver", "chains", "pendant", "sunglasses", "glasses", "goggles", "beanie", "bucket_hat", "cap",
                "cap_back", "durag", "headband", "headphones", "earrings", "stud", "bandana", "scarf", "watch", "rings", "bracelet",
-               "crossbody", "backpack", "tote", "belt", "studded_belt", "wallet_chain", "socks"]
+               "crossbody", "backpack", "tote", "belt", "studded_belt", "wallet_chain", "socks",
+               "felt_cap", "felt_hat", "felt_fur"]
 OPEN_FRONT = {"puffer", "varsity", "denim_jacket", "leather_jacket", "tracksuit", "overshirt", "trench", "flannel"}
-HATS = {"beanie", "cap", "cap_back", "bucket_hat", "durag"}
+HATS = {"beanie", "cap", "cap_back", "bucket_hat", "durag", "felt_cap", "felt_hat"}
 
 BODY = {
     #            height, width, head, leg
@@ -1076,6 +1077,38 @@ def _accessories(ch):
         f = torus(f"{ch.id}_beaniefold", Rx * 1.04, 0.045, (0, R * 0.04, hz + R * 0.3), mat=m, coll=c, outline=0.006)
         f.rotation_euler = (-0.2, 0, 0)
         ch.attach(f, "head")
+    if "felt_cap" in acc or "felt_hat" in acc:  # Undercover fall 2005: hair cut out of felt, hugging the head like a doll's wig
+        m = toon(s["hairColor"], pattern="fleece", rough=0.95, contrast=0.2, name=f"felthair_{s['hairColor']}")
+        cap = sphere(f"{ch.id}_felthair", 1.0, (0, R * 0.04, hz + R * 0.08), (Rx * 1.07, Ry * 1.08, Rz * 1.08), None, mat=m, coll=c, cut_below=0.18, segs=32, outline=0.008)
+        cap.rotation_euler = (-0.28, 0, 0)
+        ch.attach(cap, "head")
+        for k in range(7):  # swept felt locks laid over the brow
+            a = -0.75 + k * 0.25
+            q = ch.head_point((math.sin(a), -math.cos(a), 0.52 - 0.1 * abs(k - 2)), 0.012)
+            ch.attach(box(f"{ch.id}_lock{k}", (R * 0.36, 0.02, R * 0.17), q, None, mat=m, bevel=0.012, coll=c, outline=0.003, rot=(0, 0.45, a)), "head")
+    if "felt_hat" in acc:  # the tall crumpled felt fedora
+        m = toon(hatc, pattern="fleece", rough=0.95, contrast=0.2, name=f"felthat_{hatc}")
+        ch.attach(cylinder(f"{ch.id}_fhat", Rx * 1.02, R * 0.95, (0, R * 0.05, hz + R * 1.08), None, mat=m, coll=c, r2=Rx * 0.8, verts=36, outline=0.008, bevel=0.03), "head")
+        dent = sphere(f"{ch.id}_fhatd", 1.0, (0, R * 0.05, hz + R * 1.55), (Rx * 0.74, Ry * 0.5, R * 0.16), None, mat=m, coll=c, outline=0)
+        ch.attach(dent, "head")
+        br = cylinder(f"{ch.id}_fbrim", Rx * 1.5, 0.025, (0, 0, hz + R * 0.62), None, mat=m, coll=c, verts=40, outline=0.005)
+        br.rotation_euler = (0.1, 0.05, 0)
+        ch.attach(br, "head")
+        ch.attach(torus(f"{ch.id}_fband", Rx * 1.02, 0.018, (0, R * 0.05, hz + R * 0.72), mat=toon(shade(hatc, 0.6)), coll=c, outline=0), "head")
+    if "felt_fur" in acc:  # the "fur" that is really rows of cut felt strips
+        fm = [toon(shade(s["accentColor"], k), pattern="fleece", rough=0.95, name=f"feltfur_{s['accentColor']}_{k}") for k in (1.0, 0.84, 1.12)]
+        import random as _r
+        q = _r.Random(11)
+        nz = 9
+        for i in range(nz):
+            z = P["bodyTop"] - 0.01 - i * (P["bodyH"] * 0.98 / nz)
+            n = 26
+            for k in range(n):
+                a = 2 * math.pi * (k + 0.5 * (i % 2)) / n
+                rr = P["bodyR"] * (0.62 if i == 0 else 0.9 if i == 1 else 1.03)
+                o = box(f"{ch.id}_ff{i}_{k}", (0.032, 0.012, 0.085), (rr * math.sin(a), -rr * 0.92 * math.cos(a), z - 0.03), None, mat=fm[q.randrange(3)], bevel=0.005, coll=c, outline=0)
+                o.rotation_euler = (q.uniform(-0.75, -0.25), q.uniform(-0.3, 0.3), a)
+                ch.attach(o, "chest" if i < 5 else "spine")
     if "bucket_hat" in acc:
         m = toon(hatc, pattern="canvas")
         ch.attach(sphere(f"{ch.id}_bucket", 1.0, (0, 0, hz + R * 0.2), (Rx * 1.08, Ry * 1.1, Rz * 1.0), None, mat=m, coll=c, cut_below=0.15, segs=32, outline=0.01), "head")

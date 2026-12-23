@@ -53,7 +53,7 @@ def configure(job):
 HAND_PROPS = {"phone": "R", "sneaker": "R", "hoodie_folded": "R", "shopping_bag": "R", "mug": "R", "glass": "R", "shoebox": "R",
               "package": "R", "package_small": "R", "jacket_hanger": "R", "jeans_hanging": "R", "jeans_folded": "R",
               "chelsea_boots": "R", "leather_jacket": "R", "puffer_jacket": "R", "bomber_coat": "R", "camo_sweater": "R",
-              "gat_white": "R", "gat_black": "R", "gat_vintage": "R", "gat_graffiti": "R",
+              "gat_white": "R", "gat_black": "R", "gat_vintage": "R", "gat_graffiti": "R", "ac_jeans": "R", "ac_jeans_back": "R", "felt_heart": "R",
               "bondage_pants": "R", "hightops": "R", "vc_crewneck": "R", "vc_hoodie": "R", "vc_raglan_tee": "R",
               "n9_hoodie": "R", "n9_hoodie_tan": "R", "n9_longsleeve": "R", "n9_longsleeve_green": "R", "n9_shorts": "R", "n9_cargo": "R", "n9_slipons": "R",
               **{f"uc68_{c}": "R" for c in ("red", "blue", "navy", "yellow", "black", "orange", "silver")}}
@@ -66,7 +66,7 @@ def phone_in_hand():
 
 HOOK_Z = {"jeans_hanging": 1.135, "leather_jacket": 0.735, "jacket_hanger": 0.62, "puffer_jacket": 0.86, "bomber_coat": 1.02,
           "camo_sweater": 0.7, "bondage_pants": 1.135, "vc_crewneck": 0.74, "vc_hoodie": 0.76, "vc_raglan_tee": 0.7,
-          "n9_hoodie": 0.76, "n9_hoodie_tan": 0.76, "n9_longsleeve": 0.72, "n9_longsleeve_green": 0.72, "n9_shorts": 1.135, "n9_cargo": 1.135,
+          "n9_hoodie": 0.76, "n9_hoodie_tan": 0.76, "n9_longsleeve": 0.72, "n9_longsleeve_green": 0.72, "n9_shorts": 1.135, "n9_cargo": 1.135, "ac_jeans": 1.135, "ac_jeans_back": 1.135,
           **{f"uc68_{c}": 1.135 for c in ("red", "blue", "navy", "yellow", "black", "orange", "silver")}}
 
 
@@ -79,6 +79,8 @@ def item_in_hand(kind):
     if kind.startswith("gat_"):
         # resting on the raised hand, outer side to the camera
         return Matrix.Translation((0.03, 0.03, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi / 2, 4, "Z") @ Matrix.Translation((0, 0, -0.09))
+    if kind == "felt_heart":
+        return Matrix.Translation((0.0, 0.05, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Translation((0, 0, 0.06)) @ Matrix.Rotation(math.pi, 4, "Y")
     if kind in ("sneaker", "mug", "glass"):
         return Matrix.Translation((0.0, 0.06, -0.03)) @ Matrix.Rotation(math.pi / 2, 4, "X")
     return Matrix.Translation((0.0, 0.08, 0.0)) @ Matrix.Rotation(math.pi / 2, 4, "X")
@@ -234,6 +236,10 @@ def build_scene(job, fps, for_storyboard=False):
             actors[sp].lines.append(ln)
     progress("animate", 0, len(actors))
     step = int(job.get("anim_step", 1))
+    kinds = {q.get("id"): q.get("type") for q in job.get("props") or []}
+    for spec in job.get("actors") or []:
+        if spec["id"] in actors and kinds.get(spec.get("holding")) in ("ac_jeans", "ac_jeans_back"):
+            actors[spec["id"]].hangs = True
     animate.bake(list(actors.values()), fps, duration, step=step)
     progress("animate", len(actors), len(actors))
 
@@ -299,6 +305,9 @@ def build_scene(job, fps, for_storyboard=False):
             events.setdefault(hold, []).insert(0, (0.0, a.rig, HAND_PROPS.get(kind, "R"), item_in_hand(kind)))
     for pid, evs in events.items():
         evs.sort(key=lambda e: e[0])
+        if scene_props[pid].get("kind") in ("ac_jeans", "ac_jeans_back"):
+            _hang(scene_props[pid], evs[0][1], int(round(duration * fps)))
+            continue
         _attach(scene_props[pid], evs, fps)
 
     # ---------------------------------------------------------------- camera
@@ -309,7 +318,7 @@ def build_scene(job, fps, for_storyboard=False):
             continue
         p = o.matrix_world.translation.copy()
         h = o.get("height", 0.2) if hasattr(o, "get") else 0.2
-        focus[name] = p + Vector((0, 0, float(h) * 0.6 if isinstance(h, (int, float)) else 0.1))
+        focus[name] = p + Vector((float(o.get("focus_x", 0.0)) if hasattr(o, "get") else 0.0, 0, float(h) * 0.6 if isinstance(h, (int, float)) else 0.1))
     for name, (x, y, z) in surfaces.items():
         focus.setdefault(name, Vector((x, y, z + 0.1)))
     cam_spec = dict(job.get("camera") or {})
@@ -321,6 +330,32 @@ def build_scene(job, fps, for_storyboard=False):
     scn.frame_set(0)
     progress("built", 1, 1, seconds=round(time.time() - t_start, 2))
     return actors, info, n
+
+
+def _hang(obj, rig, n, k=0.76):
+    """A garment held up by its hanger: it follows the right hand but always hangs straight down, out in
+    front of the body and to the side, so the whole piece shows while the actor walks or stands."""
+    prefs = bpy.context.preferences.edit
+    old = prefs.keyframe_new_interpolation_type
+    prefs.keyframe_new_interpolation_type = "LINEAR"
+    obj.scale = (k, k, k)
+    hook = float(obj.get("hook_z", 1.135)) * k
+    pts = []
+    for f in range(0, n + 1):
+        bpy.context.scene.frame_set(f)
+        hw = rig.matrix_world @ rig.pose.bones["hand.R"].matrix
+        fw = rig.matrix_world.to_3x3() @ Vector((0, -1, 0))
+        pts.append((hw.translation.copy(), math.atan2(fw.x, -fw.y)))
+    for f, (h, yaw) in enumerate(pts):
+        prev = pts[max(0, f - 4)][0]
+        sway = max(-0.12, min(0.12, (h.x - prev.x) * 0.9))
+        out = Vector((-0.03 * math.cos(yaw) + 0.1 * math.sin(yaw), -0.03 * math.sin(yaw) - 0.1 * math.cos(yaw), 0))
+        obj.location = h + out + Vector((sway * hook, 0, 0.02 - hook))
+        obj.rotation_euler = (0, sway, yaw)
+        obj.keyframe_insert("location", frame=f)
+        obj.keyframe_insert("rotation_euler", frame=f)
+    obj["height"], obj["focus_x"] = 1.12 * k, 0.165 * k  # a close-up aimed at the piece lands on the torn heart
+    prefs.keyframe_new_interpolation_type = old
 
 
 def _attach(obj, evs, fps):

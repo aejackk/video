@@ -1391,6 +1391,53 @@ def bench(name="bench", coll=None):
     return r
 
 
+def ac_jeans(name="ac_jeans", back=False, coll=None, label_dark=None):
+    """The Undercover "Arts and Crafts" heart jeans on a clip hanger: the photographed front on one side,
+    the shredded pockets and fourth heart on the other. back=True turns the back to the camera."""
+    r = _root(name, coll)
+    parts = _clip_hanger(name, 1.08, 0.4, coll)
+    clip = toon("#2A2A33", metallic=0.5, rough=0.35, name="hanger_clip")
+    for sx in (1, -1):
+        parts.append(box(f"{name}_clip{sx}", (0.034, 0.05, 0.05), (sx * 0.14, 0, 1.045), None, mat=clip, bevel=0.004, outline=0, coll=coll))
+    for k, img in enumerate(("ac-heart-back", "ac-heart") if back else ("ac-heart", "ac-heart-back")):
+        path = _logo_img(img)
+        if path:
+            card, _ = _photo_card(f"{name}_card{k}", path, 1.04, coll)
+            card.location = (0, 0.02 if k else -0.02, 0)
+            card.rotation_euler = (0, 0, math.pi if k else 0)
+            parts.append(card)
+    _own(r, *parts)
+    r["height"] = 1.17
+    r["hook_z"] = 1.135
+    return r
+
+
+def felt_heart(name="felt_heart", coll=None, color="#F0659C", s=1.0):
+    """One of the hearts cut out of felt: a lopsided heart whose point curls into a little tail."""
+    import bmesh
+    from common import mesh_from_bm
+    r = _root(name, coll)
+    m = toon(color, pattern="fleece", rough=0.95, contrast=0.12, name=f"ac_felt{color}")
+    bm = bmesh.new()
+    full = [((16 * math.sin(a) ** 3) / 16, (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) / 16) for a in [k * 2 * math.pi / 40 for k in range(40)]]
+    f = bm.faces.new([bm.verts.new((x * 0.09 * s, 0, y * 0.09 * s)) for x, y in full])
+    ex = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, 0.012 * s, 0), verts=[g for g in ex["geom"] if isinstance(g, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = mesh_from_bm(bm, name + "_h")
+    from common import link
+    link(o, coll)
+    o.data.materials.append(m)
+    parts = [o]
+    for k in range(14):  # the curl
+        a = math.pi * 0.5 + k / 13 * 1.55 * math.pi
+        rr = 0.036 * s * (1 - 0.035 * k)
+        parts.append(sphere(f"{name}_t{k}", (0.017 - 0.0006 * k) * s, (-0.012 * s + rr * math.cos(a) - 0.0 * s, 0.006 * s, -0.125 * s + rr * math.sin(a)), (1, 0.4, 1), None, mat=m, outline=0, coll=coll, segs=8))
+    _own(r, *parts)
+    r["height"] = 0.2 * s
+    return r
+
+
 def gat(name="gat", variant="white", coll=None):
     """One German Army Trainer, a bit larger than life so it reads when held up to the camera."""
     import gat_shoe
@@ -1429,6 +1476,9 @@ BUILDERS = {
     "uc68_flat_red": lambda n, o, c: uc68_flat(n, "red", coll=c),
     "uc68_lineup": lambda n, o, c: uc68_lineup(n, coll=c),
     **{f"gat_{v}": (lambda v: lambda n, o, c: gat(n, v, coll=c))(v) for v in ("white", "black", "vintage", "graffiti")},
+    "ac_jeans": lambda n, o, c: ac_jeans(n, False, coll=c),
+    "ac_jeans_back": lambda n, o, c: ac_jeans(n, True, coll=c),
+    "felt_heart": lambda n, o, c: felt_heart(n, coll=c, s=1.5),
     "yarn_spool": lambda n, o, c: yarn_spool(n, coll=c),
     "n9_cargo": lambda n, o, c: n9_cargo(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "n9_slipons": lambda n, o, c: n9_slipons(n, coll=c),

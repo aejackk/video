@@ -290,10 +290,13 @@ def action_pose(a, b, t, ctx):
     if act in ("walk_to", "run_to"):
         kind, el, d, dist = a.moving_at(t)
         if kind:
-            return locomotion_pose(a, t, kind, el, d, dist)
+            p = locomotion_pose(a, t, kind, el, d, dist)
+        if getattr(a, "hangs", False):  # a garment on a hanger is carried up in front, not dragged
+            arm(p, "R", swing=1.3, out=0.1, elbow=1.1)
         return p
     if act == "idle" or act == "turn":
-        pass
+        if getattr(a, "hangs", False):
+            arm(p, "R", swing=1.3, out=0.1, elbow=1.1)
     elif act == "talk":
         talk_layer(a, t, p, 1.3)
     elif act == "wave":
