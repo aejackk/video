@@ -16,7 +16,7 @@ from common import box, cylinder, image_mat, plane, sphere, toon, torus, cone, c
 
 PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "jeans_hanging", "jeans_folded",
               "chelsea_boots", "leather_jacket", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "hightops", "vc_crewneck", "vc_hoodie", "vc_raglan_tee",
-              "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo", "n9_slipons", "uc68_red", "uc68_blue", "uc68_navy", "uc68_yellow", "uc68_black", "uc68_orange", "uc68_silver", "uc68_flat_red", "uc68_lineup", "yarn_spool", "shopping_bag", "phone",
+              "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo", "n9_slipons", "uc68_red", "uc68_blue", "uc68_navy", "uc68_yellow", "uc68_black", "uc68_orange", "uc68_silver", "uc68_flat_red", "uc68_lineup", "yarn_spool", "gat_white", "gat_black", "gat_vintage", "gat_graffiti", "shopping_bag", "phone",
               "laptop", "desk", "chair", "office_chair", "stool", "bookshelf", "bed", "sofa", "coffee_table", "rug", "plant",
               "lamp", "floor_lamp", "window", "door", "poster", "sign", "logo_sign", "monitor", "keyboard", "mug", "clothes_rack",
               "shelf_boxes", "pallet", "conveyor", "scale", "ring_light", "camera_tripod", "counter", "mirror", "tv",
@@ -1391,6 +1391,17 @@ def bench(name="bench", coll=None):
     return r
 
 
+def gat(name="gat", variant="white", coll=None):
+    """One German Army Trainer, a bit larger than life so it reads when held up to the camera."""
+    import gat_shoe
+    r = _root(name, coll)
+    s = gat_shoe.build(name + "_shoe", 0, coll, k=1.45, variant=variant)[0]
+    s.location = (0, 0, 0)
+    _own(r, s)
+    r["height"] = 0.2
+    return r
+
+
 BUILDERS = {
     "package": lambda n, o, c: package(n, tuple(o.get("size", (0.42, 0.34, 0.3))), o.get("color", "#C98E55"), label=o.get("label"), coll=c),
     "package_small": lambda n, o, c: package(n, (0.28, 0.22, 0.18), o.get("color", "#C98E55"), label=o.get("label"), coll=c),
@@ -1417,6 +1428,7 @@ BUILDERS = {
     **{f"uc68_{col}": (lambda col: lambda n, o, c: uc68_jeans(n, col, coll=c, label_dark=o.get("label_dark")))(col) for col in UC68_COLORS},
     "uc68_flat_red": lambda n, o, c: uc68_flat(n, "red", coll=c),
     "uc68_lineup": lambda n, o, c: uc68_lineup(n, coll=c),
+    **{f"gat_{v}": (lambda v: lambda n, o, c: gat(n, v, coll=c))(v) for v in ("white", "black", "vintage", "graffiti")},
     "yarn_spool": lambda n, o, c: yarn_spool(n, coll=c),
     "n9_cargo": lambda n, o, c: n9_cargo(n, coll=c, label_dark=o.get("label_dark"), label_light=o.get("label_light")),
     "n9_slipons": lambda n, o, c: n9_slipons(n, coll=c),

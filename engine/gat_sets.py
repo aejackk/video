@@ -299,7 +299,7 @@ def gt_gym(coll, opts):
         area_light(f"winl{sx}", (sx * (w / 2 - 0.4), 2.0, 4.6), energy=260, size=5.0, color="#E3EEFF", rot=(0, math.radians(sx * 75), 0))
     if opts.get("rack") == "jeans_hero":
         _spot(coll, "hero_low", (0.7, -2.2, 1.1), (0, -0.5, 0.1), energy=120, color=(1, 0.97, 0.9), size_deg=30)
-    return {"marks": {"center": (-0.2, -0.6, 0), "bench": (-0.75, 0.3, 6), "goal": (-0.3, 3.0, 0), "ropes": (-1.7, 1.6, 14), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+    return {"marks": {"center": (-0.2, -0.6, 0), "bench": (-0.75, 0.3, 6), "goal": (-0.3, 3.0, 0), "far": (-2.35, 2.0, 0), "run_l": (-3.9, 2.3, 90), "run_r": (4.4, 2.0, -90), "jump": (1.45, 1.9, -15), "ropes": (-1.7, 1.6, 14), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
             "surfaces": {"shoes": (0.56, 1.2, 0.41), "floor": (0.3, -0.5, 0)}, "seats": {}, "props": {}, "bounds": (-w / 2 + 0.3, w / 2 - 0.3, y0 + 0.3, y1 - 0.5, h - 1.0),
             "camera": {"wide": (0.3, -5.4, 1.9), "target": (0, 2.0, 1.5)}}
 
@@ -487,7 +487,7 @@ def gt_shop(coll, opts):
     lights(sky="#8E8A74", ambient=0.35, sun_color="#FFE9C6", sun_energy=0.2, sun_angle=(55, 0, 20), fill=False)
     area_light("front_soft", (0.3, -4.2, 2.1), energy=210, size=3.2, color="#FFF0D8", rot=(math.radians(72), 0, 0))
     _spot(coll, "binspot", (-0.6, -1.2, 2.6), (bx, by, 0.5), energy=170, color=(1, 0.93, 0.8), size_deg=42, blend=0.6)
-    return {"marks": {"center": (0.15, -0.5, 0), "bin": (-1.1, 1.62, 0), "counter": (1.35, -0.2, -14), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+    return {"marks": {"center": (0.15, -0.5, 0), "bin": (-1.1, 1.62, 0), "back": (0.1, 1.75, 0), "browse": (1.35, 1.1, -20), "counter": (1.35, -0.2, -14), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
             "surfaces": {"bin": (bx, by, 0.6), "counter": (cx, cy, 1.0), "floor": (0.3, -0.5, 0)}, "seats": {}, "props": {}, "camera": {"wide": (0.2, -4.4, 1.7), "target": (0, 1.2, 1.2)}}
 
 
@@ -643,7 +643,7 @@ def gt_studio(coll, opts):
         G.pair(coll, f"gf{k}", ["graffiti", "graffiti2"][k % 2], (GX - 0.72 + k * 0.36, GY + 0.27, 0.888), yaw=-48 + rnd.uniform(-8, 8), k=0.95)
     G.single(coll, "gfh1", "graffiti", (GX - 0.42, GY - 0.02, 0.888), (0, 0, -80), k=1.1)
     G.single(coll, "gfh2", "graffiti2", (GX - 0.1, GY - 0.29, 0.888), (0, 0, -84), k=1.15)
-    _pic(coll, "card", "card", 0.23, 0.15, (GX + 0.02, GY - 0.06, 0.965), rot=(HP - 0.28, 0, 0.05))
+    _pic(coll, "card", "card", 0.23, 0.15, (GX + 0.2, GY - 0.06, 0.965), rot=(HP - 0.28, 0, 0.05))
     _pic(coll, "card2", "card", 0.2, 0.13, (GX + 0.5, GY - 0.2, 0.8935), rot=(0, 0, -0.25))
     inks = ["#16161A", "#1C3A8C", "#A81E22", "#16703E", "#16161A", "#D9A21E"]
     for k in range(9):
@@ -659,7 +659,6 @@ def gt_studio(coll, opts):
         q = rnd.uniform(0.006, 0.02)
         cylinder(f"drip{k}", q, 0.002, (GX + rnd.uniform(-0.8, 0.8), GY + rnd.uniform(-0.38, 0.38), 0.8875), rnd.choice(inks + ["#FFFFFF"] * 4), outline=0, coll=coll, verts=12)
         cylinder(f"fdrip{k}", q * 1.5, 0.002, (GX + rnd.uniform(-1.2, 0.9), GY - 0.5 + rnd.uniform(-0.6, 0.3), 0.003), "#EFEDE5", outline=0, coll=coll, verts=12)
-    box("step", (0.8, 0.5, 0.34), (GX - 0.05, 1.35, 0.17), None, mat=trim, bevel=0.01, outline=0.004, coll=coll)
     a = _lab_coat(coll, "draw1", GX - 0.82, GY + 0.95, 0, 61); b2 = _lab_coat(coll, "draw2", GX + 0.8, GY + 0.95, 0, 66)
     for r, nm in ((a, "draw1"), (b2, "draw2")):
         _kit(coll, r, nm, _face(coll, nm, 0.84))
@@ -714,7 +713,7 @@ def gt_studio(coll, opts):
     area_light("ceil_soft", (0, 1.0, h - 0.6), energy=45, size=5.0, color="#FFFBF3", rot=(0, 0, 0))
     if opts.get("rack") == "jeans_hero":
         _spot(coll, "hero_low", (0.6, -2.2, 1.1), (0, -0.55, 0.1), energy=90, color=(1, 0.98, 0.94), size_deg=30)
-    return {"marks": {"center": (0, -0.6, 0), "clean": (-1.0, -0.35, 12), "graffiti": (2.2, 1.35, 0.34), "tables": (-0.3, 1.2, 4), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+    return {"marks": {"center": (0, -0.6, 0), "clean": (-1.0, -0.35, 12), "back": (0.15, 1.45, 0), "graffiti": (2.2, 1.35, 0), "draw_front": (1.75, -0.3, -4), "tables": (-0.3, 1.2, 4), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
             "surfaces": {"press": (ex, ey, 0.96), "graffiti": (GX - 0.08, GY - 0.25, 0.94), "card": (GX + 0.38, GY - 0.25, 0.9), "wash": (TX - 0.3, TY, 0.93), "floor": (0.3, -0.5, 0)},
             "seats": {}, "props": {}, "camera": {"wide": (0.1, -4.6, 1.8), "target": (0, 1.4, 1.3)}}
 
@@ -765,7 +764,7 @@ def _board_man(coll, name, x, y, yaw, seed, img):
     return _kit(coll, r, name, ps)
 
 
-def _helper(coll, name, x, y, yaw, seed, target, on, energy=520):
+def _helper(coll, name, x, y, yaw, seed, target, on, energy=520, size=34):
     """One of the helpers in the dark, holding a small lamp on the model."""
     r = person(coll, name, x, y, yaw=yaw, seed=seed, top="#ECEAE4", leg_mat=toon("#1A1C20", name="gt99_hl"), prop="lamp")
     _kit(coll, r, name, _face(coll, name, 0.84))
@@ -776,7 +775,7 @@ def _helper(coll, name, x, y, yaw, seed, target, on, energy=520):
     cylinder(f"{name}_len", 0.05, 0.012, (px + 0.07 * math.cos(d), py + 0.07 * math.sin(d), pz), None, mat=toon("#FFF3D8", emission=9.0 if on else 0.2, name=f"gt99_lens{on}"), rot=(0, HP, d), outline=0, coll=coll)
     box(f"{name}_grip", (0.03, 0.03, 0.12), (px, py, pz - 0.1), "#1A1B1D", bevel=0.006, outline=0.001, coll=coll)
     if on:
-        _spot(coll, f"{name}_beam", (px + 0.1 * math.cos(d), py + 0.1 * math.sin(d), pz), target, energy=energy, color=(1.0, 0.93, 0.8), size_deg=34, blend=0.45)
+        _spot(coll, f"{name}_beam", (px + 0.1 * math.cos(d), py + 0.1 * math.sin(d), pz), target, energy=energy, color=(1.0, 0.93, 0.8), size_deg=size, blend=0.45)
 
 
 def gt_show(coll, opts):
@@ -858,19 +857,18 @@ def gt_show(coll, opts):
             _point(coll, f"bl{k}", (x, y, zb), 62, (1.0, 0.8, 0.56), 0.045)
     # the cast, as photographed
     if dark:
-        _look99(coll, "mw", 0.98, 1.6, -6, 71, "coat")
         _look99(coll, "mw2", -1.15, 3.35, 4, 74, "vest")
-        _helper(coll, "h1", -0.98, 1.0, 68, 81, (0.98, 1.55, 1.05), True, 150)
-        _helper(coll, "h2", 2.1, 0.7, 215 - 360, 82, (0.98, 1.55, 1.2), True, 90)
+        _helper(coll, "h1", -0.72, 1.35, 78, 81, (1.0, 1.75, 0.85), True, 300, 56)
+        _helper(coll, "h2", 1.95, 1.0, 230 - 360, 82, (1.0, 1.75, 0.8), True, 170, 60)
         _helper(coll, "h3", -2.3, 2.4, 135, 83, (-1.15, 3.35, 1.1), True, 150)
         _spot(coll, "h1_fill", (-0.2, -1.2, 2.0), (-0.98, 1.0, 1.2), energy=60, color=(1.0, 0.9, 0.75), size_deg=30, blend=0.7)
     else:
-        _look99(coll, "m1", -1.55, 2.3, 8, 91, "navy")
-        _look99(coll, "m2", -0.92, 2.15, 0, 92, "white")
+        _look99(coll, "m1", -2.35, 2.5, 14, 91, "navy")
+        _look99(coll, "m2", -1.85, 2.95, 8, 92, "white")
         _look99(coll, "m3", 1.0, 1.85, -8, 93, "trench")
-        _look99(coll, "m4", -2.55, 1.2, 25, 94, "leather")
+        _look99(coll, "m4", -2.75, 1.4, 30, 94, "leather")
         _board_man(coll, "b1", 1.62, 2.95, -10, 95, "board1")
-        _board_man(coll, "b2", -1.15, 3.45, 4, 96, "board2")
+        _board_man(coll, "b2", 0.3, 3.0, 0, 96, "board2")
         _board_man(coll, "b3", 2.05, -1.35, -40, 97, "board3")
     # the public, standing in the dark along both walls
     rnd = random.Random(99)
@@ -885,8 +883,8 @@ def gt_show(coll, opts):
     _spot(coll, "flash", (-0.9, -4.6, 2.3), (0.0, 1.0, 0.9), energy=230 if dark else 620, color=(1.0, 0.95, 0.88), size_deg=34 if dark else 50, blend=0.5)
     if dark:
         _spot(coll, "dre_lamp", (1.5, -2.6, 1.7), (0.0, 0.1, 1.2), energy=300, color=(1.0, 0.92, 0.78), size_deg=36, blend=0.5)
-    return {"marks": {"center": (0, -0.6, 0), "host": (0.05, 0.1, 4), "sofa": (1.35, 0.4, -16), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
-            "surfaces": {"sneakers": (-0.92, 2.0, 0.22), "bulb": bulbs[2] + (2.5,), "floor": (0.3, -0.5, 0)}, "seats": {}, "props": {}, "camera": {"wide": (0.0, -4.5, 1.7), "target": (0, 1.4, 1.3)}}
+    return {"marks": {"center": (0, -0.6, 0), "host": (0.4, 0.1, 0), "door": (-0.95, 3.45, 0), "walk_end": (-0.75, 0.55, 0), "lamp_start": (1.05, 2.5, 0), "lamp_end": (1.0, 1.35, 0), "lamp_host": (0.1, 0.0, 0), "back": (-0.8, 2.6, 0), "sofa": (1.35, 0.4, -16), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+            "surfaces": {"sneakers": (-1.85, 2.8, 0.22), "bulb": bulbs[2] + (2.5,), "floor": (0.3, -0.5, 0)}, "seats": {}, "props": {}, "camera": {"wide": (0.0, -4.5, 1.7), "target": (0, 1.4, 1.3)}}
 
 
 # ================================================================ 5. the Italian shoe workshop
@@ -1035,5 +1033,5 @@ def gt_italy(coll, opts):
     _spot(coll, "hero_t", (hx - 0.5, hy - 2.0, 2.8), (hx, hy, 1.0), energy=150, color=(1, 0.95, 0.86), size_deg=36, blend=0.6)
     if opts.get("rack") == "jeans_hero":
         _spot(coll, "hero_low", (0.7, -2.3, 1.1), (0, -0.55, 0.1), energy=130, color=(1, 0.96, 0.9), size_deg=30)
-    return {"marks": {"center": (-0.15, -0.6, 0), "wall": (-0.35, 2.0, 0), "bench": (-1.2, 0.35, 10), "table": (0.15, 0.6, -6), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
+    return {"marks": {"center": (-0.15, -0.6, 0), "wall": (-0.35, 2.0, 0), "back": (-0.35, 2.5, 0), "bench": (-1.2, 0.35, 10), "table": (0.15, 0.6, -6), "left": (-0.9, -0.8, 10), "right": (0.9, -0.8, -10), "front": (0, -1.8, 0), "entrance": (0, -3.4, 0)},
             "surfaces": {"hero": (hx + 0.0, hy - 0.05, 1.07), "display": (0, yb - 0.3, 1.9), "bench": (lx, ly, 0.95), "floor": (0.3, -0.5, 0)}, "seats": {}, "props": {}, "camera": {"wide": (0.1, -4.7, 1.8), "target": (0, 1.4, 1.35)}}

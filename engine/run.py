@@ -53,6 +53,7 @@ def configure(job):
 HAND_PROPS = {"phone": "R", "sneaker": "R", "hoodie_folded": "R", "shopping_bag": "R", "mug": "R", "glass": "R", "shoebox": "R",
               "package": "R", "package_small": "R", "jacket_hanger": "R", "jeans_hanging": "R", "jeans_folded": "R",
               "chelsea_boots": "R", "leather_jacket": "R", "puffer_jacket": "R", "bomber_coat": "R", "camo_sweater": "R",
+              "gat_white": "R", "gat_black": "R", "gat_vintage": "R", "gat_graffiti": "R",
               "bondage_pants": "R", "hightops": "R", "vc_crewneck": "R", "vc_hoodie": "R", "vc_raglan_tee": "R",
               "n9_hoodie": "R", "n9_hoodie_tan": "R", "n9_longsleeve": "R", "n9_longsleeve_green": "R", "n9_shorts": "R", "n9_cargo": "R", "n9_slipons": "R",
               **{f"uc68_{c}": "R" for c in ("red", "blue", "navy", "yellow", "black", "orange", "silver")}}
@@ -75,6 +76,9 @@ def item_in_hand(kind):
         return Matrix.Translation((0.0, 0.05, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Translation((0, 0, -HOOK_Z[kind]))
     if kind == "phone":
         return phone_in_hand()
+    if kind.startswith("gat_"):
+        # resting on the raised hand, outer side to the camera
+        return Matrix.Translation((0.03, 0.03, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi / 2, 4, "Z") @ Matrix.Translation((0, 0, -0.09))
     if kind in ("sneaker", "mug", "glass"):
         return Matrix.Translation((0.0, 0.06, -0.03)) @ Matrix.Rotation(math.pi / 2, 4, "X")
     return Matrix.Translation((0.0, 0.08, 0.0)) @ Matrix.Rotation(math.pi / 2, 4, "X")

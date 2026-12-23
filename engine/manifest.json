@@ -225,6 +225,10 @@
   "desk",
   "door",
   "floor_lamp",
+  "gat_black",
+  "gat_graffiti",
+  "gat_vintage",
+  "gat_white",
   "glass",
   "hightops",
   "hoodie_folded",
@@ -683,11 +687,15 @@
     "bench",
     "center",
     "entrance",
+    "far",
     "front",
     "goal",
+    "jump",
     "left",
     "right",
-    "ropes"
+    "ropes",
+    "run_l",
+    "run_r"
    ],
    "props": [],
    "seats": [],
@@ -698,6 +706,7 @@
   },
   "gt_italy": {
    "marks": [
+    "back",
     "bench",
     "center",
     "entrance",
@@ -718,7 +727,9 @@
   },
   "gt_shop": {
    "marks": [
+    "back",
     "bin",
+    "browse",
     "center",
     "counter",
     "entrance",
@@ -736,13 +747,19 @@
   },
   "gt_show": {
    "marks": [
+    "back",
     "center",
+    "door",
     "entrance",
     "front",
     "host",
+    "lamp_end",
+    "lamp_host",
+    "lamp_start",
     "left",
     "right",
-    "sofa"
+    "sofa",
+    "walk_end"
    ],
    "props": [],
    "seats": [],
@@ -754,8 +771,10 @@
   },
   "gt_studio": {
    "marks": [
+    "back",
     "center",
     "clean",
+    "draw_front",
     "entrance",
     "front",
     "graffiti",

@@ -13,10 +13,50 @@
       "shoes": "gat",
       "shoeVariant": "white",
       "stack": false
+    },
+    "rocker": {
+      "top": "tracksuit",
+      "topColor": "#1F3C7A",
+      "accentColor": "#EDEAE0",
+      "innerColor": "#EDEAE0",
+      "bottom": "joggers",
+      "bottomColor": "#1F3C7A",
+      "shoes": "gat",
+      "shoeVariant": "white",
+      "accessories": [],
+      "stack": false,
+      "hairStyle": "buzz"
+    },
+    "model": {
+      "top": "trench",
+      "topColor": "#A69A80",
+      "innerColor": "#8C9095",
+      "bottom": "wide_trousers",
+      "bottomColor": "#1D2630",
+      "shoes": "gat",
+      "shoeVariant": "painted",
+      "accessories": [],
+      "stack": false
+    },
+    "shopper": {
+      "top": "tracksuit",
+      "topColor": "#1F3C7A",
+      "accentColor": "#EDEAE0",
+      "innerColor": "#EDEAE0",
+      "bottom": "joggers",
+      "bottomColor": "#1F3C7A",
+      "shoes": "gat",
+      "shoeVariant": "white",
+      "accessories": [],
+      "stack": false,
+      "hairStyle": "messy"
     }
   },
   "cast": [
-    "dre"
+    "dre",
+    "model",
+    "rocker",
+    "shopper"
   ],
   "title": "Margiela GATs",
   "logline": "Dre tells how a German army gym shoe became a Maison Margiela sneaker: surplus shops, the spring 1999 show, the graffiti pairs and the Italian-made ones.",
@@ -41,7 +81,7 @@
   "scenes": [
     {
       "act": "beginning",
-      "description": "Tight on a row of GATs on the gym bench, pulling out.",
+      "description": "Dre walks through the busy army gym towards us, soldiers running and jumping behind him, and holds a GAT up to the camera.",
       "transitionIn": "cut",
       "sfx": "file:riser-soft",
       "onScreenText": "",
@@ -60,34 +100,70 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "bench",
-            "emotion": "smug"
+            "mark": "far",
+            "emotion": "excited",
+            "holding": "gat1"
+          },
+          {
+            "id": "rocker",
+            "mark": "run_l",
+            "emotion": "determined"
+          },
+          {
+            "id": "shopper",
+            "mark": "jump",
+            "emotion": "determined"
           }
         ],
-        "props": [],
+        "props": [
+          {
+            "id": "gat1",
+            "type": "gat_white",
+            "at": "dre"
+          }
+        ],
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.58,
+            "target": "front"
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.6,
+            "t1": 1,
+            "prop": "gat1"
+          },
+          {
+            "actor": "rocker",
+            "action": "run_to",
+            "t0": 0,
+            "t1": 0.9,
+            "target": "run_r"
+          },
+          {
+            "actor": "shopper",
+            "action": "jump",
             "t0": 0,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "insert",
-          "move": "pull_out",
           "subjects": [
             "dre"
           ],
           "angle": "front",
-          "target": "shoes",
-          "frame": 0.95
+          "shot": "full",
+          "move": "follow"
         }
       }
     },
     {
       "act": "beginning",
-      "description": "Dre in the barracks sports hall, conscripts training behind him.",
+      "description": "Wide on the whole sports hall, a soldier runs past.",
       "transitionIn": "cut",
       "sfx": "swoosh",
       "onScreenText": "",
@@ -106,38 +182,61 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "bench",
+            "mark": "center",
             "emotion": "excited"
+          },
+          {
+            "id": "rocker",
+            "mark": "run_r",
+            "emotion": "determined"
+          },
+          {
+            "id": "shopper",
+            "mark": "jump",
+            "emotion": "determined"
           }
         ],
         "props": [],
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "point",
             "t0": 0,
-            "t1": 0.6
+            "t1": 0.4
           },
           {
             "actor": "dre",
-            "action": "point",
-            "t0": 0.6,
+            "action": "talk",
+            "t0": 0.4,
+            "t1": 1
+          },
+          {
+            "actor": "rocker",
+            "action": "run_to",
+            "t0": 0,
+            "t1": 0.8,
+            "target": "run_l"
+          },
+          {
+            "actor": "shopper",
+            "action": "jump",
+            "t0": 0,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "wide",
-          "move": "push_in",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "wide",
+          "move": "dolly_right"
         }
       }
     },
     {
       "act": "beginning",
-      "description": "Close on Dre's white GATs on the court.",
+      "description": "Dre turns the shoe to the camera, then shrugs.",
       "transitionIn": "cut",
       "sfx": "",
       "onScreenText": "",
@@ -157,34 +256,45 @@
           {
             "id": "dre",
             "mark": "center",
-            "emotion": "proud"
+            "emotion": "proud",
+            "holding": "gat1"
           }
         ],
-        "props": [],
+        "props": [
+          {
+            "id": "gat1",
+            "type": "gat_white",
+            "at": "dre"
+          }
+        ],
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "show_item",
             "t0": 0,
+            "t1": 0.62,
+            "prop": "gat1"
+          },
+          {
+            "actor": "dre",
+            "action": "shrug",
+            "t0": 0.64,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "close_up",
-          "move": "push_in",
           "subjects": [
             "dre"
           ],
           "angle": "front",
-          "aim": 0.1,
-          "frame": 0.95
-        },
-        "dressing": "jeans_hero"
+          "shot": "medium",
+          "move": "orbit_left"
+        }
       }
     },
     {
       "act": "beginning",
-      "description": "Army surplus shop packed to the ceiling.",
+      "description": "Dre walks down the packed surplus shop.",
       "transitionIn": "cut",
       "sfx": "swoosh",
       "onScreenText": "",
@@ -203,7 +313,7 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "center",
+            "mark": "back",
             "emotion": "surprised"
           }
         ],
@@ -211,30 +321,37 @@
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "walk_to",
             "t0": 0,
-            "t1": 0.6
+            "t1": 0.55,
+            "target": "center"
           },
           {
             "actor": "dre",
             "action": "look_around",
-            "t0": 0.6,
+            "t0": 0.56,
+            "t1": 0.78
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.78,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "wide",
-          "move": "push_in",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "wide",
+          "move": "follow"
         }
       }
     },
     {
       "act": "middle",
-      "description": "Dre by the bin heaped with used GATs.",
+      "description": "Dre pulls a used pair out of the bin.",
       "transitionIn": "cut",
       "sfx": "",
       "onScreenText": "",
@@ -254,37 +371,45 @@
           {
             "id": "dre",
             "mark": "bin",
-            "emotion": "excited"
+            "emotion": "excited",
+            "holding": "gat1"
           }
         ],
-        "props": [],
+        "props": [
+          {
+            "id": "gat1",
+            "type": "gat_vintage",
+            "at": "dre"
+          }
+        ],
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "show_item",
             "t0": 0,
-            "t1": 0.6
+            "t1": 0.6,
+            "prop": "gat1"
           },
           {
             "actor": "dre",
-            "action": "point",
-            "t0": 0.6,
+            "action": "excited",
+            "t0": 0.62,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "wide",
-          "move": "static",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "wide",
+          "move": "dolly_right"
         }
       }
     },
     {
       "act": "middle",
-      "description": "The cleaning bench: washed pairs, new laces, the stamp.",
+      "description": "Dre walks up to the cleaning bench while the team works.",
       "transitionIn": "cut",
       "sfx": "swoosh",
       "onScreenText": "",
@@ -303,7 +428,7 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "clean",
+            "mark": "back",
             "emotion": "proud"
           }
         ],
@@ -311,26 +436,31 @@
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "walk_to",
             "t0": 0,
+            "t1": 0.45,
+            "target": "clean"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.48,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "insert",
-          "move": "push_in",
           "subjects": [
             "dre"
           ],
           "angle": "front",
-          "target": "press",
-          "frame": 1.3
+          "shot": "full",
+          "move": "dolly_left"
         }
       }
     },
     {
       "act": "middle",
-      "description": "The spring 1999 show: green silk, red panels, the men in painted GATs.",
+      "description": "A model walks out of the doorway in GATs, Dre points.",
       "transitionIn": "cut",
       "sfx": "swoosh",
       "onScreenText": "",
@@ -351,30 +481,50 @@
             "id": "dre",
             "mark": "host",
             "emotion": "excited"
+          },
+          {
+            "id": "model",
+            "mark": "door",
+            "emotion": "determined"
           }
         ],
         "props": [],
         "beats": [
           {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "walk_end"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.1,
+            "t1": 0.5
+          },
+          {
             "actor": "dre",
             "action": "talk",
-            "t0": 0,
+            "t0": 0.5,
             "t1": 1
           }
         ],
         "camera": {
+          "angle": "front",
           "shot": "wide",
-          "move": "push_in",
+          "move": "static",
           "subjects": [
-            "dre"
+            "dre",
+            "model"
           ],
-          "angle": "front"
+          "frame": 3.0
         }
       }
     },
     {
       "act": "middle",
-      "description": "Dre under the bare bulbs.",
+      "description": "Low angle on Dre with the bare bulbs above him.",
       "transitionIn": "cut",
       "sfx": "",
       "onScreenText": "",
@@ -401,30 +551,36 @@
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "look_around",
             "t0": 0,
-            "t1": 0.6
+            "t1": 0.4
           },
           {
             "actor": "dre",
-            "action": "look_around",
-            "t0": 0.6,
+            "action": "point",
+            "t0": 0.42,
+            "t1": 0.75
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.75,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "medium",
-          "move": "orbit_right",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "low_angle",
+          "move": "orbit_right"
         }
       }
     },
     {
       "act": "middle",
-      "description": "Lights out, helpers follow a model with handheld lamps.",
+      "description": "Lights out. A model walks and the helpers follow with lamps.",
       "transitionIn": "cut",
       "sfx": "",
       "onScreenText": "",
@@ -443,33 +599,59 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "host",
+            "mark": "lamp_host",
             "emotion": "surprised"
+          },
+          {
+            "id": "model",
+            "mark": "lamp_start",
+            "emotion": "determined"
           }
         ],
         "props": [],
         "beats": [
           {
+            "actor": "model",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "lamp_end"
+          },
+          {
+            "actor": "dre",
+            "action": "shocked",
+            "t0": 0,
+            "t1": 0.35
+          },
+          {
+            "actor": "dre",
+            "action": "lean_in",
+            "t0": 0.35,
+            "t1": 0.65
+          },
+          {
             "actor": "dre",
             "action": "talk",
-            "t0": 0,
+            "t0": 0.65,
             "t1": 1
           }
         ],
         "camera": {
+          "subjects": [
+            "dre",
+            "model"
+          ],
+          "angle": "front",
           "shot": "wide",
           "move": "static",
-          "subjects": [
-            "dre"
-          ],
-          "angle": "front"
+          "frame": 4.0
         },
         "dressing": "lights_down"
       }
     },
     {
       "act": "middle",
-      "description": "Dre by the graffiti table while the team draws.",
+      "description": "Dre holds up a drawn-on pair at the graffiti table.",
       "transitionIn": "cut",
       "sfx": "swoosh",
       "onScreenText": "",
@@ -488,38 +670,52 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "graffiti",
-            "emotion": "happy"
+            "mark": "draw_front",
+            "emotion": "happy",
+            "holding": "gat1"
           }
         ],
-        "props": [],
+        "props": [
+          {
+            "id": "gat1",
+            "type": "gat_graffiti",
+            "at": "dre"
+          }
+        ],
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "point",
             "t0": 0,
-            "t1": 0.6
+            "t1": 0.4
           },
           {
             "actor": "dre",
-            "action": "point",
-            "t0": 0.6,
-            "t1": 1
+            "action": "talk",
+            "t0": 0.4,
+            "t1": 0.55
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.55,
+            "t1": 1,
+            "prop": "gat1"
           }
         ],
         "camera": {
-          "shot": "wide",
-          "move": "static",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "wide",
+          "move": "dolly_left"
         }
       }
     },
     {
       "act": "middle",
-      "description": "Close on the drawn pairs, pens and the card.",
+      "description": "The card and the drawn pairs.",
       "transitionIn": "cut",
       "sfx": "",
       "onScreenText": "",
@@ -552,20 +748,20 @@
           }
         ],
         "camera": {
-          "shot": "insert",
-          "move": "push_in",
           "subjects": [
             "dre"
           ],
           "angle": "front",
+          "shot": "insert",
+          "move": "pull_out",
           "target": "graffiti",
-          "frame": 0.9
+          "frame": 1.25
         }
       }
     },
     {
       "act": "middle",
-      "description": "The Italian workshop.",
+      "description": "Dre walks through the Italian workshop.",
       "transitionIn": "cut",
       "sfx": "swoosh",
       "onScreenText": "",
@@ -584,7 +780,7 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "bench",
+            "mark": "back",
             "emotion": "happy"
           }
         ],
@@ -592,30 +788,31 @@
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "walk_to",
             "t0": 0,
-            "t1": 0.6
+            "t1": 0.6,
+            "target": "center"
           },
           {
             "actor": "dre",
-            "action": "look_around",
-            "t0": 0.6,
+            "action": "talk",
+            "t0": 0.62,
             "t1": 1
           }
         ],
         "camera": {
-          "shot": "wide",
-          "move": "push_in",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "full",
+          "move": "follow"
         }
       }
     },
     {
       "act": "end",
-      "description": "The white and black pairs on oak blocks.",
+      "description": "Dre shows where to check.",
       "transitionIn": "cut",
       "sfx": "",
       "onScreenText": "",
@@ -634,28 +831,47 @@
         "actors": [
           {
             "id": "dre",
-            "mark": "table",
-            "emotion": "thinking"
+            "mark": "center",
+            "emotion": "thinking",
+            "holding": "gat1"
           }
         ],
-        "props": [],
+        "props": [
+          {
+            "id": "gat1",
+            "type": "gat_white",
+            "at": "dre"
+          }
+        ],
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "show_item",
             "t0": 0,
-            "t1": 1
+            "t1": 0.6,
+            "prop": "gat1"
+          },
+          {
+            "actor": "dre",
+            "action": "nod",
+            "t0": 0.6,
+            "t1": 0.75
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.75,
+            "t1": 1,
+            "prop": "gat1"
           }
         ],
         "camera": {
-          "shot": "insert",
-          "move": "orbit_right",
           "subjects": [
             "dre"
           ],
           "angle": "front",
-          "target": "hero",
-          "frame": 1.6
+          "shot": "medium",
+          "move": "orbit_right"
         }
       }
     },
@@ -688,32 +904,38 @@
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "turn",
             "t0": 0,
+            "t1": 0.2,
+            "target": "camera"
+          },
+          {
+            "actor": "dre",
+            "action": "hands_on_hips",
+            "t0": 0.2,
             "t1": 0.6
           },
           {
             "actor": "dre",
-            "action": "turn",
-            "t0": 0.6,
-            "t1": 1,
-            "target": "camera"
+            "action": "shrug",
+            "t0": 0.62,
+            "t1": 1
           }
         ],
         "camera": {
-          "shot": "full",
-          "move": "pull_out",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "full",
+          "move": "orbit_left"
         },
         "dressing": "jeans_hero"
       }
     },
     {
       "act": "end",
-      "description": "Dre in front of the lit wall of GATs.",
+      "description": "Dre in front of the lit wall with a black pair.",
       "transitionIn": "cut",
       "sfx": "",
       "onScreenText": "",
@@ -733,31 +955,33 @@
           {
             "id": "dre",
             "mark": "wall",
-            "emotion": "happy"
+            "emotion": "happy",
+            "holding": "gat1"
           }
         ],
-        "props": [],
+        "props": [
+          {
+            "id": "gat1",
+            "type": "gat_black",
+            "at": "dre"
+          }
+        ],
         "beats": [
           {
             "actor": "dre",
-            "action": "talk",
+            "action": "show_item",
             "t0": 0,
-            "t1": 0.6
-          },
-          {
-            "actor": "dre",
-            "action": "thumbs_up",
-            "t0": 0.6,
-            "t1": 1
+            "t1": 1,
+            "prop": "gat1"
           }
         ],
         "camera": {
-          "shot": "medium",
-          "move": "static",
           "subjects": [
             "dre"
           ],
-          "angle": "front"
+          "angle": "front",
+          "shot": "medium",
+          "move": "push_in"
         }
       }
     }
