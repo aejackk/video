@@ -53,7 +53,7 @@ def configure(job):
 HAND_PROPS = {"phone": "R", "sneaker": "R", "hoodie_folded": "R", "shopping_bag": "R", "mug": "R", "glass": "R", "shoebox": "R",
               "package": "R", "package_small": "R", "jacket_hanger": "R", "jeans_hanging": "R", "jeans_folded": "R",
               "chelsea_boots": "R", "leather_jacket": "R", "puffer_jacket": "R", "bomber_coat": "R", "camo_sweater": "R",
-              "gat_white": "R", "gat_black": "R", "gat_vintage": "R", "gat_graffiti": "R", "ac_jeans": "R", "ac_jeans_back": "R", "felt_heart": "R",
+              "af1_eyes": "R", "af1_plain": "R", "gat_white": "R", "gat_black": "R", "gat_vintage": "R", "gat_graffiti": "R", "ac_jeans": "R", "ac_jeans_back": "R", "felt_heart": "R",
               "bondage_pants": "R", "hightops": "R", "vc_crewneck": "R", "vc_hoodie": "R", "vc_raglan_tee": "R",
               "n9_hoodie": "R", "n9_hoodie_tan": "R", "n9_longsleeve": "R", "n9_longsleeve_green": "R", "n9_shorts": "R", "n9_cargo": "R", "n9_slipons": "R",
               **{f"uc68_{c}": "R" for c in ("red", "blue", "navy", "yellow", "black", "orange", "silver")}}
@@ -76,6 +76,9 @@ def item_in_hand(kind):
         return Matrix.Translation((0.0, 0.05, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Translation((0, 0, -HOOK_Z[kind]))
     if kind == "phone":
         return phone_in_hand()
+    if kind.startswith("af1_"):
+        # held up in front of the hand, so the printed side and the text face the camera
+        return Matrix.Translation((0.03, 0.03, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi / 2, 4, "Z") @ Matrix.Translation((-0.13, 0, -0.065))
     if kind.startswith("gat_"):
         # resting on the raised hand, outer side to the camera
         return Matrix.Translation((0.03, 0.03, 0.0)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi / 2, 4, "Z") @ Matrix.Translation((0, 0, -0.09))
@@ -238,7 +241,7 @@ def build_scene(job, fps, for_storyboard=False):
     step = int(job.get("anim_step", 1))
     kinds = {q.get("id"): q.get("type") for q in job.get("props") or []}
     for spec in job.get("actors") or []:
-        if spec["id"] in actors and kinds.get(spec.get("holding")) in ("ac_jeans", "ac_jeans_back"):
+        if spec["id"] in actors and kinds.get(spec.get("holding")) in ("ac_jeans", "ac_jeans_back", "af1_eyes", "af1_plain"):
             actors[spec["id"]].hangs = True
     animate.bake(list(actors.values()), fps, duration, step=step)
     progress("animate", len(actors), len(actors))
@@ -520,7 +523,7 @@ def mode_manifest(job):
     out = {"sets": {}, "actions": list(animate.ACTIONS), "emotions": list(animate.EMOTIONS.keys()),
            "shots": list(camera.SHOTS), "moves": list(camera.MOVES), "props": sorted(props.BUILDERS.keys()),
            "timeOfDay": list(look.TIME_OF_DAY.keys()), "tops": list(character.TOPS.keys()),
-           "bottoms": ["sticks", "skirt"] + list(character.PANTS.keys()), "shoes": ["chunky", "hightops", "runners", "boots", "slides", "shearling_boots", "future", "gat"],
+           "bottoms": ["sticks", "skirt"] + list(character.PANTS.keys()), "shoes": ["chunky", "hightops", "runners", "boots", "slides", "shearling_boots", "future", "gat", "af1"],
            "hairStyles": ["messy", "spiky", "buzz", "curly", "afro", "puffs", "buns", "long", "bob", "braids", "slick", "mohawk", "locs", "twists", "bald"],
            "accessories": list(character.ACCESSORIES), "patterns": list(character.PATTERNS), "layers": ["", "vest"], "metals": ["gold", "silver"],
            "species": ["human", "robot", "box"], "hats": sorted(character.HATS), "bodyTypes": list(character.BODY.keys()),

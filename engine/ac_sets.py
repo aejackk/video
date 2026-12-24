@@ -17,7 +17,7 @@ PINK, PALE, HOT = "#F0659C", "#F3C9D3", "#E8447F"
 
 
 def _img(n):
-    return P._logo_img(f"ac-{n}")
+    return P._logo_img(f"ac-{n}") or P._logo_img(f"cdg-{n}")
 
 
 def _pic(coll, name, img, w, h, loc, rot=(HP, 0, 0), emission=0.0, rough=0.8):

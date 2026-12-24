@@ -1,0 +1,1019 @@
+{
+ "topic": "Fit breakdown: Supreme x Comme des Garçons SHIRT Air Force 1 (2017) with the eye print",
+ "category": "educational",
+ "duration": 60,
+ "branded": false,
+ "wardrobe": {
+  "dre": {
+   "top": "tee",
+   "topColor": "#F3F2EE",
+   "bottom": "wide_trousers",
+   "bottomColor": "#17171A",
+   "shoeVariant": "eyes",
+   "shoes": "af1",
+   "stack": false,
+   "accentColor": "#F3F2EE"
+  },
+  "shopper": {
+   "top": "hoodie",
+   "topColor": "#2C5FA8",
+   "bottom": "baggy_jeans",
+   "bottomColor": "#2A3A56",
+   "shoeVariant": "plain",
+   "hairStyle": "messy",
+   "accessories": [
+    "beanie"
+   ],
+   "hatColor": "#C8322B",
+   "shoes": "af1",
+   "stack": false
+  },
+  "rocker": {
+   "top": "flannel",
+   "topColor": "#A3302A",
+   "innerColor": "#F3F2EE",
+   "bottom": "baggy_jeans",
+   "bottomColor": "#1C1C20",
+   "shoeVariant": "plain",
+   "accessories": [],
+   "shoes": "af1",
+   "stack": false
+  },
+  "model": {
+   "top": "trench",
+   "topColor": "#17171A",
+   "innerColor": "#F3F2EE",
+   "bottom": "wide_trousers",
+   "bottomColor": "#17171A",
+   "shoes": "boots",
+   "shoeColor": "#17171A",
+   "accessories": [],
+   "stack": false
+  }
+ },
+ "cast": [
+  "dre",
+  "model",
+  "rocker",
+  "shopper"
+ ],
+ "title": "Supreme x CDG eyes Air Force 1",
+ "logline": "Dre explains the 2017 eye-print Air Force 1: the torn 2010 ad the eyes come from, the Met show, the online drop, and what to check on a pair.",
+ "acts": {
+  "beginning": "A New York skate shop and the shoe with eyes.",
+  "middle": "Paper Surgery, the Met show, the drop and the pair with no eyes.",
+  "end": "What to check, how to wear them, the bio line."
+ },
+ "hookArchetype": "FIT BREAKDOWN: history story",
+ "hookText": "EYES ON AIR FORCES",
+ "thumbnailText": "EYES ON AIR FORCES",
+ "cta": "Want the CDG Air Forces? My Litbuy finds are in my bio.",
+ "caption": "supreme and cdg put eyeballs on air forces. the eyes come from a torn up ad from 2010. my litbuy finds are in my bio",
+ "hashtags": [
+  "supreme",
+  "commedesgarcons",
+  "airforce1",
+  "sneakers",
+  "fashionhistory"
+ ],
+ "musicPrompt": "dusty New York boom bap, upright bass, light vinyl crackle",
+ "scenes": [
+  {
+   "act": "beginning",
+   "description": "Dre walks out of the back of the skate shop holding up the shoe while skaters hang out.",
+   "transitionIn": "cut",
+   "sfx": "file:riser-soft",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Supreme and CDG put eyeballs on Air Forces.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "cdg_skate",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "smug",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "af1_eyes",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.57,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre strolls past the shelves, showing the side of the shoe; a skater rolls by behind.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Six of them, staring out from the side. They even run down onto the sole.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "cdg_skate",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "shelf",
+      "emotion": "excited",
+      "holding": "s"
+     },
+     {
+      "id": "shopper",
+      "mark": "counter",
+      "emotion": "happy"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "af1_eyes",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "right"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.47,
+      "t1": 1,
+      "prop": "s"
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "hang"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "dolly_right",
+     "frame": 2.3
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "At the counter with the deck wall behind him.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "It's spring 2017. Supreme and Comme des Garçons had been teaming up since 2012.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "cdg_skate",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "counter",
+      "emotion": "neutral"
+     },
+     {
+      "id": "rocker",
+      "mark": "hang",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.3,
+      "target": "rocker"
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.3,
+      "t1": 0.8,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.8,
+      "t1": 1
+     },
+     {
+      "actor": "rocker",
+      "action": "dance",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "orbit_left",
+     "frame": 2.8
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks up from the board of torn portraits, the ad behind him.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "But these eyes are older than the shoe. They go back to a 2010 CDG ad.",
+     "emotion": "surprised"
+    }
+   ],
+   "stage": {
+    "set": "cdg_paper",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "board",
+      "emotion": "surprised"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "turn",
+      "t0": 0,
+      "t1": 0.12
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.12,
+      "t1": 0.62,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.62,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "He leans over the cutting table while an artist tears a print in two.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Two artists took photos of models, then crumpled and tore them by hand.",
+     "emotion": "confused"
+    }
+   ],
+   "stage": {
+    "set": "cdg_paper",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "confused"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "table"
+     },
+     {
+      "actor": "dre",
+      "action": "look_around",
+      "t0": 0.42,
+      "t1": 0.62
+     },
+     {
+      "actor": "dre",
+      "action": "shocked",
+      "t0": 0.65,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "right",
+     "shot": "wide",
+     "move": "dolly_left",
+     "frame": 2.7
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "He holds the shoe up against the wall of torn prints.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "They called it Paper Surgery. Now look at the print again. See the ripped edges?",
+     "emotion": "proud"
+    }
+   ],
+   "stage": {
+    "set": "cdg_paper",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "proud",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "af1_eyes",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "right"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.42,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "medium",
+     "move": "push_in",
+     "frame": 2.4
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks into the white gallery from the cylinder with the red figures.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Same month the shoe dropped, the Met opened a whole show on CDG.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "cdg_met",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "excited"
+     },
+     {
+      "id": "model",
+      "mark": "vis_l",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.7,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.7,
+      "t1": 1
+     },
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "vis_r"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 3.2
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "He looks round the tilted cone full of padded clothes.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "A bright white room, giant circles, and clothes that barely look like clothes.",
+     "emotion": "surprised"
+    }
+   ],
+   "stage": {
+    "set": "cdg_met",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "surprised"
+     },
+     {
+      "id": "model",
+      "mark": "vis_r",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "cone"
+     },
+     {
+      "actor": "dre",
+      "action": "look_around",
+      "t0": 0.47,
+      "t1": 0.72
+     },
+     {
+      "actor": "dre",
+      "action": "shrug",
+      "t0": 0.74,
+      "t1": 1
+     },
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "vis_l"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "orbit_right",
+     "frame": 3.3
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Low angle by the raised box with the black figures.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The founder, Rei Kawakubo, was the first living designer to get that since 1983.",
+     "emotion": "proud"
+    }
+   ],
+   "stage": {
+    "set": "cdg_met",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "box",
+      "emotion": "proud"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.25,
+      "target": "tower"
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.27,
+      "t1": 0.7,
+      "target": "right"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.7,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "low_angle",
+     "move": "dolly_left",
+     "frame": 2.7
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Drop morning: he hurries from the desk where the page is open.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Then May 18th. In the US and Europe, it was online only. No line. Just refresh.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "cdg_bedroom",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "desk",
+      "emotion": "excited"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "type",
+      "t0": 0,
+      "t1": 0.3
+     },
+     {
+      "actor": "dre",
+      "action": "turn",
+      "t0": 0.3,
+      "t1": 0.36
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.36,
+      "t1": 0.72,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "shocked",
+      "t0": 0.74,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "By the opened parcel he holds up a shoe with no eyes on it.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "And one buyer opened the box and the eyes were missing. Just a plain white pair.",
+     "emotion": "shocked"
+    }
+   ],
+   "stage": {
+    "set": "cdg_bedroom",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "dressing": "opened",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "shocked",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "af1_plain",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "bed"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.42,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "left",
+     "shot": "full",
+     "move": "dolly_right",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks from the lit plinths with the shoe, customers trying pairs on.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Buying a pair? Look for the eyes on the sides and the heels.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "cdg_sneaker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "plinth",
+      "emotion": "neutral",
+      "holding": "s"
+     },
+     {
+      "id": "shopper",
+      "mark": "browse",
+      "emotion": "happy"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "af1_eyes",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "s"
+     },
+     {
+      "actor": "shopper",
+      "action": "look_around",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "The one close-up: the pair on the middle plinth, the text under the swoosh.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Then find the tiny text under the swoosh. Both names should be there.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "cdg_sneaker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "front",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "target": "plinth",
+     "move": "push_in",
+     "frame": 0.62
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Turns to show the fit, then asks the question.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Keep the fit simple. Black pants, white tee. So, eyes or plain white? Comment it.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "cdg_sneaker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "dressing": "shoe_low",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "excited"
+     },
+     {
+      "id": "shopper",
+      "mark": "far",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "turn",
+      "t0": 0,
+      "t1": 0.35
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.35,
+      "t1": 0.7
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.7,
+      "t1": 1
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "browse"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_right"
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "In front of the eye mural, holding the shoe up.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "logo-reveal",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Want the CDG Air Forces? My Litbuy finds are in my bio.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "cdg_sneaker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "af1_eyes",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "front"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  }
+ ]
+}

@@ -48,7 +48,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -400,7 +400,7 @@ def _body(ch):
         ring(f"{ch.id}_hem", bottom + 0.05, 0.99, toon(shade(col, 0.85), pattern="rib"), "spine")
     if s.get("topGraphic"):
         _chest_print(ch, s["topGraphic"], bottom + H * 0.62, front, R)
-    if top == "tee":
+    if top == "tee" and s.get("accentColor") != s.get("topColor"):  # same colour twice = a plain tee
         z = bottom + H * 0.6
         ch.attach(sphere(f"{ch.id}_graphic", R * 0.28, (0, front(z) + 0.012, z), (1, 0.12, 1), acc, coll=c, outline=0), "chest")
         ch.attach(cone(f"{ch.id}_graphic2", R * 0.16, 0.02, (0, front(z) - 0.004, z), shade(acc, 0.55), rot=(math.pi / 2, 0, 0), coll=c, outline=0), "chest")
@@ -700,6 +700,11 @@ def _shoe(ch, side, hx):
         ch.attach(o, f"foot.{side}")
         return o
 
+    if kind == "af1":
+        import af1_shoe
+        for o in af1_shoe.build(f"{ch.id}_{side}", hx, c, k=k, variant=s.get("shoeVariant") or "eyes"):
+            add(o)
+        return
     if kind == "gat":
         import gat_shoe
         for o in gat_shoe.build(f"{ch.id}_{side}", hx, c, k=k, variant=s.get("shoeVariant") or "white"):

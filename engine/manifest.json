@@ -295,7 +295,9 @@
   "vc_hoodie",
   "vc_raglan_tee",
   "window",
-  "yarn_spool"
+  "yarn_spool",
+  "af1_eyes",
+  "af1_plain"
  ],
  "sets": {
   "ac_newyork": {
@@ -540,6 +542,105 @@
     "counter",
     "floor",
     "table"
+   ]
+  },
+  "cdg_bedroom": {
+   "marks": [
+    "bed",
+    "center",
+    "desk",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bed",
+    "floor",
+    "screen"
+   ]
+  },
+  "cdg_met": {
+   "marks": [
+    "box",
+    "center",
+    "cone",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "vis_l",
+    "vis_r"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "cone",
+    "floor",
+    "tower"
+   ]
+  },
+  "cdg_paper": {
+   "marks": [
+    "board",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "stand",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "ad",
+    "floor",
+    "table"
+   ]
+  },
+  "cdg_skate": {
+   "marks": [
+    "center",
+    "counter",
+    "entrance",
+    "far",
+    "front",
+    "hang",
+    "left",
+    "right",
+    "shelf"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "counter",
+    "floor"
+   ]
+  },
+  "cdg_sneaker": {
+   "marks": [
+    "bench",
+    "browse",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "plinth",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "heel",
+    "plinth"
    ]
   },
   "ch_archive_shop": {
@@ -1404,7 +1505,8 @@
   "slides",
   "shearling_boots",
   "future",
-  "gat"
+  "gat",
+  "af1"
  ],
  "shots": [
   "establishing",
