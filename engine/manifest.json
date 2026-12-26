@@ -214,6 +214,13 @@
  "props": [
   "ac_jeans",
   "ac_jeans_back",
+  "af1_eyes",
+  "af1_plain",
+  "arena_black",
+  "arena_blue",
+  "arena_grey",
+  "arena_red",
+  "arena_white",
   "bed",
   "bench",
   "bomber_coat",
@@ -295,9 +302,7 @@
   "vc_hoodie",
   "vc_raglan_tee",
   "window",
-  "yarn_spool",
-  "af1_eyes",
-  "af1_plain"
+  "yarn_spool"
  ],
  "sets": {
   "ac_newyork": {
@@ -399,6 +404,106 @@
     "floor",
     "hearts",
     "table"
+   ]
+  },
+  "ar_court": {
+   "marks": [
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "run_l",
+    "run_r",
+    "shooter",
+    "stand"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "hoop",
+    "rings"
+   ]
+  },
+  "ar_locker": {
+   "marks": [
+    "browse",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "island",
+    "left",
+    "locker",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "island",
+    "wall"
+   ]
+  },
+  "ar_newyork": {
+   "marks": [
+    "browse",
+    "browse2",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "rocks",
+    "rocks_r"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "rock",
+    "wall"
+   ]
+  },
+  "ar_paris": {
+   "marks": [
+    "blocks",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "stairs"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "block",
+    "floor",
+    "stair"
+   ]
+  },
+  "ar_tunnel": {
+   "marks": [
+    "center",
+    "door",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "mid",
+    "press",
+    "press_r",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
    ]
   },
   "archive_store": {
@@ -1506,7 +1611,8 @@
   "shearling_boots",
   "future",
   "gat",
-  "af1"
+  "af1",
+  "arena"
  ],
  "shots": [
   "establishing",

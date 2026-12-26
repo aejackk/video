@@ -1,0 +1,993 @@
+{
+ "topic": "Fit breakdown: Balenciaga Arena high tops",
+ "category": "educational",
+ "duration": 60,
+ "branded": false,
+ "wardrobe": {
+  "dre": {
+   "top": "tee",
+   "topColor": "#F3F2EE",
+   "bottom": "stacked_jeans",
+   "bottomColor": "#17171A",
+   "shoeVariant": "black",
+   "shoes": "arena",
+   "stack": false,
+   "accentColor": "#F3F2EE"
+  },
+  "shopper": {
+   "top": "hoodie",
+   "topColor": "#7E8A96",
+   "bottom": "baggy_jeans",
+   "bottomColor": "#2A3A56",
+   "shoeVariant": "blue",
+   "hairStyle": "messy",
+   "accessories": [
+    "beanie"
+   ],
+   "hatColor": "#14233F",
+   "shoes": "arena",
+   "stack": false
+  },
+  "rocker": {
+   "top": "flannel",
+   "topColor": "#22314E",
+   "innerColor": "#F3F2EE",
+   "bottom": "baggy_jeans",
+   "bottomColor": "#1C1C20",
+   "shoeVariant": "red",
+   "accessories": [],
+   "shoes": "arena",
+   "stack": false
+  },
+  "model": {
+   "top": "trench",
+   "topColor": "#17171A",
+   "innerColor": "#F3F2EE",
+   "bottom": "wide_trousers",
+   "bottomColor": "#17171A",
+   "shoes": "arena",
+   "accessories": [],
+   "stack": false,
+   "shoeVariant": "grey"
+  }
+ },
+ "cast": [
+  "dre",
+  "model",
+  "rocker",
+  "shopper"
+ ],
+ "title": "Balenciaga Arena high tops",
+ "logline": "Dre explains the Balenciaga Arena: the 2013 Finals moment, the 2010 Paris store, the wild New York store, how the shoe is made and what to check on a pair.",
+ "acts": {
+  "beginning": "Finals night in the tunnel with a red pair.",
+  "middle": "The Paris and New York stores, then the empty court.",
+  "end": "What to check, how to wear them, the bio line."
+ },
+ "hookArchetype": "FIT BREAKDOWN: history story",
+ "hookText": "LEBRON'S BALENCIAGAS",
+ "thumbnailText": "LEBRON'S BALENCIAGAS",
+ "cta": "Want the Balenciaga Arenas? My Litbuy finds are in my bio.",
+ "caption": "lebron walked into the 2013 finals in balenciaga arenas. here's where the shoe came from and what to check on a pair. my litbuy finds are in my bio",
+ "hashtags": [
+  "balenciaga",
+  "balenciagaarena",
+  "sneakers",
+  "fashionhistory",
+  "archivefashion"
+ ],
+ "musicPrompt": "moody 2013 trap beat, deep sub bass, sparse bells",
+ "scenes": [
+  {
+   "act": "beginning",
+   "description": "Dre walks up the players' tunnel past the press line, holding up a red Arena.",
+   "transitionIn": "cut",
+   "sfx": "file:riser-soft",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "LeBron walked into the NBA Finals wearing Balenciaga Arenas.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "ar_tunnel",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "smug",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_red",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.6,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.62,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "By the rope line with the blue shoe, a staffer passing behind.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "He got custom pairs for games three and four. One all red, one all blue.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ar_tunnel",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "mid",
+      "emotion": "excited",
+      "holding": "s"
+     },
+     {
+      "id": "shopper",
+      "mark": "door",
+      "emotion": "happy"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_blue",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.42,
+      "target": "right"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.44,
+      "t1": 1,
+      "prop": "s"
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "far"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "dolly_right",
+     "frame": 2.4
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre strolls and points at the court behind him.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "June 2013. And yes, he wore Arenas to an arena.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "ar_tunnel",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "press",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.3
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.3,
+      "t1": 0.75,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "shrug",
+      "t0": 0.76,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "orbit_left",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks through the Paris store with the black shoe.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "But the shoe goes back to 2010. Nicolas Ghesquière was running Balenciaga.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "ar_paris",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "neutral",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.57,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "He comes from the display blocks, looking round the room.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "That same year they opened their first men's store in Paris. They based it on a submarine.",
+     "emotion": "surprised"
+    }
+   ],
+   "stage": {
+    "set": "ar_paris",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "blocks",
+      "emotion": "surprised"
+     },
+     {
+      "id": "model",
+      "mark": "stairs",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "look_around",
+      "t0": 0,
+      "t1": 0.25
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.25,
+      "t1": 0.65,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.65,
+      "t1": 1
+     },
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "far"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "dolly_left",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "At the foot of the glowing stairs.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Glowing stairs, metal, bright yellow rails. That's the world this shoe came from.",
+     "emotion": "proud"
+    }
+   ],
+   "stage": {
+    "set": "ar_paris",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "proud"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "stairs"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.42,
+      "t1": 0.7
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.7,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "orbit_right",
+     "frame": 3.1
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "New York: Dre walks out between the blue wall and the boulders.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Their New York store was even stranger. Giant rocks, and a folded blue wall.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ar_newyork",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "excited"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.6,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "look_around",
+      "t0": 0.62,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 3.2
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Beside the boulder with the shoes on it.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The artist behind it was tired of plain white shops. So she built landscapes.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "ar_newyork",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "rocks",
+      "emotion": "neutral"
+     },
+     {
+      "id": "model",
+      "mark": "rocks_r",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.45,
+      "t1": 0.75
+     },
+     {
+      "actor": "dre",
+      "action": "shrug",
+      "t0": 0.76,
+      "t1": 1
+     },
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "browse2"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "orbit_right",
+     "frame": 3.1
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "He holds the grey shoe up against the blue wall.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Then look at the shoe. No big logo on the side. Just leather and metal.",
+     "emotion": "proud"
+    }
+   ],
+   "stage": {
+    "set": "ar_newyork",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "rocks_r",
+      "emotion": "proud",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_grey",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.35,
+      "target": "right"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.37,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "medium",
+     "move": "push_in",
+     "frame": 2.4
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre jogs onto the empty court with the black shoe.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "It's a basketball high top, made like a luxury shoe. The leather is lambskin, creased on purpose.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ar_court",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "excited",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "run_to",
+      "t0": 0,
+      "t1": 0.38,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.42,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "The one close-up: the grey shoe on the lit stand, rings and laces.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "And the laces run through metal rings. Pause and count them. Seven on each side.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "ar_court",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "front",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "target": "rings",
+     "move": "push_in",
+     "frame": 1.0
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks from the shoe wall in the locker room, players getting ready round him.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Buying a pair? Zoom in on the creases. They should look natural, not like a repeating pattern.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "ar_locker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "neutral",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_grey",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.47,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "By the island, black shoe up, turning past the lockers.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Then check the ankle panel. Two clean rows of stitching, no loose threads.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "ar_locker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "island",
+      "emotion": "neutral",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.42,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "medium",
+     "move": "dolly_left",
+     "frame": 2.4
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "He turns to show the fit, then asks the question.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Keep the fit simple. Black jeans, plain tee. So, black or grey? Comment it.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "ar_locker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "excited"
+     },
+     {
+      "id": "rocker",
+      "mark": "far",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "turn",
+      "t0": 0,
+      "t1": 0.35
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.35,
+      "t1": 0.7
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.7,
+      "t1": 1
+     },
+     {
+      "actor": "rocker",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "browse"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_right"
+    },
+    "dressing": "shoe_low"
+   }
+  },
+  {
+   "act": "end",
+   "description": "In front of the wall of Arenas, holding the red shoe up.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "logo-reveal",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Want the Balenciaga Arenas? My Litbuy finds are in my bio.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "ar_locker",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "arena_red",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "front"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow"
+    }
+   }
+  }
+ ]
+}
