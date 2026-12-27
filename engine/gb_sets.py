@@ -156,7 +156,6 @@ def gb_gym(coll, opts):
             _seg(coll, f"rp{s}{q}", f(q / 16), f((q + 1) / 16), 0.022, _m("rope", "#B99A66", pattern="canvas", rough=0.95))
     # the boring sneakers: a shelf of the same plain white shoe, over and over
     sx, sy = 2.72, -0.2
-    for r_ in range(4):
     bx, by = -0.95, y1 - 0.22
     _many(coll, "cub", [((1.55, 0.36, 0.03), (bx, by, 0.25 + q * 0.34), 0) for q in range(6)] + [((0.03, 0.36, 1.73), (bx + q * 0.76, by, 1.1), 0) for q in (-1, 0, 1)], _m("lkr", "#6B7178", metallic=0.4, rough=0.45))
     for q in range(5):
