@@ -1,0 +1,1021 @@
+{
+ "topic": "Fit breakdown: Rick Owens Geobaskets",
+ "category": "educational",
+ "duration": 60,
+ "branded": false,
+ "wardrobe": {
+  "dre": {
+   "top": "tee",
+   "topColor": "#1B1B1E",
+   "bottom": "stacked_jeans",
+   "bottomColor": "#17171A",
+   "shoeVariant": "black",
+   "shoes": "geobasket",
+   "stack": false,
+   "accentColor": "#1B1B1E"
+  },
+  "shopper": {
+   "top": "hoodie",
+   "topColor": "#8E8A80",
+   "bottom": "stacked_jeans",
+   "bottomColor": "#17171A",
+   "shoeVariant": "allblack",
+   "hairStyle": "messy",
+   "accessories": [
+    "beanie"
+   ],
+   "hatColor": "#17171A",
+   "shoes": "geobasket",
+   "stack": false
+  },
+  "rocker": {
+   "top": "tee",
+   "topColor": "#4A4E55",
+   "innerColor": "#F3F2EE",
+   "bottom": "shorts",
+   "bottomColor": "#17171A",
+   "shoeVariant": "black",
+   "accessories": [],
+   "shoes": "geobasket",
+   "stack": false,
+   "accentColor": "#4A4E55"
+  },
+  "model": {
+   "top": "trench",
+   "topColor": "#EFE9DC",
+   "innerColor": "#EFE9DC",
+   "bottom": "wide_trousers",
+   "bottomColor": "#E9E1D0",
+   "shoes": "geobasket",
+   "accessories": [],
+   "stack": false,
+   "shoeVariant": "white"
+  }
+ },
+ "cast": [
+  "dre",
+  "model",
+  "rocker",
+  "shopper"
+ ],
+ "title": "Rick Owens Geobaskets",
+ "logline": "Dre explains the Rick Owens Geobasket: the gym, the parody Dunks and the letter, the 2024 Hollywood show, the shoe up close, and how to wear it.",
+ "acts": {
+  "beginning": "A gym full of boring sneakers.",
+  "middle": "The workshop, the letter and the Hollywood show in Paris.",
+  "end": "The details in the New York store, the fit under the Palais Royal arches, the bio line."
+ },
+ "hookArchetype": "FIT BREAKDOWN: history story",
+ "hookText": "RICK OWENS GEOBASKETS",
+ "thumbnailText": "RICK OWENS GEOBASKETS",
+ "cta": "Want the Rick Owens Geobaskets? My Litbuy finds are in my bio.",
+ "caption": "rick owens thought sneakers were boring, so he made his own. here's the story of the geobasket and what to check on a pair. black or white? my litbuy finds are in my bio",
+ "hashtags": [
+  "rickowens",
+  "geobasket",
+  "sneakers",
+  "fashionhistory",
+  "archivefashion"
+ ],
+ "musicPrompt": "dark industrial beat, slow heavy drums, deep synth bass",
+ "scenes": [
+  {
+   "act": "beginning",
+   "description": "Dre walks through the gym past people training, holding up a black and cream Geobasket.",
+   "transitionIn": "cut",
+   "sfx": "file:riser-soft",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Rick Owens thought sneakers were the most boring thing on the planet.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "gb_gym",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "smug",
+      "holding": "s"
+     },
+     {
+      "id": "rocker",
+      "mark": "bag",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.6,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.62,
+      "t1": 1,
+      "prop": "s"
+     },
+     {
+      "actor": "rocker",
+      "action": "dance",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre by the cubbies full of identical white sneakers, then walks off with his own.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "But he was going to the gym, and he needed a pair. So he made his own.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "gb_gym",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "shelf",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.3
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.34,
+      "t1": 0.8,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.82,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pull_out",
+     "frame": 2.9
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre shows the size of the shoe, a lifter turns to look.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "He made everything way too big. They got called monster trucks for your feet.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "gb_gym",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "excited",
+      "holding": "s"
+     },
+     {
+      "id": "shopper",
+      "mark": "bag",
+      "emotion": "surprised"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_allblack",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0,
+      "t1": 1,
+      "prop": "s"
+     },
+     {
+      "actor": "shopper",
+      "action": "lean_in",
+      "t0": 0.1,
+      "t1": 0.6
+     },
+     {
+      "actor": "shopper",
+      "action": "shocked",
+      "t0": 0.62,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_right",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks in from the sketch wall with the shoe.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The first ones came around 2005. Back then, he called them Dunks.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "gb_workshop",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "neutral",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.57,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks past the cutting table with the leather triangles.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The logo on the side mixed Nike, Puma and adidas. He said it was a parody.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "gb_workshop",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "table",
+      "emotion": "smug"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 0.35
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.36,
+      "t1": 0.75,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "shrug",
+      "t0": 0.77,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "medium",
+     "move": "push_in",
+     "frame": 2.4
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks up beside the letter on its stand and points at it.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Then, the story goes, Nike sent him a legal letter. So he redesigned it. That's the Geobasket.",
+     "emotion": "surprised"
+    }
+   ],
+   "stage": {
+    "set": "gb_workshop",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "table",
+      "emotion": "surprised"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.3,
+      "target": "letter"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.32,
+      "t1": 0.62
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.64,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_left",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks down the terrace in front of the marching block, white Geobasket in hand.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Now jump to Paris, June 2024. Two hundred people march out, all in white.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "gb_show",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "excited",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_white",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.6,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.62,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre among the walkers; two of them pass him.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "A lot of them weren't even models. They were students from the city's fashion schools.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "gb_show",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "neutral"
+     },
+     {
+      "id": "model",
+      "mark": "lamps",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 0.45
+     },
+     {
+      "actor": "dre",
+      "action": "look_around",
+      "t0": 0.47,
+      "t1": 0.75
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.77,
+      "t1": 1
+     },
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.95,
+      "target": "wall"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "dolly_right",
+     "frame": 2.9
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks in front of the metal tower with gymnasts on it, then holds up the white shoe.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Smoke, Beethoven, people standing on a metal tower. And on some of their feet? White Geobaskets.",
+     "emotion": "excited"
+    }
+   ],
+   "stage": {
+    "set": "gb_show",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "wall",
+      "emotion": "excited",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_white",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.42,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pull_out",
+     "frame": 3.4
+    },
+    "dressing": "tower"
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks through the New York store and holds the shoe side on.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "So look at the shoe. A big triangle on the side, and a tongue that sticks way up.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "gb_store",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "neutral",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.42,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.44,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.5
+    },
+    "dressing": "noplinth"
+   }
+  },
+  {
+   "act": "end",
+   "description": "The shoe on its concrete plinth, camera slides along the sawtooth sole.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Now check the sole. It's cut like shark teeth.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "gb_store",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "entrance",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "move": "push_in",
+     "frame": 1.0,
+     "target": "sole"
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre by the shelves turns the shoe while a shopper looks at another pair.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Buying a pair? Look for the zipper on the inside of the ankle, and clean stitching around the triangle.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "gb_store",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "shelves",
+      "emotion": "neutral",
+      "holding": "s"
+     },
+     {
+      "id": "shopper",
+      "mark": "stairs",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.35,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.37,
+      "t1": 1,
+      "prop": "s"
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0.1,
+      "t1": 0.6,
+      "target": "browse"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_left",
+     "frame": 2.5
+    },
+    "dressing": "noplinth"
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks down the arcade under the lanterns.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "This is the Palais Royal in Paris. His store is right under these arches.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "gb_palais",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy"
+     },
+     {
+      "id": "model",
+      "mark": "pass_b",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.6,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.62,
+      "t1": 1
+     },
+     {
+      "actor": "model",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "pass_a"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 2.9
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Low shot of the fit: slim black jeans, tongue showing.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "For the fit, wear slim black jeans and let the tongue show. So, black or white? Comment it.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "gb_palais",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "arch",
+      "emotion": "smug"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "turn",
+      "t0": 0.42,
+      "t1": 0.68
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.7,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "low_angle",
+     "move": "follow",
+     "frame": 2.8
+    },
+    "dressing": "shoe_low"
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks up under the arches holding the shoe.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "logo-reveal",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Want the Rick Owens Geobaskets? My Litbuy finds are in my bio.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "gb_palais",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy",
+      "holding": "s"
+     },
+     {
+      "id": "shopper",
+      "mark": "pass_a",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "geo_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "front"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "s"
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 1,
+      "target": "arch"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  }
+ ]
+}

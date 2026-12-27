@@ -244,6 +244,9 @@
   "gat_graffiti",
   "gat_vintage",
   "gat_white",
+  "geo_allblack",
+  "geo_black",
+  "geo_white",
   "glass",
   "hightops",
   "hoodie_folded",
@@ -980,6 +983,103 @@
     "floor"
    ]
   },
+  "gb_gym": {
+   "marks": [
+    "bag",
+    "bells",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "shelf"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "shelf"
+   ]
+  },
+  "gb_palais": {
+   "marks": [
+    "arch",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "pass_a",
+    "pass_b",
+    "right",
+    "window"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "window"
+   ]
+  },
+  "gb_show": {
+   "marks": [
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "lamps",
+    "left",
+    "right",
+    "wall"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "tower"
+   ]
+  },
+  "gb_store": {
+   "marks": [
+    "browse",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "shelves",
+    "stairs"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "plinth",
+    "sole"
+   ]
+  },
+  "gb_workshop": {
+   "marks": [
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "letter",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "board",
+    "floor",
+    "letter",
+    "table"
+   ]
+  },
   "gig": {
    "marks": [
     "bar",
@@ -1612,7 +1712,8 @@
   "future",
   "gat",
   "af1",
-  "arena"
+  "arena",
+  "geobasket"
  ],
  "shots": [
   "establishing",

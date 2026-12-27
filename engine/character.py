@@ -48,7 +48,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena | geobasket
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -642,6 +642,9 @@ def _legs(ch):
         shinL = P["knee"] - P["ankle"]
         if kind in PANTS:
             _, r1, r2 = PANTS[kind]
+            tuck = 0.0
+            if s["shoes"] == "geobasket" and kind == "stacked_jeans":  # slim leg goes inside the padded collar, tongue in front of it
+                r2, tuck = 0.034, 0.1
             pat, contrast = fabric(s, "bottom")
             pm = glitter_mat(col) if pat == "glitter" else clawmark_mat() if pat == "clawmark" else toon(col, pattern=pat, contrast=contrast)
             photo = s.get("bottomPhoto")
@@ -653,7 +656,7 @@ def _legs(ch):
             if kind == "shorts":
                 ch.attach(capsule(f"{ch.id}_shin_{side}", P["limbR"], shinL, (hx, 0, P["knee"]), ink, coll=c, outline=0), f"shin.{side}")
             else:
-                ch.attach(capsule(f"{ch.id}_pant_l_{side}", r1 * 0.95, shinL - 0.03, (hx, 0, P["knee"]), None, coll=c, r2=r2, outline=0.006, mat=pm_l), f"shin.{side}")
+                ch.attach(capsule(f"{ch.id}_pant_l_{side}", r1 * (0.86 if tuck else 0.95), shinL - 0.03 - tuck, (hx, 0, P["knee"]), None, coll=c, r2=r2, outline=0.006, mat=pm_l), f"shin.{side}")
                 if photo and "uc68" in photo:  # the 68's one back pocket; a faded ghost outline where the other was
                     pz = P["hipJ"] - 0.07
                     if side == "R":
@@ -700,6 +703,12 @@ def _shoe(ch, side, hx):
         ch.attach(o, f"foot.{side}")
         return o
 
+    if kind == "geobasket":
+        import geo_shoe
+        for o in geo_shoe.build(f"{ch.id}_{side}", hx, c, k=k * 1.04, variant=s.get("shoeVariant") or "black"):
+            o.location.y -= 0.045 * k  # the leg stands at the back of the collar
+            add(o)
+        return
     if kind == "arena":
         import arena_shoe
         for o in arena_shoe.build(f"{ch.id}_{side}", hx, c, k=k, variant=s.get("shoeVariant") or "black"):
