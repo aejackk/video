@@ -277,6 +277,10 @@
   "plant",
   "poster",
   "puffer_jacket",
+  "ram_felt",
+  "ram_jumbo",
+  "ram_low",
+  "ram_pony",
   "ring_light",
   "rug",
   "scale",
@@ -1351,6 +1355,101 @@
     "scale"
    ]
   },
+  "rm_bowery": {
+   "marks": [
+    "center",
+    "door",
+    "entrance",
+    "far",
+    "front",
+    "hydrant",
+    "left",
+    "right",
+    "steam"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "rm_club": {
+   "marks": [
+    "bar",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "pool",
+    "right",
+    "stage"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bar",
+    "floor",
+    "stage"
+   ]
+  },
+  "rm_la": {
+   "marks": [
+    "browse",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "shelves",
+    "tank"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "plinth",
+    "sole"
+   ]
+  },
+  "rm_lido": {
+   "marks": [
+    "cabin",
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "lounger",
+    "right",
+    "water"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "cabin",
+    "floor"
+   ]
+  },
+  "rm_votivo": {
+   "marks": [
+    "center",
+    "entrance",
+    "far",
+    "fogl",
+    "fogr",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "temple"
+   ]
+  },
   "ro_archive": {
    "marks": [
     "center",
@@ -1713,7 +1812,8 @@
   "gat",
   "af1",
   "arena",
-  "geobasket"
+  "geobasket",
+  "ramones"
  ],
  "shots": [
   "establishing",

@@ -48,7 +48,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena | geobasket
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena | ramones | geobasket
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -703,6 +703,18 @@ def _shoe(ch, side, hx):
         ch.attach(o, f"foot.{side}")
         return o
 
+    if kind == "ramones":
+        import ram_shoe
+        for o in ram_shoe.build(f"{ch.id}_{side}", hx, c, k=k * 1.04, variant=s.get("shoeVariant") or "jumbo"):
+            o.location.y -= 0.045 * k
+            add(o)
+        if s["bottom"] == "baggy_jeans":  # wide hems piling up on the shoe, only the toe and lower laces stick out
+            dm = toon(shade(s["bottomColor"], 0.93), pattern="denim")
+            for j, (z, r_, dx) in enumerate(((0.128, 0.077, 0.004), (0.166, 0.079, -0.004), (0.204, 0.073, 0.003), (0.24, 0.066, -0.002))):
+                o = torus(f"{ch.id}_hem{j}_{side}", r_ * k, 0.027 * k, (hx + dx, -0.026 * k + 0.007 * j, z * k), None, mat=dm, coll=c, outline=0.004, rot=(0.16 if j % 2 else 0.05, 0, 0))
+                o.scale = (1.0, 1.22 - 0.07 * j, 1.0)
+                ch.attach(o, f"shin.{side}")
+        return
     if kind == "geobasket":
         import geo_shoe
         for o in geo_shoe.build(f"{ch.id}_{side}", hx, c, k=k * 1.04, variant=s.get("shoeVariant") or "black"):

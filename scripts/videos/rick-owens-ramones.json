@@ -1,0 +1,932 @@
+{
+  "topic": "Fit breakdown: Rick Owens Ramones",
+  "category": "educational",
+  "duration": 60,
+  "branded": false,
+  "wardrobe": {
+    "dre": {
+      "bottom": "baggy_jeans",
+      "shoes": "ramones",
+      "stack": true,
+      "top": "tee",
+      "topColor": "#E9E5DA",
+      "bottomColor": "#5F7088",
+      "shoeVariant": "jumbo",
+      "accentColor": "#E9E5DA"
+    },
+    "rocker": {
+      "bottom": "baggy_jeans",
+      "shoes": "ramones",
+      "stack": true,
+      "top": "tee",
+      "topColor": "#17171A",
+      "innerColor": "#F3F2EE",
+      "bottomColor": "#3E5478",
+      "shoeVariant": "felt",
+      "accessories": [],
+      "accentColor": "#17171A"
+    },
+    "shopper": {
+      "bottom": "baggy_jeans",
+      "shoes": "ramones",
+      "stack": true,
+      "top": "hoodie",
+      "topColor": "#8E8A80",
+      "bottomColor": "#17171A",
+      "shoeVariant": "low",
+      "hairStyle": "messy",
+      "accessories": [
+        "beanie"
+      ],
+      "hatColor": "#17171A"
+    }
+  },
+  "cast": [
+    "dre",
+    "rocker",
+    "shopper"
+  ],
+  "title": "Rick Owens Ramones",
+  "logline": "Dre explains the Rick Owens Ramones: the punk club, the style idols, the 2021 Venice show, the shoe up close, and how to wear it.",
+  "acts": {
+    "beginning": "A packed punk club in New York, 1974.",
+    "middle": "The street outside the club and the Venice show.",
+    "end": "The details in the Los Angeles store, the fit on the Lido beach, the bio line."
+  },
+  "hookArchetype": "FIT BREAKDOWN: history story",
+  "hookText": "RICK OWENS RAMONES",
+  "thumbnailText": "RICK OWENS RAMONES",
+  "cta": "Want the Rick Owens Ramones? My Litbuy finds are in my bio.",
+  "caption": "rick owens named a sneaker after a punk band and got a legal letter for it. here's the story of the ramones and what to check on a pair. high or low? my litbuy finds are in my bio",
+  "hashtags": [
+    "rickowens",
+    "ramones",
+    "sneakers",
+    "fashionhistory",
+    "archivefashion"
+  ],
+  "musicPrompt": "raw punk rock instrumental, fast distorted guitar, driving drums, garage sound",
+  "scenes": [
+    {
+      "act": "beginning",
+      "description": "Dre walks from the stage through the packed club holding up a jumbo lace Ramones.",
+      "transitionIn": "cut",
+      "sfx": "file:riser-soft",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Rick Owens named a sneaker after a punk band, and he got a legal letter for it.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "rm_club",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "stage",
+            "emotion": "smug",
+            "holding": "s"
+          }
+        ],
+        "props": [
+          {
+            "id": "s",
+            "type": "ram_jumbo",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.62,
+            "t1": 1,
+            "prop": "s"
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "follow",
+          "frame": 2.6
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Dre by the pool table points back at the stage while the crowd nods.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The band was the Ramones. In 1974, they played here, at a tiny New York club called CBGB.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "rm_club",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 0.35
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.36,
+            "t1": 0.8
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.82,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "wide",
+          "move": "push_in",
+          "frame": 2.7
+        }
+      }
+    },
+    {
+      "act": "beginning",
+      "description": "Dre walks up along the bar, a rocker dancing behind him.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Leather jackets, ripped jeans, and beat-up Converse. That was the whole look.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "rm_club",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "far",
+            "emotion": "smug"
+          },
+          {
+            "id": "rocker",
+            "mark": "stage",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.4,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.42,
+            "t1": 1
+          },
+          {
+            "actor": "rocker",
+            "action": "dance",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "pull_out",
+          "frame": 2.5
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre walks out from under the club awning at night.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Rick was obsessed with them. He called the Ramones his style idols.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "rm_bowery",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "door",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.7,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.72,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "wide",
+          "move": "follow",
+          "frame": 2.9
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre walks up past the motorbikes, shrugs and laughs about the biker boots, someone walks by.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "The funny part? He hated sneakers growing up. He wore biker boots to the gym.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "rm_bowery",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "far",
+            "emotion": "happy"
+          },
+          {
+            "id": "shopper",
+            "mark": "door",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.4,
+            "target": "left"
+          },
+          {
+            "actor": "dre",
+            "action": "shrug",
+            "t0": 0.42,
+            "t1": 0.7
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.72,
+            "t1": 1
+          },
+          {
+            "actor": "shopper",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 1,
+            "target": "steam"
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "orbit_right",
+          "frame": 2.6
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre walks up past the steam and holds up the pony hair Ramones.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "So he made his own cartoon version of a classic sneaker. Giant toe, thick sole. And he called it the Ramones.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "rm_bowery",
+        "timeOfDay": "night",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "steam",
+            "emotion": "smug",
+            "holding": "s"
+          }
+        ],
+        "props": [
+          {
+            "id": "s",
+            "type": "ram_pony",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.3,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.32,
+            "t1": 1,
+            "prop": "s"
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "push_in",
+          "frame": 2.5
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre walks toward us as masked models come out of the smoke behind him.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Now jump to Venice, January 2021. Models walk through smoke in front of a war memorial.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "rm_votivo",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "far",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.62,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "wide",
+          "move": "follow",
+          "frame": 3.1
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre points at the shoes as the models walk past him on both sides.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "And on their feet? A real Converse, made with Rick Owens. The brand he'd been copying for years said yes.",
+          "emotion": "shocked"
+        }
+      ],
+      "stage": {
+        "set": "rm_votivo",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "center",
+            "emotion": "shocked"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0,
+            "t1": 0.3
+          },
+          {
+            "actor": "dre",
+            "action": "shocked",
+            "t0": 0.32,
+            "t1": 0.55
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.57,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "wide",
+          "move": "pull_out",
+          "frame": 2.9
+        }
+      }
+    },
+    {
+      "act": "middle",
+      "description": "Dre walks out of the fog and turns to the temple.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "He gave it a square toe, to match his platform boots. Those boots made him think of another band, Kiss.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "rm_votivo",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "fogr",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.35,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0.36,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "pull_out",
+          "frame": 2.6
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre walks past the bubble tank with the jumbo lace pair.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "So look at the Ramones. A big rubber toe cap, and a sole that's way thicker than a normal sneaker.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "rm_la",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "tank",
+            "emotion": "smug",
+            "holding": "s"
+          }
+        ],
+        "props": [
+          {
+            "id": "s",
+            "type": "ram_jumbo",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.35,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.37,
+            "t1": 1,
+            "prop": "s"
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "follow",
+          "frame": 2.5
+        },
+        "dressing": "noplinth"
+      }
+    },
+    {
+      "act": "end",
+      "description": "The shoe on its concrete plinth, camera slides along the shark-tooth sole.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Now check the bottom. Same shark teeth as the Geobasket.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "rm_la",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "entrance",
+            "emotion": "neutral"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "talk",
+            "t0": 0,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [],
+          "angle": "front",
+          "shot": "insert",
+          "move": "push_in",
+          "frame": 1.0,
+          "target": "sole"
+        },
+        "dressing": "sole"
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre steps away from the shelves with the felt pair and leans in.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Buying a pair? Look for neat, even stitching around the toe, and eyelets in a straight line.",
+          "emotion": "neutral"
+        }
+      ],
+      "stage": {
+        "set": "rm_la",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "shelves",
+            "emotion": "neutral",
+            "holding": "s"
+          }
+        ],
+        "props": [
+          {
+            "id": "s",
+            "type": "ram_felt",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.3,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.32,
+            "t1": 1,
+            "prop": "s"
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "orbit_right",
+          "frame": 2.5
+        },
+        "dressing": "noplinth"
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre walks up the beach past the white cabins, the sea behind him.",
+      "transitionIn": "cut",
+      "sfx": "swoosh",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "This is the Lido, by Venice. Rick rents a beach cabana here, and he says he goes every day in summer.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "rm_lido",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "far",
+            "emotion": "happy"
+          }
+        ],
+        "props": [],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.6,
+            "target": "center"
+          },
+          {
+            "actor": "dre",
+            "action": "point",
+            "t0": 0.62,
+            "t1": 1
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "wide",
+          "move": "follow",
+          "frame": 3.0
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre turns to show the jeans stacked on his shoes, then holds up the low top.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "none",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "For the fit, go baggy. Let the jeans stack on top, so the toe sticks out. High or low? Comment it.",
+          "emotion": "smug"
+        }
+      ],
+      "stage": {
+        "set": "rm_lido",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "right",
+            "emotion": "smug",
+            "holding": "s"
+          }
+        ],
+        "props": [
+          {
+            "id": "s",
+            "type": "ram_low",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "turn",
+            "t0": 0,
+            "t1": 0.4
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.62,
+            "t1": 1,
+            "prop": "s"
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "pull_out",
+          "frame": 2.6
+        }
+      }
+    },
+    {
+      "act": "end",
+      "description": "Dre walks up the sand holding the jumbo lace pair.",
+      "transitionIn": "cut",
+      "sfx": "",
+      "onScreenText": "",
+      "brandMoment": "logo-reveal",
+      "lines": [
+        {
+          "speaker": "dre",
+          "text": "Want the Rick Owens Ramones? My Litbuy finds are in my bio.",
+          "emotion": "happy"
+        }
+      ],
+      "stage": {
+        "set": "rm_lido",
+        "timeOfDay": "day",
+        "screen": "neutral",
+        "actors": [
+          {
+            "id": "dre",
+            "mark": "far",
+            "emotion": "happy",
+            "holding": "s"
+          }
+        ],
+        "props": [
+          {
+            "id": "s",
+            "type": "ram_jumbo",
+            "at": "dre"
+          }
+        ],
+        "beats": [
+          {
+            "actor": "dre",
+            "action": "walk_to",
+            "t0": 0,
+            "t1": 0.5,
+            "target": "front"
+          },
+          {
+            "actor": "dre",
+            "action": "show_item",
+            "t0": 0.52,
+            "t1": 1,
+            "prop": "s"
+          }
+        ],
+        "camera": {
+          "subjects": [
+            "dre"
+          ],
+          "angle": "front",
+          "shot": "full",
+          "move": "follow",
+          "frame": 2.6
+        }
+      }
+    }
+  ]
+}
