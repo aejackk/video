@@ -1,6 +1,7 @@
 """The Rick Owens Ramones, lofted from four product photos: low (leather, cream toe), jumbo (high, thick laces),
 pony (high, calf hair with a ragged edge) and felt (high, black toe, laces wrapped round the ankle and tied).
 The side photo is projected on the walls; laces, eyelets, tongue, inner zip and the shark-tooth sole are modelled.
+The v* variants are the Vintage Sneaker ("Rick Owens Vans"): vsuede, vnylon, vleather and vbumper (square rubber toe).
 Shoe space: origin on the ground under the ankle, toe toward -Y. Same calls as geo_shoe.py."""
 import math
 import random
@@ -10,7 +11,7 @@ import bpy
 from common import link, mesh_from_bm, toon
 from geo_shoe import _at, _smooth
 
-VARIANTS = ("low", "jumbo", "pony", "felt")
+VARIANTS = ("low", "jumbo", "pony", "felt", "vsuede", "vnylon", "vleather", "vbumper")
 W, H = 1920.0, 1848.0
 S = 0.305 / 1892.0
 HW = 0.057
@@ -47,6 +48,10 @@ SPEC = {
              "sil": [(650, 470), (705, 630), (765, 780), (835, 915), (930, 1030), (1040, 1135), (1170, 1228), (1300, 1298), (1420, 1325)], "lean": [(468, 26), (700, 52), (1000, 62), (1250, 28), (1450, 4), (1556, 0)],
              "eye": [(575, 575), (610, 725), (665, 865), (745, 1000), (850, 1115), (970, 1215), (1100, 1310), (1240, 1370)], "er": 0.0036, "lw": 0.0085, "lt": 0.0019, "lace": LACE,
              "tongue": [(900, 960, 780, 990, 0.030), (760, 740, 600, 780, 0.031), (690, 570, 520, 600, 0.033), (610, 450, 450, 480, 0.033), (540, 385, 400, 410, 0.031), (480, 352, 420, 362, 0.024)], "roll": 0.0022, "zip": ((275, 510), (485, 1545)), "vents": ((635, 1465), (780, 1465)), "wrap": True},
+    "vsuede": {'T0': 887, 'edge': [(26, 1112), (65, 1077), (115, 1046), (186, 1077), (267, 1117), (368, 1133), (480, 1122), (571, 1073), (642, 1008), (693, 972), (743, 960), (829, 979), (931, 1050), (1017, 1115), (1113, 1182), (1199, 1232), (1316, 1276), (1412, 1302)], 'sil': [(804, 927), (865, 946), (966, 1018), (1068, 1091), (1189, 1175), (1311, 1244), (1412, 1287), (1513, 1290)], 'toe': [(1534, 1289), (1615, 1281), (1706, 1270), (1757, 1275), (1817, 1313), (1863, 1377), (1866, 1388)], 'lean': [(1047, 85), (1172, 50), (1302, 16), (1452, 4), (1552, 0)], 'eye': [(829, 1013), (931, 1082), (1017, 1148), (1113, 1215), (1199, 1263), (1316, 1306)], 'er': 0, 'lw': 0.0108, 'lt': 0.003, 'lace': '#DDD6C8', 'tongue': [(974, 1029, 874, 1059, 0.03), (874, 948, 714, 1018, 0.031), (809, 915, 614, 1011, 0.031), (759, 898, 559, 1047, 0.031), (709, 921, 574, 981, 0.029), (664, 897, 612, 931, 0.024)], 'roll': 0.0022, 'zip': None, 'dark': True, 'sole': '#F1EFEA'},
+    "vnylon": {'T0': 859, 'edge': [(26, 1223), (71, 1169), (131, 1147), (223, 1169), (334, 1195), (446, 1203), (537, 1178), (608, 1137), (669, 1108), (730, 1100), (801, 1106), (878, 1139), (953, 1179), (1028, 1221), (1105, 1257), (1182, 1291), (1261, 1328), (1343, 1358), (1420, 1387)], 'sil': [(771, 1061), (872, 1094), (973, 1146), (1095, 1210), (1217, 1275), (1339, 1332), (1420, 1375), (1501, 1395)], 'toe': [(1541, 1384), (1623, 1355), (1704, 1338), (1765, 1340), (1805, 1358), (1851, 1394), (1866, 1388)], 'lean': [(1153, 90), (1233, 52), (1333, 20), (1453, 3), (1558, 0)], 'eye': [(801, 1130), (878, 1170), (953, 1209), (1028, 1253), (1105, 1289), (1182, 1322), (1261, 1358), (1343, 1386)], 'er': 0.004, 'lw': 0.0088, 'lt': 0.0024, 'lace': '#EADCC8', 'tongue': [(941, 1135, 841, 1165, 0.03), (841, 1079, 681, 1149, 0.031), (776, 1049, 581, 1145, 0.031), (708, 1023, 508, 1207, 0.031), (658, 1081, 523, 1141, 0.029), (613, 1057, 561, 1091, 0.024)], 'roll': 0.0022, 'zip': None, 'dark': True, 'sole': '#F1E6D0'},
+    "vleather": {'T0': 865, 'edge': [(26, 1178), (66, 1115), (118, 1090), (191, 1148), (295, 1191), (379, 1194), (483, 1171), (567, 1117), (630, 1064), (682, 1021), (734, 1004), (807, 1035), (880, 1069), (953, 1110), (1026, 1143), (1110, 1174), (1193, 1208), (1273, 1245), (1365, 1275), (1444, 1294)], 'sil': [(776, 982), (880, 1016), (985, 1064), (1110, 1112), (1235, 1169), (1350, 1218), (1444, 1256), (1528, 1261)], 'toe': [(1569, 1260), (1653, 1256), (1736, 1279), (1789, 1312), (1830, 1360), (1862, 1416), (1866, 1388)], 'lean': [(1108, 86), (1188, 48), (1318, 20), (1468, 5), (1548, 0)], 'eye': [(807, 1067), (880, 1101), (953, 1142), (1026, 1175), (1110, 1204), (1193, 1238), (1273, 1275), (1365, 1305)], 'er': 0, 'lw': 0.0108, 'lt': 0.003, 'lace': '#DCD2BF', 'tongue': [(946, 1052, 846, 1082, 0.03), (846, 1000, 686, 1070, 0.031), (781, 970, 586, 1066, 0.031), (678, 927, 478, 1196, 0.031), (628, 1070, 493, 1130, 0.029), (583, 1046, 531, 1080, 0.024)], 'roll': 0.0022, 'zip': None, 'dark': True, 'sole': '#EDE0C8'},
+    "vbumper": {'T0': 894, 'edge': [(26, 1200), (72, 1141), (137, 1127), (247, 1171), (389, 1202), (530, 1179), (618, 1134), (683, 1074), (738, 1038), (782, 1044), (836, 1064), (928, 1106), (1007, 1143), (1087, 1184), (1164, 1221), (1245, 1256), (1323, 1289), (1404, 1317), (1469, 1326)], 'sil': [(792, 1012), (924, 1066), (1033, 1122), (1153, 1182), (1317, 1259), (1448, 1308), (1535, 1317)], 'toe': [(1579, 1308), (1666, 1284), (1753, 1276), (1797, 1298), (1830, 1338), (1863, 1387), (1866, 1388)], 'lean': [(1150, 60), (1270, 36), (1370, 12), (1470, 3), (1550, 0)], 'eye': [(836, 1088), (928, 1134), (1007, 1171), (1087, 1212), (1164, 1249), (1245, 1286), (1323, 1319), (1404, 1353)], 'er': 0.0044, 'lw': 0.0088, 'lt': 0.0024, 'lace': '#ECE7DC', 'tongue': [(962, 1091, 862, 1121, 0.03), (862, 1036, 702, 1106, 0.031), (797, 1000, 602, 1096, 0.031), (783, 1001, 583, 1116, 0.031), (733, 990, 598, 1050, 0.029), (688, 966, 636, 1000, 0.024)], 'roll': 0.0022, 'zip': None, 'dark': True, 'sole': '#F4F1EA', 'bumper': True},
 }
 
 
@@ -85,7 +90,10 @@ def _mesh(variant, inner=1):
     import bmesh
     from mathutils import Vector
     Q = SPEC[variant]
-    EDGE, SIL, T0 = Q["edge"] + [(x, z + 10) for x, z in TOE], Q["sil"] + TOE, Q["T0"]
+    toe_ = Q.get("toe", TOE)
+    EDGE, SIL, T0 = Q["edge"] + [(x, z + 10) for x, z in toe_], Q["sil"] + toe_, Q["T0"]
+    dark = Q.get("dark")
+    bump = Q.get("bumper")
     rnd = random.Random(7)
     bm = bmesh.new()
     uvl = bm.loops.layers.uv.new("UVMap")
@@ -117,6 +125,10 @@ def _mesh(variant, inner=1):
         hw, zt, zb, zl = _wid(px) * HW * 1.03, _at(SOLETOP, px), _at(BOTTOM, px), _at(LEDGE, px)
         q = ((px - 189) % 63) / 63.0 if 189 <= px <= 1800 else 0.0
         zc = zb - (40 * max(0.0, (q - 0.09) / 0.91) if q > 0.09 else 40 * (0.09 - q) / 0.09 if 189 < px else 0)
+        if bump:  # square rubber blocks standing proud at the toe and heel
+            hw = HW * 1.03 * (_wid(px) if px < 1430 else 0.985 * max(0.0, 1 - ((px - 1430) / 480.0) ** 9) ** (1 / 5))
+            if px > 1436 or px < 96:
+                hw += 0.0035 * min(1.0, hw / 0.03)
         out = lambda d: hw + d * min(1.0, hw / 0.02)
         ring = [(out(-0.008), zt + 3), (out(-0.0012), zt), (out(0.0), zt + 10), (out(-0.0012), zl - 22), (out(0.003), zl - 4), (out(0.0032), zl + 5), (out(-0.0002), zl + 24), (out(-0.0004), zb - 38), (out(-0.003), zc)]
         n = len(ring) * 2
@@ -132,6 +144,8 @@ def _mesh(variant, inner=1):
     for u in ux:
         w_, ze, zs = _wid(u) * HW * 0.965, _at(EDGE, u), _at(SOLETOP, u) + 6
         ze = min(ze, zs - 4)
+        if dark and u > 1790:  # rounded end that stays inside the rubber lip
+            w_ *= math.sqrt(max(0.0, 1 - ((u - 1790) / 76.0) ** 2))
         if u < 60:
             w_ = HW * 0.965 * 0.58 * math.sqrt(max(0.0, 1 - ((60 - u) / 34.0) ** 2))
         ankle = min(1.0, max(0.0, (1250 - u) / 500))
@@ -146,7 +160,7 @@ def _mesh(variant, inner=1):
             low = 1 - (1 - ankle) * (0.42 - 0.08 * cap) * t ** 2.6
             bulge = 0.0016 * math.sin(math.pi * min(1.0, (1550 - pz) / 330)) * (1 - ankle) if pz > 1220 else 0
             x = max(0.0, w_ * slim * low + bulge * min(1.0, w_ / 0.015))
-            half.append((PX(pz), pz, x, None, 0))
+            half.append((PX(pz), pz, x, (min(PX(pz), 1846) / W, 1 - min(pz, _at(SOLETOP, min(u, 1846)) - 7) / H) if dark else None, 0))
             walls.append((PX(pz), pz, x))
         ex, zc = half[-1][2], min(_at(SIL, u), ze)
         for i in range(1, NI + 1):
@@ -155,7 +169,7 @@ def _mesh(variant, inner=1):
                 k = min(1.0, max(0.0, (u - 1240) / 240))
                 s_ = math.sin(t * math.pi / 2)
                 x = ex * ((1 - t) * (1 - k) + (math.cos(t * math.pi / 2) if t < 1 else 0.0) * k)
-                half.append((u, ze + 10 * (1 - t) * (1 - k) + (zc - ze) * (s_ ** 0.8 * (1 - k) + s_ * k), x, hide(u, x), 3 if u >= 1500 else 1))
+                half.append((u, ze + 10 * (1 - t) * (1 - k) + (zc - ze) * (s_ ** 0.8 * (1 - k) + s_ * k), x, hide(u, x), (1 if dark else 3) if u >= 1500 else 1))
             else:
                 r = Q["roll"]
                 if t <= 0.5:
@@ -173,7 +187,7 @@ def _mesh(variant, inner=1):
             quad([la[i], la[i + 1], lb[i + 1], lb[i]], mi)
     r, l, _ = rows[-1]
     for i in range(NO + NI):
-        quad([r[i], r[i + 1], l[i + 1], l[i]], 3)
+        quad([r[i], r[i + 1], l[i + 1], l[i]], 1 if dark else 3)
 
     def wall(px, pz):
         """Half width of the upper there, to seat laces, eyelets and zip on it."""
@@ -250,7 +264,8 @@ def _mesh(variant, inner=1):
     bars = []
     for k, (px, pz) in enumerate(E):
         for sg in (1, -1):
-            ring(px, pz, sg, Q["er"])
+            if Q["er"]:
+                ring(px, pz, sg, Q["er"])
         if Q.get("wrap") and k == 0:
             bars.append(None)
             continue
@@ -354,8 +369,8 @@ def _mesh(variant, inner=1):
     me.name = key
     idx = [q.material_index for q in me.polygons]
     me.materials.clear()
-    rough = {"low": 0.34, "jumbo": 0.7, "pony": 0.5, "felt": 0.95}[variant]
-    toe = _mat("felt_hide", "felt-hide", rough, "#17171A", 0.5, False) if variant == "felt" else toon("#EFE8D6", rough=0.45, name="ram_toe")
+    rough = {"low": 0.34, "jumbo": 0.7, "pony": 0.5, "felt": 0.95, "vsuede": 0.97, "vnylon": 0.6, "vleather": 0.36, "vbumper": 0.9}[variant]
+    toe = _mat("felt_hide", "felt-hide", rough, "#17171A", 0.5, False) if variant == "felt" else toon(Q.get("sole", "#EFE8D6"), rough=0.45, name="ram_toe" + Q.get("sole", ""))
     for m in (_mat(variant, variant, rough, "#17171A", 0.35), _mat(variant + "_hide", variant + "-hide", rough, "#17171A", 0.5, False), toon("#121214", pattern="canvas", rough=0.95, name="ram_lin"), toe,
               toon(Q["lace"], pattern="canvas", rough=0.95, contrast=0.3, scale=2.2, name=f"ram_lace{variant}"), toon("#121214", pattern="canvas", rough=0.9, name="ram_tape"), toon("#D2D5D9", metallic=1.0, rough=0.24, name="ram_metal")):
         me.materials.append(m)

@@ -710,8 +710,9 @@ def _shoe(ch, side, hx):
             add(o)
         if s["bottom"] == "baggy_jeans":  # wide hems piling up on the shoe, only the toe and lower laces stick out
             dm = toon(shade(s["bottomColor"], 0.93), pattern="denim")
-            for j, (z, r_, dx) in enumerate(((0.128, 0.077, 0.004), (0.166, 0.079, -0.004), (0.204, 0.073, 0.003), (0.24, 0.066, -0.002))):
-                o = torus(f"{ch.id}_hem{j}_{side}", r_ * k, 0.027 * k, (hx + dx, -0.026 * k + 0.007 * j, z * k), None, mat=dm, coll=c, outline=0.004, rot=(0.16 if j % 2 else 0.05, 0, 0))
+            low_ = (s.get("shoeVariant") or "").startswith("v")
+            for j, (z, r_, dx) in enumerate(((0.158, 0.068, 0.003), (0.194, 0.07, -0.003), (0.229, 0.065, 0.002)) if low_ else ((0.128, 0.077, 0.004), (0.166, 0.079, -0.004), (0.204, 0.073, 0.003), (0.24, 0.066, -0.002))):
+                o = torus(f"{ch.id}_hem{j}_{side}", r_ * k, 0.027 * k, (hx + dx, (0.0 if low_ else -0.026 * k + 0.007 * j), z * k), None, mat=dm, coll=c, outline=0.004, rot=(0.16 if j % 2 else 0.05, 0, 0))
                 o.scale = (1.0, 1.22 - 0.07 * j, 1.0)
                 ch.attach(o, f"shin.{side}")
         return

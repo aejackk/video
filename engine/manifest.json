@@ -282,6 +282,10 @@
   "ram_low",
   "ram_pony",
   "ring_light",
+  "rov_bumper",
+  "rov_leather",
+  "rov_nylon",
+  "rov_suede",
   "rug",
   "scale",
   "shelf_boxes",
@@ -1743,6 +1747,103 @@
    "props": [],
    "seats": [],
    "surfaces": [
+    "floor"
+   ]
+  },
+  "va_anaheim": {
+   "marks": [
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "table",
+    "window"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "easel",
+    "floor",
+    "table"
+   ]
+  },
+  "va_pool": {
+   "marks": [
+    "center",
+    "drain",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "wall"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor"
+   ]
+  },
+  "va_shoes": {
+   "marks": [
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "island",
+    "left",
+    "right",
+    "show",
+    "steps"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "floor",
+    "island",
+    "sole"
+   ]
+  },
+  "va_studio": {
+   "marks": [
+    "board",
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "form",
+    "front",
+    "left",
+    "machine",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "board",
+    "easel",
+    "floor",
+    "table"
+   ]
+  },
+  "va_tunnel": {
+   "marks": [
+    "center",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "mags",
+    "rail",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "block",
     "floor"
    ]
   },

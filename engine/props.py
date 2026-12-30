@@ -16,7 +16,7 @@ from common import box, cylinder, image_mat, plane, sphere, toon, torus, cone, c
 
 PROP_TYPES = ["package", "package_small", "shoebox", "sneaker", "hoodie_folded", "jacket_hanger", "jeans_hanging", "jeans_folded",
               "chelsea_boots", "leather_jacket", "puffer_jacket", "bomber_coat", "camo_sweater", "bondage_pants", "hightops", "vc_crewneck", "vc_hoodie", "vc_raglan_tee",
-              "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo", "n9_slipons", "uc68_red", "uc68_blue", "uc68_navy", "uc68_yellow", "uc68_black", "uc68_orange", "uc68_silver", "uc68_flat_red", "uc68_lineup", "yarn_spool", "gat_white", "gat_black", "gat_vintage", "gat_graffiti", "af1_eyes", "af1_plain", "ram_jumbo", "ram_low", "ram_pony", "ram_felt", "geo_black", "geo_white", "geo_allblack", "arena_black", "arena_grey", "arena_red", "arena_blue", "arena_white", "shopping_bag", "phone",
+              "n9_hoodie", "n9_hoodie_tan", "n9_longsleeve", "n9_longsleeve_green", "n9_shorts", "n9_cargo", "n9_slipons", "uc68_red", "uc68_blue", "uc68_navy", "uc68_yellow", "uc68_black", "uc68_orange", "uc68_silver", "uc68_flat_red", "uc68_lineup", "yarn_spool", "gat_white", "gat_black", "gat_vintage", "gat_graffiti", "af1_eyes", "af1_plain", "rov_suede", "rov_nylon", "rov_leather", "rov_bumper", "ram_jumbo", "ram_low", "ram_pony", "ram_felt", "geo_black", "geo_white", "geo_allblack", "arena_black", "arena_grey", "arena_red", "arena_blue", "arena_white", "shopping_bag", "phone",
               "laptop", "desk", "chair", "office_chair", "stool", "bookshelf", "bed", "sofa", "coffee_table", "rug", "plant",
               "lamp", "floor_lamp", "window", "door", "poster", "sign", "logo_sign", "monitor", "keyboard", "mug", "clothes_rack",
               "shelf_boxes", "pallet", "conveyor", "scale", "ring_light", "camera_tripod", "counter", "mirror", "tv",
@@ -1480,6 +1480,7 @@ BUILDERS = {
     "uc68_flat_red": lambda n, o, c: uc68_flat(n, "red", coll=c),
     "uc68_lineup": lambda n, o, c: uc68_lineup(n, coll=c),
     **{f"af1_{v}": (lambda v: lambda n, o, c: gat(n, v, coll=c, af1=True))(v) for v in ("eyes", "plain")},
+    **{f"rov_{v}": (lambda v: lambda n, o, c: gat(n, "v" + v, coll=c, ram=True))(v) for v in ("suede", "nylon", "leather", "bumper")},
     **{f"ram_{v}": (lambda v: lambda n, o, c: gat(n, v, coll=c, ram=True))(v) for v in ("jumbo", "low", "pony", "felt")},
     **{f"geo_{v}": (lambda v: lambda n, o, c: gat(n, v, coll=c, geo=True))(v) for v in ("black", "white", "allblack")},
     **{f"arena_{v}": (lambda v: lambda n, o, c: gat(n, v, coll=c, arena=True))(v) for v in ("black", "grey", "red", "blue", "white")},
