@@ -48,7 +48,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena | ramones | geobasket
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena | ramones | geobasket | dunk
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -643,9 +643,12 @@ def _legs(ch):
         if kind in PANTS:
             _, r1, r2 = PANTS[kind]
             tuck = 0.0
-            if s["shoes"] == "geobasket" and kind == "stacked_jeans":  # slim leg goes inside the padded collar, tongue in front of it
+            if s["shoes"] in ("geobasket", "dunk") and kind == "stacked_jeans":  # slim leg goes inside the padded collar, tongue in front of it
                 r2, tuck = 0.034, 0.1
             pat, contrast = fabric(s, "bottom")
+            cutoff = kind == "shorts" and s["shoes"] == "dunk"  # cut-off denim
+            if cutoff:
+                pat, contrast = "denim", 0.25
             pm = glitter_mat(col) if pat == "glitter" else clawmark_mat() if pat == "clawmark" else toon(col, pattern=pat, contrast=contrast)
             photo = s.get("bottomPhoto")
             pm_u = (photo and _photo_leg_mat(photo, side, "thigh", r1, thighL, shinL - 0.03)) or pm
@@ -653,6 +656,12 @@ def _legs(ch):
             ch.attach(capsule(f"{ch.id}_pant_u_{side}", r1, thighL, (hx, 0, P["hipJ"]), None, coll=c, r2=r1 * 0.95, outline=0.006, mat=pm_u), f"thigh.{side}")
             if kind == "cargo":
                 ch.attach(box(f"{ch.id}_cargo_{side}", (0.03, 0.08, 0.09), (hx + r1 * 0.95 * sign, 0, (P["hipJ"] + P["knee"]) / 2 - 0.02), None, mat=toon(shade(col, 0.9), pattern="canvas"), bevel=0.012, coll=c, outline=0.003), f"thigh.{side}")
+            if cutoff:  # raw hem with white threads just under the knee
+                ch.attach(capsule(f"{ch.id}_cut_{side}", r1 * 0.95, 0.03, (hx, 0, P["knee"] + 0.01), None, coll=c, outline=0.006, mat=pm), f"shin.{side}")
+                fm = toon("#EDEFF2", pattern="canvas", rough=1.0, name="cut_fray")
+                for q in range(26):
+                    a = q * math.tau / 26
+                    ch.attach(capsule(f"{ch.id}_fray{q}_{side}", 0.0035, 0.022 + 0.012 * (q * 7 % 5) / 4, (hx + r1 * 0.72 * math.cos(a), r1 * 0.72 * math.sin(a), P["knee"] - 0.065), None, coll=c, outline=0, mat=fm), f"shin.{side}")
             if kind == "shorts":
                 ch.attach(capsule(f"{ch.id}_shin_{side}", P["limbR"], shinL, (hx, 0, P["knee"]), ink, coll=c, outline=0), f"shin.{side}")
             else:
@@ -716,9 +725,10 @@ def _shoe(ch, side, hx):
                 o.scale = (1.0, 1.22 - 0.07 * j, 1.0)
                 ch.attach(o, f"shin.{side}")
         return
-    if kind == "geobasket":
+    if kind in ("geobasket", "dunk"):
+        import dunk_shoe
         import geo_shoe
-        for o in geo_shoe.build(f"{ch.id}_{side}", hx, c, k=k * 1.04, variant=s.get("shoeVariant") or "black"):
+        for o in (dunk_shoe if kind == "dunk" else geo_shoe).build(f"{ch.id}_{side}", hx, c, k=k * 1.04, variant=s.get("shoeVariant") or "black"):
             o.location.y -= 0.045 * k  # the leg stands at the back of the collar
             add(o)
         return

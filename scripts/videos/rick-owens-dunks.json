@@ -1,0 +1,969 @@
+{
+ "topic": "Fit breakdown: Rick Owens Dunks",
+ "category": "educational",
+ "duration": 60,
+ "branded": false,
+ "wardrobe": {
+  "dre": {
+   "bottom": "shorts",
+   "shoes": "dunk",
+   "top": "tee",
+   "topColor": "#1B1B1E",
+   "bottomColor": "#7E95B0",
+   "shoeVariant": "black",
+   "accentColor": "#1B1B1E"
+  },
+  "rocker": {
+   "bottom": "shorts",
+   "shoes": "dunk",
+   "top": "tee",
+   "topColor": "#E9E4D8",
+   "bottomColor": "#2F3440",
+   "shoeVariant": "crosses",
+   "accentColor": "#E9E4D8",
+   "accessories": []
+  },
+  "shopper": {
+   "bottom": "shorts",
+   "shoes": "dunk",
+   "top": "hoodie",
+   "topColor": "#8A8378",
+   "bottomColor": "#8FA3B8",
+   "shoeVariant": "white",
+   "accentColor": "#8A8378",
+   "hairStyle": "messy",
+   "accessories": [
+    "beanie"
+   ],
+   "hatColor": "#17171A"
+  }
+ },
+ "cast": [
+  "dre",
+  "rocker",
+  "shopper"
+ ],
+ "title": "Rick Owens Dunks",
+ "logline": "Dre tells the story of Rick Owens' own Dunks: the Paris house, the home-made soles, the Florence station show, the silver pair and the letter.",
+ "acts": {
+  "beginning": "Rick Owens' raw concrete house in Paris.",
+  "middle": "The sole workshop, the old station in Florence and a silver workshop.",
+  "end": "The letter, what to check and the fit on the terrace, the bio line."
+ },
+ "hookArchetype": "FIT BREAKDOWN: history story",
+ "hookText": "RICK OWENS DUNKS",
+ "thumbnailText": "RICK OWENS DUNKS",
+ "cta": "Want the Rick Owens Dunks? My Litbuy finds are in my bio.",
+ "caption": "rick owens made his own dunks, and the story goes nike's lawyers noticed. here's where they came from and what to check on an old pair. black, white, or silver crosses? my litbuy finds are in my bio",
+ "hashtags": [
+  "rickowens",
+  "rickowensdunks",
+  "sneakers",
+  "fashionhistory",
+  "archivefashion"
+ ],
+ "musicPrompt": "dark slow industrial electronic instrumental, heavy drums, low synth bass, moody Paris night",
+ "scenes": [
+  {
+   "act": "beginning",
+   "description": "Dre walks through the raw concrete room holding up the black and milk pair while a photo crew works behind him.",
+   "transitionIn": "cut",
+   "sfx": "file:riser-soft",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Rick Owens made his own Dunks. And the story goes, Nike's lawyers noticed.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "dk_house",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "smug",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "dnk_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.57,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre points round the house, carved white salon behind.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "This is his house in Paris. It used to be a political party's headquarters. He stripped it down to raw concrete.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "dk_house",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "right",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.35
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.36,
+      "t1": 0.62
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.64,
+      "t1": 0.85,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.87,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pull_out",
+     "frame": 3.1
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre walks from the black stool where the magazine shoot is set up.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "In 2006, a magazine shot him right here, in cut-off jeans and his giant basketball shoes.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "dk_house",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.42,
+      "t1": 0.7
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.72,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pan_left",
+     "frame": 2.9
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks between the presses and the rubber mill holding the worn pair.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Early on, he molded the rubber soles himself, because he couldn't afford a factory order.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "dk_soles",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "neutral",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "dnk_worn",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 2.8
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre laughs next to the stapling bench.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "He even said the construction was completely wrong.",
+     "emotion": "shocked"
+    }
+   ],
+   "stage": {
+    "set": "dk_soles",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "right",
+      "emotion": "shocked"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "shrug",
+      "t0": 0.42,
+      "t1": 0.75
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.77,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "dolly_left",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks to an easel with the shoe's side, its three shapes picked out in colour.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Now look at the logo. It's Nike, Puma and adidas, all mashed into one. He called it a parody.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "dk_soles",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "press",
+      "emotion": "smug"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.25,
+      "target": "easel"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.27,
+      "t1": 0.75
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.77,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "move": "push_in",
+     "frame": 3.5,
+     "target": "easel"
+    },
+    "dressing": "board"
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks down the old station hall past the visitors.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "January 2006. He takes over an old train station in Florence, Italy.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "dk_station",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.65,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.67,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "crane_down",
+     "frame": 3.1
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre points along the grey wall, the wax figure on its mirror rug behind.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Thirty dusty outfits on one long grey wall. And a life-size wax statue of himself.",
+     "emotion": "shocked"
+    }
+   ],
+   "stage": {
+    "set": "dk_station",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "left",
+      "emotion": "shocked"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.4
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.42,
+      "t1": 0.68,
+      "target": "right"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.7,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pan_right",
+     "frame": 2.9
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre lifts the black and milk pair in front of the wall of looks.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "That's the collection most people trace the Dunks back to. Black and milk leather, and a tongue halfway up your shin.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "dk_station",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "wall",
+      "emotion": "happy",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "dnk_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.25,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.27,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_left",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks between the silversmiths with the silver cross pair.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Then Chrome Hearts got involved. Silver crosses on the tongue, and little daggers on the zippers.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "dk_silver",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "smug",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "dnk_crosses",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.42,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.44,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre beside the pair in a glass auction case with bidders behind.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "A pair with those silver parts even went to auction.",
+     "emotion": "shocked"
+    }
+   ],
+   "stage": {
+    "set": "dk_silver",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "bench",
+      "emotion": "shocked"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.3,
+      "target": "easel"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.32,
+      "t1": 0.75
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.77,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "move": "push_in",
+     "frame": 3.4,
+     "target": "easel"
+    },
+    "dressing": "auction"
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre strolls across the terrace, friends on the long white sofa.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "So, that letter. Rick said he wasn't even mad. He was so flattered, he swooned.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "dk_terrace",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "shrug",
+      "t0": 0.47,
+      "t1": 0.7
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.72,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Close look at the staples and cracks on an old pair on the concrete block.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The Dunks were gone around 2010. On an old pair, look for metal staples in the sole, and check the leather for cracks.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "dk_terrace",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "entrance",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "move": "orbit_right",
+     "frame": 1.0,
+     "target": "block"
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre and two friends in cut-off denim, tongues showing.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "For the fit, do what Rick did. Cut-off denim, and let that tongue show. Black, white, or silver crosses? Comment it.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "dk_terrace",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "happy"
+     },
+     {
+      "id": "rocker",
+      "mark": "block",
+      "emotion": "neutral"
+     },
+     {
+      "id": "shopper",
+      "mark": "far",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 0.4
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.42,
+      "t1": 0.65
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.67,
+      "t1": 1
+     },
+     {
+      "actor": "rocker",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "left"
+     },
+     {
+      "actor": "rocker",
+      "action": "talk",
+      "t0": 0.45,
+      "t1": 1
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "right"
+     },
+     {
+      "actor": "shopper",
+      "action": "talk",
+      "t0": 0.5,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pull_out",
+     "frame": 3.6
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks up across the terrace holding the white pair.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "logo-reveal",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Want the Rick Owens Dunks? My Litbuy finds are in my bio.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "dk_terrace",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "dnk_white",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  }
+ ]
+}

@@ -237,6 +237,10 @@
   "conveyor",
   "counter",
   "desk",
+  "dnk_black",
+  "dnk_crosses",
+  "dnk_white",
+  "dnk_worn",
   "door",
   "felt_heart",
   "floor_lamp",
@@ -893,6 +897,108 @@
    "seats": [],
    "surfaces": [
     "floor"
+   ]
+  },
+  "dk_house": {
+   "marks": [
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "salon",
+    "shelf",
+    "stool"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "easel",
+    "floor",
+    "stool"
+   ]
+  },
+  "dk_silver": {
+   "marks": [
+    "bench",
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "easel",
+    "floor",
+    "table"
+   ]
+  },
+  "dk_soles": {
+   "marks": [
+    "bench",
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "oven",
+    "press",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bench",
+    "easel",
+    "floor"
+   ]
+  },
+  "dk_station": {
+   "marks": [
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "statue",
+    "wall"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "easel",
+    "floor",
+    "niche",
+    "statue"
+   ]
+  },
+  "dk_terrace": {
+   "marks": [
+    "block",
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "block",
+    "easel",
+    "floor",
+    "table"
    ]
   },
   "doorstep": {
@@ -1914,7 +2020,8 @@
   "af1",
   "arena",
   "geobasket",
-  "ramones"
+  "ramones",
+  "dunk"
  ],
  "shots": [
   "establishing",
