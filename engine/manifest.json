@@ -226,6 +226,10 @@
   "bomber_coat",
   "bondage_pants",
   "bookshelf",
+  "bst_black",
+  "bst_blue",
+  "bst_denim",
+  "bst_tan",
   "camera_tripod",
   "camo_sweater",
   "cardboard_stack",
@@ -633,6 +637,106 @@
     "bench"
    ],
    "surfaces": [
+    "floor",
+    "table"
+   ]
+  },
+  "bs_backstage": {
+   "marks": [
+    "cases",
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "stage"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "case",
+    "easel",
+    "floor"
+   ]
+  },
+  "bs_jungle": {
+   "marks": [
+    "bridge",
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "fire",
+    "front",
+    "left",
+    "right"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "crate",
+    "easel",
+    "floor"
+   ]
+  },
+  "bs_snow": {
+   "marks": [
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "track"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "easel",
+    "floor"
+   ]
+  },
+  "bs_store": {
+   "marks": [
+    "center",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "lift",
+    "right",
+    "shelf"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "bench",
+    "easel",
+    "floor",
+    "table"
+   ]
+  },
+  "bs_surplus": {
+   "marks": [
+    "center",
+    "door",
+    "easel",
+    "entrance",
+    "far",
+    "front",
+    "left",
+    "right",
+    "table"
+   ],
+   "props": [],
+   "seats": [],
+   "surfaces": [
+    "crate",
+    "easel",
     "floor",
     "table"
    ]
@@ -2021,7 +2125,8 @@
   "arena",
   "geobasket",
   "ramones",
-  "dunk"
+  "dunk",
+  "strike"
  ],
  "shots": [
   "establishing",

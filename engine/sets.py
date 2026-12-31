@@ -30,7 +30,7 @@ SETS = ["bedroom", "living_room", "doorstep", "street", "warehouse", "qc_station
         "ar_tunnel", "ar_paris", "ar_newyork", "ar_court", "ar_locker",
         "gb_gym", "gb_workshop", "gb_show", "gb_store", "gb_palais",
         "rm_club", "rm_bowery", "rm_votivo", "rm_la", "rm_lido",
-        "va_pool", "va_anaheim", "va_studio", "va_tunnel", "va_shoes", "dk_house", "dk_soles", "dk_station", "dk_silver", "dk_terrace"]
+        "va_pool", "va_anaheim", "va_studio", "va_tunnel", "va_shoes", "dk_house", "dk_soles", "dk_station", "dk_silver", "dk_terrace", "bs_backstage", "bs_jungle", "bs_store", "bs_snow", "bs_surplus"]
 
 
 def _place(obj, x, y, z=0.0, yaw=0.0):
@@ -4547,7 +4547,7 @@ def _gat_set(name):
     """The GAT and Arts and Crafts videos' sets live in gat_sets.py and ac_sets.py (loaded on first use, because it borrows helpers from here)."""
     def fn(coll, opts):
         import importlib
-        return getattr(importlib.import_module("ac_sets" if name.startswith("ac_") else "dk_sets" if name.startswith("dk_") else "va_sets" if name.startswith("va_") else "rm_sets" if name.startswith("rm_") else "gb_sets" if name.startswith("gb_") else "ar_sets" if name.startswith("ar_") else "cdg_sets" if name.startswith("cdg_") else "gat_sets"), name)(coll, opts)
+        return getattr(importlib.import_module("ac_sets" if name.startswith("ac_") else "bs_sets" if name.startswith("bs_") else "dk_sets" if name.startswith("dk_") else "va_sets" if name.startswith("va_") else "rm_sets" if name.startswith("rm_") else "gb_sets" if name.startswith("gb_") else "ar_sets" if name.startswith("ar_") else "cdg_sets" if name.startswith("cdg_") else "gat_sets"), name)(coll, opts)
     return fn
 
 
@@ -4562,7 +4562,7 @@ BUILD = {
     "bg_garden": bg_garden, "uc_embroidery": uc_embroidery, "uc_guru_runway": uc_guru_runway, "uc_tokyo_shop": uc_tokyo_shop,
     "mm_atelier": mm_atelier, "mm_archive": mm_archive, "mm_ss26": mm_ss26,
     "ro_paris": ro_paris, "ro_la": ro_la, "ro_wash": ro_wash, "ro_plinth": ro_plinth, "ro_archive": ro_archive,
-    **{n: _gat_set(n) for n in ("dk_house", "dk_soles", "dk_station", "dk_silver", "dk_terrace", "gt_gym", "gt_shop", "gt_studio", "gt_show", "gt_italy", "ac_school", "ac_show", "ac_workroom", "ac_newyork", "ac_shop", "cdg_skate", "cdg_paper", "cdg_met", "cdg_bedroom", "cdg_sneaker", "ar_tunnel", "ar_paris", "ar_newyork", "ar_court", "ar_locker", "gb_gym", "gb_workshop", "gb_show", "gb_store", "gb_palais", "rm_club", "rm_bowery", "rm_votivo", "rm_la", "rm_lido", "va_pool", "va_anaheim", "va_studio", "va_tunnel", "va_shoes")},
+    **{n: _gat_set(n) for n in ("bs_backstage", "bs_jungle", "bs_store", "bs_snow", "bs_surplus", "dk_house", "dk_soles", "dk_station", "dk_silver", "dk_terrace", "gt_gym", "gt_shop", "gt_studio", "gt_show", "gt_italy", "ac_school", "ac_show", "ac_workroom", "ac_newyork", "ac_shop", "cdg_skate", "cdg_paper", "cdg_met", "cdg_bedroom", "cdg_sneaker", "ar_tunnel", "ar_paris", "ar_newyork", "ar_court", "ar_locker", "gb_gym", "gb_workshop", "gb_show", "gb_store", "gb_palais", "rm_club", "rm_bowery", "rm_votivo", "rm_la", "rm_lido", "va_pool", "va_anaheim", "va_studio", "va_tunnel", "va_shoes")},
 }
 
 

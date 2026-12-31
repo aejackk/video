@@ -48,7 +48,7 @@ DEFAULT = {
     "bottom": "sticks",          # sticks | baggy_jeans | cargo | joggers | shorts | skirt | wide_trousers
     "bottomColor": "#2E3A59",
     "bottomPattern": "",         # override fabric: camo | plaid | stripes ...
-    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena | ramones | geobasket | dunk
+    "shoes": "chunky",           # chunky | hightops | runners | boots | slides | shearling_boots | future | gat | af1 | arena | ramones | geobasket | dunk | strike
     "shoeColor": "#F4F1EA",
     "shoeColor2": "#E2552B",
     "soleColor": "#FAFAF7",
@@ -645,6 +645,8 @@ def _legs(ch):
             tuck = 0.0
             if s["shoes"] in ("geobasket", "dunk") and kind == "stacked_jeans":  # slim leg goes inside the padded collar, tongue in front of it
                 r2, tuck = 0.034, 0.1
+            if s["shoes"] == "strike" and kind == "stacked_jeans":  # slim leg goes down inside the tall boot
+                r2, tuck = 0.034, 0.13
             pat, contrast = fabric(s, "bottom")
             cutoff = kind == "shorts" and s["shoes"] == "dunk"  # cut-off denim
             if cutoff:
@@ -681,7 +683,7 @@ def _legs(ch):
                     # skinny leg that bunches up in stacks over the shoe/boot, with a few rips
                     sm = glitter_mat(col) if pat == "glitter" else clawmark_mat() if pat == "clawmark" else toon(shade(col, 0.92), pattern=pat)
                     for j in range(4):
-                        ch.attach(torus(f"{ch.id}_stack{j}_{side}", r2 * (1.02 + 0.05 * (j % 2)), 0.016, (hx + 0.004 * (j % 2) * sign, 0, P["ankle"] + 0.1 + j * 0.045), mat=sm, coll=c, outline=0), f"shin.{side}")
+                        ch.attach(torus(f"{ch.id}_stack{j}_{side}", r2 * (1.02 + 0.05 * (j % 2)), 0.016, (hx + 0.004 * (j % 2) * sign, 0, P["ankle"] + (0.165 if s["shoes"] == "strike" else 0.1) + j * 0.045), mat=sm, coll=c, outline=0), f"shin.{side}")
                     if s.get("distressed", True):
                         rip = toon(shade(col, 2.2), name=f"rip_{col}")
                         for j, (zz, xo) in enumerate(((0.62, -0.3), (0.35, 0.4), (0.85, 0.2))):
@@ -724,6 +726,12 @@ def _shoe(ch, side, hx):
                 o = torus(f"{ch.id}_hem{j}_{side}", r_ * k, 0.027 * k, (hx + dx, (0.0 if low_ else -0.026 * k + 0.007 * j), z * k), None, mat=dm, coll=c, outline=0.004, rot=(0.16 if j % 2 else 0.05, 0, 0))
                 o.scale = (1.0, 1.22 - 0.07 * j, 1.0)
                 ch.attach(o, f"shin.{side}")
+        return
+    if kind == "strike":
+        import strike_boot
+        for o in strike_boot.build(f"{ch.id}_{side}", hx, c, k=k * 1.04, variant=s.get("shoeVariant") or "black"):
+            o.location.y -= 0.03 * k  # the leg stands in the middle of the shaft
+            add(o)
         return
     if kind in ("geobasket", "dunk"):
         import dunk_shoe

@@ -1,0 +1,967 @@
+{
+ "topic": "Fit breakdown: Balenciaga Strike boots",
+ "category": "educational",
+ "duration": 60,
+ "branded": false,
+ "wardrobe": {
+  "dre": {
+   "bottom": "stacked_jeans",
+   "shoes": "strike",
+   "top": "hoodie",
+   "topColor": "#C9C4B8",
+   "bottomColor": "#2B2D33",
+   "shoeVariant": "black",
+   "accentColor": "#C9C4B8"
+  },
+  "rocker": {
+   "bottom": "stacked_jeans",
+   "shoes": "strike",
+   "top": "tee",
+   "topColor": "#7E2430",
+   "bottomColor": "#6E7F92",
+   "shoeVariant": "tan",
+   "accentColor": "#7E2430",
+   "accessories": []
+  },
+  "shopper": {
+   "bottom": "stacked_jeans",
+   "shoes": "strike",
+   "top": "varsity",
+   "topColor": "#3E4A34",
+   "bottomColor": "#1F2228",
+   "shoeVariant": "denim",
+   "accentColor": "#E9E4D8",
+   "hairStyle": "messy",
+   "accessories": [
+    "beanie"
+   ],
+   "hatColor": "#17171A"
+  }
+ },
+ "cast": [
+  "dre",
+  "rocker",
+  "shopper"
+ ],
+ "title": "Balenciaga Strike boots",
+ "logline": "Dre explains why the Balenciaga Strike looks destroyed: army jungle boots, the ruined London store, the snowstorm show, and what to check on a pair.",
+ "acts": {
+  "beginning": "Backstage at a rap show.",
+  "middle": "An army jungle camp, the London store and the snow globe show.",
+  "end": "An army surplus store: the denim pair, what to check, the bio line."
+ },
+ "hookArchetype": "FIT BREAKDOWN: history story",
+ "hookText": "BALENCIAGA STRIKE",
+ "thumbnailText": "BALENCIAGA STRIKE",
+ "cta": "Want the Balenciaga Strikes? My Litbuy finds are in my bio.",
+ "caption": "these balenciaga boots look like they survived a war, but they're brand new. here's where the strike comes from and what to check on a pair. black, tan, blue or denim? my litbuy finds are in my bio",
+ "hashtags": [
+  "balenciaga",
+  "balenciagastrike",
+  "boots",
+  "fashionhistory",
+  "fitcheck"
+ ],
+ "musicPrompt": "dark trap instrumental, hard drums, deep synth bass, eerie bells, military snare rolls",
+ "scenes": [
+  {
+   "act": "beginning",
+   "description": "Dre walks backstage towards the camera holding the ripped black boot, crew working and the crowd lit up behind the stage.",
+   "transitionIn": "cut",
+   "sfx": "file:riser-soft",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "These Balenciaga boots look like they survived a war. They're brand new.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "bs_backstage",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "smug",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "bst_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.57,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre walks past the road cases, dancers warming up behind him.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "They're called the Strike. Ken Carson, NBA YoungBoy and Metro Boomin have all been spotted in them.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "bs_backstage",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "left",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.3,
+      "target": "right"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.32,
+      "t1": 0.6
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.62,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pull_out",
+     "frame": 3.1
+    }
+   }
+  },
+  {
+   "act": "beginning",
+   "description": "Dre holds up the tan boot by the road cases.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "The rips are on purpose. And the idea starts with the army.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "bs_backstage",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "right",
+      "emotion": "neutral",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "bst_tan",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.35,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.37,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_left",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks through the army camp, soaked leather boots dripping on a line by the fire.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "In the forties, the US Army had a problem. Leather boots stayed soaked in the jungle.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "bs_jungle",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.52,
+      "t1": 0.78
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.8,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "crane_down",
+     "frame": 3.1
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre next to an easel with a drawing of a canvas boot letting water out.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "So they made the boots out of canvas. Water could drain out, and feet could dry.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "bs_jungle",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.25,
+      "target": "easel"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.27,
+      "t1": 0.75
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.77,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "move": "push_in",
+     "frame": 4.0,
+     "target": "easel"
+    },
+    "dressing": "board"
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks up through the camp and holds out the tan canvas boot.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Now look at this pair. Canvas, tall laces, thick rubber teeth. Balenciaga went through military history to make the Strike.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "bs_jungle",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "left",
+      "emotion": "smug",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "bst_tan",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.22,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.24,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "dolly_right",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks over the glass floor, rubble lit up under his feet.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "This is their store in London. Cracked concrete, stained walls, and a glass floor with real rubble under it.",
+     "emotion": "shocked"
+    }
+   ],
+   "stage": {
+    "set": "bs_store",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "shocked"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.6,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.62,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "follow",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre points round the store, shoppers at the lit shelves.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "It was built to look like a construction site. That's how Demna's Balenciaga worked. Brand new, but already destroyed.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "bs_store",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "right",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0,
+      "t1": 0.35
+     },
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0.37,
+      "t1": 0.62,
+      "target": "left"
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.64,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pan_left",
+     "frame": 2.9
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre shows the rips on the black boot.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Same idea on the boots. These rips and faded spots come like that, straight out of the box.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "bs_store",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "left",
+      "emotion": "happy",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "bst_black",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.25,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.27,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "orbit_right",
+     "frame": 2.5
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre walks through the blizzard with the models trudging behind him.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "In 2022, Balenciaga even built a giant snow globe, and made the models walk through a blizzard.",
+     "emotion": "shocked"
+    }
+   ],
+   "stage": {
+    "set": "bs_snow",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "shocked"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.55,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.57,
+      "t1": 0.8
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.82,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pull_out",
+     "frame": 3.0
+    }
+   }
+  },
+  {
+   "act": "middle",
+   "description": "Dre holds up the worn tan boot in the blowing snow.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "That same year, the worn-out canvas Strike came out.",
+     "emotion": "smug"
+    }
+   ],
+   "stage": {
+    "set": "bs_snow",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "right",
+      "emotion": "smug",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "bst_tan",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.42,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "push_in",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks down the army surplus store with the denim boot.",
+   "transitionIn": "cut",
+   "sfx": "swoosh",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Then they got weirder. This one is made to look like old jeans. It even has the little pocket rivet.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "bs_surplus",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "bst_denim",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.42,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.44,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "follow",
+     "frame": 2.6
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Close look at the pairs on the crate: lace holes, rubber toe and heel.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Buying a pair? Count the lace holes. Eleven on each side. Then check for the name pressed into the rubber, toe and heel.",
+     "emotion": "neutral"
+    }
+   ],
+   "stage": {
+    "set": "bs_surplus",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "entrance",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [],
+     "angle": "front",
+     "shot": "insert",
+     "move": "orbit_left",
+     "frame": 1.15,
+     "target": "table"
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre and two friends, each in a different colour of the boot.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "none",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "They run big, so some stores say go one size down. Black, tan, blue or denim? Comment it.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "bs_surplus",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "center",
+      "emotion": "happy"
+     },
+     {
+      "id": "rocker",
+      "mark": "door",
+      "emotion": "neutral"
+     },
+     {
+      "id": "shopper",
+      "mark": "far",
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0,
+      "t1": 0.4
+     },
+     {
+      "actor": "dre",
+      "action": "point",
+      "t0": 0.42,
+      "t1": 0.65
+     },
+     {
+      "actor": "dre",
+      "action": "talk",
+      "t0": 0.67,
+      "t1": 1
+     },
+     {
+      "actor": "rocker",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.4,
+      "target": "left"
+     },
+     {
+      "actor": "rocker",
+      "action": "talk",
+      "t0": 0.45,
+      "t1": 1
+     },
+     {
+      "actor": "shopper",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.45,
+      "target": "right"
+     },
+     {
+      "actor": "shopper",
+      "action": "talk",
+      "t0": 0.5,
+      "t1": 1
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "wide",
+     "move": "pull_out",
+     "frame": 4.1
+    }
+   }
+  },
+  {
+   "act": "end",
+   "description": "Dre walks up the store holding the blue pair.",
+   "transitionIn": "cut",
+   "sfx": "",
+   "onScreenText": "",
+   "brandMoment": "logo-reveal",
+   "lines": [
+    {
+     "speaker": "dre",
+     "text": "Want the Balenciaga Strikes? My Litbuy finds are in my bio.",
+     "emotion": "happy"
+    }
+   ],
+   "stage": {
+    "set": "bs_surplus",
+    "timeOfDay": "day",
+    "screen": "neutral",
+    "actors": [
+     {
+      "id": "dre",
+      "mark": "far",
+      "emotion": "happy",
+      "holding": "s"
+     }
+    ],
+    "props": [
+     {
+      "id": "s",
+      "type": "bst_blue",
+      "at": "dre"
+     }
+    ],
+    "beats": [
+     {
+      "actor": "dre",
+      "action": "walk_to",
+      "t0": 0,
+      "t1": 0.5,
+      "target": "center"
+     },
+     {
+      "actor": "dre",
+      "action": "show_item",
+      "t0": 0.52,
+      "t1": 1,
+      "prop": "s"
+     }
+    ],
+    "camera": {
+     "subjects": [
+      "dre"
+     ],
+     "angle": "front",
+     "shot": "full",
+     "move": "crane_down",
+     "frame": 2.7
+    }
+   }
+  }
+ ]
+}
